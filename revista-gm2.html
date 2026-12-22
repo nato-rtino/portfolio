@@ -40,6 +40,7 @@
   .sombra { position:absolute; left:50%; bottom:-3%; width:96%; height:6%; translate:-50% 0; background:radial-gradient(ellipse at center, rgba(0,0,0,.55), transparent 70%); filter:blur(8px); }
   .leyenda { text-align:center; font:600 15px/1.2 "BarlowSC",sans-serif; text-transform:uppercase; letter-spacing:.14em; min-height:2.4em; }
   .leyenda small { display:block; margin-top:.5em; font:400 13px/1 "Barlow",sans-serif; letter-spacing:.04em; text-transform:none; opacity:.7; }
+  [hidden]{display:none!important}
   .capitulos { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; padding:0 4vw; row-gap:6px; }
   .capitulos button { appearance:none; border:0; background:none; cursor:pointer; font:600 clamp(12px,1.05vw,14px)/1.2 "BarlowSC","Helvetica Neue",Arial,sans-serif; letter-spacing:.1em; text-transform:uppercase; color:var(--claro); opacity:.6; padding:.55em .2em; border-bottom:2px solid transparent; }
   .capitulos button b { font-weight:600; color:var(--rojo); margin-right:.45em; }
@@ -90,7 +91,7 @@
   <div class="libro" id="libro"><div class="base" id="base"><div class="mitad izq" id="mizq"></div><div class="mitad der" id="mder"></div><div class="hojita" id="hojita"><div class="cara" id="frente"></div><div class="cara dorso" id="dorso"></div></div><div class="lomo" id="lomo"></div><div class="zona-i" id="zI" role="button" aria-label="Página anterior"></div><div class="zona-d" id="zD" role="button" aria-label="Página siguiente"></div></div><div class="sombra"></div></div>
   <button type="button" class="flecha" id="fD" aria-label="Página siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4l8 8-8 8"/></svg></button></div>
   <div class="leyenda" id="leyenda" aria-live="polite"></div>
-  <div class="capitulos" id="caps" role="group" aria-label="Ir a"></div>
+  <div class="capitulos" id="caps" role="group" aria-label="Ir a" hidden></div>
   <div class="pista" id="pista">Tocá la página, o usá las flechas, para darla vuelta</div>
 </section>
 
@@ -128,7 +129,8 @@ CAPS.forEach(([n, t, k], i) => { if (i) { const d = document.createElement('i');
 function centrar(sp, inst) { const x = sp.L == null ? -25 : sp.R == null ? 25 : 0; base.style.transition = inst ? 'none' : ''; base.style.translate = `${x}% 0`; lomo.style.opacity = sp.L == null || sp.R == null ? 0 : 1; }
 function estado() {
   const sp = SP[s]; bg(mizq, sp.L); bg(mder, sp.R); centrar(sp, true);
-  const l = LEY(s); leyenda.innerHTML = `${l[0]}${l[1] ? `<small>${l[1]}</small>` : ''}`;
+  const l = LEY(s), cap = CAPS.reduce((a, c) => (c[2] <= s ? c : a), CAPS[0]), sub = [l[1], s > 0 && s < SP.length - 1 ? cap[1] : ''].filter(Boolean).join(' · ');
+  leyenda.innerHTML = `${l[0]}<small>${sub ? sub + ' · ' : ''}${s + 1} / ${SP.length}</small>`;
   zI.classList.toggle('no', s === 0); zD.classList.toggle('no', s === SP.length - 1);
   const act = CAPS.reduce((a, [, , k], i) => (k <= s ? i : a), 0); caps.querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === act)); $('fI').disabled = s === 0; $('fD').disabled = s === SP.length - 1;
   [s + 1, s + 2, s - 1].forEach(q => { if (SP[q]) [SP[q].L, SP[q].R].forEach(i => { if (i != null) new Image().src = pag(i); }); });

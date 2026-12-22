@@ -70,15 +70,14 @@
   .luz .ctl .bt.bt { --fondo:#2e2a26; --tinta:#fbe6d4; --sombra:#000; }
   .luz .chip { background:rgba(46,42,38,.08); }
   .luz .tl input { accent-color:#2e2a26; }
+  .mosaico { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; width:100%; }
+  .mosaico button { padding:0; border:0; background:#15151c; cursor:zoom-in; overflow:hidden; aspect-ratio:3/2; min-width:0; }
+  .bloques { display:flex; flex-wrap:wrap; justify-content:center; gap:6px clamp(14px,2.4vw,34px); margin:0 0 3vmin; }
+  .bloques button { appearance:none; border:0; background:none; cursor:pointer; color:inherit; opacity:.6; padding:.5em .1em; border-bottom:2px solid transparent; font:600 clamp(13px,1.1vw,15px)/1.2 "BarlowSC","Helvetica Neue",Arial,sans-serif; letter-spacing:.1em; text-transform:uppercase; }
+  .bloques button:hover { opacity:1; } .bloques button[aria-pressed="true"] { opacity:1; border-bottom-color:currentColor; } .bloques button:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+  .mosaico img { width:100%; height:100%; object-fit:cover; display:block; }
+  @media (max-width:640px) { .mosaico { grid-template-columns:repeat(2,1fr); } }
   .vpista { font:400 clamp(18px,1.7vw,24px)/1.2 "Hypercrack",cursive; text-transform:uppercase; color:var(--rojo); rotate:-1deg; margin-bottom:6vmin; }
-  .mosaico { display:grid; grid-template-columns:repeat(6,1fr); grid-template-rows:repeat(4,1fr); gap:4px; aspect-ratio:3/2; width:100%; }
-  .mosaico button { padding:0; border:0; background:#15151c; cursor:zoom-in; overflow:hidden; min-width:0; min-height:0; }
-  .mosaico img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .4s ease-out; }
-  .mosaico button:hover img { transform:scale(1.06); }
-  .mosaico .m1 { grid-area:1/1/3/3; } .mosaico .m2 { grid-area:1/3/2/5; } .mosaico .m3 { grid-area:1/5/2/6; } .mosaico .m4 { grid-area:1/6/2/7; }
-  .mosaico .m5 { grid-area:2/3/3/4; } .mosaico .m6 { grid-area:2/4/3/5; } .mosaico .m7 { grid-area:2/5/3/7; }
-  .mosaico .m8 { grid-area:3/1/4/3; } .mosaico .m9 { grid-area:3/3/5/5; } .mosaico .m10 { grid-area:3/5/4/6; } .mosaico .m11 { grid-area:3/6/4/7; }
-  .mosaico .m12 { grid-area:4/1/5/3; } .mosaico .m13 { grid-area:4/5/5/6; } .mosaico .m14 { grid-area:4/6/5/7; }
   .lb { position:fixed; inset:0; z-index:50; background:rgba(20,18,16,.94); display:none; align-items:center; justify-content:center; cursor:zoom-out; }
   .lb.on { display:flex; } .lb img { max-width:94vw; max-height:92vh; border-radius:4px; }
   .datos { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); gap:6vmin; padding:7vmin var(--pad) 4vmin; align-items:start; }
@@ -142,7 +141,8 @@
     <button type="button" class="snd" id="snd" aria-pressed="false" aria-label="Sonido del video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><g class="off"><path d="M16 9.5l5 5M21 9.5l-5 5"/></g><g class="on"><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.4a8 8 0 0 1 0 11.2"/></g></svg><span id="sndt">Activar sonido</span></button>
   </div>
   <div class="vpista" id="vpista">Tocá el video para verlo</div>
-  <div class="mosaico" id="galeria"><button type="button" class="m1" data-f="12"><img src="img/pack/fotos/f12.jpg" alt="Foto del packaging Dog Up! impreso, 1" loading="lazy"></button><button type="button" class="m2" data-f="01"><img src="img/pack/fotos/f01.jpg" alt="Foto del packaging Dog Up! impreso, 2" loading="lazy"></button><button type="button" class="m3" data-f="06"><img src="img/pack/fotos/f06.jpg" alt="Foto del packaging Dog Up! impreso, 3" loading="lazy"></button><button type="button" class="m4" data-f="07"><img src="img/pack/fotos/f07.jpg" alt="Foto del packaging Dog Up! impreso, 4" loading="lazy"></button><button type="button" class="m5" data-f="14"><img src="img/pack/fotos/f14.jpg" alt="Foto del packaging Dog Up! impreso, 5" loading="lazy"></button><button type="button" class="m6" data-f="15"><img src="img/pack/fotos/f15.jpg" alt="Foto del packaging Dog Up! impreso, 6" loading="lazy"></button><button type="button" class="m7" data-f="02"><img src="img/pack/fotos/f02.jpg" alt="Foto del packaging Dog Up! impreso, 7" loading="lazy"></button><button type="button" class="m8" data-f="09"><img src="img/pack/fotos/f09.jpg" alt="Foto del packaging Dog Up! impreso, 8" loading="lazy"></button><button type="button" class="m9" data-f="03"><img src="img/pack/fotos/f03.jpg" alt="Foto del packaging Dog Up! impreso, 9" loading="lazy"></button><button type="button" class="m10" data-f="11"><img src="img/pack/fotos/f11.jpg" alt="Foto del packaging Dog Up! impreso, 10" loading="lazy"></button><button type="button" class="m11" data-f="17"><img src="img/pack/fotos/f17.jpg" alt="Foto del packaging Dog Up! impreso, 11" loading="lazy"></button><button type="button" class="m12" data-f="10"><img src="img/pack/fotos/f10.jpg" alt="Foto del packaging Dog Up! impreso, 12" loading="lazy"></button><button type="button" class="m13" data-f="04"><img src="img/pack/fotos/f04.jpg" alt="Foto del packaging Dog Up! impreso, 13" loading="lazy"></button><button type="button" class="m14" data-f="13"><img src="img/pack/fotos/f13.jpg" alt="Foto del packaging Dog Up! impreso, 14" loading="lazy"></button></div>
+  <div class="bloques" id="bloques" role="group" aria-label="Fotos por tema"></div>
+  <div class="mosaico" id="galeria" aria-live="polite"></div>
 </section>
 <div class="lb" id="lb" role="dialog" aria-label="Foto ampliada"><img alt=""></div>
 
@@ -382,7 +382,13 @@ window.__dog = { pintar, get T() { return T_; }, ang: (x, y) => { ox = x; oy = y
 (() => {
   const lb = document.getElementById('lb'), im = lb.querySelector('img');
   document.querySelector('.planos').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; im.src = b.dataset.z; lb.classList.add('on'); });
-  document.getElementById('galeria').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; im.src = 'img/pack/fotos/f' + b.dataset.f + '.jpg'; lb.classList.add('on'); });
+  const GRUPOS = [['La caja', ['12','10','11','14','13','03']], ['Por dentro', ['01','02','09']], ['El sobrecito', ['04','05','06','07','08']], ['Los testers', ['15','16','17']]];
+  const gal = document.getElementById('galeria'), blq = document.getElementById('bloques');
+  const mostrar = k => { gal.innerHTML = GRUPOS[k][1].map((f, i) => `<button type="button" data-f="${f}"><img src="img/pack/fotos/f${f}.jpg" alt="${GRUPOS[k][0]}, foto ${i + 1}" loading="lazy"></button>`).join(''); [...blq.children].forEach((b, i) => b.setAttribute('aria-pressed', String(i === k))); };
+  blq.innerHTML = GRUPOS.map((g, k) => `<button type="button" data-k="${k}">${g[0]}</button>`).join('');
+  blq.addEventListener('click', e => { const b = e.target.closest('button'); if (b) mostrar(+b.dataset.k); });
+  mostrar(0);
+  gal.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; im.src = 'img/pack/fotos/f' + b.dataset.f + '.jpg'; lb.classList.add('on'); });
   lb.addEventListener('click', () => lb.classList.remove('on'));
   addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('on'); });
 })();

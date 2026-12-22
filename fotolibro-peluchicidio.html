@@ -55,6 +55,7 @@
   .libro3 .hoja .c::after { content:""; position:absolute; inset:0; background:#120a04; opacity:var(--o,0); }
   .nav { display:flex; gap:18px; align-items:center; justify-content:center; margin-top:3vmin; font:400 12px/1 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; }
   .nav .bt.bt { --fondo:#fbe6d4; --tinta:#2e2a26; --sombra:#000; }
+  [hidden]{display:none!important}
   .tiras { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:3vmin; }
   .tiras button { padding:0; border:2px solid transparent; background:none; cursor:pointer; opacity:.6; line-height:0; }
   .tiras button img { height:44px; width:auto; display:block; }
@@ -80,10 +81,10 @@
 
 <section class="libro">
   <h2>El fotolibro</h2>
-  <p>Cada pliego es de 50 × 20 cm. Pasá las páginas tocándolas, con las flechas, el teclado o deslizando.</p>
+  <p>Cada pliego es de 50 × 20 cm. Pasá las páginas tocándolas, con Anterior y Siguiente, o deslizando.</p>
   <div class="visor" id="visor"></div>
   <div class="nav"><button type="button" class="bt chico" id="ant"><span class="fl fl-izq">←</span> Anterior</button><span id="cuenta"></span><button type="button" class="bt chico" id="ampliar">Ver en grande</button><button type="button" class="bt chico" id="sig">Siguiente <span class="fl">→</span></button></div>
-  <div class="tiras" id="tiras"></div>
+  <div class="tiras" id="tiras" hidden></div>
 </section>
 <div class="lb" id="lb" role="dialog" aria-label="Página ampliada"><img alt=""></div>
 
