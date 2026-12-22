@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bodleian × Babel · Sistema de señalética · Natalia Ortino</title>
+<link rel="stylesheet" href="botones.css"><script defer src="botones.js"></script>
+<style>
+  @font-face { font-family:"Barlow"; src:url("fuentes/barlow/Barlow-Regular.ttf"); font-weight:400; }
+  @font-face { font-family:"BarlowSC"; src:url("fuentes/barlow/BarlowSemiCondensed-SemiBold.ttf"); font-weight:600; }
+  @font-face { font-family:"Hypercrack"; src:url("fuentes/Punksandskins/OTF/punksandskins.otf"); }
+  :root { --negro:#2e2a26; --claro:#fbe6d4; --rojo:#ff2a3d; --pad:max(4vw, calc((100vw - 1100px) / 2)); }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { background:var(--negro); }
+  body { color:var(--claro); font:400 16px/1.4 "Barlow","Helvetica Neue",Arial,sans-serif; overflow-x:hidden; }
+  a { color:inherit; }
+  .barra { display:flex; justify-content:flex-start; align-items:center; padding:3vmin var(--pad) 0; font:400 12px/1 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; }
+  .migas { opacity:.65; } .migas a { text-decoration:none; } .migas a:hover { text-decoration:underline; } .migas i { font-style:normal; margin:0 .7em; opacity:.6; } .migas [aria-current] { opacity:1; }
+  .cabeza { padding:7vmin var(--pad) 3vmin; }
+  .cabeza h1 { font:600 clamp(44px,8.6vw,124px)/.95 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; text-wrap:balance; }
+  .pal { display:inline-block; white-space:nowrap; margin-right:.28em; } .pal b { font-weight:inherit; display:inline-block; font-variation-settings:"wdth" 68, "wght" var(--w); }
+  .cabeza p { max-width:38em; margin-top:3vmin; font:400 clamp(16px,1.3vw,19px)/1.45 "Barlow",sans-serif; text-wrap:pretty; }
+  .cabeza .cat { display:flex; gap:.9em; align-items:baseline; margin-top:2.6vmin; font:400 12px/1 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; opacity:.85; }
+  .cabeza .cat b { font:400 15px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:none; letter-spacing:.01em; }
+  .aviso { margin-top:2.4vmin; max-width:38em; padding:.9em 1.1em; border-left:3px solid var(--rojo); background:rgba(46,42,38,.07); font:400 14px/1.4 "Barlow",sans-serif; }
+  .portada { padding:2vmin var(--pad) 8vmin; }
+  .sec { padding:9vmin var(--pad); }
+  .sec.luz { background:var(--claro); color:var(--negro); }
+  .sec .num { font:400 clamp(20px,2vw,28px)/1 "Hypercrack",cursive; color:var(--rojo); text-transform:uppercase; }
+  .sec h2 { font:600 clamp(34px,5.2vw,72px)/.95 "ArchivoBtn","Helvetica Neue",sans-serif; text-transform:uppercase; margin:.15em 0 .35em; text-wrap:balance; }
+  .sec .lead { max-width:38em; font:400 clamp(17px,1.35vw,20px)/1.45 "Barlow",sans-serif; text-wrap:pretty; }
+  .sec h3 { font:600 14px/1.2 "BarlowSC",sans-serif; letter-spacing:.12em; text-transform:uppercase; margin:5vmin 0 1.4vmin; opacity:.85; }
+  .lam { position:relative; display:block; width:100%; padding:0; border:0; background:none; cursor:zoom-in; text-align:left; color:inherit; font:inherit; }
+  .lam img { display:block; width:100%; aspect-ratio:1872/1053; object-fit:cover; border-radius:4px; box-shadow:0 14px 40px rgba(0,0,0,.35); transition:transform .45s cubic-bezier(.3,.7,.2,1); background:#e9e1d6; }
+  .lam:hover img { transform:translateY(-4px) scale(1.012); }
+  .lam .n { position:absolute; left:10px; top:10px; padding:.35em .6em; border-radius:999px; background:rgba(46,42,38,.82); color:var(--claro); font:600 11px/1 "BarlowSC",sans-serif; letter-spacing:.1em; opacity:0; transition:opacity .3s; } .lam:hover .n, .lam:focus-visible .n { opacity:1; }
+  .lam:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
+  .lam figcaption, .lam .cp { display:block; margin-top:.7em; font:400 12px/1.3 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; opacity:.8; }
+  .rejilla { display:grid; gap:clamp(12px,1.6vw,22px); margin-top:3.5vmin; } .c2 { grid-template-columns:repeat(2,minmax(0,1fr)); } .c3 { grid-template-columns:repeat(3,minmax(0,1fr)); } .c4 { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .grande { margin-top:3.5vmin; }
+  .tira { display:flex; gap:clamp(12px,1.6vw,22px); overflow-x:auto; scroll-snap-type:x mandatory; padding:1vmin 0 2.4vmin; margin-top:3vmin; scrollbar-width:thin; scrollbar-color:var(--claro) transparent; }
+  .tira .lam { flex:0 0 min(78vw,560px); scroll-snap-align:start; }
+  .sop { margin-top:4vmin; } .sop h3 { margin-top:0; }
+  .pasos { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(12px,1.6vw,22px); }
+  .hojear { display:flex; justify-content:center; padding:2vmin var(--pad) 10vmin; }
+  .cierre { display:flex; justify-content:center; padding:2vmin 7vw 12vmin; }
+  /* visor */
+  .vis { position:fixed; inset:0; z-index:60; background:rgba(20,18,16,.97); display:none; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:3vh 3vw; }
+  .vis.on { display:flex; }
+  .vis .pantalla { position:relative; width:min(94vw, calc(84vh * 1872 / 1053)); aspect-ratio:1872/1053; }
+  .vis .pantalla img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; border-radius:3px; box-shadow:0 20px 60px rgba(0,0,0,.6); background:#111; }
+  .vis .info { display:flex; align-items:center; justify-content:space-between; gap:16px; width:min(94vw, calc(84vh * 1872 / 1053)); font:600 13px/1 "BarlowSC",sans-serif; letter-spacing:.12em; text-transform:uppercase; }
+  .vis .info b { color:var(--rojo); font-weight:600; }
+  .vis .caps { display:flex; flex-wrap:wrap; gap:4px 14px; justify-content:center; width:min(94vw, 1100px); }
+  .vis .caps button { appearance:none; border:0; background:none; cursor:pointer; color:var(--claro); opacity:.55; font:600 12px/1.2 "BarlowSC",sans-serif; letter-spacing:.1em; text-transform:uppercase; padding:.4em .1em; border-bottom:2px solid transparent; } .vis .caps button.on { opacity:1; border-bottom-color:var(--claro); } .vis .caps button:hover { opacity:1; }
+  .vbtn { appearance:none; border:0; cursor:pointer; width:46px; height:46px; border-radius:50%; background:var(--claro); color:var(--negro); font:700 20px/1 "Helvetica Neue",Arial,sans-serif; box-shadow:0 4px 0 #b89b84; display:grid; place-items:center; position:absolute; top:50%; translate:0 -50%; } .vbtn:active { translate:0 calc(-50% + 3px); box-shadow:0 1px 0 #b89b84; } .vbtn:disabled { opacity:.25; box-shadow:none; }
+  .vbtn.ant { left:max(8px,1.2vw); } .vbtn.sig { right:max(8px,1.2vw); }
+  .vbtn.cer { top:max(14px,2.4vh); right:max(14px,1.6vw); translate:0 0; width:40px; height:40px; font-size:17px; } .vbtn.cer:active { translate:0 3px; }
+  @media (max-width:820px) { .c3, .c4 { grid-template-columns:repeat(2,minmax(0,1fr)); } .pasos { grid-template-columns:1fr; } .vbtn { width:40px; height:40px; } }
+  @media (max-width:560px) { .c2 { grid-template-columns:1fr; } }
+
+  /* armado del pictograma */
+  .arma { background:var(--negro); color:var(--claro); padding:10vmin var(--pad); }
+  .arma .num { font:400 clamp(20px,2vw,28px)/1 "Hypercrack",cursive; color:var(--rojo); text-transform:uppercase; }
+  .arma h2 { font:600 clamp(36px,6vw,88px)/.95 "ArchivoBtn","Helvetica Neue",sans-serif; text-transform:uppercase; margin:.15em 0 .35em; text-wrap:balance; }
+  .arma .lead { max-width:38em; font:400 clamp(17px,1.35vw,20px)/1.45 "Barlow",sans-serif; text-wrap:pretty; }
+  .arma-grid { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:clamp(24px,4vw,64px); align-items:center; margin-top:5vmin; }
+  .lienzo { position:relative; aspect-ratio:1; width:100%; max-width:640px; margin:0 auto; border-radius:6px; overflow:hidden; background:#fbe6d4; transition:background .6s; }
+  .lienzo svg { position:absolute; inset:0; width:100%; height:100%; display:block; }
+  .lienzo[data-p="4"] { background:#0055d5; }
+  .g-m,.g-d,.g-c,.g-x,.g-b,.g-t { fill:none; vector-effect:non-scaling-stroke; transition:opacity .6s; }
+  .g-m { stroke:#2e2a26; stroke-width:.6; opacity:0; } .g-d { stroke:#00aeef; stroke-width:.5; opacity:0; } .g-c { stroke:#9a6a3a; stroke-width:.5; opacity:0; } .g-x { stroke:#ec008c; stroke-width:.7; opacity:0; } .g-b { stroke:#0055d4; stroke-width:1; opacity:0; } .g-t { stroke:#2e2a26; stroke-width:1; opacity:0; }
+  .lienzo[data-p="0"] .g-m, .lienzo[data-p="0"] .g-t, .lienzo[data-p="0"] .g-b { opacity:1; }
+  .lienzo[data-p="1"] .g-m, .lienzo[data-p="1"] .g-t, .lienzo[data-p="1"] .g-b, .lienzo[data-p="1"] .g-d, .lienzo[data-p="1"] .g-c, .lienzo[data-p="1"] .g-x { opacity:1; }
+  .lienzo[data-p="2"] .g-m, .lienzo[data-p="2"] .g-t, .lienzo[data-p="2"] .g-b, .lienzo[data-p="2"] .g-x { opacity:.55; } .lienzo[data-p="2"] .g-d, .lienzo[data-p="2"] .g-c { opacity:.35; }
+  .lienzo[data-p="3"] .g-m, .lienzo[data-p="3"] .g-t, .lienzo[data-p="3"] .g-b { opacity:.22; }
+  .pic { fill:#2e2a26; fill-rule:evenodd; stroke:#ff2a3d; stroke-width:1.6; stroke-linejoin:miter; vector-effect:non-scaling-stroke; fill-opacity:0; stroke-opacity:0; transition:fill-opacity .6s, stroke-opacity .6s, fill .6s; }
+  .lienzo[data-p="2"] .pic { stroke-opacity:1; }
+  .lienzo[data-p="3"] .pic { fill-opacity:1; stroke-opacity:0; }
+  .lienzo[data-p="4"] .pic { fill:#fff; fill-opacity:1; stroke-opacity:0; }
+  .lienzo[data-p="2"] .pic { stroke-dasharray:1; stroke-dashoffset:0; }
+  .pasos-p { list-style:none; display:flex; flex-direction:column; gap:6px; margin-top:0; }
+  .pasos-p button { appearance:none; width:100%; text-align:left; cursor:pointer; background:none; border:0; border-top:1px solid rgba(251,230,212,.22); padding:1.1em .2em; color:var(--claro); display:grid; grid-template-columns:2.2em 1fr; gap:.2em .6em; opacity:.55; transition:opacity .3s; font:inherit; }
+  .pasos-p button:hover, .pasos-p button.on { opacity:1; }
+  .pasos-p .k { font:400 24px/1 "Hypercrack",cursive; color:var(--rojo); text-transform:uppercase; grid-row:span 2; }
+  .pasos-p b { font:600 clamp(20px,1.8vw,26px)/1.05 "ArchivoBtn","Helvetica Neue",sans-serif; text-transform:uppercase; font-variation-settings:"wdth" 68,"wght" 600; }
+  .pasos-p span.t { font:400 15px/1.4 "Barlow",sans-serif; max-height:0; overflow:hidden; transition:max-height .5s; }
+  .pasos-p button.on span.t { max-height:6em; }
+  .elige { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:3vmin; font:400 12px/1 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; }
+  .elige button { appearance:none; cursor:pointer; width:58px; height:58px; border-radius:6px; border:2px solid rgba(251,230,212,.3); background:rgba(251,230,212,.06); padding:8px; transition:border-color .3s, background .3s; }
+  .elige button svg { width:100%; height:100%; fill:var(--claro); } .elige button.on { border-color:var(--claro); background:rgba(251,230,212,.15); }
+  .arma .dato { margin-top:2.4vmin; font:400 13px/1.4 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.08em; opacity:.7; }
+  @media (max-width:820px) { .arma-grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="barra"><nav class="migas" aria-label="Dónde estás"><a href="trabajos.html#todo">Trabajos</a><i>/</i><a href="trabajos.html#identidad">Identidad</a><i>/</i><span aria-current="page">Bodleian × Babel</span></nav></div>
+
+<header class="cabeza">
+  <h1 id="titulo" aria-label="Bodleian por Babel"></h1>
+  <p>Sistema de señalética para la Bodleian Library, la biblioteca de Oxford, pensado desde «La Biblioteca de Babel» de Borges: dos bibliotecas que acumulan todo el conocimiento sin jerarquía y que nadie logra recorrer entera. Un manual de 75 láminas, de la investigación a los soportes en su espacio.</p>
+  <div class="cat">Programas <b>Illustrator · Figma · Photoshop</b></div>
+</header>
+
+<div class="portada"><button type="button" class="lam" data-l="1"><img src="img/bab/s01.jpg" alt="Portada del manual de señalética Bodleian × Babel"><span class="n">Abrir el manual</span></button></div>
+
+<section class="arma" id="arma">
+  <div class="num">Lo central · El pictograma</div>
+  <h2>Cómo se arma un pictograma</h2>
+  <p class="lead">Es el mayor desafío del sistema. Cada pictograma nace de la misma grilla de 21 × 21 módulos, se dibuja primero como contorno, se llena en positivo y se invierte en negativo. Tocá los pasos, o elegí otro pictograma.</p>
+  <div class="arma-grid">
+    <div class="lienzo" id="lienzo" data-p="0"><svg viewBox="-12 -12 205.57 205.57" role="img" aria-label="Pictograma sobre su grilla"><g id="grid"><path class="g-m" d="M0 0H181.57V181.57H0V0Z M0 172.93H181.57 M0 164.279H181.57 M0 155.631H181.57 M0 146.99H181.57 M0 138.34H181.57 M0 129.689H181.57 M0 121.051H181.57 M0 112.4H181.57 M0 103.76H181.57 M0 95.1094H181.57 M0 86.4609H181.57 M0 77.8203H181.57 M0 69.1699H181.57 M0 60.5293H181.57 M0 51.8809H181.57 M0 43.2305H181.57 M0 34.5898H181.57 M0 25.9395H181.57 M0 17.2891H181.57 M0 8.65039H181.57 M172.92 0V181.57 M164.28 0V181.57 M155.63 0V181.57 M146.98 0V181.57 M138.34 0V181.57 M129.69 0V181.57 M121.05 0V181.57 M112.4 0V181.57 M103.75 0V181.57 M95.11 0V181.57 M86.46 0V181.57 M77.8101 0V181.57 M69.17 0V181.57 M60.52 0V181.57 M51.88 0V181.57 M43.23 0V181.57 M34.58 0V181.57 M25.9399 0V181.57 M17.29 0V181.57 M8.64001 0V181.57"/>
+<path class="g-x" d="M90.79 0V181.57 M0 90.7891H181.57"/>
+<path class="g-d" d="M0 0L181.57 181.57 M181.57 0L0 181.57 M-33.23 57.5586L214.8 124.019 M124.02 -33.2305L57.5601 214.8 M-33.23 124.019L214.8 57.5586 M57.5601 -33.2305L124.02 214.8 M-33.23 124.019L214.8 57.5586 M57.5601 -33.2305L124.02 214.8 M-20.4 154.98L201.98 26.5898 M0 181.57L181.57 0 M26.59 201.98L154.98 -20.4004 M57.5601 214.8L124.02 -33.2305 M154.98 201.98L26.59 -20.4004 M201.97 154.98L-20.4 26.5898 M219.18 90.7891H-37.6"/>
+<path class="g-c" d="M113.49 90.7898C113.49 103.327 103.327 113.49 90.79 113.49C78.2531 113.49 68.09 103.327 68.09 90.7898C68.09 78.253 78.2531 68.0898 90.79 68.0898C103.327 68.0898 113.49 78.253 113.49 90.7898Z M131.64 90.7895C131.64 113.35 113.351 131.639 90.7901 131.639C68.2292 131.639 49.9401 113.35 49.9401 90.7895C49.9401 68.2286 68.2292 49.9395 90.7901 49.9395C113.351 49.9395 131.64 68.2286 131.64 90.7895Z M122.56 90.7895C122.56 108.336 108.336 122.56 90.79 122.56C73.2439 122.56 59.02 108.336 59.02 90.7895C59.02 73.2434 73.2439 59.0195 90.79 59.0195C108.336 59.0195 122.56 73.2434 122.56 90.7895Z M140.72 90.7894C140.72 118.365 118.366 140.719 90.79 140.719C63.2144 140.719 40.86 118.365 40.86 90.7894C40.86 63.2138 63.2144 40.8594 90.79 40.8594C118.366 40.8594 140.72 63.2138 140.72 90.7894Z M149.8 90.7893C149.8 123.38 123.38 149.799 90.79 149.799C58.1997 149.799 31.78 123.38 31.78 90.7893C31.78 58.199 58.1997 31.7793 90.79 31.7793C123.38 31.7793 149.8 58.199 149.8 90.7893Z M158.88 90.7892C158.88 128.394 128.395 158.879 90.7901 158.879C53.185 158.879 22.7001 128.394 22.7001 90.7892C22.7001 53.1842 53.185 22.6992 90.7901 22.6992C128.395 22.6992 158.88 53.1842 158.88 90.7892Z M167.96 90.7891C167.96 133.409 133.41 167.959 90.79 167.959C48.1702 167.959 13.62 133.409 13.62 90.7891C13.62 48.1693 48.1702 13.6191 90.79 13.6191C133.41 13.6191 167.96 48.1693 167.96 90.7891Z M177.04 90.7891C177.04 138.424 138.425 177.039 90.79 177.039C43.1555 177.039 4.54004 138.424 4.54004 90.7891C4.54004 43.1545 43.1555 4.53906 90.79 4.53906C138.425 4.53906 177.04 43.1545 177.04 90.7891Z M104.41 90.7899C104.41 98.312 98.3122 104.41 90.7901 104.41C83.2679 104.41 77.17 98.312 77.17 90.7899C77.17 83.2678 83.2679 77.1699 90.7901 77.1699C98.3122 77.1699 104.41 83.2678 104.41 90.7899Z M95.33 90.79C95.33 93.2974 93.2974 95.33 90.79 95.33C88.2826 95.33 86.25 93.2974 86.25 90.79C86.25 88.2826 88.2826 86.25 90.79 86.25C93.2974 86.25 95.33 88.2826 95.33 90.79Z"/>
+<path class="g-b" d="M43.23 0H138.34V181.57H43.23V0Z M0 155.629L0 25.9389H181.57V155.629H0Z"/>
+<path class="g-t" d="M181.57 179.07V181.57H179.07 M168.98 181.57H166.536M7.55005 181.57H9.99434M19.7812 181.57H24.6698M34.4567 181.57H39.3452M49.1321 181.57H54.0207M63.8076 181.57H68.6962M78.483 181.57H83.3716M93.1585 181.57H98.0471M107.834 181.57H112.723M122.509 181.57H127.398M137.185 181.57H142.073M151.86 181.57H156.749 M2.5 181.57H0V179.07 M0 168.981V166.536M0 7.55078V9.99507M0 19.7819V24.6705M0 34.4574V39.346M0 49.1328V54.0214M0 63.8083V68.6969M0 78.4838V83.3723M0 93.1592V98.0478M0 107.835V112.723M0 122.51V127.399M0 137.186V142.074M0 151.861V156.75 M0 2.5V0H2.5 M12.59 0H15.0344M174.03 0H171.586M24.8219 0H29.7108M39.4982 0H44.3871M54.1746 0H59.0635M68.851 0H73.7399M83.5273 0H88.4162M98.2037 0H103.093M112.88 0H117.769M127.556 0H132.445M142.233 0H147.122M156.909 0H161.798 M179.07 0H181.57V2.5 M181.57 12.5898V15.0343M181.57 174.03V171.585M181.57 24.8218V29.7107M181.57 39.4981V44.387M181.57 54.1745V59.0634M181.57 68.8509V73.7397M181.57 83.5272V88.4161M181.57 98.2036V103.092M181.57 112.88V117.769M181.57 127.556V132.445M181.57 142.233V147.122M181.57 156.909V161.798"/>
+</g><g class="pp" data-i="0" transform="translate(0,0)" style="display:none"><path class="pic" d="M138.34 69.1905V43.2305H43.2305V146.9H138.34V77.7905H112.4V95.1105H69.1705V77.7905L51.9105 77.6205V69.0005L69.1705 69.1705V60.5105H112.4V69.1905H138.34ZM77.8105 112.4H103.75V121.05H77.8105V112.4Z M103.75 68.9609H77.8104V86.4709H103.75V68.9609Z"/></g><g class="pp" data-i="1" transform="translate(41.78,24.78)" style="display:none"><path class="pic" d="M60.94 104.16V112.9H35V104.16H60.94ZM60.94 104.16V65.35C60.94 61.76 59.49 58.52 57.14 56.18C55.78 54.82 54.13 53.77 52.29 53.12V44.16C56.52 45.02 60.31 47.12 63.25 50.06C67.16 53.98 69.58 59.38 69.58 65.35V104.16M60.94 104.16H69.58M69.58 104.16H95.52V48.01C95.52 34.89 90.2 23.01 81.6 14.42C73.01 5.82 61.13 0.5 48.01 0.5C21.77 0.5 0.5 21.77 0.5 48.01V121.55H26.35V130.19H69.58V121.55H95.52V112.9H69.58V104.16ZM26.35 65.35C26.35 54.89 33.78 46.16 43.65 44.16V53.12C38.61 54.89 35 59.7 35 65.35V78.32H26.35V65.35Z"/></g><g class="pp" data-i="2" transform="translate(43.28,43.31) scale(1.8473)" style="display:none"><path class="pic" d="M51.4275 25.7991C51.4275 33.7659 45.9924 40.4594 38.6251 42.3768V37.8979C43.5301 36.1391 47.0626 31.4819 47.1419 25.9923C47.1121 23.5943 46.4829 21.3252 45.3682 19.279C43.8571 16.7076 41.4739 14.711 38.6251 13.6953V9.21644C42.9058 10.3312 46.5325 13.0562 48.8165 16.7076C50.4713 19.3434 51.4275 22.4598 51.4275 25.7991Z M34.2949 8.66541C35.7812 8.66541 37.228 8.85863 38.6003 9.21535V2.13941e-05H7.67944C3.43841 -0.00988756 0 3.42357 0 7.6646V8.55641H21.438V12.842H0V47.4441H8.59107V51.3978H29.9845V47.4441H38.6003V42.3856C37.228 42.7423 35.7812 42.9355 34.2949 42.9355C24.8318 42.9355 17.1574 35.266 17.1574 25.8029C17.1574 16.3399 24.8318 8.66541 34.2949 8.66541Z M21.443 25.8002C21.443 32.895 27.1951 38.6472 34.2949 38.6472C35.5979 38.6472 36.8564 38.4539 38.0405 38.0923C38.2287 38.0675 38.4121 38.0427 38.5954 38.013V42.3828C37.223 42.7396 35.7763 42.9328 34.2899 42.9328C24.8269 42.9328 17.1524 35.2633 17.1524 25.8002C17.1524 16.3371 24.8269 8.66266 34.2899 8.66266C35.7763 8.66266 37.223 8.85588 38.5954 9.21261V13.6865C37.2478 13.2059 35.801 12.9483 34.2899 12.9483C27.1902 12.9483 21.438 18.7004 21.438 25.8002H21.443Z M38.6251 9.22139V13.7002C38.6251 13.7002 38.6103 13.6953 38.6004 13.6903V9.21644C38.6004 9.21644 38.6152 9.22139 38.6251 9.22139Z M38.6251 38.0072V42.3771C38.6251 42.3771 38.6103 42.382 38.6004 42.382V38.0122C38.6004 38.0122 38.6152 38.0122 38.6251 38.0122V38.0072Z M47.1419 25.9967C47.0626 31.4863 43.5301 36.1435 38.6251 37.9024C38.6152 37.9073 38.6103 37.9073 38.6003 37.9123C38.417 37.9767 38.2288 38.0411 38.0454 38.0956H38.0405C36.8564 38.4573 35.5979 38.6505 34.2949 38.6505V12.9516C35.806 12.9516 37.2527 13.2092 38.6003 13.6898C38.6103 13.6948 38.6152 13.6948 38.6251 13.6997C41.4739 14.7154 43.857 16.7121 45.3682 19.2834C46.4829 21.3296 47.1121 23.5988 47.1419 25.9967Z"/></g><g class="pp" data-i="3" transform="translate(43.28,44.36) scale(1.8636)" style="display:none"><path class="pic" d="M9.98328 35.9287H3.03664e-06V14.5056H9.87923C8.3483 17.7161 7.49613 21.313 7.49613 25.1082C7.49613 28.9033 8.38794 32.6637 9.98328 35.9287Z M15.2202 35.9287H9.98328C8.38794 32.6637 7.49613 28.9875 7.49613 25.1082C7.49613 21.2288 8.3483 17.7161 9.87923 14.5056H15.0814C13.169 17.5823 12.0691 21.2189 12.0691 25.1082C12.0691 28.9974 13.2235 32.8025 15.2202 35.9287Z M34.2701 14.0695V24.6275L25.5948 15.9571C27.4329 14.6392 29.6922 13.8614 32.1298 13.8614C32.863 13.8614 33.5765 13.9307 34.2701 14.0695Z M34.2701 14.0695V24.6275L25.5948 15.9571C27.4329 14.6392 29.6922 13.8614 32.1298 13.8614C32.863 13.8614 33.5765 13.9307 34.2701 14.0695Z M50.9766 41.3303L47.9444 44.3624L47.8453 44.2633L44.5902 41.0082L38.5507 34.9687L38.1643 34.5823L34.2701 30.688L22.6469 19.0648C21.5271 20.8088 20.8831 22.8798 20.8831 25.1043C20.8831 31.3123 25.9168 36.3461 32.1297 36.3461C32.863 36.3461 33.5764 36.2767 34.2701 36.138V49.738C33.5962 49.7975 32.9076 49.8272 32.2189 49.8272C22.4437 49.8272 13.9963 44.1593 9.98321 35.9249H19.1688V15.5818L18.0887 14.5018H9.87916C10.7363 12.6934 11.8114 11.0089 13.0649 9.47792L6.61416 3.02719L9.64135 0L16.0475 6.40614C20.3777 2.6556 26.0357 0.381497 32.2189 0.381497C32.9076 0.381497 33.5962 0.411224 34.2701 0.470678V14.0658C33.5764 13.927 32.863 13.8577 32.1297 13.8577C29.6921 13.8577 27.4329 14.6355 25.5948 15.9534L34.2701 24.6238L38.5507 28.9044L41.2757 31.6343L47.6769 38.0306L50.9766 41.3303Z M43.3715 25.104C43.3715 27.5416 42.5986 29.7958 41.2757 31.634L38.5507 28.904V15.8787C41.464 17.9051 43.3715 21.2791 43.3715 25.104Z M38.5508 15.8838V28.9091L34.2701 24.6285V14.0705C35.8357 14.3677 37.2874 14.9969 38.5508 15.8838Z"/></g></svg></div>
+    <div>
+      <ol class="pasos-p" id="pasos-p"></ol>
+      <div class="elige" id="elige"><span>Pictograma</span></div>
+      <p class="dato">Módulo 0,305 cm · grilla de 21 × 21 · diseñados en Illustrator</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec luz">
+  <div class="num">01 · La investigación</div>
+  <h2>Un espacio con un problema genuino</h2>
+  <p class="lead">Buscamos un lugar donde la señalética tuviera que hacer algo más difícil que orientar. La Bodleian existe desde 1602; «La Biblioteca de Babel» se publicó en 1941. Entre una y otra, 339 años y la misma idea: el conocimiento como algo infinito e inhabitable.</p>
+  <div class="tira" id="t-inv" aria-label="Láminas de la investigación"></div>
+</section>
+
+<section class="sec">
+  <div class="num">02 · La relación</div>
+  <h2>La Bodleian es Babel, en la vida real</h2>
+  <p class="lead">Se cruzaron ambas bibliotecas punto por punto: hexágonos que se repiten y edificios que se conectan, túneles verticales y túneles subterráneos, libros que no pueden sacarse y libros que nunca salen del edificio. De ahí salió el concepto.</p>
+  <div class="rejilla c2" id="g-rel"></div>
+</section>
+
+<section class="sec luz">
+  <div class="num">03 · Cuatro partidos conceptuales</div>
+  <h2>Lo laberíntico, la fragmentación, la sustracción y la locura</h2>
+  <p class="lead">Del cruce salieron cuatro ideas. Con cada una se trabajó cómo construir los pictogramas: qué se abre, qué se rompe, qué se quita y qué queda inconcluso.</p>
+  <div class="grande" id="g-4"></div>
+  <div class="rejilla c2" id="g-4b"></div>
+</section>
+
+<section class="sec">
+  <div class="num">04 · Los pictogramas</div>
+  <h2>Un solo sistema, en positivo y en negativo</h2>
+  <p class="lead">Una grilla común, una tipografía propia para los pictogramas y reglas claras de color, de idioma y de tamaño. Cada pictograma tiene su versión positiva y su versión negativa, y todas siguen los cuatro partidos.</p>
+  <div class="rejilla c2" id="g-pic"></div>
+  <h3>El catálogo, pictograma por pictograma</h3>
+  <div class="tira" id="t-cat" aria-label="Catálogo de pictogramas"></div>
+</section>
+
+<section class="sec luz">
+  <div class="num">05 · Los soportes</div>
+  <h2>El contenedor es el mensaje</h2>
+  <p class="lead">El soporte no es un marco para el pictograma: es parte del sistema conceptual. Cada uno se pensó en tres pasos: la idea, su ficha técnica con medidas y cómo queda en el edificio.</p>
+  <p class="aviso">Los mockups «en contexto» están hechos con IA y retocados en Photoshop. Los pictogramas, la grilla y los soportes se diseñaron en Illustrator y Figma.</p>
+  <div id="soportes"></div>
+</section>
+
+<section class="sec">
+  <div class="num">06 · El manual completo</div>
+  <h2>Todo el sistema, lámina por lámina</h2>
+  <p class="lead">Normativa, tipografía, color, catálogo y anexo con toda la investigación. Se hojea con las flechas del teclado o con los botones.</p>
+</section>
+<div class="hojear"><button type="button" class="bt" id="hojear">Hojear las 75 láminas</button></div>
+<section class="cierre"><a class="bt claro" href="trabajos.html"><span class="fl fl-izq">←</span> Volver a trabajos</a></section>
+
+<div class="vis" id="vis" role="dialog" aria-label="Manual de señalética, lámina a lámina">
+  <button type="button" class="vbtn cer" id="vc" aria-label="Cerrar">✕</button>
+  <div class="pantalla"><img id="vi" alt=""><button type="button" class="vbtn ant" id="va" aria-label="Lámina anterior">←</button><button type="button" class="vbtn sig" id="vs" aria-label="Lámina siguiente">→</button></div>
+  <div class="info"><span id="vn"></span><span id="vt"></span></div>
+  <div class="caps" id="vcaps"></div>
+</div>
+
+<script>
+const CURVA = [150, 350, 600, 900, 600, 350, 150];
+const peso = t => { const x = t * (CURVA.length - 1), i = Math.min(CURVA.length - 2, Math.floor(x)); return Math.round(CURVA[i] + (CURVA[i + 1] - CURVA[i]) * (x - i)); };
+document.getElementById('titulo').innerHTML = 'Bodleian × Babel'.split(' ').map(p => { const l = [...p]; return `<span class="pal">${l.map((c, k) => `<b style="--w:${l.length < 3 ? 500 : peso(k / (l.length - 1))}">${c}</b>`).join('')}</span>`; }).join(' ');
+
+const N = 75, img = n => `img/bab/s${String(n).padStart(2, '0')}.jpg`;
+const CAPS = [['Introducción', 1], ['Identidad', 7], ['Pictogramas', 13], ['Catálogo', 23], ['Soportes', 39], ['En planta', 56], ['Normativa', 60], ['Anexo', 62]];
+const TIT = { 1:'Portada', 2:'Índice', 4:'El concepto', 5:'Análisis comparativo', 8:'Colores', 10:'Tipografía', 11:'Brulia', 14:'Cuatro ejes', 17:'Sistema de grilla', 18:'Positivo y negativo', 19:'Categorías', 20:'Reglas de idioma', 21:'Tamaños', 25:'Sistema completo · positivo', 26:'Sistema completo · negativo', 40:'Listado de señales', 61:'Prohibido', 63:'El punto de partida', 64:'Historia', 65:'Complejo de edificios', 66:'Datos', 68:'Borges', 71:'La estructura matemática', 73:'Identidad en 7 dimensiones', 74:'Vectores aplicados', 44:'En contexto · mockup con IA', 45:'En contexto · mockup con IA', 48:'En contexto · mockup con IA', 51:'En contexto · mockup con IA', 54:'En contexto · mockup con IA', 59:'En contexto · mockup con IA' };
+const lam = (n, cap) => `<button type="button" class="lam" data-l="${n}"><img src="${img(n)}" alt="Lámina ${n} del manual" loading="lazy"><span class="n">Lámina ${n} / 75</span>${cap ? `<span class="cp">${cap}</span>` : ''}</button>`;
+const put = (id, arr) => { document.getElementById(id).innerHTML = arr.map(a => Array.isArray(a) ? lam(a[0], a[1]) : lam(a, TIT[a] || '')).join(''); };
+put('t-inv', [[63, 'El punto de partida'], [64, 'Su historia'], [65, 'Una red, no un edificio'], [66, 'Datos que nadie sabe'], [68, 'La paradoja del bibliotecario'], [71, 'La estructura matemática'], [73, 'Identidad en 7 dimensiones'], [74, 'Los 7 vectores aplicados'], [75, 'Anécdotas']]);
+put('g-rel', [[4, 'El concepto'], [5, 'Paralelos estructurales']]);
+document.getElementById('g-4').innerHTML = lam(14, 'Cuatro ejes conceptuales');
+put('g-4b', [[15, 'Lo laberíntico · La fragmentación'], [16, 'La sustracción · La locura']]);
+put('g-pic', [[17, 'Sistema de grilla'], [18, 'Positivo y negativo'], [25, 'Sistema completo · positivo'], [26, 'Sistema completo · negativo']]);
+put('t-cat', Array.from({ length:12 }, (_, i) => [27 + i, 'Catálogo ' + (i + 1) + ' / 12']));
+const SOP = [
+  ['Direccional de muro', [[41, 'La idea'], [43, 'Ficha técnica'], [44, 'En contexto · mockup con IA']]],
+  ['Tótem de pie', [[46, 'La idea'], [47, 'Ficha técnica'], [48, 'En contexto · mockup con IA']]],
+  ['Señal colgante', [[49, 'La idea'], [50, 'Ficha técnica'], [51, 'En contexto · mockup con IA']]],
+  ['Tótem patrimonio', [[52, 'La idea'], [53, 'Ficha técnica'], [54, 'En contexto · mockup con IA']]],
+  ['Orientación exterior', [[57, 'La idea'], [58, 'Ficha técnica'], [59, 'En contexto · mockup con IA']]]
+];
+document.getElementById('soportes').innerHTML = SOP.map(([t, a]) => `<div class="sop"><h3>${t}</h3><div class="pasos">${a.map(x => lam(x[0], x[1])).join('')}</div></div>`).join('');
+
+
+// armado del pictograma
+(() => {
+  const PASOS = [['Grilla', 'Una retícula de 21 × 21 módulos y sus marcas de corte: todo pictograma vive dentro de ella.'], ['Guías', 'Ejes, diagonales y círculos de proporción que ordenan el trazo y garantizan que todos los pictogramas se lean como una familia.'], ['Contorno', 'La silueta se dibuja a ángulos rectos, módulo a módulo, sobre las guías.'], ['Positivo', 'El contorno se llena: la versión para fondos claros.'], ['Negativo', 'La misma forma invertida sobre azul: la versión para fondos oscuros.']];
+  const lienzo = document.getElementById('lienzo'), pasos = document.getElementById('pasos-p'), elige = document.getElementById('elige');
+  const pp = [...lienzo.querySelectorAll('.pp')];
+  let paso = 0, pic = 0, auto = true, tmr = null;
+  PASOS.forEach(([t, d], i) => { const li = document.createElement('li'); li.innerHTML = `<button type="button"><span class="k">${i + 1}</span><b>${t}</b><span class="t">${d}</span></button>`; li.firstChild.addEventListener('click', () => { auto = false; ir(i); }); pasos.appendChild(li); });
+  pp.forEach((g, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Pictograma ' + (i + 1)); const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 181.57 181.57'); s.innerHTML = `<g transform="${g.getAttribute('transform')}"><path d="${g.firstChild.getAttribute('d')}"/></g>`; b.appendChild(s); b.addEventListener('click', () => { auto = false; sel(i); }); elige.appendChild(b); });
+  function ir(i) { paso = i; lienzo.dataset.p = i; [...pasos.querySelectorAll('button')].forEach((b, k) => b.classList.toggle('on', k === i)); }
+  function sel(i) { pic = i; pp.forEach((g, k) => g.style.display = k === i ? '' : 'none'); [...elige.querySelectorAll('button')].forEach((b, k) => b.classList.toggle('on', k === i)); if (paso < 2) ir(2); }
+  sel(0); ir(0);
+  const io = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting && auto && !tmr) { tmr = setInterval(() => { if (!auto) { clearInterval(tmr); return; } if (paso >= 4) { clearInterval(tmr); auto = false; return; } ir(paso + 1); }, 2200); } if (!e.isIntersecting && tmr) { clearInterval(tmr); tmr = null; } }); }, { threshold:.5 });
+  io.observe(lienzo);
+})();
+
+// visor
+const vis = document.getElementById('vis'), vi = document.getElementById('vi'), vn = document.getElementById('vn'), vt = document.getElementById('vt'), va = document.getElementById('va'), vs = document.getElementById('vs'), vcaps = document.getElementById('vcaps');
+let cur = 1;
+CAPS.forEach(([t, k]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.addEventListener('click', () => ver(k)); vcaps.appendChild(b); });
+function ver(n) { cur = Math.max(1, Math.min(N, n)); vi.src = img(cur); vi.alt = `Lámina ${cur} del manual`; vn.innerHTML = `<b>${String(cur).padStart(2, '0')}</b> / ${N}`; vt.textContent = TIT[cur] || '';
+  va.disabled = cur === 1; vs.disabled = cur === N; const act = CAPS.reduce((a, [, k], i) => (k <= cur ? i : a), 0); [...vcaps.children].forEach((b, i) => b.classList.toggle('on', i === act));
+  [cur + 1, cur - 1].forEach(q => { if (q >= 1 && q <= N) new Image().src = img(q); }); }
+function abrir(n) { vis.classList.add('on'); document.body.style.overflow = 'hidden'; ver(n); }
+function cerrar() { vis.classList.remove('on'); document.body.style.overflow = ''; }
+document.addEventListener('click', e => { const l = e.target.closest('.lam'); if (l) abrir(+l.dataset.l); });
+document.getElementById('hojear').addEventListener('click', () => abrir(1));
+document.getElementById('vc').addEventListener('click', cerrar); va.addEventListener('click', () => ver(cur - 1)); vs.addEventListener('click', () => ver(cur + 1));
+addEventListener('keydown', e => { if (!vis.classList.contains('on')) return; if (e.key === 'Escape') cerrar(); else if (e.key === 'ArrowRight') ver(cur + 1); else if (e.key === 'ArrowLeft') ver(cur - 1); });
+let tx = null; vis.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive:true }); vis.addEventListener('touchend', e => { if (tx == null) return; const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 50) ver(cur + (d < 0 ? 1 : -1)); tx = null; });
+vis.addEventListener('click', e => { if (e.target === vis) cerrar(); });
+</script>
+</body>
+</html>

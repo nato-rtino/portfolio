@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peluchicidio · Fotolibro · Natalia Ortino</title>
+<link rel="stylesheet" href="botones.css"><script defer src="botones.js"></script>
+<style>
+  @font-face { font-family:"Barlow"; src:url("fuentes/barlow/Barlow-Regular.ttf"); font-weight:400; }
+  @font-face { font-family:"BarlowSC"; src:url("fuentes/barlow/BarlowSemiCondensed-SemiBold.ttf"); font-weight:600; }
+  @font-face { font-family:"Hypercrack"; src:url("fuentes/Punksandskins/OTF/punksandskins.otf"); }
+  :root { --negro:#2e2a26; --claro:#fbe6d4; --rojo:#ff2a3d; --naranja:#f26a21; --pad:max(4vw, calc((100vw - 1100px) / 2)); }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { background:var(--negro); }
+  body { color:var(--claro); font:400 16px/1.4 "Barlow","Helvetica Neue",Arial,sans-serif; overflow-x:hidden; }
+  a { color:inherit; }
+  .barra { display:flex; justify-content:flex-start; align-items:center; padding:3vmin var(--pad) 0; font:400 12px/1 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; }
+  .migas { opacity:.65; } .migas a { text-decoration:none; } .migas a:hover { text-decoration:underline; } .migas i { font-style:normal; margin:0 .7em; opacity:.6; } .migas [aria-current] { opacity:1; }
+
+  .cabeza { padding:7vmin var(--pad) 1vmin; }
+  .cabeza h1 { font:600 clamp(44px,8.6vw,124px)/.95 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; text-wrap:balance; }
+  .pal { display:inline-block; white-space:nowrap; margin-right:.28em; } .pal b { font-weight:inherit; display:inline-block; font-variation-settings:"wdth" 68, "wght" var(--w); }
+  .cabeza .cat { display:flex; gap:.9em; align-items:baseline; margin-top:2.6vmin; font:400 12px/1 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; opacity:.85; }
+  .cabeza .cat b { font:400 15px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:none; letter-spacing:.01em; }
+  .cabeza p { max-width:38em; margin-top:3vmin; font:400 clamp(16px,1.3vw,19px)/1.45 "Barlow",sans-serif; text-wrap:pretty; }
+
+  .snd { display:inline-flex; align-items:center; gap:.7em; padding:.7em 1.5em .7em 1.1em; border:0; border-radius:999px; background:var(--claro); color:var(--negro); font:600 14px/1 "BarlowSC",sans-serif; letter-spacing:.12em; text-transform:uppercase; cursor:pointer; box-shadow:0 4px 0 #b89b84; transition:translate .15s, box-shadow .15s; }
+  .snd:active { translate:0 3px; box-shadow:0 1px 0 #b89b84; }
+  .snd:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
+  .snd svg { width:26px; height:26px; flex:none; }
+  .snd .on { display:none; } .snd[aria-pressed="true"] .on { display:block; } .snd[aria-pressed="true"] .off { display:none; }
+  .video { position:relative; width:100%; margin:5vmin 0 0; background:#000; }
+  .video video { display:block; width:100%; aspect-ratio:16/9; cursor:pointer; }
+  .snd { position:absolute; right:max(2.4vw,14px); bottom:max(2.4vw,14px); margin:0; }
+  .estado { text-align:center; padding:2.4vmin 4vw 0; font:400 12px/1 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; opacity:.7; }
+  .cierre { display:flex; justify-content:center; padding:8vmin 7vw 12vmin; }
+  .libro { padding:9vmin var(--pad) 2vmin; }
+  .libro h2 { font:600 clamp(32px,5vw,68px)/.95 "ArchivoBtn","Helvetica Neue",sans-serif; text-transform:uppercase; margin-bottom:.35em; text-wrap:balance; }
+  .libro > p { max-width:36em; font:400 clamp(16px,1.3vw,19px)/1.45 "Barlow",sans-serif; text-wrap:pretty; }
+  .visor { position:relative; margin:4vmin auto 0; width:100%; aspect-ratio:5/2; }
+  .visor { perspective:3000px; }
+  .libro3 { position:relative; width:100%; height:100%; transform-style:preserve-3d; }
+  .libro3 .pag { position:absolute; top:0; width:50%; height:100%; background-repeat:no-repeat; cursor:pointer; box-shadow:0 24px 60px rgba(0,0,0,.45); }
+  .libro3 .pag.i { left:0; background-size:200% 100%; background-position:0 0; }
+  .libro3 .pag.d { left:50%; background-size:200% 100%; background-position:100% 0; }
+  .libro3 .pag.d.tapa { background-size:100% 100%; background-position:0 0; }
+  .libro3 .pag.vacia { visibility:hidden; }
+  .libro3 .pag::after { content:""; position:absolute; inset:0; pointer-events:none; background:#120a04; opacity:var(--o,0); }
+  .libro3 .pag.i::before, .libro3 .pag.d::before { content:""; position:absolute; top:0; bottom:0; width:9%; pointer-events:none; z-index:1; }
+  .libro3 .pag.i::before { right:0; background:linear-gradient(90deg, transparent, rgba(40,25,10,.3)); }
+  .libro3 .pag.d::before { left:0; background:linear-gradient(270deg, transparent, rgba(40,25,10,.3)); }
+  .libro3 .hoja { position:absolute; left:50%; top:0; width:50%; height:100%; transform-origin:left center; transform-style:preserve-3d; display:none; }
+  .libro3 .hoja .c { position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; background-repeat:no-repeat; }
+  .libro3 .hoja .c.dorso { transform:rotateY(180deg); }
+  .libro3 .hoja .c::after { content:""; position:absolute; inset:0; background:#120a04; opacity:var(--o,0); }
+  .nav { display:flex; gap:18px; align-items:center; justify-content:center; margin-top:3vmin; font:400 12px/1 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; }
+  .nav .bt.bt { --fondo:#fbe6d4; --tinta:#2e2a26; --sombra:#000; }
+  .tiras { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:3vmin; }
+  .tiras button { padding:0; border:2px solid transparent; background:none; cursor:pointer; opacity:.6; line-height:0; }
+  .tiras button img { height:44px; width:auto; display:block; }
+  .tiras button[aria-current="true"] { border-color:var(--claro); opacity:1; }
+  .lb { position:fixed; inset:0; z-index:50; background:rgba(20,18,16,.95); display:none; align-items:center; justify-content:center; cursor:zoom-out; }
+  .lb.on { display:flex; } .lb img { max-width:96vw; max-height:94vh; }
+</style>
+</head>
+<body>
+<div class="barra"><nav class="migas" aria-label="Dónde estás"><a href="trabajos.html#todo">Trabajos</a><i>/</i><a href="trabajos.html#editorial">Editorial</a><i>/</i><span aria-current="page">Peluchicidio</span></nav></div>
+
+<header class="cabeza">
+  <h1 id="titulo" aria-label="Peluchicidio"></h1>
+  <p>Un fotolibro de investigación policial: los cadáveres de los peluches de la casa y una sospechosa, Ámbar. Entre las fotos de la escena y los expedientes, hay que descubrir qué pasó. Primero el video; después, el fotolibro para hojear.</p>
+  <div class="cat">Programas <b>InDesign · Photoshop</b> · Video <b>CapCut</b></div>
+</header>
+
+<section class="video" aria-label="Video del fotolibro Peluchicidio">
+  <video id="v" src="img/fotolibro/peluchicidio.mp4" muted loop playsinline preload="metadata" aria-label="Video del fotolibro Peluchicidio"></video>
+  <button type="button" class="snd" id="snd" aria-pressed="false" aria-label="Sonido del video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><g class="off"><path d="M16 9.5l5 5M21 9.5l-5 5"/></g><g class="on"><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.4a8 8 0 0 1 0 11.2"/></g></svg><span id="sndt">Activar sonido</span></button>
+</section>
+<div class="estado" id="estado">Tocá el video para pausarlo</div>
+
+<section class="libro">
+  <h2>El fotolibro</h2>
+  <p>Cada pliego es de 50 × 20 cm. Pasá las páginas tocándolas, con las flechas, el teclado o deslizando.</p>
+  <div class="visor" id="visor"></div>
+  <div class="nav"><button type="button" class="bt chico" id="ant"><span class="fl fl-izq">←</span> Anterior</button><span id="cuenta"></span><button type="button" class="bt chico" id="ampliar">Ver en grande</button><button type="button" class="bt chico" id="sig">Siguiente <span class="fl">→</span></button></div>
+  <div class="tiras" id="tiras"></div>
+</section>
+<div class="lb" id="lb" role="dialog" aria-label="Página ampliada"><img alt=""></div>
+
+<section class="cierre"><a class="bt claro" href="trabajos.html"><span class="fl fl-izq">←</span> Volver a trabajos</a></section>
+
+<script>
+const CURVA = [150, 350, 600, 900, 600, 350, 150];
+const peso = t => { const x = t * (CURVA.length - 1), i = Math.min(CURVA.length - 2, Math.floor(x)); return Math.round(CURVA[i] + (CURVA[i + 1] - CURVA[i]) * (x - i)); };
+document.getElementById('titulo').innerHTML = 'Peluchicidio'.split(' ').map(p => { const l = [...p]; return `<span class="pal">${l.map((c, k) => `<b style="--w:${l.length < 3 ? 500 : peso(k / (l.length - 1))}">${c}</b>`).join('')}</span>`; }).join('');
+const v = document.getElementById('v'), snd = document.getElementById('snd'), sndt = document.getElementById('sndt'), estado = document.getElementById('estado');
+// arranca solo, sin sonido, cuando está a la vista
+new IntersectionObserver(es => { if (es[0].isIntersecting) v.play().catch(() => {}); else v.pause(); }, { threshold: .5 }).observe(v);
+v.addEventListener('click', () => { if (v.paused) v.play(); else v.pause(); estado.textContent = v.paused ? 'Tocá el video para reanudarlo' : 'Tocá el video para pausarlo'; });
+snd.addEventListener('click', () => { v.muted = !v.muted; snd.setAttribute('aria-pressed', String(!v.muted)); sndt.textContent = v.muted ? 'Activar sonido' : 'Silenciar'; if (!v.muted && v.paused) v.play(); });
+
+// el fotolibro: tapa y pliegos
+const PAGS = [1,2,3,4,5,6,7,8,9,10,11,12,13,14];
+const NOM = n => n === 1 ? 'Tapa' : 'Pliego ' + (n - 1);
+const visor = document.getElementById('visor'), cuenta = document.getElementById('cuenta'), tiras = document.getElementById('tiras');
+let cur = 0;
+tiras.innerHTML = PAGS.map((n, i) => `<button type="button" data-i="${i}" aria-label="${NOM(n)}"><img src="img/fotolibro/pg/p${n}.jpg" alt="" loading="lazy"></button>`).join('');
+const IMG = n => `url("img/fotolibro/pg/p${n}.jpg")`;
+visor.innerHTML = '<div class="libro3" id="l3"><div class="pag i" id="pi"></div><div class="pag d" id="pd"></div><div class="hoja" id="hj"><div class="c frente"></div><div class="c dorso"></div></div></div>';
+const l3 = document.getElementById('l3'), pi = document.getElementById('pi'), pd = document.getElementById('pd'), hj = document.getElementById('hj');
+const hf = hj.querySelector('.frente'), hd = hj.querySelector('.dorso');
+let ocupado = false;
+const lado = (el, img, tipo) => { el.style.backgroundImage = img || 'none'; el.classList.toggle('vacia', !img); el.classList.toggle('tapa', tipo === 'tapa'); el.style.setProperty('--o', 0); };
+// pantalla k: 0 = tapa cerrada; k >= 1 = pliego p(k+1), con su página izquierda y su derecha
+function fijar(k) {
+  lado(pi, k >= 1 ? IMG(k + 1) : null); lado(pd, IMG(k === 0 ? 1 : k + 1), k === 0 ? 'tapa' : ''); hj.style.display = 'none';
+  l3.style.translate = k === 0 ? '-25% 0' : '0 0';
+}
+function etiquetas() {
+  cuenta.textContent = NOM(PAGS[cur]) + ' · ' + (cur + 1) + ' / ' + PAGS.length;
+  [...tiras.children].forEach((b, k) => b.setAttribute('aria-current', k === cur ? 'true' : 'false'));
+}
+const suave = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+function pasar(dir) {                           // dir = 1 hacia adelante, -1 hacia atrás
+  if (ocupado) return; const dest = cur + dir;
+  if (dest < 0 || dest >= PAGS.length) { ver(dest < 0 ? PAGS.length - 1 : 0, true); return; }
+  ocupado = true; const k = cur;
+  let frente, dorso, izqBajo, derBajo, tapaFrente = false;
+  if (dir === 1) {                              // la página derecha gira hacia la izquierda
+    frente = IMG(k === 0 ? 1 : k + 1); tapaFrente = k === 0; dorso = IMG(k + 2);
+    izqBajo = k >= 1 ? IMG(k + 1) : null; derBajo = IMG(k + 2);
+  } else {                                      // la izquierda gira hacia la derecha
+    frente = IMG(k === 1 ? 1 : k); tapaFrente = k === 1; dorso = IMG(k + 1);
+    izqBajo = k >= 2 ? IMG(k) : null; derBajo = IMG(k + 1);
+  }
+  lado(pi, izqBajo); lado(pd, derBajo);
+  if (dir === 1 && k === 0) pi.classList.add('vacia');
+  hf.style.backgroundImage = frente; hf.style.backgroundSize = tapaFrente ? '100% 100%' : '200% 100%'; hf.style.backgroundPosition = tapaFrente ? '0 0' : '100% 0';
+  hd.style.backgroundImage = dorso; hd.style.backgroundSize = '200% 100%'; hd.style.backgroundPosition = '0 0';
+  hj.style.display = 'block';
+  const ini = dir === 1 ? 0 : -180, fin = dir === 1 ? -180 : 0, dur = 1000, t0 = performance.now();
+  const desp0 = k === 0 ? -25 : 0, desp1 = dest === 0 ? -25 : 0;
+  const paso = now => {
+    const u = Math.min(1, (now - t0) / dur), e = suave(u), ang = ini + (fin - ini) * e;
+    hj.style.transform = `rotateY(${ang}deg)`;
+    const m = Math.abs(Math.sin(ang * Math.PI / 180));            // sombra máxima cuando la hoja está de canto
+    hf.style.setProperty('--o', (m * .5).toFixed(3)); hd.style.setProperty('--o', (m * .5).toFixed(3));
+    const prog = dir === 1 ? e : 1 - e;                          // 0 = hoja a la derecha, 1 = a la izquierda
+    pd.style.setProperty('--o', ((1 - prog) * .22 * Math.min(1, prog * 4 + .2)).toFixed(3));
+    pi.style.setProperty('--o', (prog * .3).toFixed(3));
+    l3.style.translate = (desp0 + (desp1 - desp0) * e) + '% 0';
+    if (u < 1) requestAnimationFrame(paso); else { cur = dest; fijar(cur); etiquetas(); ocupado = false; }
+  };
+  requestAnimationFrame(paso);
+}
+function ver(i, sinAnimar) {
+  cur = (i + PAGS.length) % PAGS.length; fijar(cur); etiquetas();
+}
+document.getElementById('ant').addEventListener('click', () => pasar(-1));
+document.getElementById('sig').addEventListener('click', () => pasar(1));
+tiras.addEventListener('click', async e => { const b = e.target.closest('button'); if (!b || ocupado) return; const d = +b.dataset.i - cur; if (Math.abs(d) === 1) pasar(d); else ver(+b.dataset.i); });
+const lb = document.getElementById('lb'), lbi = lb.querySelector('img');
+visor.addEventListener('click', e => { const p = e.target.closest('.pag'); if (!p || ocupado) return; if (p.id === 'pd') pasar(1); else if (!p.classList.contains('vacia')) pasar(-1); });
+document.getElementById('ampliar').addEventListener('click', () => { lbi.src = 'img/fotolibro/pg/p' + PAGS[cur] + '.jpg'; lb.classList.add('on'); });
+lb.addEventListener('click', () => lb.classList.remove('on'));
+addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('on'); if (e.key === 'ArrowRight') pasar(1); if (e.key === 'ArrowLeft') pasar(-1); });
+let x0 = null; visor.addEventListener('touchstart', e => x0 = e.touches[0].clientX, { passive:true }); visor.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) pasar(dx < 0 ? 1 : -1); x0 = null; });
+ver(0);
+</script>
+</body>
+</html>

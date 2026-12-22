@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revista Riot · Natalia Ortino</title>
+<link rel="stylesheet" href="https://use.typekit.net/gec5ayg.css"><link rel="stylesheet" href="botones.css"><script defer src="botones.js"></script>
+<style>
+  @font-face { font-family:"Barlow"; src:url("fuentes/barlow/Barlow-Regular.ttf"); font-weight:400; }
+  @font-face { font-family:"Barlow"; src:url("fuentes/barlow/Barlow-Bold.ttf"); font-weight:700; }
+  @font-face { font-family:"BarlowSC"; src:url("fuentes/barlow/BarlowSemiCondensed-Regular.ttf"); font-weight:400; }
+  @font-face { font-family:"BarlowSC"; src:url("fuentes/barlow/BarlowSemiCondensed-SemiBold.ttf"); font-weight:600; }
+  @font-face { font-family:"BarlowSC"; src:url("fuentes/barlow/BarlowSemiCondensed-Bold.ttf"); font-weight:700; }
+  @font-face { font-family:"BarlowSC"; src:url("fuentes/barlow/BarlowSemiCondensed-ExtraBold.ttf"); font-weight:800; }
+  @font-face { font-family:"BarlowCond"; src:url("fuentes/barlow/BarlowCondensed-Regular.ttf"); font-weight:400; }
+  @font-face { font-family:"BarlowCond"; src:url("fuentes/barlow/BarlowCondensed-ExtraBold.ttf"); font-weight:800; }
+  @font-face { font-family:"Hypercrack"; src:url("fuentes/Punksandskins/OTF/punksandskins.otf"); }
+  :root { --negro:#2e2a26; --claro:#fbe6d4; --rojo:#ff2a3d; --pad:max(4vw, calc((100vw - 1100px) / 2)); }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { background:var(--negro); }
+  body { color:var(--claro); font:400 16px/1.4 "Barlow","Helvetica Neue",Arial,sans-serif; overflow-x:hidden; }
+  a { color:inherit; }
+  .barra { display:flex; justify-content:flex-start; align-items:center; padding:3vmin var(--pad) 0; font:400 12px/1 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; }
+  .migas { opacity:.65; } .migas a { text-decoration:none; } .migas a:hover { text-decoration:underline; } .migas i { font-style:normal; margin:0 .7em; opacity:.6; } .migas [aria-current] { opacity:1; }
+
+  .cabeza { padding:10vmin var(--pad) 6vmin; }
+  .cabeza h1 { font:600 clamp(56px,11vw,160px)/.92 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; text-wrap:balance; }
+  .pal { display:inline-block; white-space:nowrap; margin-right:.28em; } .pal b { font-weight:inherit; display:inline-block; font-variation-settings:"wdth" 68, "wght" var(--w); }
+  .cabeza p { max-width:34em; margin-top:3.5vmin; font:400 clamp(16px,1.3vw,19px)/1.45 "Barlow",sans-serif; }
+  .programas { display:flex; gap:.9em; align-items:baseline; margin-top:3vmin; font:400 12px/1 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; opacity:.85; }
+  .programas b { font:400 15px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:none; letter-spacing:.01em; }
+  .cabeza .mano { display:block; margin-top:5vmin; font:400 clamp(20px,2vw,28px)/1 "Hypercrack",cursive; text-transform:uppercase; color:var(--rojo); rotate:-1.5deg; }
+
+  /* la revista: el scroll da vuelta las hojas */
+  .recorrido { position:relative; height:600vh; }
+  .escenario { position:sticky; top:0; height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3.4vh; overflow:hidden; }
+  .libro { --H:min(76vh, 46vw); position:relative; height:var(--H); width:calc(var(--H) * 1.4286); perspective:2600px; }
+  .base { position:absolute; inset:0; transform-style:preserve-3d; }
+  .hoja { position:absolute; left:50%; top:0; width:50%; height:100%; transform-origin:left center; transform-style:preserve-3d; will-change:transform; }
+  .cara { position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; background-repeat:no-repeat; background-color:#e9e6dc; box-shadow:0 0 0 1px rgba(0,0,0,.25); }
+  .cara.dorso { transform:rotateY(180deg); }
+  .cara::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(90deg, rgba(0,0,0,calc(var(--sh,0) * .5)), rgba(0,0,0,0) 60%); }
+  .cara.dorso::after { background:linear-gradient(270deg, rgba(0,0,0,calc(var(--sh,0) * .5)), rgba(0,0,0,0) 60%); }
+  .libro::after { content:""; position:absolute; left:50%; top:0; bottom:0; width:6%; translate:-50% 0; pointer-events:none; background:linear-gradient(90deg, transparent, rgba(0,0,0,.28) 50%, transparent); opacity:var(--lomo,0); z-index:30; }
+  .stop { position:absolute; z-index:40; left:0; top:0; width:100%; height:100%; overflow:visible; pointer-events:none; opacity:0; will-change:transform; }
+  .stop text { font-family:"modula-tall","Barlow Condensed",sans-serif; font-weight:400; fill:#1d1d1b; }   /* Modula Tall, la tipografía original del STOP */
+  .cubierta { position:absolute; z-index:40; left:50%; top:0; width:50%; height:100%; overflow:visible; pointer-events:none; opacity:0; transform:translateZ(6px); }
+  .cubierta text { font-family:"BarlowCond","Barlow Condensed",sans-serif; fill:#e9e6da; text-transform:uppercase; }
+  .sombra { position:absolute; left:50%; bottom:-3%; width:96%; height:6%; translate:-50% 0; background:radial-gradient(ellipse at center, rgba(0,0,0,.55), transparent 70%); filter:blur(8px); }
+  .leyenda { text-align:center; font:600 15px/1.2 "BarlowSC",sans-serif; text-transform:uppercase; letter-spacing:.14em; min-height:1.2em; }
+  .leyenda small { display:block; margin-top:.5em; font:400 13px/1 "Barlow",sans-serif; letter-spacing:.04em; text-transform:none; opacity:.7; }
+  .segs { display:flex; gap:8px; }
+  .segs button { width:44px; height:18px; border:0; background:none; cursor:pointer; position:relative; }
+  .segs button::before { content:""; position:absolute; left:0; right:0; top:8px; height:2px; background:rgba(251,230,212,.3); }
+  .segs button.on::before { background:var(--claro); }
+  .segs button:focus-visible { outline:2px solid currentColor; }
+  .sigue { position:absolute; bottom:3vh; font:400 18px/1 "Hypercrack",cursive; text-transform:uppercase; color:var(--rojo); opacity:.9; transition:opacity .4s; }
+
+  /* versión de lectura: pliegos uno debajo del otro (celular o movimiento reducido) */
+  .plano { display:none; padding:2vmin 4vw 8vmin; }
+  .plano figure { margin:0 auto 5vmin; max-width:1100px; } .plano img { display:block; width:100%; height:auto; } .plano figcaption { margin-top:1.2vmin; font:600 13px/1.2 "BarlowSC",sans-serif; text-transform:uppercase; letter-spacing:.14em; opacity:.8; }
+  @media (max-width:700px), (prefers-reduced-motion:reduce) { .recorrido { display:none; } .plano { display:block; } }
+
+  .cierre { display:flex; justify-content:center; padding:10vmin 7vw 12vmin; }
+</style>
+</head>
+<body>
+<div class="barra"><nav class="migas" aria-label="Dónde estás"><a href="trabajos.html#todo">Trabajos</a><i>/</i><a href="trabajos.html#editorial">Editorial</a><i>/</i><span aria-current="page">Revista Riot</span></nav></div>
+
+<header class="cabeza">
+  <h1 id="titulo" aria-label="Revista Riot"></h1>
+  <p>Mini revista y flyer. Acá están los diseños crudos, sin mockup: la tapa, tres pliegos y la contratapa. Seguí scrolleando para darle vuelta a las hojas.</p>
+  <div class="programas">Programas <b>InDesign · Photoshop</b></div>
+  <span class="mano">scrolleá para hojearla</span>
+</header>
+
+<section class="recorrido" id="recorrido" aria-label="Revista Riot, hojeable">
+  <div class="escenario">
+    <div class="libro" id="libro"><div class="base" id="base"><svg class="cubierta" id="cubierta" aria-hidden="true"><text id="noesno"><tspan font-weight="800">NO</tspan><tspan font-weight="400">ES</tspan><tspan font-weight="800">NO</tspan></text></svg></div><svg class="stop" id="stop" aria-hidden="true"><text id="stopTxt">STOP</text></svg><div class="sombra"></div></div>
+    <div class="leyenda" id="leyenda" aria-live="polite"></div>
+    <div class="segs" id="segs" role="group" aria-label="Ir a"></div>
+  </div>
+</section>
+
+<section class="plano" aria-label="Revista Riot en pliegos">
+  <figure><img src="img/riot/tapa.jpg" alt="Tapa de la revista Riot: NO ES NO" loading="lazy" style="max-width:520px"><figcaption>Tapa</figcaption></figure>
+  <figure><img src="img/riot/p1-p2.jpg" alt="Staff, índice y entrevista a Maitena Monroy" loading="lazy"><figcaption>Staff · Índice · Entrevista a Maitena Monroy</figcaption></figure>
+  <figure><img src="img/riot/p3-p4.jpg" alt="Femme fierce: diesiséis maneras de enfrentarnos a la cultura de la violación" loading="lazy"><figcaption>Cultura de la violación</figcaption></figure>
+  <figure><img src="img/riot/p5-p6.jpg" alt="Porque no denuncié y STOP" loading="lazy"><figcaption>Porque no denuncié · Stop</figcaption></figure>
+  <figure><img src="img/riot/contraportada.jpg" alt="Contratapa: Wild feminist" loading="lazy" style="max-width:520px"><figcaption>Contratapa</figcaption></figure>
+</section>
+
+<section class="cierre"><a class="bt claro" href="trabajos.html"><span class="fl fl-izq">←</span> Volver a trabajos</a></section>
+
+<script>
+// titular con la gradación de peso (Archivo condensada)
+const CURVA = [150, 350, 600, 900, 600, 350, 150];
+const peso = t => { const x = t * (CURVA.length - 1), i = Math.min(CURVA.length - 2, Math.floor(x)); return Math.round(CURVA[i] + (CURVA[i + 1] - CURVA[i]) * (x - i)); };
+document.getElementById('titulo').innerHTML = 'Revista Riot'.split(' ').map(p => { const l = [...p]; return `<span class="pal">${l.map((c, k) => `<b style="--w:${peso(k / (l.length - 1))}">${c}</b>`).join('')}</span>`; }).join(' ');
+
+// las cuatro hojas: cada una tiene frente (página derecha) y dorso (página izquierda del pliego siguiente)
+const IMG = { tapa:'img/riot/tapa.jpg', a:'img/riot/p1-p2.jpg', b:'img/riot/p3-p4.jpg', c:'img/riot/p5-p6.jpg', contra:'img/riot/contraportada.jpg' };
+const mitad = (src, der) => `background-image:url(${src});background-size:200% 100%;background-position:${der ? '100%' : '0'} 0`;
+const entera = src => `background-image:url(${src});background-size:100% 100%`;
+const HOJAS = [
+  [entera(IMG.tapa), mitad(IMG.a, false)],
+  [mitad(IMG.a, true), mitad(IMG.b, false)],
+  [mitad(IMG.b, true), mitad(IMG.c, false)],
+  [mitad(IMG.c, true), entera(IMG.contra)],
+];
+const ESTADOS = [
+  ['Tapa', 'No es no. Una batalla que no cesa.'],
+  ['Staff · Índice', 'Entrevista a Maitena Monroy'],
+  ['Cultura de la violación', 'Diesiséis maneras de enfrentarnos a la cultura de la violación'],
+  ['Porque no denuncié', 'Stop'],
+  ['Contratapa', 'Wild feminist']
+];
+const cubierta = document.getElementById('cubierta'), stop = document.getElementById('stop'), base = document.getElementById('base'), libro = document.getElementById('libro'), leyenda = document.getElementById('leyenda'), segsEl = document.getElementById('segs'), rec = document.getElementById('recorrido');
+const hojas = HOJAS.map(([f, d]) => {
+  const h = document.createElement('div'); h.className = 'hoja';
+  h.innerHTML = `<div class="cara" style="${f}"></div><div class="cara dorso" style="${d}"></div>`;
+  base.appendChild(h); return h;
+});
+const segs = ESTADOS.map((e, i) => {
+  const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', e[0]); b.addEventListener('click', () => ir(i)); segsEl.appendChild(b); return b;
+});
+const limitar = v => Math.min(1, Math.max(0, v));
+const suave = t => t * t * (3 - 2 * t);
+// el STOP, escrito con la tipografía original y ajustado al lugar donde está en el diseño (42,65 %, 9,29 %, 55,85 % x 81,2 % del libro)
+const BOX = [.4265, .0929, .5585, .8121];
+function ajustarStop() {
+  const W = libro.offsetWidth, H = libro.offsetHeight, t = document.getElementById('stopTxt');
+  stop.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const c = document.createElement('canvas').getContext('2d'); c.font = '100px modula-tall, "Barlow Condensed", sans-serif';
+  const m = c.measureText('STOP'), asc = m.actualBoundingBoxAscent, des = m.actualBoundingBoxDescent;
+  const fs = BOX[3] * H / (asc + des) * 100, y0 = BOX[1] * H + asc * fs / 100;
+  t.setAttribute('font-size', fs.toFixed(1)); t.setAttribute('x', (BOX[0] * W).toFixed(1)); t.setAttribute('y', y0.toFixed(1));
+  t.setAttribute('textLength', (BOX[2] * W).toFixed(1)); t.setAttribute('lengthAdjust', 'spacingAndGlyphs');
+  stop.style.transformOrigin = `${((BOX[0] + BOX[2] / 2) * W).toFixed(0)}px ${((BOX[1] + BOX[3] / 2) * H).toFixed(0)}px`;
+}
+// el "NOESNO" de la tapa: Barlow Condensed 253 pt sobre una página de 567 pt de ancho, tracking -40; NO y NO en ExtraBold, ES en Regular
+const U0 = .4;   // recorrido extra al principio, para que la tapa tenga su momento
+function ajustarTapa() {
+  const Wp = libro.offsetWidth / 2, Hp = libro.offsetHeight, t = document.getElementById('noesno');
+  cubierta.setAttribute('viewBox', `0 0 ${Wp} ${Hp}`);
+  t.setAttribute('font-size', (.446 * .88 * Wp).toFixed(1)); t.setAttribute('x', (Wp * TAPA[0]).toFixed(1)); t.setAttribute('y', (Hp * TAPA[1]).toFixed(1));
+  t.style.letterSpacing = '-0.04em';
+  const cap = .446 * .88 * Wp * .7;   // el zoom crece desde el centro de la franja visible del NOESNO (centro de la página, a media altura de las mayúsculas)
+  cubierta.style.transformOrigin = `${(Wp / 2).toFixed(0)}px ${(Hp * TAPA[1] - cap / 2).toFixed(0)}px`;
+}
+const TAPA = [.004, .193];   // centro horizontal y línea de base, como fracción de la página
+let ultimo = -1;
+function pintar() {
+  const r = rec.getBoundingClientRect(), total = rec.offsetHeight - innerHeight;
+  const p = limitar(-r.top / total), u = p * (4 + U0) - U0;
+  const ts = hojas.map((_, i) => suave(limitar((u - i - .2) / .6)));
+  hojas.forEach((h, i) => {
+    const t = ts[i], vuelo = t > 0 && t < 1, z = vuelo ? 12 : (t >= 1 ? (i + 1) * .8 : (4 - i) * .8);
+    h.style.transform = `translateZ(${z}px) rotateY(${-180 * t}deg)`;
+    const sh = Math.sin(Math.PI * t);
+    h.querySelectorAll('.cara').forEach(c => c.style.setProperty('--sh', sh.toFixed(3)));
+  });
+  // el libro se corre para que la tapa y la contratapa queden centradas
+  base.style.transform = `translateX(${(-25 * (1 - ts[0]) + 25 * ts[3]).toFixed(2)}%)`;
+  libro.style.setProperty('--lomo', Math.min(ts[0], 1 - ts[3]).toFixed(2));
+  // el STOP sale de la página, se agranda hacia vos y vuelve a meterse en el pliego (a escala 1 coincide con el del diseño)
+  const w = limitar((u - 2.8) / .4), pico = Math.pow(Math.sin(Math.PI * w), 1.4), esc = 1 + .55 * pico;
+  stop.style.opacity = w > 0 && w < 1 ? 1 : 0;
+  stop.style.transform = `scale(${esc.toFixed(4)})`;
+  stop.style.filter = `drop-shadow(0 ${(30 * pico).toFixed(1)}px ${(40 * pico).toFixed(1)}px rgba(0,0,0,${(.55 * pico).toFixed(2)}))`;
+  const w2 = limitar((u + .4) / .4), pico2 = Math.pow(Math.sin(Math.PI * w2), 1.4);
+  cubierta.style.opacity = w2 > 0 && w2 < 1 ? 1 : 0;
+  cubierta.style.transform = `translateZ(6px) scale(${(1 + .85 * pico2).toFixed(4)})`;
+  cubierta.style.filter = `drop-shadow(0 ${(28 * pico2).toFixed(1)}px ${(36 * pico2).toFixed(1)}px rgba(0,0,0,${(.5 * pico2).toFixed(2)}))`;
+  const k = Math.max(0, Math.min(4, Math.round(u)));
+  if (k !== ultimo) {
+    ultimo = k; leyenda.innerHTML = `${ESTADOS[k][0]}<small>${ESTADOS[k][1]}</small>`;
+    segs.forEach((s, i) => s.classList.toggle('on', i === k));
+  }
+}
+function ir(i) {
+  const total = rec.offsetHeight - innerHeight, top = rec.getBoundingClientRect().top + scrollY;
+  scrollTo({ top: top + ((i + U0) / (4 + U0)) * total + 2, behavior: 'smooth' });
+}
+let pend = false;
+addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(() => { pend = false; pintar(); }); } }, { passive:true });
+addEventListener('resize', () => { ajustarStop(); ajustarTapa(); pintar(); });
+ajustarStop(); ajustarTapa(); pintar();
+document.fonts.load('800 100px BarlowCond').then(ajustarTapa);
+document.fonts.load('100px modula-tall').then(ajustarStop);
+</script>
+</body>
+</html>

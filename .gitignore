@@ -1,0 +1,54 @@
+.DS_Store
+# pruebas y versiones viejas (no se publican)
+inicio.html
+inicio-2.html
+inicio-3.html
+version-1.html
+escena-feliz-v1.html
+peluchicidio-audio.js
+# archivos que ya no usa ninguna página
+img/lobo/mockup-frente.webp
+img/lobo/mockup-dorso.webp
+img/lobo/sistema-armado.webp
+img/lobo/proceso.mp4
+img/fm/orig/
+img/fotolibro/pg/p2-original.jpg
+img/cd/letra.jpg
+img/cd/letra-cuadrada.jpg
+img/cd/recursos.jpg
+img/cd/gameover.jpg
+img/cd/mockup-viejo.jpg
+desktop.ini
+Thumbs.db
+
+# fuentes: solo se publican los archivos que usan las paginas
+fuentes/Kvltura/01 Read Me.pdf
+fuentes/Kvltura/02 How to use PUA.pdf
+fuentes/Kvltura/TTF file/Kvltura.ttf
+fuentes/Kvltura/WOFF file/Kvltura.woff
+fuentes/Kvltura/WOFF file/Kvltura.woff2
+fuentes/Punksandskins/Elements/Anarchy Elements.psd
+fuentes/Punksandskins/TTF/punksandskins.ttf
+fuentes/Punksandskins/Typography Features.pdf
+fuentes/Punksandskins/WebFont/preview.html
+fuentes/Punksandskins/WebFont/punksandskins.eot
+fuentes/Punksandskins/WebFont/punksandskins.otf
+fuentes/Punksandskins/WebFont/punksandskins.svg
+fuentes/Punksandskins/WebFont/punksandskins.ttf
+fuentes/Punksandskins/WebFont/punksandskins.woff
+fuentes/Punksandskins/WebFont/styles.css
+fuentes/blockpaper-photocopy-street-display-font-01-2026-11-04-04-30-51-utc/OpenType-PS/Blockpaper expanded.otf
+fuentes/blockpaper-photocopy-street-display-font-01-2026-11-04-04-30-51-utc/OpenType-TT/Blockpaper expanded.ttf
+fuentes/blockpaper-photocopy-street-display-font-01-2026-11-04-04-30-51-utc/OpenType-TT/Blockpaper regular.ttf
+fuentes/hypercrack-scribbles-font-2026-11-05-19-02-03-utc/01 Read Me.pdf
+fuentes/hypercrack-scribbles-font-2026-11-05-19-02-03-utc/02 How to use PUA.pdf
+fuentes/hypercrack-scribbles-font-2026-11-05-19-02-03-utc/TTF FILE/Hypercrack.ttf
+fuentes/hypercrack-scribbles-font-2026-11-05-19-02-03-utc/WOFF FILE/Hypercrack.woff
+fuentes/sa-yesenin-realistic-scribbles-font-2026-11-04-12-05-47-utc/OTF/SAYesenin-Symbols.otf
+fuentes/sa-yesenin-realistic-scribbles-font-2026-11-04-12-05-47-utc/OTF/SAYesenin.otf
+fuentes/sa-yesenin-realistic-scribbles-font-2026-11-04-12-05-47-utc/WOFF/SAYesenin-Symbols.woff
+fuentes/sa-yesenin-realistic-scribbles-font-2026-11-04-12-05-47-utc/WOFF/SAYesenin.woff
+fuentes/zarlo-scribble-handwritten-font-2026-11-04-03-43-38-utc/Readme.txt
+fuentes/zarlo-scribble-handwritten-font-2026-11-04-03-43-38-utc/TTF/IT Zalro.ttf
+fuentes/zarlo-scribble-handwritten-font-2026-11-04-03-43-38-utc/WOFF/IT Zalro.woff
+fuentes/zarlo-scribble-handwritten-font-2026-11-04-03-43-38-utc/WOFF/IT Zalro.woff2

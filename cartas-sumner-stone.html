@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serie tipo gráfica: Sumner Stone · Natalia Ortino</title>
+<link rel="stylesheet" href="botones.css"><script defer src="botones.js"></script>
+<style>
+  @font-face { font-family:"Barlow"; src:url("fuentes/barlow/Barlow-Regular.ttf"); font-weight:400; }
+  @font-face { font-family:"BarlowSC"; src:url("fuentes/barlow/BarlowSemiCondensed-SemiBold.ttf"); font-weight:600; }
+  @font-face { font-family:"Hypercrack"; src:url("fuentes/Punksandskins/OTF/punksandskins.otf"); }
+  :root { --negro:#2e2a26; --claro:#fbe6d4; --rojo:#ff2a3d; --pad:max(4vw, calc((100vw - 1100px) / 2)); }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { background:var(--negro); }
+  body { color:var(--claro); font:400 16px/1.4 "Barlow","Helvetica Neue",Arial,sans-serif; overflow-x:hidden; }
+  a { color:inherit; }
+  .barra { display:flex; justify-content:flex-start; align-items:center; padding:3vmin var(--pad) 0; font:400 12px/1 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; }
+  .migas { opacity:.65; } .migas a { text-decoration:none; } .migas a:hover { text-decoration:underline; } .migas i { font-style:normal; margin:0 .7em; opacity:.6; } .migas [aria-current] { opacity:1; }
+  .cabeza { padding:7vmin var(--pad) 3vmin; }
+  .cabeza h1 { font:600 clamp(44px,8.6vw,124px)/.95 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; text-wrap:balance; }
+  .pal { display:inline-block; white-space:nowrap; margin-right:.28em; } .pal b { font-weight:inherit; display:inline-block; font-variation-settings:"wdth" 68, "wght" var(--w); }
+  .cabeza p { max-width:38em; margin-top:3vmin; font:400 clamp(16px,1.3vw,19px)/1.45 "Barlow",sans-serif; text-wrap:pretty; }
+  .cabeza .cat { display:flex; gap:.9em; align-items:baseline; margin-top:2.6vmin; font:400 12px/1 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; opacity:.85; }
+  .cabeza .cat b { font:400 15px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:none; letter-spacing:.01em; }
+  .mesa { padding:4vmin var(--pad) 10vmin; }
+  .filtros { display:flex; flex-wrap:wrap; gap:6px 18px; align-items:center; font:600 13px/1.2 "BarlowSC",sans-serif; letter-spacing:.1em; text-transform:uppercase; }
+  .filtros button { appearance:none; border:0; background:none; cursor:pointer; color:var(--claro); opacity:.55; padding:.5em .1em; border-bottom:2px solid transparent; font:inherit; letter-spacing:inherit; text-transform:inherit; } .filtros button.on { opacity:1; border-bottom-color:var(--claro); } .filtros button:hover { opacity:1; }
+  .filtros .n { color:var(--rojo); margin-left:.4em; }
+  .baraja { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(14px,2vw,28px); margin-top:4vmin; perspective:1800px; }
+  .naipe { position:relative; display:block; width:100%; padding:0; border:0; background:none; cursor:zoom-in; text-align:left; color:inherit; font:inherit; transition:transform .8s cubic-bezier(.2,.8,.2,1), opacity .6s; transform-origin:50% 100%; }
+  .naipe.fuera { opacity:0; transform:translate(var(--dx,0px),var(--dy,-60px)) rotate(var(--r,-6deg)) scale(.85); }
+  .naipe.oculto { display:none; }
+  .naipe img { display:block; width:100%; border-radius:6px; box-shadow:0 12px 32px rgba(0,0,0,.45); transition:transform .4s cubic-bezier(.3,.7,.2,1); background:#e9e1d6; aspect-ratio:4000/2250; object-fit:cover; }
+  .naipe:hover img { transform:translateY(-6px) rotate(-.6deg); }
+  .naipe:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
+  .naipe .et { display:flex; justify-content:space-between; margin-top:.7em; font:600 12px/1.2 "BarlowSC",sans-serif; letter-spacing:.1em; text-transform:uppercase; } .naipe .et span:last-child { color:var(--rojo); }
+  .repartir { display:flex; justify-content:center; margin-top:5vmin; }
+  .dato { padding:8vmin var(--pad); background:var(--claro); color:var(--negro); }
+  .dato h2 { font:600 clamp(30px,4.4vw,60px)/.95 "ArchivoBtn","Helvetica Neue",sans-serif; text-transform:uppercase; margin-bottom:.5em; }
+  .linea { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:clamp(14px,2vw,28px); margin-top:3vmin; }
+  .linea div { border-top:3px solid var(--rojo); padding-top:.7em; font:400 15px/1.45 "Barlow",sans-serif; } .linea b { display:block; font:400 22px/1 "Hypercrack",cursive; color:var(--rojo); text-transform:uppercase; margin-bottom:.3em; }
+  .vis { position:fixed; inset:0; z-index:60; background:rgba(20,18,16,.97); display:none; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:3vh 3vw; } .vis.on { display:flex; }
+  .vis .pantalla { position:relative; width:min(94vw, calc(80vh * 4000 / 2250)); aspect-ratio:4000/2250; } .vis .pantalla img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; border-radius:3px; background:#111; }
+  .vis .info { display:flex; justify-content:space-between; width:min(94vw, calc(80vh * 4000 / 2250)); font:600 13px/1 "BarlowSC",sans-serif; letter-spacing:.12em; text-transform:uppercase; } .vis .info b { color:var(--rojo); font-weight:600; }
+  .vbtn { appearance:none; border:0; cursor:pointer; width:46px; height:46px; border-radius:50%; background:var(--claro); color:var(--negro); font:700 20px/1 "Helvetica Neue",Arial,sans-serif; box-shadow:0 4px 0 #b89b84; display:grid; place-items:center; position:absolute; top:50%; translate:0 -50%; } .vbtn:active { translate:0 calc(-50% + 3px); box-shadow:0 1px 0 #b89b84; } .vbtn:disabled { opacity:.25; box-shadow:none; }
+  .vbtn.ant { left:max(8px,1.2vw); } .vbtn.sig { right:max(8px,1.2vw); } .vbtn.cer { top:max(14px,2.4vh); right:max(14px,1.6vw); translate:0 0; width:40px; height:40px; font-size:17px; }
+  .cierre { display:flex; justify-content:center; padding:6vmin 7vw 12vmin; }
+  @media (max-width:760px) { .baraja { grid-template-columns:1fr; } }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<div class="barra"><nav class="migas" aria-label="Dónde estás"><a href="trabajos.html#todo">Trabajos</a><i>/</i><a href="trabajos.html#tipograf%C3%ADa">Tipografía</a><i>/</i><span aria-current="page">Serie tipo gráfica</span></nav></div>
+
+<header class="cabeza">
+  <h1 id="titulo" aria-label="Serie tipo gráfica"></h1>
+  <p>Una baraja de naipes tipográficos que homenajea a Sumner Stone, el maestro tipógrafo detrás de la familia ITC Stone. Doce naipes en tres palos: jerarquía y morfología, imagen, y libre y cifras. Es la síntesis de todo lo que se aprendió en el cuatrimestre.</p>
+  <div class="cat">Programas <b>Illustrator</b></div>
+</header>
+
+<section class="mesa">
+  <div class="filtros" id="filtros" role="group" aria-label="Palos"></div>
+  <div class="baraja" id="baraja"><button type="button" class="naipe" data-c="Jerarquía" data-i="0"><img src="img/sumner/j1.jpg" alt="Naipe: Sumner · Stone · Family" loading="lazy"><span class="et"><span>Sumner · Stone · Family</span><span>Jerarquía</span></span></button><button type="button" class="naipe" data-c="Jerarquía" data-i="1"><img src="img/sumner/j2.jpg" alt="Naipe: Stone Type: su historia" loading="lazy"><span class="et"><span>Stone Type: su historia</span><span>Jerarquía</span></span></button><button type="button" class="naipe" data-c="Jerarquía" data-i="2"><img src="img/sumner/j3.jpg" alt="Naipe: ITC Stone · New York 1987" loading="lazy"><span class="et"><span>ITC Stone · New York 1987</span><span>Jerarquía</span></span></button><button type="button" class="naipe" data-c="Morfología" data-i="3"><img src="img/sumner/m1.jpg" alt="Naipe: 18 variables" loading="lazy"><span class="et"><span>18 variables</span><span>Morfología</span></span></button><button type="button" class="naipe" data-c="Morfología" data-i="4"><img src="img/sumner/m2.jpg" alt="Naipe: Detalles de las letras" loading="lazy"><span class="et"><span>Detalles de las letras</span><span>Morfología</span></span></button><button type="button" class="naipe" data-c="Imagen vectorial" data-i="5"><img src="img/sumner/v1.jpg" alt="Naipe: Sumner tipógrafo" loading="lazy"><span class="et"><span>Sumner tipógrafo</span><span>Imagen vectorial</span></span></button><button type="button" class="naipe" data-c="Imagen vectorial" data-i="6"><img src="img/sumner/v2.jpg" alt="Naipe: Adobe · 7" loading="lazy"><span class="et"><span>Adobe · 7</span><span>Imagen vectorial</span></span></button><button type="button" class="naipe" data-c="Imagen fotográfica" data-i="7"><img src="img/sumner/f1.jpg" alt="Naipe: Sumner dibujando" loading="lazy"><span class="et"><span>Sumner dibujando</span><span>Imagen fotográfica</span></span></button><button type="button" class="naipe" data-c="Imagen fotográfica" data-i="8"><img src="img/sumner/f2.jpg" alt="Naipe: Soy Sumner" loading="lazy"><span class="et"><span>Soy Sumner</span><span>Imagen fotográfica</span></span></button><button type="button" class="naipe" data-c="Imagen fotográfica" data-i="9"><img src="img/sumner/f3.jpg" alt="Naipe: Maestro tipógrafo" loading="lazy"><span class="et"><span>Maestro tipógrafo</span><span>Imagen fotográfica</span></span></button><button type="button" class="naipe" data-c="Libre" data-i="10"><img src="img/sumner/l1.jpg" alt="Naipe: Stone Type" loading="lazy"><span class="et"><span>Stone Type</span><span>Libre</span></span></button><button type="button" class="naipe" data-c="Cifras" data-i="11"><img src="img/sumner/c1.jpg" alt="Naipe: 2014 · 1987" loading="lazy"><span class="et"><span>2014 · 1987</span><span>Cifras</span></span></button></div>
+  <div class="repartir"><button type="button" class="bt" id="repartir" hidden>Barajar y repartir</button></div>
+</section>
+
+<section class="dato">
+  <h2>Quién es Sumner Stone</h2>
+  <div class="linea">
+    <div><b>1945</b>Nace en Venice, Florida. Aprende caligrafía con Lloyd Reynolds en el Reed College, en Portland.</div>
+    <div><b>1972</b>Abre su propio estudio en Sonoma, California, y estudia matemáticas para entender la computadora.</div>
+    <div><b>1984</b>Es el primer director de tipografía de Adobe Systems, donde diseña una amplia gama de familias.</div>
+    <div><b>1987</b>Lanza ITC Stone: tres variantes (Serif, Sans e Informal), de 18 estilos, dibujada para resolver varias tipografías en una misma página.</div>
+  </div>
+</section>
+
+<div class="vis" id="vis" role="dialog" aria-label="Naipes ampliados"><button type="button" class="vbtn cer" id="vc" aria-label="Cerrar">✕</button><div class="pantalla"><img id="vi" alt=""><button type="button" class="vbtn ant" id="va" aria-label="Naipe anterior">←</button><button type="button" class="vbtn sig" id="vs" aria-label="Naipe siguiente">→</button></div><div class="info"><span id="vn"></span><span id="vt"></span></div></div>
+<section class="cierre"><a class="bt claro" href="trabajos.html"><span class="fl fl-izq">←</span> Volver a trabajos</a></section>
+
+<script>
+const CURVA = [150, 350, 600, 900, 600, 350, 150];
+const peso = t => { const x = t * (CURVA.length - 1), i = Math.min(CURVA.length - 2, Math.floor(x)); return Math.round(CURVA[i] + (CURVA[i + 1] - CURVA[i]) * (x - i)); };
+document.getElementById('titulo').innerHTML = 'Serie tipo gráfica'.split(' ').map(p => { const l = [...p]; return `<span class="pal">${l.map((c, k) => `<b style="--w:${l.length < 3 ? 500 : peso(k / (l.length - 1))}">${c}</b>`).join('')}</span>`; }).join(' ');
+const CARDS = [{"k": "j1", "c": "Jerarquía", "t": "Sumner · Stone · Family"}, {"k": "j2", "c": "Jerarquía", "t": "Stone Type: su historia"}, {"k": "j3", "c": "Jerarquía", "t": "ITC Stone · New York 1987"}, {"k": "m1", "c": "Morfología", "t": "18 variables"}, {"k": "m2", "c": "Morfología", "t": "Detalles de las letras"}, {"k": "v1", "c": "Imagen vectorial", "t": "Sumner tipógrafo"}, {"k": "v2", "c": "Imagen vectorial", "t": "Adobe · 7"}, {"k": "f1", "c": "Imagen fotográfica", "t": "Sumner dibujando"}, {"k": "f2", "c": "Imagen fotográfica", "t": "Soy Sumner"}, {"k": "f3", "c": "Imagen fotográfica", "t": "Maestro tipógrafo"}, {"k": "l1", "c": "Libre", "t": "Stone Type"}, {"k": "c1", "c": "Cifras", "t": "2014 · 1987"}];
+const nap = [...document.querySelectorAll('.naipe')], fil = document.getElementById('filtros');
+const GRUPO = { 'Jerarquía':'Jerarquía y morfología', 'Morfología':'Jerarquía y morfología', 'Imagen vectorial':'Imagen', 'Imagen fotográfica':'Imagen', 'Libre':'Libre y cifras', 'Cifras':'Libre y cifras' }, gr = c => GRUPO[c] || c;
+const PALOS = ['Todos', ...new Set(CARDS.map(c => gr(c.c)))]; let palo = 'Todos';
+PALOS.forEach(p => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = p + `<span class="n">${p === 'Todos' ? CARDS.length : CARDS.filter(c => gr(c.c) === p).length}</span>`; b.addEventListener('click', () => { palo = p; filtrar(); }); fil.appendChild(b); });
+function filtrar() { [...fil.children].forEach((b, i) => b.classList.toggle('on', PALOS[i] === palo)); nap.forEach(n => n.classList.toggle('oculto', palo !== 'Todos' && gr(n.dataset.c) !== palo)); }
+function repartir() { nap.forEach((n, i) => { n.classList.add('fuera'); n.style.setProperty('--dx', (i % 2 ? -1 : 1) * 40 + 'px'); n.style.setProperty('--dy', '-120px'); n.style.setProperty('--r', ((i * 37) % 13 - 6) + 'deg'); }); void document.body.offsetWidth; nap.forEach((n, i) => setTimeout(() => n.classList.remove('fuera'), 120 + i * 110)); }
+document.getElementById('repartir').addEventListener('click', () => { palo = 'Todos'; filtrar(); repartir(); });
+filtrar();
+new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { o.disconnect(); repartir(); } }), { threshold:.1 }).observe(document.getElementById('baraja'));
+// visor
+const vis = document.getElementById('vis'), vi = document.getElementById('vi'), vn = document.getElementById('vn'), vt = document.getElementById('vt'), va = document.getElementById('va'), vs = document.getElementById('vs');
+let cur = 0, lista = [];
+function ver(i) { cur = Math.max(0, Math.min(lista.length - 1, i)); const c = CARDS[lista[cur]]; vi.src = `img/sumner/${c.k}.jpg`; vi.alt = 'Naipe: ' + c.t; vn.innerHTML = `<b>${String(cur + 1).padStart(2, '0')}</b> / ${lista.length}`; vt.textContent = c.c + ' · ' + c.t; va.disabled = cur === 0; vs.disabled = cur === lista.length - 1; }
+nap.forEach(n => n.addEventListener('click', () => { lista = CARDS.map((c, i) => i).filter(i => palo === 'Todos' || gr(CARDS[i].c) === palo); vis.classList.add('on'); document.body.style.overflow = 'hidden'; ver(lista.indexOf(+n.dataset.i)); }));
+const cerrar = () => { vis.classList.remove('on'); document.body.style.overflow = ''; };
+document.getElementById('vc').addEventListener('click', cerrar); va.addEventListener('click', () => ver(cur - 1)); vs.addEventListener('click', () => ver(cur + 1)); vis.addEventListener('click', e => { if (e.target === vis) cerrar(); });
+addEventListener('keydown', e => { if (!vis.classList.contains('on')) return; if (e.key === 'Escape') cerrar(); else if (e.key === 'ArrowRight') ver(cur + 1); else if (e.key === 'ArrowLeft') ver(cur - 1); });
+let tx = null; vis.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive:true }); vis.addEventListener('touchend', e => { if (tx == null) return; const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 50) ver(cur + (d < 0 ? 1 : -1)); tx = null; });
+</script>
+</body>
+</html>

@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dog Up! · Rediseño de packaging · Natalia Ortino</title>
+<link rel="stylesheet" href="botones.css"><script defer src="botones.js"></script>
+<style>
+  @font-face { font-family:"Barlow"; src:url("fuentes/barlow/Barlow-Regular.ttf"); font-weight:400; }
+  @font-face { font-family:"BarlowSC"; src:url("fuentes/barlow/BarlowSemiCondensed-SemiBold.ttf"); font-weight:600; }
+  @font-face { font-family:"Hypercrack"; src:url("fuentes/Punksandskins/OTF/punksandskins.otf"); }
+  :root { --negro:#2e2a26; --claro:#fbe6d4; --rojo:#ff2a3d; --pad:max(4vw, calc((100vw - 1100px) / 2)); }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { background:var(--negro); }
+  body { color:var(--claro); font:400 16px/1.4 "Barlow","Helvetica Neue",Arial,sans-serif; overflow-x:hidden; }
+  a { color:inherit; }
+  .barra { display:flex; justify-content:flex-start; align-items:center; padding:3vmin var(--pad) 0; font:400 12px/1 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; }
+  .migas { opacity:.65; } .migas a { text-decoration:none; } .migas a:hover { text-decoration:underline; } .migas i { font-style:normal; margin:0 .7em; opacity:.6; } .migas [aria-current] { opacity:1; }
+
+  .cabeza { padding:7vmin var(--pad) 1vmin; }
+  .cabeza h1 { font:600 clamp(44px,8.6vw,124px)/.95 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; text-wrap:balance; }
+  .pal { display:inline-block; white-space:nowrap; margin-right:.28em; } .pal b { font-weight:inherit; display:inline-block; font-variation-settings:"wdth" 68, "wght" var(--w); }
+  .cabeza p { max-width:38em; margin-top:3vmin; font:400 clamp(16px,1.3vw,19px)/1.45 "Barlow",sans-serif; text-wrap:pretty; }
+  .cabeza .cat { display:flex; gap:.9em; align-items:baseline; margin-top:2.6vmin; font:400 12px/1 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; opacity:.85; }
+  .cabeza .cat b { font:400 15px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:none; letter-spacing:.01em; }
+
+  .mesa { display:flex; flex-direction:column; align-items:center; gap:2vh; padding:1vh 0 6vh; }
+  .escena { position:relative; width:min(100% - 8vw, 1240px); margin:0 auto; height:min(80vh, 120vw); perspective:2600px; overflow:hidden; cursor:grab; touch-action:pan-y; user-select:none; -webkit-user-select:none; }
+  .escena.arrastra { cursor:grabbing; }
+  .cam { position:absolute; left:50%; top:50%; width:0; height:0; transform-style:preserve-3d; }
+  .W { position:absolute; left:0; top:0; width:0; height:0; transform-style:preserve-3d; }
+  .p { position:absolute; transform-style:preserve-3d; }
+  .p .f, .p .b { position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; background-size:1700px 1202px; background-repeat:no-repeat; }
+  .p .f { background-image:url("img/pack/exterior.jpg"); }
+  .p .b { background-image:url("img/pack/interior.jpg"); transform:rotateY(180deg); }
+  .capa { position:absolute; left:-471px; top:-568px; width:942px; height:1136px; backface-visibility:hidden; -webkit-backface-visibility:hidden; transform:rotateY(180deg); pointer-events:none; }
+  .fondo { background:url("img/pack/interior.jpg") -379px -34px / 1700px 1202px no-repeat; }
+  .suelo { position:absolute; left:50%; top:50%; width:min(60vw,760px); height:70px; translate:-50% 190px; background:radial-gradient(ellipse at center, rgba(0,0,0,.55), transparent 68%); filter:blur(12px); opacity:0; pointer-events:none; }
+
+  .leyenda { text-align:center; font:600 18px/1.2 "BarlowSC",sans-serif; text-transform:uppercase; letter-spacing:.14em; min-height:1.3em; }
+  .ctl { display:flex; gap:18px; align-items:center; flex-wrap:wrap; justify-content:center; padding:0 4vw; }
+  .ctl .bt.bt { --fondo:#fbe6d4; --tinta:#2e2a26; --sombra:#000; }
+  .tl { display:flex; align-items:center; gap:12px; font:400 12px/1 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; }
+  .tl input { width:min(46vw,420px); accent-color:#fbe6d4; height:28px; cursor:pointer; }
+  .pista { font:400 clamp(18px,1.7vw,24px)/1.1 "Hypercrack",cursive; text-transform:uppercase; color:var(--rojo); rotate:-1deg; text-align:center; min-height:1.2em; }
+
+  .sec { padding:6vmin var(--pad) 0; }
+  .sec h2 { font:400 13px/1 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.12em; opacity:.8; margin-bottom:1.4vmin; }
+  .sec p { max-width:36em; font:400 clamp(16px,1.25vw,18px)/1.45 "Barlow",sans-serif; text-wrap:pretty; }
+  .mesa2 { display:flex; flex-direction:column; align-items:center; gap:1.4vh; padding:0 0 4vh; }
+  .escena2 { position:relative; width:min(100% - 8vw, 1240px); margin:0 auto; height:min(72vh, 100vw); perspective:2200px; overflow:hidden; cursor:grab; touch-action:pan-y; user-select:none; -webkit-user-select:none; }
+  .escena2.arrastra { cursor:grabbing; }
+  .cam2 { position:absolute; left:50%; top:50%; width:0; height:0; transform-style:preserve-3d; }
+  .q { position:absolute; left:0; top:0; transform-origin:0 0; transform-style:flat; }
+  .q i { position:absolute; inset:0; background:url("img/pack/sobre.jpg") 0 0 / 593px 547px no-repeat; }
+  .q b { position:absolute; inset:0; pointer-events:none; }
+  .q i.d { background:#d9d4cc; transform:rotateY(180deg); }
+  .impreso { padding:9vmin var(--pad) 2vmin; text-align:center; }
+  .impreso h2 { font:600 clamp(32px,5vw,68px)/.95 "ArchivoBtn","Helvetica Neue",sans-serif; text-transform:uppercase; margin-bottom:.35em; text-wrap:balance; }
+  .impreso > p { max-width:34em; margin:0 auto 4vmin; font:400 clamp(16px,1.3vw,19px)/1.45 "Barlow",sans-serif; text-wrap:pretty; }
+  .vid { position:relative; width:max-content; max-width:100%; margin:0 auto 1.4vmin; }
+  .vid video { display:block; height:min(86vh, 860px); max-width:92vw; aspect-ratio:9/16; border-radius:8px; background:#000; box-shadow:0 24px 60px rgba(0,0,0,.5); cursor:pointer; }
+  .snd { display:inline-flex; align-items:center; gap:.7em; margin:2.2vmin auto 0; padding:.7em 1.5em .7em 1.1em; border:0; border-radius:999px; background:var(--claro); color:var(--negro); font:600 14px/1 "BarlowSC",sans-serif; letter-spacing:.12em; text-transform:uppercase; cursor:pointer; box-shadow:0 4px 0 #b89b84; transition:translate .15s, box-shadow .15s; }
+  .snd:active { translate:0 3px; box-shadow:0 1px 0 #b89b84; }
+  .snd:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
+  .snd svg { width:26px; height:26px; flex:none; }
+  .snd .on { display:none; } .snd[aria-pressed="true"] .on { display:block; } .snd[aria-pressed="true"] .off { display:none; }
+  .vid { display:flex; flex-direction:column; align-items:center; }
+  .luz { background:var(--claro); color:var(--negro); }
+  .luz .ctl .bt.bt { --fondo:#2e2a26; --tinta:#fbe6d4; --sombra:#000; }
+  .luz .chip { background:rgba(46,42,38,.08); }
+  .luz .tl input { accent-color:#2e2a26; }
+  .vpista { font:400 clamp(18px,1.7vw,24px)/1.2 "Hypercrack",cursive; text-transform:uppercase; color:var(--rojo); rotate:-1deg; margin-bottom:6vmin; }
+  .mosaico { display:grid; grid-template-columns:repeat(6,1fr); grid-template-rows:repeat(4,1fr); gap:4px; aspect-ratio:3/2; width:100%; }
+  .mosaico button { padding:0; border:0; background:#15151c; cursor:zoom-in; overflow:hidden; min-width:0; min-height:0; }
+  .mosaico img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .4s ease-out; }
+  .mosaico button:hover img { transform:scale(1.06); }
+  .mosaico .m1 { grid-area:1/1/3/3; } .mosaico .m2 { grid-area:1/3/2/5; } .mosaico .m3 { grid-area:1/5/2/6; } .mosaico .m4 { grid-area:1/6/2/7; }
+  .mosaico .m5 { grid-area:2/3/3/4; } .mosaico .m6 { grid-area:2/4/3/5; } .mosaico .m7 { grid-area:2/5/3/7; }
+  .mosaico .m8 { grid-area:3/1/4/3; } .mosaico .m9 { grid-area:3/3/5/5; } .mosaico .m10 { grid-area:3/5/4/6; } .mosaico .m11 { grid-area:3/6/4/7; }
+  .mosaico .m12 { grid-area:4/1/5/3; } .mosaico .m13 { grid-area:4/5/5/6; } .mosaico .m14 { grid-area:4/6/5/7; }
+  .lb { position:fixed; inset:0; z-index:50; background:rgba(20,18,16,.94); display:none; align-items:center; justify-content:center; cursor:zoom-out; }
+  .lb.on { display:flex; } .lb img { max-width:94vw; max-height:92vh; border-radius:4px; }
+  .datos { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); gap:6vmin; padding:7vmin var(--pad) 4vmin; align-items:start; }
+  .datos h2 { font:400 13px/1 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.12em; opacity:.8; margin-bottom:2.2vmin; }
+  .orig { display:flex; gap:18px; align-items:center; }
+  .orig img { width:clamp(120px,14vw,190px); border-radius:6px; flex:none; }
+  .orig p { font:400 16px/1.45 "Barlow",sans-serif; text-wrap:pretty; max-width:26em; }
+  .chips { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+  .chip { display:flex; flex-direction:column; border-radius:6px; overflow:hidden; background:rgba(251,230,212,.07); }
+  .chip i { display:block; height:64px; }
+  .chip span { padding:9px 10px 11px; font:400 13px/1.3 "Barlow",sans-serif; } .chip span b { display:block; font:600 13px/1.2 "BarlowSC",sans-serif; letter-spacing:.05em; text-transform:uppercase; }
+  .planos { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2.4vmin; padding:2vmin var(--pad) 3vmin; }
+  .planos figure img { width:100%; display:block; border-radius:4px; background:#fff; }
+  .planos button { display:block; width:100%; padding:0; border:0; background:none; cursor:zoom-in; }
+  .planos .sec2 { grid-column:1/-1; width:min(100%,calc(50% - 1.2vmin)); justify-self:center; }
+  .datos { padding-top:8vmin; padding-bottom:10vmin; }
+  .planos figcaption { margin-top:.8em; font:400 12px/1 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; opacity:.75; }
+  .cierre { display:flex; justify-content:center; padding:4vmin 7vw 12vmin; }
+  @media (max-width:760px) { .datos { grid-template-columns:1fr; } .chips { grid-template-columns:repeat(2,1fr); } .planos { grid-template-columns:1fr; } }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<div class="barra"><nav class="migas" aria-label="Dónde estás"><a href="trabajos.html#todo">Trabajos</a><i>/</i><a href="trabajos.html#packaging">Packaging</a><i>/</i><span aria-current="page">Dog Up!</span></nav></div>
+
+<header class="cabeza">
+  <h1 id="titulo" aria-label="Dog Up!"></h1>
+  <p>Rediseño del packaging de unas galletitas «humanas» para que sean para perros. Una sola pieza de cartón troquelada: mirá cómo se corta, se da vuelta y se arma la caja. Después podés girarla con el dedo o el mouse.</p>
+  <div class="cat">Programas <b>Illustrator · Photoshop</b></div>
+</header>
+
+<section class="mesa" aria-label="Dog Up!, la caja se corta y se arma">
+  <div class="escena" id="escena">
+    <div class="suelo" id="suelo"></div>
+    <div class="cam" id="cam"><div class="W" id="W"></div></div>
+  </div>
+  <div class="leyenda" id="leyenda" aria-live="polite"></div>
+  <div class="ctl">
+    <button type="button" class="bt" id="play" hidden>Cortar y armar la caja</button>
+    <label class="tl">Troquel <input type="range" id="barra" min="0" max="1000" value="0" aria-label="Del troquel a la caja armada"> Caja</label>
+  </div>
+  <div class="pista" id="pista"></div>
+</section>
+
+<div class="luz">
+<section class="sec">
+  <h2>Packaging secundario</h2>
+  <p>Dentro de la caja van cuatro sobrecitos como este (4 × 28 g). Es una lámina que se enrolla, se infla y se cierra con un crimpado en las puntas. Arrastrala para ver el otro lado.</p>
+</section>
+<section class="mesa2" aria-label="El sobrecito Dog Up! se envuelve">
+  <div class="escena2" id="escena2"><div class="cam2" id="cam2"></div></div>
+  <div class="ctl" hidden><label class="tl">Lámina <input type="range" id="barra2" min="0" max="1000" value="0" aria-label="De la lámina al sobrecito"> Sobrecito</label></div>
+</section>
+</div>
+
+<section class="impreso" aria-label="Así quedó impreso">
+  <h2>Así quedó impreso</h2>
+  <p>Troquelé, plegué y armé la caja y el sobrecito de verdad. El video es del producto real, grabado a mano alzada y recortado a los mejores tramos, con mis dos perras de testers.</p>
+  <div class="vid">
+    <video id="vdog" src="img/pack/dogup-corte.mp4" muted loop playsinline preload="metadata" aria-label="Video del producto impreso, con las perras de testers"></video>
+    <button type="button" class="snd" id="snd" aria-pressed="false" aria-label="Sonido del video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><g class="off"><path d="M16 9.5l5 5M21 9.5l-5 5"/></g><g class="on"><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.4a8 8 0 0 1 0 11.2"/></g></svg><span id="sndt">Activar sonido</span></button>
+  </div>
+  <div class="vpista" id="vpista">Tocá el video para verlo</div>
+  <div class="mosaico" id="galeria"><button type="button" class="m1" data-f="12"><img src="img/pack/fotos/f12.jpg" alt="Foto del packaging Dog Up! impreso, 1" loading="lazy"></button><button type="button" class="m2" data-f="01"><img src="img/pack/fotos/f01.jpg" alt="Foto del packaging Dog Up! impreso, 2" loading="lazy"></button><button type="button" class="m3" data-f="06"><img src="img/pack/fotos/f06.jpg" alt="Foto del packaging Dog Up! impreso, 3" loading="lazy"></button><button type="button" class="m4" data-f="07"><img src="img/pack/fotos/f07.jpg" alt="Foto del packaging Dog Up! impreso, 4" loading="lazy"></button><button type="button" class="m5" data-f="14"><img src="img/pack/fotos/f14.jpg" alt="Foto del packaging Dog Up! impreso, 5" loading="lazy"></button><button type="button" class="m6" data-f="15"><img src="img/pack/fotos/f15.jpg" alt="Foto del packaging Dog Up! impreso, 6" loading="lazy"></button><button type="button" class="m7" data-f="02"><img src="img/pack/fotos/f02.jpg" alt="Foto del packaging Dog Up! impreso, 7" loading="lazy"></button><button type="button" class="m8" data-f="09"><img src="img/pack/fotos/f09.jpg" alt="Foto del packaging Dog Up! impreso, 8" loading="lazy"></button><button type="button" class="m9" data-f="03"><img src="img/pack/fotos/f03.jpg" alt="Foto del packaging Dog Up! impreso, 9" loading="lazy"></button><button type="button" class="m10" data-f="11"><img src="img/pack/fotos/f11.jpg" alt="Foto del packaging Dog Up! impreso, 10" loading="lazy"></button><button type="button" class="m11" data-f="17"><img src="img/pack/fotos/f17.jpg" alt="Foto del packaging Dog Up! impreso, 11" loading="lazy"></button><button type="button" class="m12" data-f="10"><img src="img/pack/fotos/f10.jpg" alt="Foto del packaging Dog Up! impreso, 12" loading="lazy"></button><button type="button" class="m13" data-f="04"><img src="img/pack/fotos/f04.jpg" alt="Foto del packaging Dog Up! impreso, 13" loading="lazy"></button><button type="button" class="m14" data-f="13"><img src="img/pack/fotos/f13.jpg" alt="Foto del packaging Dog Up! impreso, 14" loading="lazy"></button></div>
+</section>
+<div class="lb" id="lb" role="dialog" aria-label="Foto ampliada"><img alt=""></div>
+
+<section class="planos" aria-label="Los planos de la caja y del sobrecito">
+  <figure><button type="button" data-z="img/pack/exterior.jpg"><img src="img/pack/exterior.jpg" alt="Diseño exterior de la caja sobre el troquel" loading="lazy"></button><figcaption>Diseño exterior</figcaption></figure>
+  <figure><button type="button" data-z="img/pack/interior.jpg"><img src="img/pack/interior.jpg" alt="Patrón interior con bonitos y woof sobre el troquel" loading="lazy"></button><figcaption>Interior y troquel</figcaption></figure>
+  <figure class="sec2"><button type="button" data-z="img/pack/sobre.jpg"><img src="img/pack/sobre.jpg" alt="Diseño exterior del packaging secundario: la lámina del sobrecito" loading="lazy"></button><figcaption>Diseño exterior del packaging secundario</figcaption></figure>
+</section>
+
+<section class="datos">
+  <div>
+    <h2>Marca original</h2>
+    <div class="orig"><img src="img/pack/pickup.jpg" alt="Caja original de Pick Up!, azul y amarilla" loading="lazy"><p>El punto de partida: <b>Pick Up!</b>, las galletitas de chocolate de Bahlsen. Las pasé a «Dog Up!» con otro mundo de color y de personalidad, pensadas para perros y para quienes los consienten.</p></div>
+  </div>
+  <div>
+    <h2>Paleta</h2>
+    <div class="chips">
+      <div class="chip"><i style="background:#ea5638"></i><span><b>Pantone 456</b>Furious Orange</span></div>
+      <div class="chip"><i style="background:#91d6e6"></i><span><b>Pantone 135</b>Sky</span></div>
+      <div class="chip"><i style="background:#b2add5"></i><span><b>Pantone 321</b>Lyla</span></div>
+      <div class="chip"><i style="background:#8590c8"></i><span><b>Pantone 16-4031</b>Cornflower Blue</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="cierre"><a class="bt claro" href="trabajos.html"><span class="fl fl-izq">←</span> Volver a trabajos</a></section>
+
+<script>
+// titular con la gradación de peso
+const CURVA = [150, 350, 600, 900, 600, 350, 150];
+const peso = t => { const x = t * (CURVA.length - 1), i = Math.min(CURVA.length - 2, Math.floor(x)); return Math.round(CURVA[i] + (CURVA[i + 1] - CURVA[i]) * (x - i)); };
+document.getElementById('titulo').innerHTML = 'Dog Up!'.split(' ').map(p => { const l = [...p]; return `<span class="pal">${l.map((c, k) => `<b style="--w:${l.length < 3 ? 500 : peso(k / (l.length - 1))}">${c}</b>`).join('')}</span>`; }).join(' ');
+
+const $ = id => document.getElementById(id);
+const escena = $('escena'), cam = $('cam'), W = $('W'), suelo = $('suelo'), barra = $('barra'), leyenda = $('leyenda'), pista = $('pista'), play = $('play');
+
+// ── Geometría del troquel, en unidades de la lámina (1700 de ancho; el papel va de 379,34 a 1321,1170)
+const CX = 850, CY = 602;                               // centro del papel
+const PAPEL = { x:379, y:34, w:942, h:1136 };
+const mir = pts => pts.map(([x, y]) => [1700 - x, y]);
+const rect = (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+const FsL = [[497,634],[488,642],[430,642],[430,1040],[481,1040],[497,1050]];
+const BsL = [[497,153],[488,161],[430,170],[430,548],[488,560],[497,565]];
+const U   = [[497,1047],[1203,1047],[1183,1100],[1172,1112],[528,1112],[517,1100]];
+const T   = [[497,155],[1203,155],[1195,95],[1186,87],[514,87],[505,95]];
+const PIEZAS = {
+  F:  { poly:rect(497,633,1203,1047), par:null },
+  S:  { poly:rect(497,567,1203,633),  par:'F', eje:'X', sg:1,  bisagra:'abajo' },
+  U:  { poly:U,                       par:'F', eje:'X', sg:-1, bisagra:'arriba', dz:-1.2 },
+  FsL:{ poly:FsL,                     par:'F', eje:'Y', sg:-1, bisagra:'der' },
+  FsR:{ poly:mir(FsL),                par:'F', eje:'Y', sg:1,  bisagra:'izq' },
+  B:  { poly:rect(497,155,1203,567),  par:'S', eje:'X', sg:1,  bisagra:'abajo' },
+  T:  { poly:T,                       par:'B', eje:'X', sg:1,  bisagra:'abajo', dz:1.4 },
+  BsL:{ poly:BsL,                     par:'B', eje:'Y', sg:-1, bisagra:'der', dx:1.2 },
+  BsR:{ poly:mir(BsL),                par:'B', eje:'Y', sg:1,  bisagra:'izq', dx:-1.2 }
+};
+// tramos de la secuencia de armado: [desde, hasta] en el tiempo total 0–1
+const TRAMO = { FsL:[.40,.52], FsR:[.40,.52], U:[.50,.62], S:[.60,.74], B:[.72,.86], T:[.84,.94], BsL:[.84,.94], BsR:[.84,.94] };
+
+// ventana en forma de patita (troquelada en el frente), en coordenadas locales del panel F
+const ell = (cx, cy, rx, ry, rot) => { const a = rot * Math.PI / 180, pts = []; for (let i = 0; i < 28; i++) { const t = i / 28 * 2 * Math.PI, x = rx * Math.cos(t), y = ry * Math.sin(t); pts.push([cx + x * Math.cos(a) - y * Math.sin(a), cy + x * Math.sin(a) + y * Math.cos(a)]); } return pts; };
+const L2 = ([x, y]) => [443 + x / 2, 127 + y / 2];
+const PATITA = [ell(214,170,34,50,-12), ell(299,108,43,62,-4), ell(401,127,43,62,22), ell(437,238,34,48,40),
+  [[300,180],[345,190],[385,235],[408,285],[395,335],[360,357],[320,345],[260,320],[210,300],[190,270],[200,240],[240,200],[270,183]]].map(h => h.map(L2));
+const trazoHoyos = (w, h, espejo) => `path(evenodd,"M0 0H${w}V${h}H0Z ${PATITA.map(hh => 'M' + hh.map(([x, y]) => `${(espejo ? w - x : x).toFixed(1)} ${y.toFixed(1)}`).join('L') + 'Z').join(' ')}")`;
+const bbox = poly => { const xs = poly.map(p => p[0]), ys = poly.map(p => p[1]); const x0 = Math.min(...xs), y0 = Math.min(...ys); return { x0, y0, w:Math.max(...xs) - x0, h:Math.max(...ys) - y0 }; };
+const hijos = {};
+for (const [k, d] of Object.entries(PIEZAS)) {
+  const bb = bbox(d.poly); d.bb = bb;
+  const el = document.createElement('div'); el.className = 'p'; d.el = el;
+  const pb = d.par ? PIEZAS[d.par].bb : { x0:CX, y0:CY };       // la raíz se ubica respecto del centro del papel
+  el.style.cssText = `left:${bb.x0 - pb.x0}px;top:${bb.y0 - pb.y0}px;width:${bb.w}px;height:${bb.h}px;`;
+  const loc = d.poly.map(([x, y]) => [x - bb.x0, y - bb.y0]);
+  const cf = 'polygon(' + loc.map(([x, y]) => `${x}px ${y}px`).join(',') + ')';
+  const cb = 'polygon(' + loc.map(([x, y]) => `${bb.w - x}px ${y}px`).join(',') + ')';   // la cara de atrás va espejada
+  const cf2 = k === 'F' ? trazoHoyos(bb.w, bb.h, false) : cf, cb2 = k === 'F' ? trazoHoyos(bb.w, bb.h, true) : cb;
+  const f = document.createElement('div'); f.className = 'f'; f.style.cssText = `background-position:${-bb.x0}px ${-bb.y0}px;clip-path:${cf2};`;
+  const b = document.createElement('div'); b.className = 'b'; b.style.cssText = `background-position:${-(1700 - bb.x0 - bb.w)}px ${-bb.y0}px;clip-path:${cb2};`;
+  el.append(f, b);
+  if (d.bisagra) {
+    d.origen = { abajo:`${bb.w / 2}px ${bb.h}px`, arriba:`${bb.w / 2}px 0px`, der:`${bb.w}px ${bb.h / 2}px`, izq:`0px ${bb.h / 2}px` }[d.bisagra];
+    el.style.transformOrigin = d.origen;
+  }
+  (d.par ? PIEZAS[d.par].el : W).appendChild(el);
+}
+// el escenario "media" cara: la raíz F cuelga de W; su (0,0) local es la esquina del bbox
+PIEZAS.F.el.style.left = (PIEZAS.F.bb.x0 - CX) + 'px'; PIEZAS.F.el.style.top = (PIEZAS.F.bb.y0 - CY) + 'px';
+
+// capas planas del troquel (se ven del lado del interior): el papel que sobra y las líneas de corte
+const fondo = document.createElement('div'); fondo.className = 'capa fondo';
+const caminos = [...Object.values(PIEZAS)].map(d => 'M' + d.poly.map(([x, y]) => `${x - PAPEL.x} ${y - PAPEL.y}`).join('L') + 'Z');
+fondo.style.clipPath = `path(evenodd, "M0 0H${PAPEL.w}V${PAPEL.h}H0Z ${caminos.join(' ')}")`;
+const corte = document.createElement('div'); corte.className = 'capa';
+corte.innerHTML = `<svg width="${PAPEL.w}" height="${PAPEL.h}" viewBox="0 0 ${PAPEL.w} ${PAPEL.h}" style="overflow:visible">${caminos.map(c => `<path d="${c}" pathLength="1" fill="none" stroke="#ff2a3d" stroke-width="3" stroke-linejoin="round" stroke-dasharray="1 1" stroke-dashoffset="1"/>`).join('')}</svg>`;
+W.prepend(fondo); W.append(corte);
+const trazos = [...corte.querySelectorAll('path')];
+
+// ── Línea de tiempo
+const win = (t, a, b) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+let T_ = 0, ox = 0, oy = 0, fit = 1;
+function escala() {
+  const w = escena.clientWidth, h = escena.clientHeight;
+  fit = { plano: Math.min(h * .92 / PAPEL.h, w * .94 / PAPEL.w), caja: Math.min(w * .78 / 706, h * .8 / 520) };
+}
+function pintar(t) {
+  T_ = t;
+  // 1) corte: se dibuja el contorno
+  const c = win(t, 0, .20);
+  trazos.forEach((p, i) => p.setAttribute('stroke-dashoffset', String(1 - Math.min(1, Math.max(0, c * 1.35 - i * .035)))));
+  corte.style.opacity = 1 - win(t, .26, .32);
+  // 2) el papel que sobra se cae
+  const f = win(t, .20, .30);
+  fondo.style.transform = `rotateY(180deg) translateY(${f * 34}px) rotateZ(${f * 1.2}deg)`;
+  fondo.style.opacity = 1 - win(t, .21, .29);
+  // 3) se da vuelta
+  const v = win(t, .30, .42);
+  const giro = 180 * (1 - v);
+  W.style.transform = `rotateY(${giro}deg)`;
+  // 4) se pliega
+  for (const [k, [a, b]] of Object.entries(TRAMO)) {
+    const d = PIEZAS[k], ang = d.sg * 90 * win(t, a, b);
+    d.el.style.transform = `translate3d(${d.dx || 0}px,0,${d.dz || 0}px) rotate${d.eje}(${ang}deg)`;
+  }
+  // 5) cámara
+  const k = win(t, .78, 1), ft = win(t, .36, .50) * .0;
+  const s = fit.plano + (fit.caja - fit.plano) * k;
+  const ax = 18 * k + oy, ay = -24 * k + ox;
+  cam.style.transform = `scale(${s}) rotateX(${ax}deg) rotateY(${ay}deg) translate3d(0px,${-238 * k}px,${33 * k}px)`;
+  suelo.style.opacity = win(t, .86, 1) * .8;
+  suelo.style.translate = `-50% ${s * (238 - 238 * k + 220) * .0 + 0}px`;
+  // textos
+  const fase = t < .005 ? ['Troquel', 'Una lámina impresa por dentro, con las líneas de corte y de plegado.']
+    : t < .21 ? ['Cortando', 'Se recorta el contorno de la caja.']
+    : t < .31 ? ['Desprendiendo', 'Lo que sobra se descarta.']
+    : t < .43 ? ['Dando vuelta', 'Aparece el diseño exterior.']
+    : t < .95 ? ['Plegando', 'Primero las solapas, después tapa, trasera y lengüeta.']
+    : ['Caja armada', 'Arrastrá para girarla.'];
+  leyenda.textContent = fase[0]; pista.textContent = fase[1];
+  barra.value = Math.round(t * 1000);
+}
+
+// ── Reproducción
+let raf = 0, t0 = 0, desde = 0; const DUR = 12000;
+function reproducir() {
+  cancelAnimationFrame(raf);
+  if (T_ >= .999) { pintar(0); }
+  desde = T_; t0 = performance.now(); play.textContent = 'Pausar';
+  const paso = ahora => {
+    const t = desde + (ahora - t0) / DUR;
+    if (t >= 1) { pintar(1); parar(true); return; }
+    pintar(t); raf = requestAnimationFrame(paso);
+  };
+  raf = requestAnimationFrame(paso);
+}
+function parar(fin) { cancelAnimationFrame(raf); raf = 0; play.textContent = fin ? 'Volver a empezar' : (T_ > 0 ? 'Seguir armando' : 'Cortar y armar la caja'); }
+play.addEventListener('click', () => { raf ? parar() : reproducir(); });
+barra.addEventListener('input', () => { parar(); pintar(barra.value / 1000); if (T_ >= .999) play.textContent = 'Volver a empezar'; });
+
+// ── Arrastrar para girar
+let arr = null;
+escena.addEventListener('pointerdown', e => { arr = { x:e.clientX, y:e.clientY, ox, oy }; escena.classList.add('arrastra'); escena.setPointerCapture(e.pointerId); });
+escena.addEventListener('pointermove', e => { if (!arr) return; ox = Math.max(-110, Math.min(110, arr.ox + (e.clientX - arr.x) * .4)); oy = Math.max(-70, Math.min(70, arr.oy - (e.clientY - arr.y) * .3)); pintar(T_); });
+const soltar = () => { arr = null; escena.classList.remove('arrastra'); };
+escena.addEventListener('pointerup', soltar); escena.addEventListener('pointercancel', soltar);
+addEventListener('resize', () => { escala(); pintar(T_); });
+escala(); pintar(0); parar();
+window.__dog = { pintar, get T() { return T_; }, ang: (x, y) => { ox = x; oy = y; pintar(T_); } };
+
+// ── Packaging secundario: la lámina se enrolla, se infla y se crimpa (malla de parches con matrix3d)
+(() => {
+  const esc = document.getElementById('escena2'), cam = document.getElementById('cam2'), br = document.getElementById('barra2');
+  const L = 593, H = 547, NU = 48, NF = 34, F0 = -.453, F1 = .547, FC = .212, TY = 248;
+  const R = H / (2 * Math.PI), RY = 104, RZ = 62, PY = 116;
+  const sm = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+  const cw = L / NU, ch = H / NF, B = 1.4, quads = [];
+  for (let j = 0; j < NF; j++) for (let i = 0; i < NU; i++) {
+    const q = document.createElement('div'); q.className = 'q'; q.style.cssText = `width:${cw + 2 * B}px;height:${ch + 2 * B}px;`;
+    q.innerHTML = `<i style="background-position:${-i * cw + B}px ${-j * ch + B}px"></i><b></b>`;
+    cam.appendChild(q); quads.push({ q, i, j, sh:q.querySelector('b') });
+  }
+  // punto de la superficie para (u de 0 a 1 a lo largo, ty = y de la textura) en el estado st
+  function P(u, ty, st) {
+    const f = (ty - TY) / H, s = f * H, x = (u - .5) * L;
+    // 1) enrollado
+    const kk = Math.max(st.k, 1e-4), kap = kk / R;
+    let Y = Math.sin(s * kap) / kap, Z = (Math.cos(s * kap) - 1) / kap + kk * R;
+    // 2) se infla a elipse
+    Y *= 1 + st.m * (RY / R - 1); Z *= 1 + st.m * (RZ / R - 1);
+    // 3) crimpado: en las puntas queda aplastado
+    const p = st.c * (1 - sm(.045, .22, Math.min(u, 1 - u)));
+    if (p > 0) {
+      let Yp, Zp;
+      if (f < -FC) { Yp = -PY + (-FC - f) * H; Zp = -2; }
+      else if (f > FC) { Yp = PY - (f - FC) * H; Zp = -4; }
+      else { Yp = f * H; Zp = 2; }
+      Y += (Yp - Y) * p; Z += (Zp - Z) * p;
+    }
+    return [x, Y, Z];
+  }
+  let ox = 0, oy = 0, T = 0;
+  function pintar(t) {
+    T = t;
+    const st = { k:sm(0, .42, t), m:sm(.38, .62, t), c:sm(.58, .86, t) };
+    for (const { q, i, j, sh } of quads) {
+      const u0 = i / NU, u1 = (i + 1) / NU, y0 = j * ch, y1 = (j + 1) * ch;
+      const a = P(u0, y0 + 0, st), b = P(u1, y0, st), c = P(u0, y1, st);
+      const ex = [(b[0] - a[0]) / cw, (b[1] - a[1]) / cw, (b[2] - a[2]) / cw], ey = [(c[0] - a[0]) / ch, (c[1] - a[1]) / ch, (c[2] - a[2]) / ch];
+      let nx = ex[1] * ey[2] - ex[2] * ey[1], ny = ex[2] * ey[0] - ex[0] * ey[2], nz = ex[0] * ey[1] - ex[1] * ey[0];
+      const nl = Math.hypot(nx, ny, nz) || 1; nx /= nl; ny /= nl; nz /= nl;
+      const lz = Math.max(0, nx * -.35 + ny * -.55 + nz * .76); sh.style.background = `rgba(20,10,5,${(.5 * (1 - lz)).toFixed(3)})`;
+      const ox_ = a[0] - B * (ex[0] + ey[0]), oy_ = a[1] - B * (ex[1] + ey[1]), oz_ = a[2] - B * (ex[2] + ey[2]);
+      q.style.transform = `matrix3d(${ex[0]},${ex[1]},${ex[2]},0,${ey[0]},${ey[1]},${ey[2]},0,${nx},${ny},${nz},0,${ox_},${oy_},${oz_},1)`;
+    }
+    ajustar();
+    br.value = Math.round(t * 1000);
+  }
+  function ajustar() {
+    const w = esc.clientWidth, h = esc.clientHeight, g = sm(.55, 1, T);
+    const s = Math.min(h * .86 / H, w * .66 / L) * (1 + .12 * g);
+    cam.style.transform = `scale(${s}) rotateX(${8 * g + oy}deg) rotateY(${-15 * g + ox}deg)`;
+  }
+  br.addEventListener('input', () => { cancelAnimationFrame(raf); pintar(br.value / 1000); });
+  let raf = 0, visto = false;
+  function reproducir() { const t0 = performance.now(); const paso = n => { const t = (n - t0) / 6500; if (t >= 1) { pintar(1); return; } pintar(t); raf = requestAnimationFrame(paso); }; raf = requestAnimationFrame(paso); }
+  new IntersectionObserver(es => { if (es[0].isIntersecting && !visto) { visto = true; reproducir(); } }, { threshold: .55 }).observe(esc);
+  let arr = null;
+  esc.addEventListener('pointerdown', e => { arr = { x:e.clientX, y:e.clientY, ox, oy }; esc.classList.add('arrastra'); esc.setPointerCapture(e.pointerId); cancelAnimationFrame(raf); });
+  esc.addEventListener('pointermove', e => { if (!arr) return; ox = Math.max(-170, Math.min(170, arr.ox + (e.clientX - arr.x) * .5)); oy = Math.max(-60, Math.min(60, arr.oy - (e.clientY - arr.y) * .3)); ajustar(); });
+  const soltar = () => { arr = null; esc.classList.remove('arrastra'); };
+  esc.addEventListener('pointerup', soltar); esc.addEventListener('pointercancel', soltar);
+  addEventListener('resize', ajustar);
+  pintar(0);
+  window.__sob = { pintar, ang:(x, y) => { ox = x; oy = y; ajustar(); } };
+})();
+
+// galería y video
+(() => {
+  const lb = document.getElementById('lb'), im = lb.querySelector('img');
+  document.querySelector('.planos').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; im.src = b.dataset.z; lb.classList.add('on'); });
+  document.getElementById('galeria').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; im.src = 'img/pack/fotos/f' + b.dataset.f + '.jpg'; lb.classList.add('on'); });
+  lb.addEventListener('click', () => lb.classList.remove('on'));
+  addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('on'); });
+})();
+
+// video: se reproduce al llegar, el sonido se activa con el botón
+(() => {
+  const v = document.getElementById('vdog'), sn = document.getElementById('snd'), vp = document.getElementById('vpista');
+  const sT = document.getElementById('sndt');
+  const txt = () => { sT.textContent = v.muted ? 'Activar sonido' : 'Silenciar'; sn.setAttribute('aria-pressed', v.muted ? 'false' : 'true'); vp.textContent = v.paused ? 'Tocá el video para verlo' : v.muted ? 'Activá el sonido: están las caritas de mis bebés' : ''; };
+  sn.addEventListener('click', e => { e.stopPropagation(); v.muted = !v.muted; if (v.paused) v.play().catch(() => {}); txt(); });
+  v.addEventListener('click', () => { v.paused ? v.play().catch(() => {}) : v.pause(); txt(); });
+  v.addEventListener('play', txt); v.addEventListener('pause', txt);
+  new IntersectionObserver(es => { if (es[0].isIntersecting) { if (!v.dataset.a) { v.dataset.a = 1; v.play().catch(() => {}); } } else if (!v.paused) v.pause(); }, { threshold: .5 }).observe(v);
+  txt();
+})();
+</script>
+</body>
+</html>

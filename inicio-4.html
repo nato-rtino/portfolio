@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Natalia Ortino · Margen de error</title>
+<link rel="stylesheet" href="botones.css"><script defer src="botones.js"></script>
+<style>
+  /* Efrancd se lee de la compu (falta revisar su licencia para web) */
+  @font-face { font-family:"Efran"; src:local("Efrancd Regular"), local("Efrancd-Regular"), local("Efrancd"); font-weight:100 900; }
+  @font-face { font-family:"Zarlo"; src:url("fuentes/zarlo-scribble-handwritten-font-2026-11-04-03-43-38-utc/OTF/IT%20Zalro.otf"); font-weight:100 900; }
+  @font-face { font-family:"ArchivoV"; src:url("fuentes/archivo.ttf"); font-weight:100 900; font-stretch:62% 125%; }
+  @font-face { font-family:"BarlowS"; src:url("fuentes/barlow.ttf"); font-weight:100 900; }
+  @font-face { font-family:"Kvltura"; src:url("fuentes/Kvltura/Kvltura.otf"); font-weight:100 900; }
+  @font-face { font-family:"Blockpaper"; src:url("fuentes/blockpaper-photocopy-street-display-font-01-2026-11-04-04-30-51-utc/OpenType-PS/Blockpaper Regular.otf"); }
+  @font-face { font-family:"Hypercrack"; src:url("fuentes/Punksandskins/OTF/punksandskins.otf");   /* antes Hypercrack; el nombre de la familia queda para no tocar todo */ font-weight:100 900; }
+  .choque { position:relative; display:inline-block; }
+  .choque::after { content:attr(data-x); position:absolute; left:var(--x,0); top:var(--y,0); font:400 var(--t,1em)/1 var(--letra,"Kvltura"),cursive;
+                   text-transform:none; white-space:nowrap; color:var(--rojo); pointer-events:none; opacity:0; }
+  .mezcla .chico { margin-top:clamp(56px,10vw,165px); }
+  .mezcla .choque::after { opacity:var(--o,0); transform:scale(calc(1.8 - .8 * var(--o,0))) rotate(var(--g,-8deg)); }
+  .selector { position:fixed; right:2vmin; top:2vmin; z-index:5; display:flex; gap:6px; }
+  .selector button { font:12px "Courier New",monospace; padding:5px 9px; border:1px solid var(--tinta); background:var(--papel); color:var(--tinta); cursor:pointer; }
+  .selector button[aria-pressed="true"] { background:var(--tinta); color:var(--papel); }
+  :root { --titulo:"Blockpaper","Efran"; --negro:#2e2a26; --claro:#fbe6d4; --papel:var(--claro); --tinta:var(--negro); --rojo:#ff2a3d; --m:7vmin; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { overscroll-behavior-y:none; }
+  body { background:var(--papel); color:var(--tinta); }
+  main { height:1388vh; }
+  .hoja { position:sticky; top:0; height:100vh; overflow:hidden; }
+  /* pantalla de título: la cinta roja a pantalla completa, en 9 tiras que se pegan al cargar y se despegan al scrollear */
+  .titulo { position:absolute; inset:0; z-index:19; overflow:hidden; pointer-events:none; background:var(--negro); }
+  .titulo .tira { position:absolute; left:0; width:100%; background:var(--negro) url("img/titulo/nato-ortino-cinta.jpg") no-repeat; will-change:transform; }
+  .oficio-t { position:absolute; margin:0; display:flex; justify-content:center; white-space:pre; font:400 20px/1 "Hypercrack",cursive; text-transform:uppercase; color:var(--claro); }
+  .oficio-t i { font-style:normal; visibility:hidden; }
+  @keyframes parpadeo { 50% { opacity:0; } }
+  @media (prefers-reduced-motion: reduce) { .titulo { display:none; } }
+  .guia { position:absolute; inset:var(--m); border:3px solid var(--rojo); pointer-events:none; transition:inset .7s cubic-bezier(.3,1.5,.5,1), rotate .7s cubic-bezier(.3,1.5,.5,1); }
+  .guia.cuadriculada { background-image:repeating-linear-gradient(90deg, rgba(46,42,38,.2) 0 1px, transparent 1px calc(100% / var(--cols, 6))), repeating-linear-gradient(0deg, rgba(46,42,38,.09) 0 1px, transparent 1px 3.4vh); }
+  .folio { display:none; position:absolute; top:calc(var(--m)/2 - 7px); left:var(--m); font:12px/14px "Courier New",monospace; color:var(--rojo); }
+  .acto { position:absolute; inset:var(--m); display:flex; flex-direction:column; justify-content:center; padding:4vmin;
+          font:800 clamp(44px,9.5vw,160px)/.95 var(--titulo,"Efran"),"Arial Narrow",sans-serif; font-stretch:var(--ancho,100%); text-transform:uppercase; visibility:hidden; }
+  .mano { font-family:var(--mano,"Hypercrack"),cursive; color:var(--rojo); text-transform:uppercase; font-weight:400; }
+  .chico { font:400 clamp(18px,2vw,26px)/1.4 "Helvetica Neue",Arial,sans-serif; text-transform:none; margin-top:3vmin; }
+  span.p { display:inline-block; will-change:transform; }
+  .des { display:inline-block; width:0; }
+  .des b { display:inline-block; font-size:1.15em; line-height:.6; padding-right:.04em; white-space:nowrap; }
+  .duda { position:relative; display:inline-block; }
+  .duda i { position:absolute; top:-.3em; font-style:normal; font-size:1.9em; }
+  a.boton { align-self:flex-start; margin-top:4vmin; background:var(--tinta); color:var(--papel); padding:14px 26px; font:700 18px "Helvetica Neue",Arial,sans-serif; text-decoration:none; }
+  .nota { position:absolute; right:2vmin; bottom:1vmin; font-size:clamp(20px,2.4vw,34px); }
+  @media (prefers-reduced-motion: reduce) {
+    main { height:auto; } .hoja { position:static; height:auto; overflow:visible; } .guia, .folio { display:none; }
+    .acto { position:relative; inset:auto; visibility:visible !important; min-height:100vh; }
+  }
+  /* jerarquía: solo la portada es gigante */
+  .acto { font-size:clamp(40px,6vw,96px); align-items:center; text-align:center; }
+  .acto .chico { font-size:clamp(16px,1.4vw,20px); }
+  /* descontrol: anclado abajo a la izquierda y mucho más grande, para no repetir el centro de siempre */
+  .acto.descontrol { align-items:flex-start; justify-content:flex-end; text-align:left; font-size:clamp(28px,5.6vw,100px); line-height:.92; padding-bottom:5vmin; }
+  .acto.descontrol > div { transform-origin:0 100%; }
+  .descontrol .des b { font-size:1.35em; }
+  /* reconstruyo: la frase en letras rotas (grietas, lajas corridas y poros), crema sobre el fondo oscuro; encima, la manuscrita roja */
+  .acto.reconstruccion { inset:0; padding:0; display:block; text-align:left; }
+  .rojo { --papel:var(--rojo); --tinta:var(--negro); }
+  /* fondo: ROMPER en cinta negra, grande, centrada tirando a la izquierda y cortada arriba y abajo (la imagen útil mide 838 × 957 de 1054 × 1492) */
+  .reconstruccion .cinta { position:absolute; inset:0; z-index:0; background:url("img/reglas/rompo-reglas.png") no-repeat; background-size:auto 174.6vh; background-position:calc(45vw - 49.1vh) -6.1vh; }
+  .acto.poros.reconstruccion::before { display:none; }   /* fondo liso, sin textura de puntitos */
+  .reconstruccion .rota { display:none; }
+  .reconstruccion .rota { position:absolute; inset:0; z-index:1; }
+  .reconstruccion .rota canvas { position:absolute; transform-origin:50% 50%; }
+  /* la frase completa en la tipografía común (la del titular de la hoja de la revista), apretada, en el medio de ROMPER */
+  .hoja > .reconstruyo { position:absolute; z-index:15; pointer-events:none; left:45vw; top:53%; width:max-content; margin:0 !important; translate:0 -50%; text-align:left; font:900 clamp(14px,2vw,40px)/1.05 "ArchivoV","Helvetica Neue",Arial,sans-serif; letter-spacing:calc(.7em * var(--k,1)); text-transform:uppercase; color:var(--claro); }
+  .hoja > .reconstruyo i { display:inline-block; font-style:normal; will-change:transform; transition:color .4s; }
+  .hoja > .reconstruyo span { display:block; white-space:nowrap; }
+  .acto { font-weight:400; }   /* Blockpaper solo tiene un peso */
+  .mezcla .chico { margin-top:6vmin; }
+  a.boton { align-self:center; }
+  .portada { inset:0; padding:0; }
+  .portada h1 { font:inherit; font-size:25vw; line-height:.86; }
+  .portada .mano { display:block; position:relative; font-size:15.5vw; line-height:1; margin-top:-.22em; rotate:-7deg; }
+  .portada .chico { margin-top:4vmin; }
+  .reglas { font-family:"Hypercrack",cursive; font-weight:400; font-size:clamp(30px,7.4vw,120px); line-height:1.02; }
+  .reglas .mano { font-size:1.12em; text-transform:uppercase; margin-top:.15em; }
+  .orden { inset:0; padding:0 4vw; align-items:flex-start; text-align:left; font-size:clamp(46px,8.4vw,136px); }
+  .orden { font-family:"Blockpaper","Efran","Arial Narrow",sans-serif; font-weight:400; font-size:clamp(20px,3.2vw,56px); }
+  .orden .revuelto { max-width:47vw; }   /* mismo corte de líneas que antes, a escala */
+  .orden .revuelto.alineado { margin-left:auto; text-align:right; }   /* solo para medir dónde cae cada palabra alineada a la derecha */
+  @media (max-aspect-ratio: 4/5) { .orden { font-size:24px; } .orden .revuelto { max-width:64vw; } }
+  .orden .p { position:relative; }
+  .orden .p b { font-weight:inherit; visibility:hidden; }
+  .orden .p s { display:inline-block; text-decoration:none; }
+  .orden .p i { position:absolute; left:0; top:0; font-style:normal; white-space:nowrap; }
+  .error { font-family:"Hypercrack",cursive; font-weight:400; color:var(--rojo); font-size:1.25em; }
+  .mezcla .sub { font:700 clamp(21px,2.3vw,34px)/1.3 "Helvetica Neue",Arial,sans-serif; text-transform:none; margin-top:4vmin; max-width:22em; }
+  .parentesis { font-family:"Hypercrack",cursive; font-weight:400; text-transform:uppercase; color:var(--rojo); font-size:clamp(24px,2.6vw,40px); }
+  .cierre { font:400 clamp(16px,1.4vw,20px)/1.4 "Helvetica Neue",Arial,sans-serif; text-transform:none; margin-top:3vmin; }
+  /* plancha de corte: para sacarla, borrar este bloque y el <div class="plancha"> */
+  .plancha { position:absolute; inset:0; pointer-events:none; --fina:color-mix(in srgb, var(--tinta) 7%, transparent); --gruesa:color-mix(in srgb, var(--tinta) 18%, transparent);
+    background:
+      linear-gradient(var(--gruesa) 1.5px, transparent 0) left bottom / 100% 120px,
+      linear-gradient(90deg, var(--gruesa) 1.5px, transparent 0) 0 0 / 120px 100%,
+      linear-gradient(var(--fina) 1px, transparent 0) left bottom / 100% 24px,
+      linear-gradient(90deg, var(--fina) 1px, transparent 0) 0 0 / 24px 100%; }
+  .plancha::after { content:""; position:absolute; left:0; bottom:0; width:150vmax; height:1.5px; background:var(--gruesa); transform-origin:0 0; rotate:-45deg; }
+  .plancha span { position:absolute; font:11px "Courier New",monospace; color:var(--tinta); opacity:.55; }
+  /* revelado: la paleta es negro, claro y colorado; las páginas "negativo" van a la inversa */
+  .negativo { --papel:var(--negro); --tinta:var(--claro); }
+  .blanco { --papel:#fff; }   /* la portada: fondo blanco puro para que el titular colorado haga contraste al salirse de la hoja */
+  .hoja, .portada { background-color:var(--papel); color:var(--tinta); }
+  .hoja.negativo .folio { color:var(--tinta); }
+  @media (prefers-reduced-motion: reduce) { .acto.negativo { background-color:var(--papel); color:var(--tinta); } }
+  /* cada página aparece como una copia en el revelador (para sacarlo, borrar estas dos líneas) */
+  /* circulitos de tinta gastada, detrás de la frase de las reglas */
+  .acto.poros { isolation:isolate; }
+  .acto.poros::before { content:""; position:absolute; z-index:-1; inset:calc(-1 * var(--m)); background:var(--poros) center; opacity:.16; pointer-events:none; }
+  .revelando { animation:revelar .8s ease-out; }
+  @keyframes revelar { from { opacity:0; filter:blur(7px) contrast(.5); } 60% { filter:blur(1px) contrast(.9); } }
+  /* su pieza "todo se acomoda donde debe ir", cortada en capas y letras (img/orden) */
+  .hoja > .plancha { opacity:0; }
+  .acto.armado { inset:0; padding:0 0 0 8vw; align-items:flex-start; }
+  .pieza .cola { position:absolute; left:0; top:0; width:100%; height:100%; overflow:visible; pointer-events:none; }
+  .pieza .cola path { fill:none; stroke-linecap:round; stroke-dasharray:1; stroke-dashoffset:1; }
+  @media (max-aspect-ratio: 4/5) { .acto.armado { padding:0; align-items:center; } }
+  .pieza { position:relative; height:min(90vh, 92vw * 1402 / 1122); aspect-ratio:1122 / 1402; }
+  .pieza img { position:absolute; left:0; top:0; width:100%; }
+  /* pliego tipo revista (inspo 90704c…): se diseña a 1000×600 y se escala entero */
+  .acto.collage { inset:0; padding:0; display:block; text-transform:none; text-align:left; }
+  .pliego { position:absolute; left:50%; top:50%; width:1000px; height:600px; transform:translate(-50%,-50%) scale(var(--e,1)); }
+  .pliego > * { position:absolute; }
+  .columna { left:150px; top:203px; width:250px; text-align:right; font:italic 400 10.5px/1.7 "Helvetica Neue",Arial,sans-serif; }
+  .columna p { margin-bottom:14px; }
+  .columna .corrido { margin:22px 0 0; } .columna .dos { margin:26px 90px 0 0; text-align:right; }
+  .trazo { left:-500px; top:262px; width:900px; height:40px; overflow:visible; }
+  .trazo path { fill:none; stroke:var(--rojo); stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:1; }   /* trazo de birome: fino y colorado */
+  .tipos { left:0; top:0; }
+  .tipos canvas { position:absolute; }
+  .recorte { left:640px; top:140px; width:312px; padding:20px 24px 22px; background:var(--claro); font:12px/1.75 "Courier New",monospace; letter-spacing:.03em; }
+  .recorte b { display:block; margin-bottom:12px; font:400 24px/1 "Blockpaper",sans-serif; text-transform:uppercase; letter-spacing:0; color:var(--negro); }   /* la idea manda: el titular, impreso y grande; el resto, a máquina */
+  .tira { left:596px; top:400px; width:430px; padding:5px 14px 3px; background:var(--rojo); font:400 18px/1.1 "Hypercrack",cursive; text-transform:uppercase; white-space:nowrap; color:#fbe6d4; }
+  .pliego a.boton.bt.bt { position:absolute; }
+  .pliego a.boton { left:300px; top:500px; margin:0; padding:9px 18px; font-size:12px; }
+  @media (max-aspect-ratio: 4/5) {
+    .pliego a.boton { left:18px; top:745px; }
+    .pliego { width:420px; height:820px; }
+    .columna { left:140px; top:603px; }
+    .trazo { left:-200px; top:628px; width:380px; }
+    .tipos { left:-503px; top:0; transform:scale(.82); transform-origin:500px 0; }
+    .recorte { left:98px; top:190px; width:290px; }
+    .tira { left:80px; top:446px; width:360px; font-size:17px; }
+  }
+  /* las perritas en un cuarto: techo, pared y piso plegados, con la misma tira de cuadros */
+  .acto.jauria { inset:0; padding:0; display:block; overflow:hidden; --an:62vw; --al:80vh; --cw:min(17vw, 38vh); }
+  .cuarto { position:absolute; left:calc(50% - var(--an) / 2); top:calc(50% - var(--al) / 2); width:var(--an); height:var(--al); perspective:40vw; transform-style:preserve-3d; }
+  .cara { position:absolute; top:0; width:100%; height:100%; overflow:hidden; }
+  .pared { left:0; overflow:visible; }
+  .izquierda { right:100%; transform-origin:right center; transform:rotateY(123deg); }
+  .derecha { left:100%; transform-origin:left center; transform:rotateY(-123deg); }
+  .rollo { position:absolute; inset:0; }
+  /* rótulos pegados a las paredes: una caja plana que se deforma (matrix3d) para calzar justo en las aristas */
+  /* la vuelta de 360°: un cuarto de verdad en 3D, con la cámara adentro (nada se mueve hasta que empieza la vuelta) */
+  .giro { position:absolute; inset:0; perspective:var(--p); visibility:hidden; pointer-events:none; z-index:1; }
+  .gira .giro { visibility:inherit; }
+  .gira .cuarto, .gira .aristas, .gira .rotulos, .gira h2 { visibility:hidden; }
+  .sala3d { position:absolute; left:50%; top:50%; width:0; height:0; transform-style:preserve-3d; transform:translateZ(var(--p)) rotateY(var(--yaw, 0deg)); }
+  .muro, .suelo3, .techo3 { position:absolute; box-sizing:border-box; border:1px solid rgba(251,230,212,.28); left:calc(var(--R) * -1); }
+  .muro { top:calc(var(--hh) * -1); width:calc(var(--R) * 2); height:calc(var(--hh) * 2); }
+  .muro-fondo { transform:translateZ(calc(var(--R) * -1)); }
+  .muro-d { transform:rotateY(-90deg) translateZ(calc(var(--R) * -1)); }
+  .muro-i { transform:rotateY(90deg) translateZ(calc(var(--R) * -1)); }
+  .muro-f { transform:rotateY(180deg) translateZ(calc(var(--R) * -1)); background:#fbe6d4; border-color:#fbe6d4; }   /* la cuarta pared es el papel de la pantalla siguiente */
+  .suelo3, .techo3 { top:calc(var(--R) * -1); width:calc(var(--R) * 2); height:calc(var(--R) * 2); }
+  .suelo3 { transform:translateY(var(--hh)) rotateX(90deg); background-image:linear-gradient(to right, rgba(251,230,212,.16) 1px, transparent 1px), linear-gradient(to bottom, rgba(251,230,212,.16) 1px, transparent 1px); background-size:calc(var(--R) / 8) calc(var(--R) / 8); }
+  .techo3 { transform:translateY(calc(var(--hh) * -1)) rotateX(-90deg); }
+  .muro-txt { position:absolute; inset:0; display:grid; place-content:center; text-align:center; color:var(--claro); }
+  .muro-txt b { display:block; font:400 calc(var(--R) * .27)/.95 var(--titulo); text-transform:uppercase; }
+  .muro-txt i { display:block; font:400 calc(var(--R) * .28)/1 "Hypercrack",cursive; text-transform:uppercase; color:var(--rojo); rotate:-5deg; margin-top:.02em; }
+  .rotulos { position:absolute; inset:0; pointer-events:none; z-index:1; }
+  .rotulo { position:absolute; left:0; top:0; transform-origin:0 0; margin:0; white-space:nowrap; color:var(--claro); }
+  .rotulo b { display:block; font:400 var(--f)/.95 var(--titulo); text-transform:uppercase; }
+  .rotulo i { display:block; font:400 calc(var(--f) * 1.05)/1 "Hypercrack",cursive; text-transform:uppercase; color:var(--rojo); margin:.05em 0 0 .25em; rotate:-5deg; transform-origin:0 50%; }
+  @media (min-aspect-ratio: 4/5) { .jauria h2 { display:none; } }
+  @media (max-aspect-ratio: 4/5) { .rotulos { display:none; } }
+  .escena { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+  .cuadro_viejo { position:absolute; left:0; top:calc(53% - var(--cw) * .625); display:block; width:var(--cw); aspect-ratio:.8; overflow:visible; }
+  .trazo-mano { fill:none; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:1; }
+  .aristas { position:absolute; inset:0; width:100%; height:100%; }
+  .aristas line.fina { stroke-opacity:.12; }
+  .aristas line.gruesa { stroke-opacity:.3; }
+  .aristas line { stroke:var(--claro); stroke-opacity:.28; stroke-width:1px; vector-effect:non-scaling-stroke; }
+  .jauria h2 { position:absolute; left:0; right:0; top:13vh; margin:0; font:inherit; font-size:clamp(52px,5.4vw,104px); line-height:.86; text-align:center; z-index:2; pointer-events:none; }
+  .jauria h2 span { display:block; position:relative; font:400 1.12em/1 "Hypercrack",cursive; color:var(--rojo); margin-top:-.3em; margin-left:.12em; rotate:-7deg; }
+  @media (max-aspect-ratio: 4/5) {
+    .acto.jauria { --an:88vw; --cw:27vw; }
+    .jauria h2 { top:17vh; font-size:54px; }
+    .jauria h2 span { margin-left:0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .aristas, .izquierda, .derecha { display:none; } }
+  /* las gafas que se caen de la portada y acompañan el scroll */
+  .caida { position:absolute; left:0; top:0; z-index:20; pointer-events:none; visibility:hidden; filter:drop-shadow(0 0 1px #2e2a26) drop-shadow(0 0 1px #fbe6d4); }
+  /* portada: doble página de revista (texto con la mano encima + grilla de maquetación con la foto afuera) */
+  .portada { overflow:hidden; }
+  .revista { position:absolute; left:50%; top:50%; translate:-50% -50%; width:min(92vw, 118vh); aspect-ratio:1.25; display:grid; grid-template-columns:1fr 1fr; overflow:hidden; text-align:left; text-transform:none; }
+  .pag { position:relative; container-type:inline-size; background:#fbe6d4; color:#2e2a26; font:400 16px/1.3 "Helvetica Neue",Arial,sans-serif; }
+  .pag::after { content:""; position:absolute; inset:0; pointer-events:none; z-index:6; }
+  .der { background:#141414 url(img/portada/disenadora.png) center/cover no-repeat; }   /* su PNG, tal cual, de fondo */
+  .izq::after { background:linear-gradient(270deg, rgba(0,0,0,.28), rgba(0,0,0,.06) 4%, transparent 11%); }
+  .der::after { background:linear-gradient(90deg, rgba(0,0,0,.24), rgba(255,255,255,.16) 2.5%, transparent 9%); }
+  /* titular: el nombre manda; abajo su PNG partido en dos, una mitad al lado de la otra */
+  .rv-titular { position:absolute; left:8cqw; right:8cqw; top:9.8cqw; margin:0; z-index:2; font:inherit; }
+  .rv-nombre { display:block; text-align:left; text-transform:uppercase; white-space:nowrap; }
+  /* NATO de margen a margen, estirada hacia abajo (la única letra deformada a propósito) hasta el primer medianil horizontal */
+  .rv-nombre b { display:block; font:400 20cqw/1 var(--titulo,"Avenir Next Condensed"),sans-serif; transform-origin:0 .7cqw; transform:scaleY(1.51); }
+  .rv-nombre .tino { margin-left:-.22em; }   /* la R de la fuente deja un hueco */
+  .rv-nombre i { display:block; position:relative; margin-top:-11cqw; rotate:-3deg; text-align:right; transform-origin:100% 50%; font:400 14cqw/1 "Hypercrack",cursive; color:var(--rojo); }
+  /* la página entera, como un afiche: fondo colorado, tipografías mezcladas que casi no se leen, un recorte claro hecho de dos rectángulos desfasados y un recorte negro */
+  .izq { background:var(--rojo); }
+  .rv-afiche { position:absolute; inset:0; overflow:hidden; }
+  .rv-afiche .t { position:absolute; margin:0; white-space:nowrap; color:#2e2a26; line-height:.8; }
+  .rv-afiche .t1 { font:400 34cqw/.8 "Blockpaper",sans-serif; text-transform:uppercase; left:-3cqw; top:-4cqw; }
+  .rv-afiche .t2 { font:italic 400 30cqw/.8 Georgia,"Times New Roman",serif; left:44cqw; top:6cqw; color:#fbe6d4; }
+  .rv-afiche .t3 { font:200 15cqw/.8 "ArchivoV",sans-serif; text-transform:uppercase; left:70cqw; top:24cqw; }
+  .rv-afiche .t7 { font:900 30cqw/.8 "ArchivoV",sans-serif; text-transform:uppercase; right:8cqw; top:125.4cqw; }   /* apoyada en el margen inferior y el derecho, justo debajo del recuadro del margen */
+  .rv-afiche .t8 { font:400 3cqw/1.2 Georgia,serif; left:72cqw; top:36cqw; color:#2e2a26; }
+  .rv-afiche .t1, .rv-afiche .t7 { -webkit-mask-image:var(--grunge); mask-image:var(--grunge); -webkit-mask-size:50cqw 50cqw; mask-size:50cqw 50cqw; }   /* las bold, con circulitos muy sutiles */
+  .rv-afiche .corte { position:absolute; background:#fbe6d4; }   /* vectores: bordes limpios */
+    .rv-afiche .c1 { left:0; top:0; width:100cqw; height:137cqw; clip-path:polygon(8cqw 4.3cqw, 77cqw 4.3cqw, 77cqw 47cqw, 49cqw 47cqw, 49cqw 53cqw, 99.5cqw 53cqw, 99.5cqw 132cqw, 25cqw 132cqw, 25cqw 61.5cqw, 8cqw 61.5cqw); }   /* la morfología de su dibujo */
+    /* su papel rasgado y, arriba, la cinta scotch (la cinta es clara sobre negro: se funde con "screen") */
+  .papel-real { position:absolute; left:34cqw; top:80cqw; width:64cqw; z-index:1; display:block; }
+  .cinta-scotch { position:absolute; z-index:7; left:0; top:0; rotate:-6deg; pointer-events:none; }   /* PNG con transparencia, sin modo de fusión; el titular va encima */
+  .dato { position:absolute; margin:0; z-index:1; text-wrap:pretty; }
+  .dato.arriba { left:9cqw; top:10cqw; width:46cqw; color:#2e2a26; font:700 2.9cqw/1.15 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:-.01em; }
+  .dato.medio { left:9cqw; top:43cqw; width:35cqw; color:#2e2a26; font:400 2.3cqw/1.25 "Helvetica Neue",Arial,sans-serif; }
+  .dato.pie { right:8cqw; top:120.2cqw; text-align:right; color:var(--rojo); font:800 3cqw/1 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:-.02em; white-space:nowrap; }
+  .izq { --bl:3.504cqw; }   /* interlínea de la grilla: 3 unidades del viewBox, estiradas a la altura de la página */
+  /* jerarquía editorial: un titular enorme y apretado, una bajada en mayúsculas y el cuerpo chico; sin línea base */
+  .rv-texto { position:absolute; left:8cqw; right:8cqw; top:34.6cqw; font-size:2.4cqw; line-height:1.25; hyphens:manual; text-wrap:pretty; }
+  .rv-texto p { margin:0; }
+  .rv-texto .bajada { font-weight:700; text-transform:uppercase; font-size:2.35cqw; line-height:1.08; letter-spacing:-.005em; margin-bottom:2.6cqw; max-width:55.3cqw; text-wrap:balance; }
+  .rv-texto .gran { font-weight:800; text-transform:uppercase; font-size:7.6cqw; line-height:.7; letter-spacing:-.045em; margin-bottom:4.4cqw; text-wrap:balance; }
+  .rv-texto .destaca { font-family:"Hypercrack",cursive; font-weight:400; text-transform:uppercase; font-size:5.4cqw; line-height:1.4; margin-bottom:3.4cqw; rotate:-1.5deg; transform-origin:0 50%; }
+  /* el titular a mano, en rojo, se sale de la hoja y cruza el medianil: rompe la estructura */
+  .pag.izq { z-index:5; }
+  .rv-texto .rompe { font-family:"Hypercrack",cursive; font-weight:400; text-transform:uppercase; color:var(--rojo); font-size:6.2cqw; line-height:1.1; margin:48.3cqw 0 7cqw; visibility:hidden; }
+  .rv-texto .rompe span { display:block; width:max-content; white-space:nowrap; }
+  .rompe-sobre { position:absolute; z-index:8; container-type:inline-size; pointer-events:none; left:0; top:0; width:100px; height:0; }
+  .rompe-sobre .rompe { margin:0; font-family:"Hypercrack",cursive; font-weight:400; text-transform:uppercase; font-size:6.2cqw; line-height:1.1; rotate:-.7deg; transform-origin:0 50%; }
+  .rompe-sobre .rompe span { display:block; width:max-content; white-space:nowrap; margin-left:var(--sale,0px); color:#2e2a26; }   /* donde el colorado no hace contraste (fuera de la hoja y sobre el fondo rojo), el fondo pasa a blanco puro */
+  /* la intención, a la vista: el texto se selecciona como en un programa de diseño y se decide dejarlo fuera del margen */
+  .rompe-sobre .sel { position:absolute; left:0; top:0; border:1px solid var(--rojo); opacity:0; rotate:-.7deg; transform-origin:0 50%; font-size:max(10px,2.5cqw); }
+  .rompe-sobre .sel > i { position:absolute; width:.55em; height:.55em; background:#fff; border:1px solid var(--rojo); translate:-50% -50%; }
+  .rompe-sobre .tip { position:absolute; right:0; bottom:calc(100% + 2.4em); width:max-content; padding:.8em; background:#2e2a26; color:#fbe6d4; border-radius:.5em; font:400 1em/1.2 "Helvetica Neue",Arial,sans-serif; text-transform:none; opacity:0; }
+  .rompe-sobre .tip .tbt { display:flex; gap:.5em; margin-top:.6em; }
+  .rompe-sobre .tip .tbt b { font-weight:400; padding:.45em .7em; border-radius:.4em; border:1px solid rgba(251,230,212,.7); }
+  .rompe-sobre .tip .tbt b.m { background:var(--rojo); border-color:var(--rojo); color:#fff; }
+  .rompe-sobre .cur { position:absolute; left:0; top:0; width:1.3em; opacity:0; filter:drop-shadow(0 0 1px #2e2a26); }
+  .rompe-sobre.edit .sel { animation:selVa 4.6s linear forwards; }
+  .rompe-sobre.edit .tip { animation:tipVa 3.6s linear 1s forwards; }
+  .rompe-sobre.edit .cur { animation:curVa 3.6s ease-in-out 1s forwards; }
+  .rompe-sobre.edit .tip .tbt b.m { animation:botonM 3.6s linear 1s; }
+  @keyframes selVa { 0% { opacity:0 } 7% { opacity:1 } 90% { opacity:1 } 100% { opacity:0 } }
+  @keyframes tipVa { 0% { opacity:0; translate:0 .4em } 8% { opacity:1; translate:0 0 } 88% { opacity:1 } 100% { opacity:0 } }
+  @keyframes curVa { 0% { opacity:0; left:-4em; top:-5em } 10% { opacity:1 } 34%,52% { opacity:1; left:2.6em; top:3.4em; scale:1 } 76% { left:10.6em; top:3.4em; scale:1 } 80% { scale:.8 } 84%,100% { opacity:1; left:10.6em; top:3.4em; scale:1 } }
+  @keyframes botonM { 0%,78% { filter:none } 80%,84% { filter:brightness(.8) } 86%,100% { filter:none } }
+  .rompe-sobre .rompe b { font-weight:400; }
+  .rv-texto .destaca span { display:block; width:max-content; white-space:nowrap; }   /* el interletrado lo calcula el script para que cada línea vaya de margen a margen */
+  /* los lugares, apoyados en el margen superior e inferior de la página de la foto (el margen cae en y = 9 y 126 de 137) */
+  .lugar { position:absolute; left:0; right:0; margin:0; text-align:center; z-index:3; font:400 4.4cqw/.8 var(--titulo); text-transform:uppercase; letter-spacing:.08em; color:#fbe6d4; pointer-events:none; }
+  .lugar.arriba { top:6.57%; padding-top:.25cqw; }
+  .lugar.abajo { bottom:8.03%; }
+  .rv-texto .oficio { font-weight:800; text-transform:uppercase; font-size:3.7cqw; line-height:1; letter-spacing:-.025em; margin-bottom:1.8cqw; max-width:70cqw; text-wrap:balance; }
+  .rv-texto .oficio span { color:var(--rojo); }
+  .rv-texto .cuerpo { max-width:55.3cqw; }
+  .rv-texto .cierra { font-weight:800; text-transform:uppercase; color:var(--rojo); font-size:3.2cqw; line-height:1; letter-spacing:-.02em; margin-top:2.4cqw; }
+  .rv-gafas { opacity:0; position:absolute; left:8cqw; top:121cqw; left:52cqw; width:40cqw; aspect-ratio:800/540; rotate:-4deg; z-index:2; filter:drop-shadow(0 0 1px #2e2a26); }
+  .rv-garabato { position:absolute; left:3%; top:50%; translate:0 -50%; width:29%; pointer-events:none; filter:brightness(0) invert(1); animation:escribir 2.2s linear .9s both; }   /* su letra, en claro con filo, sobre la foto */
+  .izq { z-index:3; }   /* para que la frase pise la página de al lado */
+  .rv-texto, .izq h1 { z-index:2; }
+  @keyframes escribir { from { clip-path:inset(-20% 100% -20% 0); } to { clip-path:inset(-20% -8% -20% 0); } }
+  .cue-scroll { position:absolute; left:50%; bottom:5vh; translate:-50% 0; z-index:21; color:var(--claro); margin:0; font:400 clamp(13px,1.35vw,19px)/1.1 "Hypercrack",cursive; text-transform:uppercase; text-align:center; white-space:nowrap; transition:opacity .25s; pointer-events:none; }
+  .cue-scroll svg { display:block; width:.9em; margin:.3em auto 0; animation:cue 1.3s ease-in-out infinite; }
+  @keyframes cue { 50% { translate:0 .3em; } }
+  @media (prefers-reduced-motion: reduce) { .cue-scroll { display:none; } }
+  @media (max-aspect-ratio: 4/5) { .cue-scroll { bottom:5vh; font-size:14px; } }
+  a.atajo.bt.bt { position:fixed; top:2.2vmin; right:2.2vmin; left:auto; z-index:30; }   /* .bt.bt trae position:relative: hay que ganarle en especificidad */
+  .rv-grilla { position:absolute; inset:0; width:100%; height:100%; }
+  .rv-grilla line, .rv-grilla rect { fill:none; stroke-width:1px; vector-effect:non-scaling-stroke; }
+  .rv-cabeza { position:absolute; left:8cqw; top:3.4cqw; font-size:1.9cqw; z-index:2; }
+  .marco-foto { position:absolute; left:18cqw; top:48cqw; width:64cqw; height:64cqw; rotate:-4deg; z-index:2; animation:apoyar .8s cubic-bezier(.2,1.3,.4,1) .25s both; }
+  /* "diseñadora gráfica": las letras de su PNG, en tinta, pisando el borde de la foto */
+  .rv-oficio { position:absolute; left:28.5cqw; top:84cqw; width:42cqw; z-index:4; pointer-events:none; filter:brightness(0) drop-shadow(0 0 1px #fbe6d4) drop-shadow(0 0 1px #fbe6d4); opacity:.93; }
+  .rv-palabra { display:block; position:relative; }
+  .rv-letra { position:absolute; animation:pegar .6s cubic-bezier(.2,1.35,.4,1) both; }
+  .rv-letra img { position:absolute; }
+  @keyframes pegar { from { opacity:0; transform:translateY(9cqw) rotate(var(--g)); } }
+  .marco-foto .retrato { display:block; width:100%; height:100%; background:var(--rojo); }
+  .marco-foto::before { content:""; position:absolute; inset:-1.6cqw; border:1px solid var(--rojo); }
+  .marco-foto i { position:absolute; width:1.8cqw; height:1.8cqw; background:#fbe6d4; border:1px solid var(--rojo); translate:-50% -50%; }
+  @keyframes apoyar { from { opacity:0; transform:translate(9cqw,-7cqw) rotate(9deg) scale(1.08); } }
+  @media (max-aspect-ratio: 4/5) {
+    .revista { width:min(84vw, 37vh); aspect-ratio:auto; grid-template-columns:1fr; }
+    .izq { aspect-ratio:100/136; order:2; }
+    .der { aspect-ratio:100/100; order:1; overflow:hidden; }
+    .izq::after { background:linear-gradient(180deg, rgba(0,0,0,.26), transparent 6%); }
+    .der::after { background:linear-gradient(0deg, rgba(0,0,0,.22), transparent 8%); }
+    .rv-titular { top:8.2cqw; }
+    .rv-nombre b { transform:scaleY(1.29); }
+    .rv-nombre i { margin-top:-14.6cqw; }
+    .izq { --bl:2.979cqw; }
+    .hoja > .reconstruyo { left:45vw; font-size:2.9vw; letter-spacing:calc(.34em * var(--k,1)); }
+    .reconstruccion .cinta { background-size:140.9vw auto; background-position:-7vw calc((100vh - 128vw) / 2); }
+    .rv-texto { font-size:2.9cqw; top:38.2cqw; }
+    .rv-texto .bajada { font-size:2.9cqw; max-width:none; }
+    .rv-texto .rompe { font-size:5.8cqw; line-height:1.15; }
+    .rv-texto .destaca { font-size:5.8cqw; line-height:1.25; margin-bottom:2.4cqw; }
+    .rv-texto .gran { font-size:7cqw; }
+    .rv-gafas { top:124cqw; left:74cqw; width:20cqw; }
+    .marco-foto { left:8cqw; top:8cqw; width:84cqw; height:84cqw; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rasgado" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035 0.05" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter><filter id="onda" x="-8%" y="-30%" width="116%" height="160%"><feTurbulence id="onda-t" type="fractalNoise" baseFrequency="0.004 0.012" numOctaves="2" seed="4"/><feDisplacementMap id="onda-d" in="SourceGraphic" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<main>
+  <a class="atajo bt chico" style="--fondo:#2e2a26;--tinta:#fbe6d4;--sombra:#fbe6d4" href="trabajos.html">Ver trabajos <span class="fl fl-der">→</span></a>
+  <div class="hoja">
+    <p class="cue-scroll" aria-hidden="true">Scrolleá para empezar<svg viewBox="0 0 40 50" fill="none" stroke="#ff2a3d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4 C18 18 22 30 20 44 M7 32 L20 46 L34 31"/></svg></p>
+    <div class="plancha"></div>
+    <div class="guia"></div>
+    <p class="folio"></p>
+    <p class="reconstruyo" aria-label="No todo lo que cede pierde su estructura."><span>No todo lo</span><span>que cede</span><span>pierde su</span><span>estructura.</span></p>
+    <div class="titulo" aria-label="Nato Ortino, diseñadora gráfica">
+      <i class="tira"></i><i class="tira"></i><i class="tira"></i><i class="tira"></i><i class="tira"></i><i class="tira"></i><i class="tira"></i><i class="tira"></i><i class="tira"></i>
+      <p class="oficio-t" aria-hidden="true"></p>
+    </div>
+
+    <section class="acto portada negativo blanco">
+      <div class="revista">
+        <article class="pag izq">
+          <div class="rv-afiche" aria-hidden="true">
+            <p class="t t1">Margen</p><p class="t t2">de error</p><p class="t t3">Reglas</p><p class="t t7">Packaging</p><p class="t t8">grilla, margen,<br>jerarquía</p>
+            <div class="corte c1"></div>
+          </div>
+          <svg class="rv-grilla" viewBox="0 0 100 137" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0">Nato Ortino</h1>   <!-- el nombre ya está en la primera pantalla: acá solo para lectores de pantalla -->
+          <div class="rv-texto">
+            <p class="bajada" style="visibility:hidden">Diseñadora gráfica</p>
+            <p class="rompe" aria-hidden="true"><span>Inconformista en mi personalidad,</span><span>rigurosa en mi metodología</span><span>y profesional en mis decisiones.</span></p>
+          </div>
+          <img class="papel-real" src="img/papel/papel-rasgado.png" alt="" aria-hidden="true">
+          <p class="dato arriba"><span>Mi especialidad es el diseño editorial, el fotomontaje y la&nbsp;postproducción&nbsp;digital.</span></p>
+          <p class="dato medio">También trabajo con identidad visual y packaging, y estoy explorando el audiovisual y&nbsp;el&nbsp;3D.</p>
+          <p class="dato pie">Ah, y soy mamá&nbsp;perruna.</p>
+          <canvas class="rv-gafas" width="800" height="540" role="img" aria-label="Anteojos de papel recortado y pintado"></canvas>
+        </article>
+        <div class="pag der">
+          <svg class="rv-grilla" viewBox="0 0 100 137" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <p class="lugar arriba">Buenos Aires</p><p class="lugar abajo">Barcelona</p>
+          <div class="marco-foto">
+            <canvas class="retrato" width="1086" height="1086" role="img" aria-label="Retrato de Natalia"></canvas>
+            <img class="rv-garabato" src="img/portada/obviedad.png" alt="La obviedad me hace ruido visual.">
+            <i style="left:-1.6cqw;top:-1.6cqw"></i><i style="left:50%;top:-1.6cqw"></i><i style="left:calc(100% + 1.6cqw);top:-1.6cqw"></i><i style="left:-1.6cqw;top:50%"></i>
+            <i style="left:calc(100% + 1.6cqw);top:50%"></i><i style="left:-1.6cqw;top:calc(100% + 1.6cqw)"></i><i style="left:50%;top:calc(100% + 1.6cqw)"></i><i style="left:calc(100% + 1.6cqw);top:calc(100% + 1.6cqw)"></i>
+          </div>
+        </div>
+      </div>
+      <img class="cinta-scotch" src="img/papel/cinta-scotch-alfa.png" alt="" aria-hidden="true">
+      <div class="rompe-sobre">
+        <div class="sel" aria-hidden="true">
+          <i style="left:0;top:0"></i><i style="left:50%;top:0"></i><i style="left:100%;top:0"></i><i style="left:0;top:50%"></i><i style="left:100%;top:50%"></i><i style="left:0;top:100%"></i><i style="left:50%;top:100%"></i><i style="left:100%;top:100%"></i>
+          <div class="tip"><span>¿Ajustar al margen?</span><div class="tbt"><b>Ajustar</b><b class="m">Mantener posición</b></div>
+            <svg class="cur" viewBox="0 0 16 22" aria-hidden="true"><path d="M1 1 L1 17 L5.2 13 L8 20 L10.6 19 L7.9 12.2 L13.5 12 Z" fill="#fff" stroke="#2e2a26" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+        <p class="rompe"><span>Inconformista en mi personalidad,</span><span>rigurosa en mi metodología</span><span>y profesional en mis decisiones.</span></p>
+      </div>
+    </section>
+
+    <section class="acto descontrol">
+      <div>Todo bajo<br><span class="des"><b class="mano">des</b></span>control.</div>
+    </section>
+
+    <section class="acto rojo poros reconstruccion">
+      <div class="cinta" aria-hidden="true"></div>
+      <div class="rota" role="img" aria-label="No solo rompo las reglas"></div>
+    </section>
+
+    <section class="acto orden">
+      <div class="revuelto">El orden de las cosas no altera mis ganas de alterarlas.</div>
+    </section>
+
+    <section class="acto armado">
+      <div class="pieza" role="img" aria-label="Todo se acomoda donde debe ir">
+        <img class="roja" src="img/orden/roja.png" alt="">
+        <img class="gris" src="img/orden/gris.png" alt="">
+        <img class="entera" src="img/orden/entera.png" alt="">
+      </div>
+    </section>
+
+    <section class="acto jauria negativo">
+      <svg class="aristas" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div class="cuarto">
+        <div class="cara izquierda"><div class="rollo"></div></div>
+        <div class="cara pared"><div class="rollo"></div></div>
+        <div class="cara derecha"><div class="rollo"></div></div>
+      </div>
+      <div class="rotulos" aria-hidden="true"><div class="rotulo lado-i"><b>Mamá</b><i>perruna.</i></div><div class="rotulo lado-d"><b>Mamá</b><i>perruna.</i></div></div>
+      <h2>Mamá<span>perruna.</span></h2>
+    </section>
+
+    <section class="acto collage">
+      <div class="pliego">
+        <div class="columna">
+          <p>Antes de diseñar, pregunto.<br>Antes de responder, dudo.</p>
+          <p>Conozco las reglas<br>para poder discutirlas:<br>la grilla, el margen, la jerarquía.</p>
+          <p>No sigo una tendencia<br>porque esté de moda.<br>Busco la salida menos obvia.</p>
+          <p class="corrido">quizás haya otra forma de decirlo</p>
+          <p class="corrido dos">y la voy a encontrar.</p>
+        </div>
+        <svg class="trazo" viewBox="0 0 520 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 14 C60 17 90 22 140 20 S260 24 330 21 S460 25 520 23"/></svg>
+        <div class="tipos" aria-hidden="true"></div>
+        <p class="recorte"><b>Una idea<br>no llega<br>terminada.</b>La escribo, la tacho, la giro,<br>la rompo en pedazos y la armo<br>de nuevo. Lo que queda es lo<br>que tenía que quedar, y aun así<br>la miro una vez más.</p>
+        <p class="tira">y vuelvo a pensar (hasta dormida)</p>
+        <a class="boton bt chico" href="trabajos.html">Ver trabajos <span class="fl fl-der">→</span></a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<script src="img/orden/piezas.js"></script>
+<script>
+document.body.classList.add('mezcla');
+document.body.style.setProperty('--titulo','"Blockpaper","Efran"');
+// numeritos de regla en los bordes de la plancha
+document.querySelectorAll('.plancha').forEach(pl => {
+  for (let k = 1; k < 24; k++) {
+    pl.insertAdjacentHTML('beforeend', `<span style="left:${k * 120 + 4}px;bottom:3px">${k * 5}</span><span style="left:4px;bottom:${k * 120 + 2}px">${k * 5}</span>`);
+  }
+  pl.style.overflow = 'hidden';
+});
+const actos = [...document.querySelectorAll('.acto')];
+
+// las gafas: salen de la portada, caen hamacándose, chocan contra la frase de la página 5
+// y quedan colgadas en la grilla de la obra (página 6). Todo lo mueve el scroll.
+const hoja0 = document.querySelector('.hoja'), gafasTapa = document.querySelector('.rv-gafas'), cue = document.querySelector('.cue-scroll');
+const caida = Object.assign(document.createElement('canvas'), { width:800, height:540, className:'caida' });
+caida.setAttribute('aria-hidden', 'true');
+hoja0.appendChild(caida);
+let copiadas = false;
+function caer(real) {
+  if (!copiadas) { caida.getContext('2d').drawImage(gafasTapa, 0, 0); copiadas = true; }
+  gafasTapa.style.visibility = 'hidden';
+  caida.style.visibility = 'visible';
+  const W = innerWidth, H = innerHeight, angosta = W < H * .8;
+  const base = Math.min(W, H * 1.6) * (angosta ? 2 : 1);
+  const h0 = hoja0.getBoundingClientRect(), g = gafasTapa.getBoundingClientRect(), o = document.querySelector('.pieza').getBoundingClientRect(), bt = document.querySelector('.boton').getBoundingClientRect();
+  const fx = r => (r.x + r.width / 2 - h0.x) / W, fy = r => (r.y + r.height / 2 - h0.y) / H;
+  const descanso = [fx(g), fy(g), -4, gafasTapa.offsetWidth / base];                       // sobre la portada
+  const colgada = [(o.x + o.width * .9 - h0.x) / W, (o.y + o.height * .07 - h0.y) / H];   // de la esquina de su obra
+  const junto = [(bt.right - h0.x) / W + (angosta ? .2 : .09), fy(bt) - .02];            // al lado de "Ver trabajos"
+  // [momento (escena + fracción), x, y (centro, en fracción de pantalla), giro, ancho, apoyo x, apoyo y, vaivén]
+  const m = angosta ? .7 : 1;
+  const k = (pos, f, x, y, r, w, sw = 1, px = .5, py = .5) => [INI[pos] + f * DURA[pos], x, y, r, w, px, py, sw];
+    const paradas = [
+    k(0, 0, .5, -.5, 28, .3 * m), k(0, .06, .5, -.5, 28, .3 * m),   // vienen de arriba apenas se scrollea
+    k(0, .36, .28, .48, -18, .4 * m), k(0, .6, .62, .3, 34, .28 * m), k(0, .92, .78, 1.25, 110, .16 * m),   // chocan con la frase
+    k(1, 0, .78, 1.25, 110, .16), k(1, .002, .84, -.35, -20, .14), k(1, .4, .84, .2, -15, .14), k(1, .6, .86, .16, -12, .14, 0), k(1, .76, .92, -.4, -30, .12)   // bajan directamente a "rompo"
+  ];
+  let i = 0; while (i < paradas.length - 2 && real > paradas[i + 1][0]) i++;
+  const A = paradas[i], B = paradas[i + 1];
+  let q = limitar((real - A[0]) / (B[0] - A[0])); q = q * q * (3 - 2 * q);
+  const v = j => (A[j] ?? .5) + ((B[j] ?? .5) - (A[j] ?? .5)) * q;
+  const u = real * 3;
+  const cayendo = v(7);   // el vaivén de hoja que cae; cuando se posan, se quedan quietas
+  const dt = real - INI[2] - .6 * DURA[2];
+  const hamaca = dt > 0 && dt < .22 ? Math.sin(dt * 34) * 24 * (1 - dt / .22) : 0;
+  const ancho = v(4) * base, alto = ancho * 540 / 800, px = v(5), py = v(6);
+  const fuera = real > INI[1] + .76 * DURA[1];   // las gafas ya no vuelven: la portada tiene las suyas, quietas
+  caida.style.visibility = fuera ? 'hidden' : 'visible'; gafasTapa.style.visibility = fuera ? '' : 'hidden';
+  caida.style.width = `${ancho}px`; caida.style.height = `${alto}px`;
+  caida.style.transformOrigin = `${px * 100}% ${py * 100}%`;
+  caida.style.transform = `translate(${Math.min(W - ancho * .58, v(1) * W + Math.sin(u * 7) * W * .02 * cayendo) - px * ancho}px, ${v(2) * H - py * alto}px) rotate(${v(3) + Math.sin(u * 9) * 12 * cayendo + hamaca}deg)`;
+}
+const main = document.querySelector('main');
+const guia = document.querySelector('.guia');
+const folio = document.querySelector('.folio');
+const limitar = v => Math.min(1, Math.max(0, v));
+const tramo = (t, a, b) => limitar((t - a) / (b - a));
+const rebote = t => t === 0 ? 0 : 1 + 2.7 * Math.pow(t - 1, 3) + 1.7 * Math.pow(t - 1, 2);
+
+const pieza = document.querySelector('.pieza');
+const [roja, gris, entera] = pieza.children;
+// los trazos que siguen la grilla hacia la derecha y se van desvaneciendo, sin llegar a completarse
+const cola = (() => {
+  let n = 31; const az = v => ((n = (n * 16807) % 2147483647) / 2147483647 - .5) * v;
+  const camino = (pts) => 'M' + pts.map(([x, y]) => `${x.toFixed(0)} ${y.toFixed(0)}`).join(' L');
+  const largo = (x0, y0, x1, y1, pasos) => Array.from({ length:pasos + 1 }, (_, k) => [x0 + (x1 - x0) * k / pasos + az(14), y0 + (y1 - y0) * k / pasos + az(38)]);
+  const trazos = [
+    ...[[140, 2150], [415, 1750], [665, 2250], [890, 1600], [1225, 1900]].map(([y, f], i) => ['r', largo(1030, y, f, y + az(30), 14), 14 + i % 2 * 2]),
+    ['g', largo(1030, 1075, 1700, 1090, 9), 9],
+    ['r', largo(1300, 90, 1285, 700, 8), 12], ['r', largo(1580, 400, 1595, 800, 6), 12], ['r', largo(1320, 880, 1310, 1380, 7), 11], ['g', largo(1740, 600, 1730, 1000, 6), 8]
+  ];
+  const svg = `<svg class="cola" viewBox="0 0 1122 1402" aria-hidden="true"><defs>
+    <linearGradient id="fr" gradientUnits="userSpaceOnUse" x1="1030" x2="2300"><stop offset="0" stop-color="#d8112b" stop-opacity=".95"/><stop offset=".5" stop-color="#d8112b" stop-opacity=".5"/><stop offset="1" stop-color="#d8112b" stop-opacity="0"/></linearGradient>
+    <linearGradient id="fg" gradientUnits="userSpaceOnUse" x1="1030" x2="2300"><stop offset="0" stop-color="#9c9692" stop-opacity=".85"/><stop offset="1" stop-color="#9c9692" stop-opacity="0"/></linearGradient></defs>
+    ${trazos.map(([c, pts, g]) => `<path pathLength="1" d="${camino(pts)}" stroke="url(#f${c})" stroke-width="${g}"/>`).join('')}</svg>`;
+  pieza.insertAdjacentHTML('beforeend', svg);
+  return [...pieza.querySelectorAll('.cola path')];
+})();
+const letras = PIEZAS.letras.map(([x, y, w], i) => {
+  const l = new Image(); l.src = `img/orden/letra${i}.png`; l.alt = '';
+  l.style.cssText = `left:${x / PIEZAS.w * 100}%;top:${y / PIEZAS.h * 100}%;width:${w / PIEZAS.w * 100}%`;
+  pieza.appendChild(l); return l;
+});
+// letras de imprenta gastada: cada palabra se dibuja y se le "come" la tinta
+const pliego = document.querySelector('.pliego');
+let semilla = 7;
+const azar = () => (semilla = (semilla * 16807) % 2147483647) / 2147483647;
+//        texto, x, y, cuerpo, giro, ancho, espejo
+const impresos = [
+  ['PIENSO', 508, 40, 176, -1, 1], ['RE', 505, 165, 120, 0, 1], ['PIENSO', 500, 258, 62, 2, 1.1],
+  ['TIRO', 512, 305, 74, 180, 1.2], ['TODO', 540, 345, 58, 0, 1, true], ['REPIENSO', 500, 385, 56, -2, 1],
+  ['RE', 505, 420, 150, 1, 1.1], ['PIENSO', 540, 510, 165, -1, 1], ['TODO', 830, 220, 120, 90, 1], ['¿?', 690, -55, 120, 16, 1],
+].map(([texto, x, y, cuerpo, giro, ancho, espejo]) => {
+  const c = document.createElement('canvas'), g = c.getContext('2d'), letra = `800 ${cuerpo}px "Avenir Next Condensed", "Arial Narrow", sans-serif`;
+  g.font = letra;
+  const w = Math.ceil(g.measureText(texto).width * ancho) + 16, h = Math.ceil(cuerpo * .96);
+  c.width = w * 2; c.height = h * 2; g.scale(2, 2);
+  g.font = letra; g.fillStyle = '#2e2a26'; g.textBaseline = 'alphabetic';
+  g.save(); g.translate(8, cuerpo * .82); g.scale(ancho, 1); g.fillText(texto, 0, 0); g.restore();
+  // bordes comidos, poros y rayones
+  g.globalCompositeOperation = 'destination-out';
+  for (let i = 0; i < w * h / 110; i++) { g.beginPath(); g.arc(azar() * w, azar() * h, Math.pow(azar(), 7) * 2.8 + .25, 0, 7); g.fill(); }
+  for (let i = 0; i < 5; i++) g.fillRect(azar() * w, azar() * h, azar() * w * .25, azar() * 1.3 + .3);
+  c.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px`;
+  c.dataset.base = `rotate(${giro}deg)${espejo ? ' scaleX(-1)' : ''}`;
+  pliego.querySelector('.tipos').appendChild(c);
+  return c;
+});
+// portada: el retrato queda quieto; en el recuadro de la cara entran las otras versiones, en franjas
+const retrato = document.querySelector('.retrato'), lienzo = retrato.getContext('2d');
+const L = 1086, ARRIBA = 40;                                   // cuadrado que se toma de la foto
+const caja = { x:250, y:215, w:836, h:545 };                   // recuadro apaisado: toma la oreja, el pelo y la cara
+// la rueda: tu foto, sus dos versiones (trama y fotocopia) y las fotos que agregues (foto-3 a foto-6)
+const RUEDA = ['foto-1', 'gafas', 'variante-1', 'variante-2', 'foto-3', 'foto-4', 'foto-5', 'foto-6'];
+const versiones = [];
+RUEDA.forEach((nombre, orden) => nombre !== 'gafas' && ['png', 'jpg', 'jpeg'].forEach(ext => {
+  const img = new Image();
+  img.onload = () => { versiones.push({ orden, img }); versiones.sort((a, b) => a.orden - b.orden); moverPortada(); };
+  img.src = `img/portada/${nombre}.${ext}`;
+}));
+// anteojos de papel recortado y pintados a crayón
+(() => {
+  const c = Object.assign(document.createElement('canvas'), { width:L, height:L }); let g = c.getContext('2d');
+  let n = 5;
+  const dibujar = () => {
+    const azar = v => ((n = (n * 16807) % 2147483647) / 2147483647 - .5) * v;
+    const poli = (pts, j = 0) => pts.forEach(([x, y], k) => g[k ? 'lineTo' : 'moveTo'](x + azar(j), y + azar(j)));
+    // trazo de crayón: muchas pasadas finas y desparejas
+    const crayon = (a, b, grosor, color) => {
+      g.strokeStyle = color; g.lineCap = 'round';
+      for (let v = 0; v < grosor / 2; v++) { g.globalAlpha = .55 + Math.abs(azar(.9)); g.lineWidth = 2 + Math.abs(azar(6));
+        const d = azar(grosor), e = azar(grosor); g.beginPath(); g.moveTo(a[0] + d, a[1] + e); g.lineTo(b[0] + d + azar(8), b[1] + e + azar(8)); g.stroke(); }
+      g.globalAlpha = 1;
+    };
+    // patilla: tira de papel hasta la oreja y colgante
+    const tira = [[610, 318], [520, 350], [452, 372], [424, 420], [420, 520], [424, 585]];
+    g.lineJoin = 'miter'; g.strokeStyle = '#fbe6d4'; g.lineWidth = 50; g.beginPath(); poli(tira); g.stroke();
+    g.fillStyle = '#fbe6d4'; g.beginPath(); poli([[424, 556], [476, 616], [426, 686], [376, 618]]); g.fill();
+    g.strokeStyle = '#ff2a3d'; g.lineWidth = 6;
+    tira.slice(1).forEach((b, k) => { const a = tira[k], largo = Math.hypot(b[0] - a[0], b[1] - a[1]), giro = Math.atan2(b[1] - a[1], b[0] - a[0]);
+      for (let d = 8; d < largo; d += 22) { g.beginPath(); g.ellipse(a[0] + (b[0] - a[0]) * d / largo + azar(5), a[1] + (b[1] - a[1]) * d / largo + azar(5), 17, 10, giro + azar(.8), 0, 7); g.stroke(); } });
+    [[[424, 578], [455, 616]], [[455, 616], [426, 660]], [[426, 660], [397, 618]], [[397, 618], [424, 578]]].forEach(([a, b]) => crayon(a, b, 12, '#2e2a26'));
+    crayon([414, 620], [440, 616], 18, '#ff2a3d');
+    // marcos
+    const fuera = [[-124, -92], [-98, -114], [102, -108], [128, -84], [122, 86], [96, 108], [-96, 112], [-126, 84]];
+    const hueco = [[-72, -46], [-58, -60], [60, -56], [74, -40], [70, 44], [56, 58], [-58, 62], [-74, 46]];
+    g.save(); g.translate(848, 428); g.rotate(Math.atan2(105, 230));
+    g.fillStyle = '#fbe6d4'; g.beginPath(); poli([[-22, -46], [22, -46], [30, -4], [0, -18], [-30, -4]]); g.fill();
+    [[-142, 1.18], [132, .98]].forEach(([x, k]) => {
+      g.save(); g.translate(x, 0); g.scale(k, k);
+      g.fillStyle = '#fbe6d4'; g.beginPath(); poli(fuera); g.closePath(); poli(hueco); g.closePath(); g.fill('evenodd');
+      g.save(); g.beginPath(); poli(fuera.map(([x, y]) => [x * .9, y * .9])); g.closePath(); poli(hueco.map(([x, y]) => [x * 1.08, y * 1.1])); g.closePath(); g.clip('evenodd');
+      // rayas alrededor del cristal
+      for (let a = 0; a < Math.PI * 2; a += Math.PI / 5) crayon([Math.cos(a) * 58, Math.sin(a) * 46], [Math.cos(a + .36) * 160, Math.sin(a + .36) * 140], 40, '#100c0b');
+      g.restore();
+      [fuera.map(([x, y]) => [x * .9, y * .9]), hueco.map(([x, y]) => [x * 1.08, y * 1.1])].forEach(borde => borde.forEach((a, k) => crayon(a, borde[(k + 1) % borde.length], 16, '#100c0b')));
+      g.restore();
+    });
+    g.restore();
+  };
+  const enLaFoto = g;
+  g = document.querySelector('.rv-gafas').getContext('2d');
+  g.translate(-360, -180); dibujar(); g = enLaFoto;
+  const base = new Image();
+  base.onload = () => {
+    g.clearRect(0, 0, L, L); g.drawImage(base, 0, -ARRIBA, L, base.height * L / base.width);
+    n = 5; dibujar();
+    versiones.push({ orden:1, img:c }); versiones.sort((a, b) => a.orden - b.orden); moverPortada();
+  };
+  base.src = 'img/portada/foto-1.png';
+})();
+function pintar({ img }, dx = 0) {
+  // cada filmina se recorta a su propio cuadro mientras pasa de costado
+  lienzo.save();
+  if (dx !== null) { lienzo.beginPath(); lienzo.rect(caja.x + dx, caja.y, caja.w, caja.h); lienzo.clip(); }
+  lienzo.fillStyle = '#ff2a3d'; lienzo.fillRect(0, 0, L, L);
+  lienzo.drawImage(img, dx || 0, img.tagName === 'CANVAS' ? 0 : -ARRIBA, L, img.height * L / img.width);   // el lienzo ya viene recortado
+  lienzo.restore();
+}
+function moverPortada() {
+  if (!versiones.length || versiones[0].orden !== 0) return;
+  const ESPERA = 1100, CAMBIO = 420, ciclo = ESPERA + CAMBIO, ahora = performance.now();
+  const paso = Math.floor(ahora / ciclo), q = tramo(ahora % ciclo, ESPERA, ciclo);
+  const vieja = versiones[paso % versiones.length], nueva = versiones[(paso + 1) % versiones.length];
+  const e = q * q * (3 - 2 * q), corre = e * (caja.w + 14);
+  pintar(versiones[0], null);
+  lienzo.save();
+  lienzo.beginPath(); lienzo.rect(caja.x, caja.y, caja.w, caja.h); lienzo.clip();
+  lienzo.fillStyle = '#2e2a26'; lienzo.fillRect(caja.x, caja.y, caja.w, caja.h);   // la separación entre filminas
+  pintar(vieja, -corre);
+  pintar(nueva, caja.w + 14 - corre);
+  lienzo.restore();
+}
+// la grilla de maquetación: márgenes, columnas con medianil, módulos y marcas de corte
+[['.izq', '#2e2a26', .45], ['.der', '#fbe6d4', 1]].forEach(([pag, tinta, f]) => {
+  let h = '';
+  const linea = (x1, y1, x2, y2, color, a) => h += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-opacity="${a}"/>`;
+  const col = (84 - 5 * 2) / 6;
+  const limpia = pag === '.der';   // la página de la foto: solo margen, corte y sangrado, sin columnas ni medianiles
+  if (!limpia) for (let i = 0; i < 6; i++) { const x = 8 + i * (col + 2); linea(x, 0, x, 137, tinta, .42 * f); linea(x + col, 0, x + col, 137, tinta, .42 * f); }
+  if (!limpia) for (let i = 1; i < 6; i++) { const y = 9 + i * 19.5; linea(0, y - 1, 100, y - 1, tinta, .34 * f); linea(0, y + 1, 100, y + 1, tinta, .34 * f); }
+  h += `<rect x="8" y="9" width="84" height="117" stroke="${limpia ? '#ff2a3d' : '#fff'}"/>`;   // en la página roja el margen va en blanco
+  if (!limpia) { linea(8, 9, 92, 126, '#ff2a3d', .35 * f * f); linea(92, 9, 8, 126, '#ff2a3d', .35 * f * f); }
+  // sangrado: el color y las líneas llegan hasta el borde; el corte (trim) queda 3 unidades adentro, con sus marcas
+  h += '<rect x=".3" y=".3" width="99.4" height="136.4" stroke="#ff2a3d" stroke-opacity=".9"/>';
+  h += `<rect x="3" y="2.6" width="94" height="131.8" stroke="${tinta}" stroke-opacity="${.7 * f + .1}" stroke-dasharray="1.4 1"/>`;
+  for (const [x, y, dx, dy] of [[3, 2.6, -1, -1], [97, 2.6, 1, -1], [3, 134.4, -1, 1], [97, 134.4, 1, 1]]) { linea(x + dx * .7, y, x + dx * 2.9, y, tinta, 1); linea(x, y + dy * .7, x, y + dy * 2.6, tinta, 1); }
+  document.querySelector(pag + ' .rv-grilla').innerHTML = h;
+});
+// la textura: muchos puntos chicos y unos pocos grandes, dibujados una sola vez
+(() => {
+  const c = Object.assign(document.createElement('canvas'), { width:900, height:900 }), g = c.getContext('2d');
+  let n = 7; const azar = () => (n = (n * 16807) % 2147483647) / 2147483647;
+  g.fillStyle = '#fbe6d4';
+  for (let i = 0; i < 1100; i++) { g.beginPath(); g.arc(azar() * 900, azar() * 900, Math.pow(azar(), 6) * 7 + .7, 0, 7); g.fill(); }
+  document.querySelector('.acto.poros').style.setProperty('--poros', `url(${c.toDataURL()})`);
+})();
+const revuelto = document.querySelector('.revuelto');
+revuelto.innerHTML = revuelto.textContent.split(' ').map(w => `<span class="p"><b>${w}</b><i>${[...w].map(c => `<s>${c}</s>`).join('')}</i></span>`).join(' ');
+// el párrafo manuscrito se abre con interletrado hasta llenar el ancho de margen a margen
+function abrirLetras() {
+  document.querySelectorAll('.rv-texto .destaca').forEach(p => {
+    const ancho = p.clientWidth;
+    p.querySelectorAll('span').forEach(l => {
+      l.style.letterSpacing = '0px'; l.style.marginRight = '0px';
+      const sp = (ancho - l.offsetWidth) / (l.textContent.length - 1);
+      l.style.letterSpacing = sp + 'px'; l.style.marginRight = -sp + 'px';
+    });
+  });
+}
+abrirLetras(); addEventListener('resize', abrirLetras); document.fonts && document.fonts.ready.then(abrirLetras);
+const letrasFrase = [];
+document.querySelectorAll('.reconstruyo span').forEach(l => {
+  l.innerHTML = [...l.textContent].map(c => c === ' ' ? ' ' : `<i>${c}</i>`).join('');
+});
+document.querySelectorAll('.reconstruyo i').forEach(c => letrasFrase.push(c));
+const palabras = [...revuelto.children];
+// dónde cae cada palabra si la frase se alinea toda a la derecha (el recuadro y la grilla no se mueven)
+let haciaDerecha = palabras.map(() => 0);
+function medirDerecha() {
+  revuelto.classList.remove('alineado'); const a = palabras.map(w => w.offsetLeft);
+  revuelto.classList.add('alineado'); const b = palabras.map(w => w.offsetLeft);
+  revuelto.classList.remove('alineado'); haciaDerecha = b.map((x, i) => x - a[i]);
+}
+medirDerecha(); addEventListener('resize', medirDerecha); document.fonts && document.fonts.ready.then(medirDerecha);
+const des = document.querySelector('.des b'), ondaT = document.getElementById('onda-t'), ondaD = document.getElementById('onda-d');
+const signos = [...document.querySelectorAll('.duda i')];
+// "no solo rompo / las reglas" en letras rotas: cada letra es un lienzo estirado, partido por grietas con una laja corrida, y comido por poros
+const rotaCont = document.querySelector('.reconstruccion .rota');
+let rotaLetras = [];
+function letraRota(ch, w, h, sem) {
+  const d = 1.5, W = Math.ceil(w * d), H = Math.ceil(h * d);
+  let r = sem; const az = () => (r = (r * 16807) % 2147483647) / 2147483647;
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  g.font = '400 200px Blockpaper'; const m = g.measureText(ch);
+  const l = m.actualBoundingBoxLeft, a = m.actualBoundingBoxAscent, bw = l + m.actualBoundingBoxRight, bh = a + m.actualBoundingBoxDescent;
+  g.fillStyle = '#fbe6d4'; g.setTransform(W / bw, 0, 0, H / bh, l * W / bw, a * H / bh); g.fillText(ch, 0, 0); g.setTransform(1, 0, 0, 1, 0, 0);
+  // grietas: una o dos, de arriba a abajo en zigzag; el lado derecho se corre un poco, como una laja
+  for (let k = 0; k < 1 + (az() > .45); k++) {
+    const pts = [[W * (.25 + az() * .5), -4]]; const n = 4 + Math.floor(az() * 3);
+    for (let i = 1; i <= n; i++) pts.push([Math.min(W, Math.max(0, pts[0][0] + (az() - .5) * W * .5)), H * i / n]);
+    const copia = document.createElement('canvas'); copia.width = W; copia.height = H; copia.getContext('2d').drawImage(c, 0, 0);
+    const lado = new Path2D(); lado.moveTo(pts[0][0], -4); pts.forEach(p => lado.lineTo(p[0], p[1])); lado.lineTo(W + 10, H + 4); lado.lineTo(W + 10, -4); lado.closePath();
+    g.save(); g.globalCompositeOperation = 'destination-out'; g.fill(lado); g.restore();
+    g.save(); g.clip(lado); g.translate((az() - .3) * 9 * d, (az() - .4) * 14 * d); g.rotate((az() - .5) * .05); g.drawImage(copia, 0, 0); g.restore();
+    g.save(); g.globalCompositeOperation = 'destination-out'; g.lineWidth = (1.8 + az() * 2.6) * d; g.lineJoin = 'round'; g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke(); g.restore();
+  }
+  // poros
+  g.save(); g.globalCompositeOperation = 'destination-out';
+  for (let i = 0; i < W * H / 1100; i++) { g.beginPath(); g.arc(az() * W, az() * H, (Math.pow(az(), 6) * 4.5 + .6) * d * (w / 130 + .5), 0, 7); g.fill(); }
+  g.restore();
+  return c;
+}
+function armarRota() {
+  rotaCont.innerHTML = ''; rotaLetras = [];
+  const angosta = innerWidth / innerHeight < .8, W = innerWidth * (angosta ? .74 : .36), X0 = (innerWidth - W) / 2;
+  const lineas = angosta ? ['NO SOLO', 'ROMPO', 'LAS', 'REGLAS'] : ['NO SOLO ROMPO', 'LAS REGLAS'];
+  const solape = angosta ? 1.02 : .84, hLinea = innerHeight * (angosta ? .3 : .36) / (1 + (lineas.length - 1) * solape);
+  let sem = 17, cuenta = 0;
+  const az = () => (sem = (sem * 16807) % 2147483647) / 2147483647;
+  const hTotal = hLinea * (1 + (lineas.length - 1) * solape), Y0 = (innerHeight - hTotal) / 2;
+  lineas.forEach((txt, li) => {
+    const celdas = [...txt].map(ch => ch === ' ' ? .45 : 1), suma = celdas.reduce((x, y) => x + y, 0), unidad = W / suma;
+    let x = X0;
+    [...txt].forEach((ch, ci) => {
+      const cw = celdas[ci] * unidad;
+      if (ch !== ' ') {
+        const alto = Math.min(hLinea * (.9 + az() * .2), unidad * 2.7), ancho = cw * (.84 + az() * .1);
+        const cv = letraRota(ch, ancho, alto, 101 + cuenta * 37);
+        const rot = (az() - .5) * 6;
+        Object.assign(cv.style, { left: x + (cw - ancho) / 2 + 'px', top: Y0 + li * hLinea * solape + (hLinea - alto) / 2 + (az() - .5) * hLinea * .1 + 'px', width: ancho + 'px', height: alto + 'px' });
+        cv.dataset.rot = rot; rotaCont.appendChild(cv); rotaLetras.push(cv); cuenta++;
+      }
+      x += cw;
+    });
+  });
+}
+(() => { let t; const ir = () => { clearTimeout(t); t = setTimeout(armarRota, 150); };
+  document.fonts.load('400 100px Blockpaper').then(armarRota); armarRota(); addEventListener('resize', ir); })();
+
+// las perritas: cada cuadro trae su recorte, un marco a mano y un garabato que se dibujan cuando frena
+const PERRAS = [
+  { archivo:'ambi-mambi', nombre:'Ambi', kg:13, rel:.74, caja:[1100, 825, 213, 38, 945, 813], fondo:'none', tinta:'#fbe6d4' },
+  { archivo:'ursi-munsi', nombre:'Ursi', kg:21, rel:1.04, caja:[733, 1100, 120, 13, 583, 1093], fondo:'none', tinta:'#fbe6d4' },
+  { archivo:'rumbi-mumbi', nombre:'Rumbi', kg:19, rel:.89, caja:[907, 1100, 57, 44, 842, 1087], fondo:'none', tinta:'#fbe6d4' },
+];
+const TRAZO = '#fbe6d4';   // trazo claro dibujado directo sobre la pared
+let semillaMano = 11;
+const pulso = v => ((semillaMano = (semillaMano * 16807) % 2147483647) / 2147483647 - .5) * v;
+// línea de ilustración: trazo firme y limpio con un repaso apenas corrido, como un dibujo en tinta (--g es cuánto se dibujó, 0 a 1)
+const linea = (d, g) => [[0, 3, .95], [1.6, 2, .5]].map(([o, w, a]) => `<path d="${d}" transform="translate(${o} ${-o * .6})" pathLength="1" fill="none" stroke="${TRAZO}" stroke-width="${w}" stroke-opacity="${a}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1" style="stroke-dashoffset:calc(1 - var(${g}, 0))"/>`).join('');
+// el cuarto de las perras: sillón, sofá y lámpara dibujados en la pared del fondo (1000 × 800, el piso es y = 780)
+const PISO = 780;
+const sillon = g => [
+  'M62 612 L62 522 Q62 492 92 492 L158 492 Q188 492 188 522 L188 612',
+  'M30 724 L26 628 Q26 600 56 600 Q86 600 86 628 L86 724 Z',
+  'M164 724 L164 628 Q164 600 194 600 Q224 600 224 628 L220 724 Z',
+  'M86 664 L164 664 M86 664 L86 716 Q86 724 94 724 L156 724 Q164 724 164 716 L164 664',
+  'M44 724 L50 780 M206 724 L200 780'].map(d => linea(d, g)).join('');
+const sofa = g => [
+  'M432 602 L432 472 Q432 440 466 440 L814 440 Q848 440 848 472 L848 602',
+  'M640 446 L640 598',
+  'M404 712 L400 584 Q400 546 438 546 Q474 546 474 584 L474 712 Z',
+  'M806 712 L806 584 Q806 546 842 546 Q880 546 880 584 L876 712 Z',
+  'M474 604 L806 604 M474 604 L474 704 Q474 714 484 714 L796 714 Q806 714 806 704 L806 604 M640 604 L640 714',
+  'M426 714 L434 780 M854 714 L846 780'].map(d => linea(d, g)).join('');
+const lampara = g => [
+  'M940 780 L940 278',
+  'M896 278 L984 278 L964 196 L916 196 Z',
+  'M940 196 L940 176 M928 176 L952 176',
+  'M904 780 Q940 766 976 780'].map(d => linea(d, g)).join('');
+// dónde va cada una: base en el piso o sobre el cojín
+const SITIO = [{ x: 300, y: PISO, alto: 215 }, { x: 565, y: 604, alto: 335 }, { x: 735, y: 604, alto: 305 }];
+const perra = (p, k) => {
+  const e = SITIO[k].alto / (p.caja[5] - p.caja[3]), w = p.caja[0] * e, h = p.caja[1] * e;
+  const cx = (p.caja[2] + p.caja[4]) / 2 * e, py = p.caja[5] * e;
+  return `<g class="perra" style="opacity:var(--p${k}, 0); transform:translateY(var(--y${k}, -800px))"><image href="img/perritas/${p.archivo}.png" x="${SITIO[k].x - cx}" y="${SITIO[k].y - py}" width="${w}" height="${h}"/></g>
+  <text x="${SITIO[k].x}" y="${k ? 668 : PISO + 52}" text-anchor="middle" transform="rotate(${[-3, 2, -2][k]} ${SITIO[k].x} ${k ? 660 : PISO + 40})" font-family="Hypercrack" font-size="${k ? 44 : 52}" fill="#fbe6d4" style="opacity:var(--n${k}, 0)">${p.nombre.toUpperCase()}</text>`;
+};
+const escena = `<svg class="escena" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Ambi, Ursi y Rumbi en su living">
+  <g transform="translate(0 38)">${sillon('--ms')}${sofa('--mu')}${lampara('--ml')}
+  ${PERRAS.map(perra).join('')}</g>
+</svg>`;
+const jauria = document.querySelector('.jauria');
+jauria.querySelector('.pared .rollo').innerHTML = escena;
+const textoMuro = '<div class="muro-txt"><b>Mamá</b><i>perruna.</i></div>';
+jauria.insertAdjacentHTML('beforeend', `<div class="giro" aria-hidden="true"><div class="sala3d">
+  <div class="muro muro-fondo">${escena}</div><div class="muro muro-d">${textoMuro}</div><div class="muro muro-f"></div><div class="muro muro-i">${textoMuro}</div>
+  <div class="suelo3"></div><div class="techo3"></div></div></div>`);
+const sala = jauria.querySelector('.sala3d'), giro = jauria.querySelector('.giro');
+// medidas del cuarto 3D para que la pared del fondo caiga justo donde estaba la de la vista fija
+let p0 = 1;
+function medirSala() {
+  // la cámara está en el centro de un cuarto cuadrado: la pared del fondo mide justo lo mismo que en la vista fija
+  const w = innerWidth, h = innerHeight; p0 = (w / h < .8 ? .88 : .62) * w / 2;
+  giro.style.setProperty('--p', p0 + 'px'); giro.style.setProperty('--R', p0 + 'px'); giro.style.setProperty('--hh', (.4 * h) + 'px');
+}
+medirSala(); addEventListener('resize', medirSala);
+// las aristas del cuarto: del rectángulo del fondo a las esquinas de la pantalla
+function aristas() {
+  const an = innerWidth / innerHeight < .8 ? 88 : 62, x0 = 50 - an / 2, x1 = 50 + an / 2;
+  jauria.querySelector('.aristas').innerHTML = [[0, 0, x0, 10], [100, 0, x1, 10], [0, 100, x0, 90], [100, 100, x1, 90],
+    [x0, 10, x1, 10], [x0, 90, x1, 90], [x0, 10, x0, 90], [x1, 10, x1, 90]].map(([a, b, c, d]) => `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}"/>`).join('')
+    + (() => {   // piso: líneas que huyen al fondo y travesaños cada vez más juntos, como la tabla de corte
+      let h = ''; const N = 16, M = 9;
+      for (let i = 1; i < N; i++) h += `<line class="${i % 4 ? 'fina' : 'gruesa'}" x1="${x0 + (x1 - x0) * i / N}" y1="90" x2="${100 * i / N}" y2="100"/>`;
+      for (let j = 1; j < M; j++) { const f = Math.pow(j / M, 1.7), y = 90 + 10 * f, xi = x0 * (1 - f), xd = x1 + (100 - x1) * f; h += `<line class="${j % 3 ? 'fina' : 'gruesa'}" x1="${xi}" y1="${y}" x2="${xd}" y2="${y}"/>`; }
+      return h;
+    })();
+}
+// cada rótulo es una caja plana W×H que se lleva a la pared con una homografía (matrix3d), así sigue exactamente las aristas
+function homografia(W, H, q) {
+  const o = [[0, 0], [W, 0], [W, H], [0, H]], A = [], B = [];
+  o.forEach(([x, y], i) => { const [u, v] = q[i]; A.push([x, y, 1, 0, 0, 0, -u * x, -u * y], [0, 0, 0, x, y, 1, -v * x, -v * y]); B.push(u, v); });
+  for (let c = 0; c < 8; c++) {   // eliminación gaussiana
+    let m = c; for (let r = c + 1; r < 8; r++) if (Math.abs(A[r][c]) > Math.abs(A[m][c])) m = r;
+    [A[c], A[m]] = [A[m], A[c]]; [B[c], B[m]] = [B[m], B[c]];
+    for (let r = 0; r < 8; r++) if (r !== c) { const f = A[r][c] / A[c][c]; for (let k = c; k < 8; k++) A[r][k] -= f * A[c][k]; B[r] -= f * B[c]; }
+  }
+  const h = B.map((b, i) => b / A[i][i]);
+  return `matrix3d(${h[0]},${h[3]},0,${h[6]},${h[1]},${h[4]},0,${h[7]},0,0,1,0,${h[2]},${h[5]},0,1)`;
+}
+function rotulos() {
+  const w = innerWidth, h = innerHeight, an = w / h < .8 ? 88 : 62, x0 = 50 - an / 2, x1 = 50 + an / 2;
+  const P = (x, y) => [x * w / 100, y * h / 100], H = h * .8, W = H * .62;
+  const izq = jauria.querySelector('.rotulo.lado-i'), der = jauria.querySelector('.rotulo.lado-d');
+  [izq, der].forEach(r => { r.style.width = W + 'px'; r.style.height = H + 'px'; r.style.setProperty('--f', W * .19 + 'px'); r.style.paddingTop = H * .26 + 'px'; r.style.boxSizing = 'border-box'; });
+  izq.style.transform = homografia(W, H, [P(0, 0), P(x0, 10), P(x0, 90), P(0, 100)]);
+  der.style.transform = homografia(W, H, [P(x1, 10), P(100, 0), P(100, 100), P(x1, 90)]);
+}
+aristas(); rotulos(); addEventListener('resize', () => { aristas(); rotulos(); });
+// el living se dibuja con el scroll (s va de 0 a ~4.7): primero los muebles, después cae cada perra y escribe su nombre
+function posar(s) {
+  const v = (k, x) => jauria.style.setProperty(k, x);
+  v('--ms', tramo(s, .1, 1.3)); v('--mu', tramo(s, .6, 2.1)); v('--ml', tramo(s, 1.5, 2.4));
+  [0, 1, 2].forEach(k => {   // cada una cae desde arriba, pega en su lugar y rebota un poco
+    const q = tramo(s, 2.5 + k * .6, 3.3 + k * .6), c = Math.min(q / .8, 1), r = q > .8 ? (q - .8) / .2 : 0;
+    v(`--p${k}`, Math.min(q * 10, 1)); v(`--y${k}`, (-800 * (1 - c * c) - 26 * Math.sin(Math.PI * r)) + 'px');
+    v(`--n${k}`, tramo(s, 3.2 + k * .6, 3.5 + k * .6));
+  });
+}
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) posar(99);
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelector('.portada').after(jauria);
+
+// el titular de la portada se sale de la hoja: se mide dónde está la página y se apoya encima, también sobre el fondo
+const rompeSobre = document.querySelector('.rompe-sobre'), rompeHueco = document.querySelector('.rv-texto .rompe'), paginaIzq = document.querySelector('.pag.izq'), actoPortada = document.querySelector('.acto.portada');
+// textura grunge sutil para las tipografías bold del fondo: una máscara con poros, dibujada una sola vez
+(() => {
+  const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
+  g.fillStyle = '#000'; g.fillRect(0, 0, 256, 256); g.globalCompositeOperation = 'destination-out';
+  let semilla = 11; const r = () => (semilla = (semilla * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 230; i++) { g.beginPath(); g.arc(r() * 256, r() * 256, Math.pow(r(), 5) * 3.4 + .7, 0, 7); g.fill(); }
+  document.querySelector('.rv-afiche').style.setProperty('--grunge', `url(${c.toDataURL()})`);
+})();
+const selCaja = document.querySelector('.rompe-sobre .sel'), cintaEl = document.querySelector('.acto.portada > .cinta-scotch');
+let tEdit = 0;
+function ubicarRompe() {
+  const A = actoPortada.getBoundingClientRect(), P = paginaIzq.getBoundingClientRect(), R = rompeHueco.getBoundingClientRect();
+  cintaEl.style.left = `${P.left - A.left + P.width * .08}px`; cintaEl.style.top = `${P.top - A.top + P.width * .70}px`; cintaEl.style.width = `${P.width * .84}px`;   // de margen a margen
+  rompeSobre.style.left = `${P.left - A.left}px`; rompeSobre.style.top = `${R.top - A.top}px`; rompeSobre.style.width = `${P.width}px`;
+  const salen = [17, 17, 17, 17], fondoBlanco = [8, 25, 25], afuera = Math.max(0, P.left - 6);   // renglones que arrancan fuera de la hoja, sin salirse de la pantalla
+  rompeSobre.querySelectorAll('.rompe span').forEach((sp, i) => {
+    const px = Math.min(salen[i] * P.width / 100, afuera);
+    sp.style.setProperty('--sale', `${-px.toFixed(1)}px`); sp.style.setProperty('--corte', `${(px + P.width * (fondoBlanco[i] ?? 8) / 100).toFixed(1)}px`);
+  });
+  // la caja de selección rodea el titular (se mide aquí para que acompañe cualquier tamaño)
+  const sps = [...rompeSobre.querySelectorAll('.rompe span')], px0 = Math.min(salen[0] * P.width / 100, afuera), caja = 7;
+  selCaja.style.left = `${-px0 - caja}px`; selCaja.style.top = `${-caja}px`;
+  selCaja.style.width = `${Math.max(...sps.map(x => x.offsetWidth)) + 2 * caja}px`; selCaja.style.height = `${rompeSobre.querySelector('.rompe').offsetHeight + 2 * caja}px`;
+}
+let anterior = -1;
+// orden en que se ven (número = lugar en el HTML) y cuánto scroll se lleva cada una
+// 1 el orden (actitud) · 2 descontrol, reconstruyo y su obra (filosofía) · 3 presentación · 4 perras · 5 pienso, repienso (método y acceso a proyectos)
+const SECUENCIA = [3, 2, 4, 0, 5, 6], DURA = [.8, 1.35, .75, 1.3, 3, 1.3];   // "Todo bajo DEScontrol" (acto 1) quedó fuera del recorrido
+const INI = DURA.map((_, i) => DURA.slice(0, i).reduce((a, b) => a + b, 0));
+const LARGO = DURA.reduce((a, b) => a + b);
+// ---- pantalla de título
+const PRE = .9;   // scroll que se lleva despegar la cinta, antes de la primera pantalla
+const titulo = document.querySelector('.titulo'), tirasT = [...titulo.querySelectorAll('.tira')], oficioT = document.querySelector('.oficio-t');
+const FRASE_T = 'diseñadora gráfica';
+document.querySelector('.oficio-t').innerHTML = [...FRASE_T].map(c => `<i>${c}</i>`).join('');
+const letrasT = [...document.querySelectorAll('.oficio-t i')];
+function ajustarTitulo() {
+  const W = innerWidth, H = innerHeight, s = Math.min(W / 1672, H / 941);   // el nombre entero, de borde a borde; el fondo de la imagen es del mismo color que el de la página
+  const dw = 1672 * s, dh = 941 * s, ox = (W - dw) / 2, oy = (H - dh) / 2, th = H / 9;
+  tirasT.forEach((el, i) => { el.style.top = `${i * th}px`; el.style.height = `${th + 1}px`; el.style.backgroundSize = `${dw}px ${dh}px`; el.style.backgroundPosition = `${ox}px ${oy - i * th}px`; });
+  const fs = Math.max(22, dw * .05); oficioT.style.fontSize = `${fs}px`; oficioT.style.top = `${oy + dh * .61 - fs / 2}px`; oficioT.style.left = `${ox}px`; oficioT.style.width = `${dw}px`;   // derecha, sin interletrado, centrada en la parte baja de la cinta
+}
+ajustarTitulo(); addEventListener('resize', ajustarTitulo);
+const alCargar = scrollY > 50;   // si recargan a mitad de camino, no repetimos la entrada
+let T0 = alCargar ? -1e9 : null; const imgT = new Image(); imgT.onload = imgT.onerror = () => { if (T0 === null) T0 = performance.now(); }; imgT.src = 'img/titulo/nato-ortino-cinta.jpg';
+setTimeout(() => { if (T0 === null) T0 = performance.now(); }, 2500);
+const edad = () => T0 === null ? -1 : (performance.now() - T0) / 1000;
+const ENTRA = .08, TIPEA = 2.6, TECLA = .095;
+const sonada = { letras:-1 };
+function pantallaTitulo(tt) {
+  const a = edad();
+  titulo.style.visibility = tt >= 1 ? 'hidden' : 'visible';
+  titulo.style.background = tt > .003 ? 'transparent' : 'var(--negro)';
+  tirasT.forEach((el, i) => {
+    const dir = i % 2 ? 1 : -1, e = rebote(limitar((a - i * ENTRA) / .75));
+    const sal = (x => x * x * (3 - 2 * x))(tramo(tt, i * .05, i * .05 + .5));
+    el.style.transform = `translateX(${dir * ((1 - e) * 115 + sal * 115)}vw) rotate(${dir * sal * 2.5}deg)`;
+  });
+  const k = Math.min(FRASE_T.length, Math.max(0, Math.floor((a - TIPEA) / TECLA) + 1));
+  if (k !== sonada.letras) { sonada.letras = k; letrasT.forEach((c, i) => { c.style.visibility = i < k ? 'visible' : 'hidden'; }); }
+  oficioT.style.opacity = a < TIPEA - .1 ? 0 : 1 - tramo(tt, 0, .25);
+  cue.style.opacity = tt < .12 && a > TIPEA + FRASE_T.length * TECLA + .5 ? 1 : 0;
+}
+// el scroll no se salta las animaciones: lo que se ve persigue al scroll real con una velocidad máxima (VMAX = unidades de recorrido por segundo)
+const VMAX = 1.1, DIRECTO = /directo/.test(location.search);
+let progS = null, tPrev = performance.now();
+function cuadro() {
+  const total = LARGO + PRE, crudo = limitar(-main.getBoundingClientRect().top / (main.offsetHeight - hoja0.offsetHeight)), ahoraMs = performance.now(), dtf = Math.min(.05, (ahoraMs - tPrev) / 1000);
+  tPrev = ahoraMs;
+  if (progS === null || DIRECTO) progS = crudo;
+  else { const dif = crudo - progS, tope = VMAX / total * dtf; progS += Math.sign(dif) * Math.min(Math.abs(dif), Math.max(Math.abs(dif) * Math.min(1, dtf * 8), 0), tope); }
+  const u0 = progS * total - PRE, tt = limitar((u0 + PRE) / PRE);
+  let u = Math.max(0, u0), pos = 0;
+  const recorrido = u;
+  pantallaTitulo(tt);
+  while (pos < DURA.length - 1 && u >= DURA[pos]) u -= DURA[pos++];
+  const n = SECUENCIA[pos];
+  const t = limitar(u / DURA[pos]);
+  const nv = n === 5 && t > .86 ? 6 : n === 2 && t > .84 ? 4 : n;   // cuando la pared blanca ya tapa el cuarto, la pantalla siguiente empieza a armarse encima
+
+  actos.forEach((a, i) => {
+    a.style.visibility = i === nv || (i === n && (nv === n || n !== 2)) ? 'visible' : 'hidden';   // la cinta de "rompo" se va cuando la página siguiente toma el fondo
+    // cada acto entra de golpe, desde un lado distinto
+    const entra = pos && i === n && a !== jauria && i !== 6 && i !== 2 && i !== 4 ? rebote(tramo(t, 0, .22)) : 1;
+    a.style.transform = `translate(${(1 - entra) * (i % 2 ? 100 : -100)}vw, 0)`;
+  });
+  if (nv !== anterior) {
+    anterior = nv;
+    rompeSobre.classList.remove('edit'); clearTimeout(tEdit);
+    if (nv === 0) tEdit = setTimeout(() => rompeSobre.classList.add('edit'), 900);   // en la portada se ve cómo se decide dejarlo fuera del margen
+    ['negativo', 'rojo', 'blanco'].forEach(c => document.querySelector('.hoja').classList.toggle(c, actos[nv].classList.contains(c)));
+    actos.forEach((a, i) => a.classList.toggle('revelando', i === nv));
+  }
+  folio.style.opacity = n ? '' : 0;
+  guia.style.opacity = n === 0 || n === 2 || n >= 4 ? 0 : '';
+  document.querySelector('.hoja > .plancha').style.opacity = n === 1 ? 1 : 0;   // la grilla, solo en "descontrol"
+  const caja = [['7vmin',0], ['7vmin',0], ['13vmin 5vmin 5vmin 15vmin',2.5], [innerWidth / innerHeight < .8 ? '20.2vh 37.3vw 20.2vh 9vw' : '26.2vh 52.2vw 26.2vh 7.5vw',-2], ['7vmin',0], ['7vmin',0], ['7vmin',0]][n];
+  guia.style.inset = caja[0];
+  guia.classList.toggle('cuadriculada', n === 3);
+  guia.style.setProperty('--cols', 7);   // una columna más: las columnas conservan su ancho
+  guia.style.rotate = `${caja[1]}deg`;
+  folio.textContent = `natalia ortino — pág. 0${pos + 1}`;
+
+  if (n === 0) moverPortada();
+  if (n === 0 || nv === 0) ubicarRompe();
+
+  // "des" cae y tuerce la palabra
+  const cae = rebote(tramo(t, .35, .6));
+  des.style.opacity = n === 1 ? tramo(t, .35, .4) : 0;
+  des.style.transform = `translateY(${(1 - cae) * -60}vh) rotate(${-14 * cae}deg)`;
+  des.parentNode.style.width = `${des.offsetWidth * limitar(cae)}px`;   // empuja a "control"
+  actos[1].firstElementChild.style.rotate = n === 1 ? `${-4 * tramo(t, .55, .65)}deg` : '0deg';
+  // ya formada la palabra, se derrite como en la referencia: un desplazamiento ondulado que crece con el scroll
+  const onda = n === 1 ? tramo(t, .68, .97) : 0;
+  actos[1].firstElementChild.style.filter = onda ? 'url(#onda)' : '';
+  if (onda) { ondaD.setAttribute('scale', (onda * (innerWidth < innerHeight ? 30 : 58)).toFixed(1)); ondaT.setAttribute('baseFrequency', `${(.004 + .002 * onda).toFixed(4)} ${(.01 + .014 * onda).toFixed(4)}`); }
+
+  actos[1].style.fontStretch = document.body.style.getPropertyValue('--titulo') === '"ArchivoV"' ? `${62 + 40 * limitar(cae)}%` : '';
+
+  // la manuscrita cae encima de la palabra y choca
+  actos.forEach((acto, i) => acto.querySelectorAll('.choque').forEach(el =>
+    el.style.setProperty('--o', i === n ? rebote(tramo(t, i === 0 ? .35 : .5, i === 0 ? .65 : .75)).toFixed(3) : 0)));
+
+  // la cinta ROMPER entra desde la izquierda, se estrella contra el borde derecho, se aplasta, rebota y se acomoda donde estaba
+  const cintaR = document.querySelector('.reconstruccion .cinta');
+  if (n === 2) {
+    const W = innerWidth, H = innerHeight, borde = innerWidth / innerHeight < .8 ? 1.053 * W : .45 * W + .492 * H, choque = Math.max(0, W - borde);
+    const suav = v => v * v * (3 - 2 * v), a = tramo(t, 0, .13), b = tramo(t, .13, .19), c = tramo(t, .19, .31), d = tramo(t, .31, .4);
+    let x, sx;
+    if (a < 1) { x = -1.1 * W + (1.1 * W + choque) * a * a; sx = 1 + .05 * a; }
+    else if (c === 0) { x = choque; sx = 1.05 - .33 * suav(b); }   // contra el borde: se aplasta
+    else { x = choque - (choque + .04 * W) * suav(c) + .04 * W * suav(d); sx = .72 + .28 * suav(c) + .05 * Math.sin(Math.PI * c); }   // rebota hacia la izquierda y vuelve
+    cintaR.style.transformOrigin = '100% 50%'; const cae = suav(tramo(t, .78, .86)); cintaR.style.transform = `translate(${x.toFixed(1)}px, ${(cae * cae * H * 1.05).toFixed(1)}px) scaleX(${sx.toFixed(3)})`;
+  } else cintaR.style.transform = '';
+  // la frase se rompe y sus letras caen a la página siguiente: quedan apiladas en el piso, como una montañita
+  const tf = n === 2 ? t : n === 4 ? 1.01 : 0;   // después de caer, la montaña se queda en "Todo se acomoda"
+  const r = tf ? rebote(tramo(tf, .3, .6)) : 0;
+  const frase = document.querySelector('.reconstruyo');
+  frase.style.opacity = tf ? (n === 4 ? 1 - tramo(t, .9, 1) : tramo(tf, .3, .4)) : 0;
+  frase.style.transform = `rotate(${-8 * (1 - r)}deg) scale(${1.6 - .6 * r})`;
+  frase.style.color = nv === 2 ? '' : 'var(--negro)';
+  const junta = tramo(tf, .56, .72), suave = junta * junta * (3 - 2 * junta);
+  frase.style.setProperty('--k', (1 - .93 * suave).toFixed(3));
+  if (!suave) letrasFrase.forEach(c => { c.style.transform = ''; });
+  else {
+    const fs = parseFloat(getComputedStyle(frase).fontSize), fin = fs * 1.8, base = frase.getBoundingClientRect(), W = innerWidth, H = innerHeight, N = letrasFrase.length;
+    const cx = base.left + base.width * .45, piso = H - fin * .42;
+    const orden = letrasFrase.map((_, i) => i).sort((x, y) => (Math.sin(x * 12.9) * .5 + .5) - (Math.sin(y * 12.9) * .5 + .5));   // las primeras en caer van abajo
+    const L = new Array(N), F = new Array(N), ruedan = new Array(N).fill(-1); let k = 0;
+    [12, 11, 9, 7, 5, 3, 2, 1].forEach((nf, fi) => { for (let j = 0; j < nf && k < N; j++, k++) L[orden[k]] = [cx + (j - (nf - 1) / 2) * fin * .8 + Math.sin(k * 5.1) * fin * .12, piso - fi * fin * .7 - Math.cos(k * 3.7) * fin * .08]; });
+    for (let i = 0; i < N; i++) F[i] = L[i];
+    // las de arriba siguen cayéndose: ruedan por la pendiente hacia la derecha y se acomodan en el piso
+    const x0 = cx + 6 * fin * .8, paso = Math.min(fin * .72, (W - fin * .6 - x0) / 10), tira = [];
+    for (let j = 0; j < 10; j++) tira.push([x0 + j * paso, piso - Math.cos(j * 2.3) * fin * .06]);
+    for (let j = 0; j < 5; j++) tira.push([x0 + (1 + 2 * j) * paso, piso - fin * .66]);
+    for (let j = 0; j < 3; j++) tira.push([x0 + (2 + 3 * j) * paso, piso - fin * 1.3]);
+    tira.sort((u, v) => v[0] - u[0]);
+    orden.slice(N - Math.min(18, Math.round(N * .4))).reverse().forEach((li, r) => { F[li] = tira[r]; ruedan[li] = r; });
+    const lect = letrasFrase.map(c => [base.left + c.offsetLeft + c.offsetWidth / 2, base.top + c.offsetTop + c.offsetHeight / 2]);
+    letrasFrase.forEach((c, i) => {
+      const az = Math.sin(i * 12.9) * .5 + .5, az2 = Math.cos(i * 7.3);
+      const def = tramo(tf, .62, .8) * (.4 + az * .6) * (1 - tramo(tf, .9, 1));                 // se tuerce y se estira antes de soltarse
+      const ini = .68 + az * .12, q = tramo(tf, ini, ini + .2), g = Math.min(1, q / .8), rb = q > .8 ? Math.abs(Math.sin((q - .8) / .2 * Math.PI * 1.5)) * (1 - (q - .8) / .2) * fin * .35 : 0;
+      const e = ruedan[i] < 0 || n !== 4 ? 0 : (x => x * x * (3 - 2 * x))(tramo(t, .05 + ruedan[i] * .035, .3 + ruedan[i] * .035)), hop = Math.sin(Math.PI * e) * fin * .55;
+      const dx = (L[i][0] + (F[i][0] - L[i][0]) * e - lect[i][0]) * q * q * (3 - 2 * q), dy = (L[i][1] + (F[i][1] - L[i][1]) * e - lect[i][1]) * g * g - rb - hop;
+      c.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) rotate(${(az2 * 30 * def + az2 * 38 * q + e * (az2 > 0 ? 540 : -540)).toFixed(1)}deg) skewX(${(az2 * 35 * def).toFixed(1)}deg) scale(${((1 + .3 * def * az) * (1 + .8 * q)).toFixed(2)}, ${((1 + .9 * def * az2 * az2) * (1 + .8 * q)).toFixed(2)})`;
+    });
+  }
+
+  rotaLetras.forEach((cv, i) => {   // cada letra cae y se acomoda, una tras otra
+    const q = n === 2 ? rebote(tramo(t, .02 + i * .014, .2 + i * .014)) : 1;
+    cv.style.opacity = Math.min(1, q * 6);
+    cv.style.transform = `translateY(${(1 - q) * -45}vh) rotate(${cv.dataset.rot * (1 + (1 - q) * 3)}deg)`;
+  });
+
+  signos.forEach((s, i) => {
+    const q = n === 2 ? rebote(tramo(t, .3 + i * .12, .55 + i * .12)) : 0;
+    s.style.transform = `scale(${q}) rotate(${(i ? 12 : -12) * q}deg)`;
+  });
+
+  // las palabras se desordenan y vuelven
+  const lio = n === 3 ? Math.min(rebote(tramo(t, .32, .48)), 1 - tramo(t, .66, .9)) : 0;   // estalla cuando chocan las gafas
+  const voces = ['Kvltura', 'Hypercrack', 'Efran'];
+  const suaveR = n === 3 ? (x => x * x * (3 - 2 * x))(tramo(t, .42, .6)) : 0;   // en pleno estallido, la frase se corre a la derecha
+  // como en el afiche: cada letra sale disparada con su propio giro y tamaño, sin salirse de la pantalla
+  palabras.forEach((w, i) => {
+    const letra = w.lastElementChild, aire = 8, corrido = haciaDerecha[i] * suaveR;
+    w.style.transform = corrido ? `translateX(${corrido}px)` : '';
+    letra.style.color = lio > .15 && i % 3 === 0 ? 'var(--rojo)' : '';
+    [...letra.children].forEach((c, j) => {
+      const sem = i * 7 + j * 3.1, esc = 1 + (Math.sin(sem * 2.3) * .5 + .45) * 1.1 * lio;
+      const x0 = w.offsetLeft + corrido + c.offsetLeft, y0 = w.offsetTop + c.offsetTop, cw = c.offsetWidth * esc, ch = c.offsetHeight * esc;
+      const dx = lio ? Math.min(innerWidth - aire - cw - x0, Math.max(aire - x0, Math.sin(sem * 12.9) * innerWidth * .42 * lio)) : 0;
+      const dy = lio ? Math.min(innerHeight - aire - ch - y0, Math.max(aire - y0, Math.cos(sem * 7.3) * innerHeight * .4 * lio)) : 0;
+      c.style.transform = lio ? `translate(${dx}px, ${dy}px) rotate(${Math.sin(sem * 4.1) * 75 * lio}deg) scale(${esc})` : '';
+    });
+  });
+
+  // primero se tienden las líneas, después cada letra vuelve a su casillero
+  const a = n === 4 ? t : 0;
+  const listo = tramo(a, .8, .86);
+  roja.style.clipPath = `inset(0 0 ${100 - 100 * tramo(a, .04, .3)}% 0)`;
+  gris.style.clipPath = `inset(0 ${100 - 100 * tramo(a, .12, .38)}% 0 0)`;
+  entera.style.opacity = listo;
+  cola.forEach((c, i) => c.style.strokeDashoffset = 1 - tramo(a, .84 + i * .012, 1));
+  roja.style.opacity = gris.style.opacity = 1 - listo;
+  letras.forEach((l, i) => {
+    const falta = 1 - rebote(tramo(a, .22 + i * .011, .5 + i * .011));
+    l.style.opacity = 1 - listo;
+    l.style.transform = `translate(${Math.sin(i * 12.9) * innerWidth * .34 * falta}px, ${Math.cos(i * 7.3) * innerHeight * .38 * falta}px) rotate(${Math.sin(i * 4.1) * 110 * falta}deg) scale(${1 + .5 * Math.abs(Math.sin(i * 2.3)) * falta})`;
+  });
+
+  // el pliego se imprime golpe a golpe
+  const ancho = matchMedia('(max-aspect-ratio: 4/5)').matches;
+  pliego.style.setProperty('--e', Math.min(innerWidth / (ancho ? 420 : 1000), innerHeight / (ancho ? 820 : 600)));
+  const b = n === 6 ? .22 + .78 * t : n === 5 && t > .86 ? .1 + (t - .86) / .14 * .12 : 0;   // sin hueco vacío: lo primero ya aparece con la pared blanca
+  impresos.forEach((c, i) => {
+    const golpe = tramo(b, .12 + i * .035, .17 + i * .035);
+    c.style.opacity = golpe ? 1 : 0;
+    c.style.transform = `${c.dataset.base} scale(${1 + .35 * (1 - golpe)})`;
+  });
+  pliego.querySelector('.trazo path').style.strokeDashoffset = 1 - tramo(b, .1, .5);
+  const hoja = rebote(tramo(b, .48, .66));
+  pliego.querySelector('.recorte').style.opacity = tramo(b, .48, .5);
+  pliego.querySelector('.recorte').style.transform = `translateY(${(1 - hoja) * -90}px) rotate(${1.5 + (1 - hoja) * 14}deg)`;
+  pliego.querySelector('.tira').style.clipPath = `inset(0 ${100 - 100 * tramo(b, .66, .8)}% 0 0)`;
+
+  pliego.querySelector('.boton').style.opacity = tramo(b, .8, .88);
+
+  if (n === 5) {
+    posar(tramo(t / .4, .05, .88) * 4.7);
+    // después de las perras la cámara se mete en el cuarto: gira a la pared izquierda (Mamá perruna), vuelve y pasa por las perras
+    // acercándose, sigue a la pared derecha (Mamá perruna) y termina en la cuarta pared, que ya es la pantalla siguiente
+    const suave = x => x * x * (3 - 2 * x), gira = t >= .4;
+    jauria.classList.toggle('gira', gira);
+    const f = tramo(t, .52, .78), kFin = Math.max(innerWidth / (2 * p0), 1.25) * 1.03;
+    const yaw = -90 * suave(tramo(t, .4, .47)) + 180 * (f + .14 * Math.sin(2 * Math.PI * f)) + 90 * suave(tramo(t, .78, .86));
+    const k = 1 + .15 * suave(tramo(t, .4, .47)) + .4 * Math.sin(Math.PI * f) + (kFin - 1.15) * suave(tramo(t, .78, .86));
+    sala.style.setProperty('--yaw', yaw + 'deg');
+    giro.style.setProperty('--p', p0 * k + 'px');   // acercarse = cerrar el campo de visión
+    jauria.style.opacity = '';
+  } else jauria.style.opacity = '';   // las perras avanzan con el scroll, no con el reloj
+  caer(recorrido);
+
+  // al final la página pierde el margen
+  const fuga = n === 6 ? rebote(tramo(t, .2, .5)) : 0;
+  requestAnimationFrame(cuadro);
+}
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(cuadro);
+</script>
+</body>
+</html>

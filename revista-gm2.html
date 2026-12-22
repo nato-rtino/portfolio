@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revista GM II · Segunda Guerra Mundial · Natalia Ortino</title>
+<link rel="stylesheet" href="botones.css"><script defer src="botones.js"></script>
+<style>
+  @font-face { font-family:"Barlow"; src:url("fuentes/barlow/Barlow-Regular.ttf"); font-weight:400; }
+  @font-face { font-family:"BarlowSC"; src:url("fuentes/barlow/BarlowSemiCondensed-SemiBold.ttf"); font-weight:600; }
+  @font-face { font-family:"Hypercrack"; src:url("fuentes/Punksandskins/OTF/punksandskins.otf"); }
+  :root { --negro:#2e2a26; --claro:#fbe6d4; --rojo:#ff2a3d; --pad:max(4vw, calc((100vw - 1100px) / 2)); }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { background:var(--negro); }
+  body { color:var(--claro); font:400 16px/1.4 "Barlow","Helvetica Neue",Arial,sans-serif; overflow-x:hidden; }
+  a { color:inherit; }
+  .barra { display:flex; justify-content:flex-start; align-items:center; padding:3vmin var(--pad) 0; font:400 12px/1 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; }
+  .migas { opacity:.65; } .migas a { text-decoration:none; } .migas a:hover { text-decoration:underline; } .migas i { font-style:normal; margin:0 .7em; opacity:.6; } .migas [aria-current] { opacity:1; }
+
+  .cabeza { padding:7vmin var(--pad) 1vmin; }
+  .cabeza h1 { font:600 clamp(44px,8.6vw,124px)/.95 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; text-wrap:balance; }
+  .pal { display:inline-block; white-space:nowrap; margin-right:.28em; } .pal b { font-weight:inherit; display:inline-block; font-variation-settings:"wdth" 68, "wght" var(--w); }
+  .cabeza p { max-width:38em; margin-top:3vmin; font:400 clamp(16px,1.3vw,19px)/1.45 "Barlow",sans-serif; text-wrap:pretty; }
+  .cabeza .cat { display:flex; gap:.9em; align-items:baseline; margin-top:2.6vmin; font:400 12px/1 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; opacity:.85; }
+  .cabeza .cat b { font:400 15px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:none; letter-spacing:.01em; }
+
+  .mesa { display:flex; flex-direction:column; align-items:center; gap:1.6vh; padding:1vh 0 6vh; }
+  .libro { --H:min(78vh, 52vw); position:relative; width:calc(var(--H) * 1.414); height:var(--H); perspective:3000px; margin-top:1vh; }
+  .base { position:absolute; inset:0; transform-style:preserve-3d; transition:translate .9s cubic-bezier(.3,.7,.2,1); }
+  .mitad, .hojita { position:absolute; top:0; width:50%; height:100%; background:#e9e6dc center / 100% 100% no-repeat; box-shadow:0 0 0 1px rgba(0,0,0,.25); }
+  .mitad.izq { left:0; } .mitad.der { left:50%; } .mitad.vacia { visibility:hidden; box-shadow:none; }
+  .hojita { left:50%; transform-origin:left center; transform-style:preserve-3d; display:none; z-index:5; background:none; box-shadow:none; }
+  .cara { position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; background:#e9e6dc center / 100% 100% no-repeat; box-shadow:0 0 0 1px rgba(0,0,0,.25); }
+  .cara.dorso { transform:rotateY(180deg); }
+  .cara::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(90deg, rgba(0,0,0,calc(var(--sh,0) * .5)), rgba(0,0,0,0) 60%); }
+  .cara.dorso::after { background:linear-gradient(270deg, rgba(0,0,0,calc(var(--sh,0) * .5)), rgba(0,0,0,0) 60%); }
+  .lomo { position:absolute; left:50%; top:0; bottom:0; width:5%; translate:-50% 0; pointer-events:none; background:linear-gradient(90deg, transparent, rgba(0,0,0,.28) 50%, transparent); z-index:6; transition:opacity .4s; }
+  .zona-i, .zona-d { position:absolute; top:0; height:100%; width:50%; z-index:9; cursor:pointer; } .zona-i { left:0; } .zona-d { left:50%; }
+  .zona-i.no, .zona-d.no { pointer-events:none; }
+  .sombra { position:absolute; left:50%; bottom:-3%; width:96%; height:6%; translate:-50% 0; background:radial-gradient(ellipse at center, rgba(0,0,0,.55), transparent 70%); filter:blur(8px); }
+  .leyenda { text-align:center; font:600 15px/1.2 "BarlowSC",sans-serif; text-transform:uppercase; letter-spacing:.14em; min-height:2.4em; }
+  .leyenda small { display:block; margin-top:.5em; font:400 13px/1 "Barlow",sans-serif; letter-spacing:.04em; text-transform:none; opacity:.7; }
+  .capitulos { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; padding:0 4vw; row-gap:6px; }
+  .capitulos button { appearance:none; border:0; background:none; cursor:pointer; font:600 clamp(12px,1.05vw,14px)/1.2 "BarlowSC","Helvetica Neue",Arial,sans-serif; letter-spacing:.1em; text-transform:uppercase; color:var(--claro); opacity:.6; padding:.55em .2em; border-bottom:2px solid transparent; }
+  .capitulos button b { font-weight:600; color:var(--rojo); margin-right:.45em; }
+  .capitulos button.on { opacity:1; border-bottom-color:var(--claro); } .capitulos button:hover { opacity:1; } .capitulos button:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+  .capitulos i { font-style:normal; opacity:.4; margin:0 clamp(8px,1.2vw,16px); }
+  .fila-libro { display:flex; align-items:center; justify-content:center; gap:clamp(8px,2vw,28px); width:100%; }
+  .flecha { flex:none; width:clamp(42px,4vw,56px); aspect-ratio:1; border:0; border-radius:50%; background:var(--claro); color:var(--negro); cursor:pointer; display:grid; place-items:center; box-shadow:0 4px 0 #b89b84; transition:translate .15s, box-shadow .15s, opacity .3s; }
+  .flecha:active { translate:0 3px; box-shadow:0 1px 0 #b89b84; } .flecha:focus-visible { outline:2px solid var(--claro); outline-offset:4px; }
+  .flecha svg { width:46%; height:46%; } .flecha:disabled { opacity:.25; cursor:default; box-shadow:none; }
+  .pista { font:400 clamp(18px,1.7vw,24px)/1.2 "Hypercrack",cursive; text-transform:uppercase; color:var(--rojo); rotate:-1deg; text-align:center; }
+  .cierre { display:flex; justify-content:center; padding:4vmin 7vw 12vmin; }
+  @media (max-width:700px) { .libro { --H:min(70vh, 130vw * .5); } }
+
+  /* piezas del sistema */
+  .piezas { background:var(--claro); color:var(--negro); padding:10vmin var(--pad); }
+  .piezas .num { font:400 clamp(20px,2vw,28px)/1 "Hypercrack",cursive; color:var(--rojo); text-transform:uppercase; }
+  .piezas h2 { font:600 clamp(34px,5.2vw,72px)/.95 "ArchivoBtn","Helvetica Neue",sans-serif; text-transform:uppercase; margin:.15em 0 .35em; text-wrap:balance; }
+  .piezas .lead { max-width:38em; font:400 clamp(17px,1.35vw,20px)/1.45 "Barlow",sans-serif; text-wrap:pretty; }
+  .piezas h3 { font:600 14px/1.2 "BarlowSC",sans-serif; letter-spacing:.12em; text-transform:uppercase; margin:8vmin 0 2vmin; }
+  .piezas h3 small { font:400 12px/1 "Helvetica Neue",Arial,sans-serif; letter-spacing:.1em; opacity:.65; margin-left:.8em; }
+  .afiche { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,4fr); gap:clamp(20px,4vw,56px); align-items:end; margin-top:5vmin; }
+  .afiche button { appearance:none; border:0; padding:0; background:none; cursor:zoom-in; } .afiche img { display:block; width:auto; max-width:100%; max-height:88vh; margin:0 auto; border-radius:3px; box-shadow:0 18px 50px rgba(0,0,0,.3); }
+  .afiche p { font:400 clamp(16px,1.2vw,18px)/1.5 "Barlow",sans-serif; max-width:26em; }
+  .flips { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(14px,2vw,28px); }
+  .flip { appearance:none; border:0; padding:0; background:none; cursor:pointer; perspective:1600px; aspect-ratio:1800/1265; display:block; width:100%; position:relative; }
+  .flip .gira { position:absolute; inset:0; transform-style:preserve-3d; transition:transform .8s cubic-bezier(.4,.1,.2,1); }
+  .flip.v .gira { transform:rotateY(180deg); }
+  .flip img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; backface-visibility:hidden; border-radius:3px; box-shadow:0 10px 30px rgba(0,0,0,.28); }
+  .flip img + img { transform:rotateY(180deg); }
+  .flip:focus-visible { outline:2px solid currentColor; outline-offset:5px; }
+  .flips.sen { grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(18px,3vw,44px); } .flips.sen .flip { aspect-ratio:625/2482; max-width:260px; margin:0 auto; }
+  .pie { margin-top:1.2vmin; font:400 12px/1.3 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; opacity:.7; text-align:center; }
+  .zoom { position:fixed; inset:0; z-index:60; background:rgba(20,18,16,.96); display:none; overflow:auto; padding:4vh 4vw; cursor:zoom-out; } .zoom.on { display:block; } .zoom img { display:block; width:min(1400px,100%); margin:0 auto; }
+  @media (max-width:820px) { .afiche { grid-template-columns:1fr; } .flips { grid-template-columns:1fr; } .flips.sen { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+</style>
+</head>
+<body>
+<div class="barra"><nav class="migas" aria-label="Dónde estás"><a href="trabajos.html#todo">Trabajos</a><i>/</i><a href="trabajos.html#editorial">Editorial</a><i>/</i><span aria-current="page">Revista GM II</span></nav></div>
+
+<header class="cabeza">
+  <h1 id="titulo" aria-label="Revista GM II"></h1>
+  <p>Una revista de 30 páginas sobre la Segunda Guerra Mundial, armada como un dossier desclasificado: papeles rotos, cintas, sellos y recortes. Se hojea como una revista de verdad, pliego por pliego.</p>
+  <div class="cat">Programas <b>InDesign · Photoshop</b></div>
+</header>
+
+<section class="mesa" aria-label="Revista GM II, hojeable">
+  <div class="fila-libro"><button type="button" class="flecha" id="fI" aria-label="Página anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg></button>
+  <div class="libro" id="libro"><div class="base" id="base"><div class="mitad izq" id="mizq"></div><div class="mitad der" id="mder"></div><div class="hojita" id="hojita"><div class="cara" id="frente"></div><div class="cara dorso" id="dorso"></div></div><div class="lomo" id="lomo"></div><div class="zona-i" id="zI" role="button" aria-label="Página anterior"></div><div class="zona-d" id="zD" role="button" aria-label="Página siguiente"></div></div><div class="sombra"></div></div>
+  <button type="button" class="flecha" id="fD" aria-label="Página siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4l8 8-8 8"/></svg></button></div>
+  <div class="leyenda" id="leyenda" aria-live="polite"></div>
+  <div class="capitulos" id="caps" role="group" aria-label="Ir a"></div>
+  <div class="pista" id="pista">Tocá la página, o usá las flechas, para darla vuelta</div>
+</section>
+
+<section class="piezas" aria-label="Piezas del sistema">
+  <div class="num">Más piezas del sistema</div>
+  <h2>El dossier sale de la revista</h2>
+  <p class="lead">La misma estética de papeles rotos, cintas y sellos se extiende a un afiche A2, tres postales y tres señaladores, cada uno con su frente y su dorso.</p>
+  <h3>Afiche A2 <small>42 × 59,4 cm</small></h3>
+  <div class="afiche"><button type="button" id="zafi" aria-label="Ampliar el afiche"><img src="img/gm2/piezas/afiche.jpg" alt="Afiche A2 Segunda Guerra Mundial 1939" loading="lazy"></button><p>Septiembre de 1939 como punto de partida: el título gigante, los recortes de aviones, tanques y personajes ordenados sobre círculos de alcance, y un papel roto como mapa. Tocá el afiche para verlo grande.</p></div>
+  <h3>Postales <small>frente y dorso · tocá para dar vuelta</small></h3>
+  <div class="flips"><div><button type="button" class="flip" aria-label="Ración de guerra · 1939/45: dar vuelta"><span class="gira"><img src="img/gm2/piezas/post1-frente.jpg" alt="Ración de guerra · 1939/45, frente" loading="lazy"><img src="img/gm2/piezas/post1-dorso.jpg" alt="Ración de guerra · 1939/45, dorso" loading="lazy"></span></button><div class="pie">Ración de guerra · 1939/45</div></div><div><button type="button" class="flip" aria-label="Uniformes · 1939: dar vuelta"><span class="gira"><img src="img/gm2/piezas/post2-frente.jpg" alt="Uniformes · 1939, frente" loading="lazy"><img src="img/gm2/piezas/post2-dorso.jpg" alt="Uniformes · 1939, dorso" loading="lazy"></span></button><div class="pie">Uniformes · 1939</div></div><div><button type="button" class="flip" aria-label="Auschwitz · 1945: dar vuelta"><span class="gira"><img src="img/gm2/piezas/post3-frente.jpg" alt="Auschwitz · 1945, frente" loading="lazy"><img src="img/gm2/piezas/post3-dorso.jpg" alt="Auschwitz · 1945, dorso" loading="lazy"></span></button><div class="pie">Auschwitz · 1945</div></div></div>
+  <h3>Señaladores <small>frente y dorso · tocá para dar vuelta</small></h3>
+  <div class="flips sen"><div><button type="button" class="flip" aria-label="Las brujas del cielo oscuro: dar vuelta"><span class="gira"><img src="img/gm2/piezas/sen1-frente.jpg" alt="Las brujas del cielo oscuro, frente" loading="lazy"><img src="img/gm2/piezas/sen1-dorso.jpg" alt="Las brujas del cielo oscuro, dorso" loading="lazy"></span></button><div class="pie">Las brujas del cielo oscuro</div></div><div><button type="button" class="flip" aria-label="Rosie the Riveter: dar vuelta"><span class="gira"><img src="img/gm2/piezas/sen2-frente.jpg" alt="Rosie the Riveter, frente" loading="lazy"><img src="img/gm2/piezas/sen2-dorso.jpg" alt="Rosie the Riveter, dorso" loading="lazy"></span></button><div class="pie">Rosie the Riveter</div></div><div><button type="button" class="flip" aria-label="Violette Szabo: dar vuelta"><span class="gira"><img src="img/gm2/piezas/sen3-frente.jpg" alt="Violette Szabo, frente" loading="lazy"><img src="img/gm2/piezas/sen3-dorso.jpg" alt="Violette Szabo, dorso" loading="lazy"></span></button><div class="pie">Violette Szabo</div></div></div>
+</section>
+<div class="zoom" id="zoom"><img src="img/gm2/piezas/afiche.jpg" alt="Afiche A2 ampliado"></div>
+
+<section class="cierre"><a class="bt claro" href="trabajos.html"><span class="fl fl-izq">←</span> Volver a trabajos</a></section>
+
+<script>
+const CURVA = [150, 350, 600, 900, 600, 350, 150];
+const peso = t => { const x = t * (CURVA.length - 1), i = Math.min(CURVA.length - 2, Math.floor(x)); return Math.round(CURVA[i] + (CURVA[i + 1] - CURVA[i]) * (x - i)); };
+document.getElementById('titulo').innerHTML = 'Revista GM II'.split(' ').map(p => { const l = [...p]; return `<span class="pal">${l.map((c, k) => `<b style="--w:${l.length < 3 ? 500 : peso(k / (l.length - 1))}">${c}</b>`).join('')}</span>`; }).join(' ');
+
+const NP = 30, pag = i => `img/gm2/p${String(i).padStart(2, '0')}.jpg`;
+// tapa sola, 14 pliegos de dos páginas, contratapa sola (como se arma en InDesign)
+const SP = [{ L:null, R:0 }]; for (let i = 1; i < NP - 1; i += 2) SP.push({ L:i, R:i + 1 }); SP.push({ L:NP - 1, R:null });
+const CAPS = [['', 'Tapa', 0], ['', 'Índice', 1], ['01', 'El mundo en guerra', 2], ['02', 'Estalla la guerra', 8], ['03', 'El desarrollo', 10], ['04', 'Después del horror', 13], ['', 'Contratapa', 15]];
+const LEY = s => s === 0 ? ['Tapa', 'Segunda Guerra Mundial · X-File'] : s === SP.length - 1 ? ['Contratapa', ''] : [`Páginas ${SP[s].L + 1} y ${SP[s].R + 1}`, ''];
+
+const $ = id => document.getElementById(id);
+const base = $('base'), mizq = $('mizq'), mder = $('mder'), hojita = $('hojita'), frente = $('frente'), dorso = $('dorso'), lomo = $('lomo'), leyenda = $('leyenda'), caps = $('caps'), zI = $('zI'), zD = $('zD');
+const bg = (el, i) => { el.style.backgroundImage = i == null ? 'none' : `url(${pag(i)})`; el.classList.toggle('vacia', i == null && el.classList.contains('mitad')); };
+let s = 0, vuelo = false;
+CAPS.forEach(([n, t, k], i) => { if (i) { const d = document.createElement('i'); d.textContent = '/'; d.setAttribute('aria-hidden', 'true'); caps.appendChild(d); } const b = document.createElement('button'); b.type = 'button'; b.innerHTML = (n ? `<b>${n}</b>` : '') + t; b.dataset.k = k; b.addEventListener('click', () => ir(k)); caps.appendChild(b); });
+function centrar(sp, inst) { const x = sp.L == null ? -25 : sp.R == null ? 25 : 0; base.style.transition = inst ? 'none' : ''; base.style.translate = `${x}% 0`; lomo.style.opacity = sp.L == null || sp.R == null ? 0 : 1; }
+function estado() {
+  const sp = SP[s]; bg(mizq, sp.L); bg(mder, sp.R); centrar(sp, true);
+  const l = LEY(s); leyenda.innerHTML = `${l[0]}${l[1] ? `<small>${l[1]}</small>` : ''}`;
+  zI.classList.toggle('no', s === 0); zD.classList.toggle('no', s === SP.length - 1);
+  const act = CAPS.reduce((a, [, , k], i) => (k <= s ? i : a), 0); caps.querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === act)); $('fI').disabled = s === 0; $('fD').disabled = s === SP.length - 1;
+  [s + 1, s + 2, s - 1].forEach(q => { if (SP[q]) [SP[q].L, SP[q].R].forEach(i => { if (i != null) new Image().src = pag(i); }); });
+}
+function pasar(dir) {
+  if (vuelo) return; const b = s + dir; if (!SP[b]) return; vuelo = true;
+  const a = SP[s], t = SP[b], fw = dir > 0;
+  hojita.style.display = 'block'; hojita.style.transition = 'none';
+  if (fw) { bg(mder, t.R); bg(frente, a.R); bg(dorso, t.L); hojita.style.left = '50%'; hojita.style.transform = 'rotateY(0deg)'; }
+  else { bg(mizq, t.L); bg(frente, t.R); bg(dorso, a.L); hojita.style.left = '50%'; hojita.style.transform = 'rotateY(-180deg)'; }
+  base.style.transition = ''; base.style.translate = `${t.L == null ? -25 : t.R == null ? 25 : 0}% 0`;
+  void hojita.offsetWidth; hojita.style.transition = 'transform .9s cubic-bezier(.45,.05,.25,1)';
+  const sh = x => { frente.style.setProperty('--sh', x); dorso.style.setProperty('--sh', x); };
+  hojita.style.transform = `rotateY(${fw ? -180 : 0}deg)`;
+  let r0 = performance.now(); const an = n => { const k = Math.min(1, (n - r0) / 900); sh(Math.sin(Math.PI * k).toFixed(2)); if (k < 1) requestAnimationFrame(an); }; requestAnimationFrame(an);
+  setTimeout(() => { s = b; hojita.style.display = 'none'; sh(0); estado(); vuelo = false; }, 940);
+}
+function ir(k) { if (vuelo) return; const paso = () => { if (s === k) return; pasar(k > s ? 1 : -1); setTimeout(paso, 980); }; paso(); }
+$('fI').addEventListener('click', () => pasar(-1)); $('fD').addEventListener('click', () => pasar(1)); zD.addEventListener('click', () => pasar(1)); zI.addEventListener('click', () => pasar(-1));
+addEventListener('keydown', e => { if (e.key === 'ArrowRight') pasar(1); else if (e.key === 'ArrowLeft') pasar(-1); });
+let tx = null; $('libro').addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive:true });
+$('libro').addEventListener('touchend', e => { if (tx == null) return; const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 40) pasar(d < 0 ? 1 : -1); tx = null; });
+
+document.querySelectorAll('.flip').forEach(b => b.addEventListener('click', () => b.classList.toggle('v')));
+const zm = document.getElementById('zoom'); document.getElementById('zafi').addEventListener('click', () => { zm.classList.add('on'); document.body.style.overflow = 'hidden'; });
+const zc = () => { zm.classList.remove('on'); document.body.style.overflow = ''; }; zm.addEventListener('click', zc); addEventListener('keydown', e => { if (e.key === 'Escape' && zm.classList.contains('on')) zc(); });
+estado();
+window.__gm = { pasar, ir, get s() { return s; } };
+</script>
+</body>
+</html>

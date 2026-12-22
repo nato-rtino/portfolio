@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pósters tipográficos: De frente al mar · Natalia Ortino</title>
+<link rel="stylesheet" href="botones.css"><script defer src="botones.js"></script>
+<style>
+  @font-face { font-family:"Barlow"; src:url("fuentes/barlow/Barlow-Regular.ttf"); font-weight:400; }
+  @font-face { font-family:"BarlowSC"; src:url("fuentes/barlow/BarlowSemiCondensed-SemiBold.ttf"); font-weight:600; }
+  @font-face { font-family:"Hypercrack"; src:url("fuentes/Punksandskins/OTF/punksandskins.otf"); }
+  :root { --negro:#2e2a26; --claro:#fbe6d4; --rojo:#ff2a3d; --pad:max(4vw, calc((100vw - 1100px) / 2)); }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { background:var(--negro); }
+  body { color:var(--claro); font:400 16px/1.4 "Barlow","Helvetica Neue",Arial,sans-serif; overflow-x:hidden; }
+  a { color:inherit; }
+  .barra { display:flex; justify-content:flex-start; align-items:center; padding:3vmin var(--pad) 0; font:400 12px/1 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; }
+  .migas { opacity:.65; } .migas a { text-decoration:none; } .migas a:hover { text-decoration:underline; } .migas i { font-style:normal; margin:0 .7em; opacity:.6; } .migas [aria-current] { opacity:1; }
+  .cabeza { padding:7vmin var(--pad) 3vmin; }
+  .cabeza h1 { font:600 clamp(44px,8.6vw,124px)/.95 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; text-wrap:balance; }
+  .pal { display:inline-block; white-space:nowrap; margin-right:.28em; } .pal b { font-weight:inherit; display:inline-block; font-variation-settings:"wdth" 68, "wght" var(--w); }
+  .cabeza p { max-width:38em; margin-top:3vmin; font:400 clamp(16px,1.3vw,19px)/1.45 "Barlow",sans-serif; text-wrap:pretty; }
+  .cabeza .cat { display:flex; gap:.9em; align-items:baseline; margin-top:2.6vmin; font:400 12px/1 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; opacity:.85; }
+  .cabeza .cat b { font:400 15px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:none; letter-spacing:.01em; }
+  .poster { padding:8vmin var(--pad); } .poster.luz { background:var(--claro); color:var(--negro); }
+  .fila { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:clamp(24px,5vw,72px); align-items:center; }
+  .poster:nth-of-type(even) .fila { grid-template-columns:minmax(0,6fr) minmax(0,5fr); } .poster:nth-of-type(even) .fila .pic { order:2; }
+  .pic { position:relative; line-height:0; cursor:crosshair; touch-action:pan-y; max-width:520px; width:100%; margin:0 auto; }
+  .pic img.p { display:block; width:100%; height:auto; border-radius:3px; box-shadow:0 18px 50px rgba(0,0,0,.35); }
+  .lente { position:absolute; width:min(220px,44vw); aspect-ratio:1; border-radius:50%; border:3px solid var(--claro); box-shadow:0 6px 24px rgba(0,0,0,.5); background-repeat:no-repeat; pointer-events:none; opacity:0; transition:opacity .2s; translate:-50% -50%; z-index:3; } .pic.on .lente { opacity:1; }
+  .poster .num { font:400 clamp(20px,2vw,28px)/1 "Hypercrack",cursive; color:var(--rojo); text-transform:uppercase; }
+  .poster h2 { font:600 clamp(34px,5.2vw,72px)/.95 "ArchivoBtn","Helvetica Neue",sans-serif; text-transform:uppercase; margin:.15em 0 .3em; text-wrap:balance; }
+  .poster .sis { font:600 13px/1.2 "BarlowSC",sans-serif; letter-spacing:.12em; text-transform:uppercase; opacity:.8; margin-bottom:2vmin; }
+  .poster .frase { font:400 clamp(20px,2vw,28px)/1.2 "Hypercrack",cursive; text-transform:uppercase; margin:0 0 2.4vmin; color:var(--rojo); }
+  .poster p.t { max-width:34em; font:400 clamp(16px,1.25vw,19px)/1.5 "Barlow",sans-serif; text-wrap:pretty; margin-bottom:1.6vmin; }
+  .proc { display:block; width:100%; padding:0; border:0; background:none; cursor:zoom-in; margin-top:6vmin; } .proc img { display:block; width:100%; border-radius:3px; box-shadow:0 14px 40px rgba(0,0,0,.35); } .proc span { display:block; margin-top:.7em; text-align:left; font:400 12px/1.3 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; opacity:.7; color:inherit; }
+  .zoom { position:fixed; inset:0; z-index:60; background:rgba(20,18,16,.96); display:none; overflow:auto; padding:4vh 4vw; cursor:zoom-out; } .zoom.on { display:block; } .zoom img { display:block; width:min(1600px,100%); margin:0 auto; }
+  .cierre { display:flex; justify-content:center; gap:14px; flex-wrap:wrap; padding:4vmin 7vw 12vmin; }
+  @media (max-width:820px) { .fila, .poster:nth-of-type(even) .fila { grid-template-columns:1fr; } .poster:nth-of-type(even) .fila .pic { order:0; } }
+
+  .proceso { margin-top:6vmin; } .proceso .pt { font:600 13px/1.2 "BarlowSC",sans-serif; letter-spacing:.12em; text-transform:uppercase; opacity:.8; margin-bottom:1.6vmin; }
+  .rail { display:flex; align-items:center; gap:10px; overflow-x:auto; padding:8px 2px 16px; scrollbar-width:thin; scrollbar-color:var(--claro) transparent; }
+  .rail i { font-style:normal; color:var(--claro); font:700 20px/1 "Helvetica Neue",Arial,sans-serif; flex:none; }
+  .rail .et { appearance:none; border:0; background:none; padding:0; cursor:zoom-in; flex:0 0 clamp(120px,14vw,170px); text-align:left; color:inherit; font:inherit; }
+  .rail .et img { display:block; width:100%; aspect-ratio:3/4; object-fit:cover; object-position:top; border-radius:3px; box-shadow:0 8px 22px rgba(0,0,0,.3); background:#fff; transition:transform .3s; } .rail .et:hover img { transform:translateY(-4px); }
+  .rail .et span { display:block; margin-top:.6em; font:600 11px/1.25 "BarlowSC",sans-serif; letter-spacing:.08em; text-transform:uppercase; }
+  .rail .et:last-of-type span { color:var(--rojo); }
+  .zoom { display:none; flex-direction:column; align-items:center; justify-content:center; gap:12px; overflow:hidden; } .zoom.on { display:flex; }
+  .zoom img { width:auto; max-width:92vw; max-height:78vh; margin:0; } .zoom .cap { max-width:34em; text-align:center; font:400 16px/1.4 "Barlow",sans-serif; } .zoom .cap b { display:block; font:600 13px/1.2 "BarlowSC",sans-serif; letter-spacing:.12em; text-transform:uppercase; color:var(--rojo); margin-bottom:.3em; }
+  .zoom .nav { display:flex; gap:12px; } .zoom .nav button { appearance:none; border:0; cursor:pointer; width:44px; height:44px; border-radius:50%; background:var(--claro); color:var(--negro); font:700 18px/1 "Helvetica Neue",Arial,sans-serif; box-shadow:0 4px 0 #b89b84; } .zoom .nav button:disabled { opacity:.25; box-shadow:none; }
+</style>
+</head>
+<body>
+<div class="barra"><nav class="migas" aria-label="Dónde estás"><a href="trabajos.html#todo">Trabajos</a><i>/</i><a href="trabajos.html#tipograf%C3%ADa">Tipografía</a><i>/</i><span aria-current="page">De frente al mar</span></nav></div>
+
+<header class="cabeza">
+  <h1 id="titulo" aria-label="De frente al mar"></h1>
+  <p>Cuatro pósters tipográficos sobre «De frente al mar», una canción de Carajo (disco Atrapasueños, 2004) que habla de mirar de frente los propios miedos y encontrar un momento de paz. Cada póster traduce una frase en un sistema compositivo distinto, siempre con la misma familia: Acumin Variable Concept, jugando con sus anchos y sus pesos.</p>
+  <div class="cat">Programas <b>Illustrator · Photoshop</b></div>
+  <div class="cat" style="margin-top:1.2vmin">Tipografía <b>Acumin Variable Concept</b></div>
+</header>
+
+<section class="poster luz" id="p1">
+  <div class="fila">
+    <div class="pic" data-z="2.2"><img class="p" src="img/tipo/poster1.jpg" alt="Póster 1: El estallido" width="1694" height="2400"><div class="lente"></div></div>
+    <div>
+      <div class="num">Póster 1</div>
+      <h2>El estallido</h2>
+      <div class="sis">Sistema transicional + radial</div>
+      <div class="frase">«Y un perro corre salpicando a todos»</div>
+      <p class="t">Las palabras emergen desde un punto central y se expanden hacia afuera, como el agua que sale volando cuando un perro mojado se sacude.</p><p class="t">La foto del perro se parte en círculos, que son las gotas en el aire. Gris y negro, con una sola palabra en cian: «salpicando».</p>
+    </div>
+  </div>
+  <div class="proceso"><div class="pt">El proceso, paso a paso</div><div class="rail" data-g="1"><button type="button" class="et" data-i="0" data-g="1" data-t="Radial: la idea" data-d="La frase se acomoda sobre un arco, desde un punto." data-s="img/tipo/proc/a1.jpg"><img src="img/tipo/proc/a1.jpg" alt="Radial: la idea" loading="lazy"><span>Radial: la idea</span></button><i aria-hidden="true">→</i><button type="button" class="et" data-i="1" data-g="1" data-t="Radial: completo" data-d="La palabra «salpicando» se repite y se abre en abanico." data-s="img/tipo/proc/a2.jpg"><img src="img/tipo/proc/a2.jpg" alt="Radial: completo" loading="lazy"><span>Radial: completo</span></button><i aria-hidden="true">→</i><button type="button" class="et" data-i="2" data-g="1" data-t="Transicional: la idea" data-d="Otra mirada: la frase en zigzag, de un lado al otro." data-s="img/tipo/proc/a3.jpg"><img src="img/tipo/proc/a3.jpg" alt="Transicional: la idea" loading="lazy"><span>Transicional: la idea</span></button><i aria-hidden="true">→</i><button type="button" class="et" data-i="3" data-g="1" data-t="Transicional: completo" data-d="Cambian el tamaño y el peso: parece que el texto se mueve." data-s="img/tipo/proc/a4.jpg"><img src="img/tipo/proc/a4.jpg" alt="Transicional: completo" loading="lazy"><span>Transicional: completo</span></button><i aria-hidden="true">→</i><button type="button" class="et" data-i="4" data-g="1" data-t="Póster final" data-d="El resultado: cada etapa se junta en una sola composición." data-s="img/tipo/poster1.jpg"><img src="img/tipo/poster1.jpg" alt="Póster final" loading="lazy"><span>Póster final</span></button></div></div>
+</section>
+<section class="poster" id="p2">
+  <div class="fila">
+    <div class="pic" data-z="2.2"><img class="p" src="img/tipo/poster2.jpg" alt="Póster 2: Suficiente" width="1694" height="2400"><div class="lente"></div></div>
+    <div>
+      <div class="num">Póster 2</div>
+      <h2>Suficiente</h2>
+      <div class="sis">Sistema random</div>
+      <div class="frase">«Quiero frenar el tiempo acá»</div>
+      <p class="t">Las letras de «frenar» se desordenan y aceleran, para que se sienta lo que cuesta detener el tiempo.</p><p class="t">Los círculos son un reloj, y el signo de admiración junto con la tilde de la Á forman sus agujas.</p>
+    </div>
+  </div>
+  <div class="proceso"><div class="pt">El proceso, paso a paso</div><div class="rail" data-g="2"><button type="button" class="et" data-i="0" data-g="2" data-t="Random: la idea" data-d="Las letras se amontonan sin orden, como si todo corriera." data-s="img/tipo/proc/b1.jpg"><img src="img/tipo/proc/b1.jpg" alt="Random: la idea" loading="lazy"><span>Random: la idea</span></button><i aria-hidden="true">→</i><button type="button" class="et" data-i="1" data-g="2" data-t="Con color y círculos" data-d="Aparecen los círculos del reloj y el rojo." data-s="img/tipo/proc/b3.jpg"><img src="img/tipo/proc/b3.jpg" alt="Con color y círculos" loading="lazy"><span>Con color y círculos</span></button><i aria-hidden="true">→</i><button type="button" class="et" data-i="2" data-g="2" data-t="Póster final" data-d="El resultado: cada etapa se junta en una sola composición." data-s="img/tipo/poster2.jpg"><img src="img/tipo/poster2.jpg" alt="Póster final" loading="lazy"><span>Póster final</span></button></div></div>
+</section>
+<section class="poster luz" id="p3">
+  <div class="fila">
+    <div class="pic" data-z="2.2"><img class="p" src="img/tipo/poster3.jpg" alt="Póster 3: La contemplación" width="1694" height="2400"><div class="lente"></div></div>
+    <div>
+      <div class="num">Póster 3</div>
+      <h2>La contemplación</h2>
+      <div class="sis">Sistema concéntrico y axial</div>
+      <div class="frase">«Se funden a lo lejos cielo y mar · el viento lleva nuestro andar»</div>
+      <p class="t">«Cielo» y «mar» se alinean en un eje y se funden, como en el horizonte. «Lejos» queda aparte, a la distancia.</p><p class="t">La frase del viento se enrosca en círculos concéntricos como una corriente, alrededor de una ola en 3D. Todo en azul, con la letra blanca como luz.</p>
+    </div>
+  </div>
+  <div class="proceso"><div class="pt">El proceso, paso a paso</div><div class="rail" data-g="3"><button type="button" class="et" data-i="0" data-g="3" data-t="Axial: la idea" data-d="La frase en el eje central." data-s="img/tipo/proc/c1.jpg"><img src="img/tipo/proc/c1.jpg" alt="Axial: la idea" loading="lazy"><span>Axial: la idea</span></button><i aria-hidden="true">→</i><button type="button" class="et" data-i="1" data-g="3" data-t="Axial: completo" data-d="«Cielo» y «mar» se alinean y se tocan." data-s="img/tipo/proc/c2.jpg"><img src="img/tipo/proc/c2.jpg" alt="Axial: completo" loading="lazy"><span>Axial: completo</span></button><i aria-hidden="true">→</i><button type="button" class="et" data-i="2" data-g="3" data-t="Concéntrico: la idea" data-d="La frase del viento empieza a enroscarse." data-s="img/tipo/proc/c3.jpg"><img src="img/tipo/proc/c3.jpg" alt="Concéntrico: la idea" loading="lazy"><span>Concéntrico: la idea</span></button><i aria-hidden="true">→</i><button type="button" class="et" data-i="3" data-g="3" data-t="Concéntrico: completo" data-d="El viento se vuelve una corriente de palabras." data-s="img/tipo/proc/c4.jpg"><img src="img/tipo/proc/c4.jpg" alt="Concéntrico: completo" loading="lazy"><span>Concéntrico: completo</span></button><i aria-hidden="true">→</i><button type="button" class="et" data-i="4" data-g="3" data-t="Una prueba con el perro" data-d="Se prueba una textura de foto detrás de la tipografía." data-s="img/tipo/proc/c8.jpg"><img src="img/tipo/proc/c8.jpg" alt="Una prueba con el perro" loading="lazy"><span>Una prueba con el perro</span></button><i aria-hidden="true">→</i><button type="button" class="et" data-i="5" data-g="3" data-t="La ola en 3D: primera versión" data-d="Entra la ola y el azul del mar." data-s="img/tipo/proc/c5.jpg"><img src="img/tipo/proc/c5.jpg" alt="La ola en 3D: primera versión" loading="lazy"><span>La ola en 3D: primera versión</span></button><i aria-hidden="true">→</i><button type="button" class="et" data-i="6" data-g="3" data-t="La ola en 3D: más profunda" data-d="Se oscurece el fondo y gana volumen." data-s="img/tipo/proc/c6.jpg"><img src="img/tipo/proc/c6.jpg" alt="La ola en 3D: más profunda" loading="lazy"><span>La ola en 3D: más profunda</span></button><i aria-hidden="true">→</i><button type="button" class="et" data-i="7" data-g="3" data-t="La ola en 3D: el azul final" data-d="El azul se unifica y la ola queda más simple." data-s="img/tipo/proc/c7.jpg"><img src="img/tipo/proc/c7.jpg" alt="La ola en 3D: el azul final" loading="lazy"><span>La ola en 3D: el azul final</span></button><i aria-hidden="true">→</i><button type="button" class="et" data-i="8" data-g="3" data-t="Póster final" data-d="El resultado: cada etapa se junta en una sola composición." data-s="img/tipo/poster3.jpg"><img src="img/tipo/poster3.jpg" alt="Póster final" loading="lazy"><span>Póster final</span></button></div></div>
+</section>
+<section class="poster" id="p4">
+  <div class="fila">
+    <div class="pic" data-z="2.2"><img class="p" src="img/tipo/poster4.jpg" alt="Póster 4: Remolino de paz" width="1694" height="2400"><div class="lente"></div></div>
+    <div>
+      <div class="num">Póster 4</div>
+      <h2>Remolino de paz</h2>
+      <div class="sis">Sistema axial + radial</div>
+      <div class="frase">«Se funden a lo lejos cielo y mar»</div>
+      <p class="t">«Cielo» y «mar» se tocan en el eje central, en grande, y la frase repetida gira alrededor como un remolino, como una ola que no termina.</p><p class="t">Blanco, negro y un degradado naranja de amanecer: la hora en que el cielo y el mar parecen volverse uno.</p>
+    </div>
+  </div>
+  <div class="proceso"><div class="pt">El proceso, paso a paso</div><div class="rail" data-g="4"><button type="button" class="et" data-i="0" data-g="4" data-t="El esquema" data-d="Se dibujan los dos ejes: el axial, para cielo y mar, y el radial para el remolino." data-s="img/tipo/proc/d0.jpg"><img src="img/tipo/proc/d0.jpg" alt="El esquema" loading="lazy"><span>El esquema</span></button><i aria-hidden="true">→</i><button type="button" class="et" data-i="1" data-g="4" data-t="El remolino" data-d="La frase repetida forma un cilindro, como una ola." data-s="img/tipo/proc/d1.jpg"><img src="img/tipo/proc/d1.jpg" alt="El remolino" loading="lazy"><span>El remolino</span></button><i aria-hidden="true">→</i><button type="button" class="et" data-i="2" data-g="4" data-t="Una prueba de color" data-d="Se ensaya un fondo azul verdoso." data-s="img/tipo/proc/d2.jpg"><img src="img/tipo/proc/d2.jpg" alt="Una prueba de color" loading="lazy"><span>Una prueba de color</span></button><i aria-hidden="true">→</i><button type="button" class="et" data-i="3" data-g="4" data-t="El degradado" data-d="Aparece el gris que se vuelve negro, antes de llegar al naranja." data-s="img/tipo/proc/d3.jpg"><img src="img/tipo/proc/d3.jpg" alt="El degradado" loading="lazy"><span>El degradado</span></button><i aria-hidden="true">→</i><button type="button" class="et" data-i="4" data-g="4" data-t="Póster final" data-d="El resultado: cada etapa se junta en una sola composición." data-s="img/tipo/poster4.jpg"><img src="img/tipo/poster4.jpg" alt="Póster final" loading="lazy"><span>Póster final</span></button></div></div>
+</section>
+<div class="zoom" id="zoom"><img alt=""><div class="cap"><b></b></div><div class="nav"><button type="button" id="zp" aria-label="Anterior">←</button><button type="button" id="zn" aria-label="Siguiente">→</button></div></div>
+<section class="cierre"><a class="bt claro" href="trabajos.html"><span class="fl fl-izq">←</span> Volver a trabajos</a></section>
+
+<script>
+const CURVA = [150, 350, 600, 900, 600, 350, 150];
+const peso = t => { const x = t * (CURVA.length - 1), i = Math.min(CURVA.length - 2, Math.floor(x)); return Math.round(CURVA[i] + (CURVA[i + 1] - CURVA[i]) * (x - i)); };
+document.getElementById('titulo').innerHTML = 'De frente al mar'.split(' ').map(p => { const l = [...p]; return `<span class="pal">${l.map((c, k) => `<b style="--w:${l.length < 3 ? 500 : peso(k / (l.length - 1))}">${c}</b>`).join('')}</span>`; }).join(' ');
+document.querySelectorAll('.pic').forEach(box => {
+  const im = box.querySelector('img'), le = box.querySelector('.lente'), z = +box.dataset.z;
+  const mover = e => { const r = im.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    if (x < 0 || y < 0 || x > r.width || y > r.height) { box.classList.remove('on'); return; }
+    box.classList.add('on'); le.style.left = x + 'px'; le.style.top = y + 'px'; le.style.backgroundImage = `url(${im.currentSrc || im.src})`; le.style.backgroundSize = `${r.width * z}px ${r.height * z}px`;
+    const s = le.offsetWidth / 2; le.style.backgroundPosition = `${s - x * z}px ${s - y * z}px`; };
+  box.addEventListener('pointermove', mover); box.addEventListener('pointerdown', mover); box.addEventListener('pointerleave', () => box.classList.remove('on')); box.addEventListener('pointerup', e => { if (e.pointerType === 'touch') box.classList.remove('on'); });
+});
+const zm = document.getElementById('zoom'), zi = zm.querySelector('img'), zb = zm.querySelector('.cap b'), zs = zm.querySelector('.cap span'), zp = document.getElementById('zp'), zn = document.getElementById('zn');
+let lst = [], zk = 0;
+function ver(k) { zk = Math.max(0, Math.min(lst.length - 1, k)); const e = lst[zk]; zi.src = e.dataset.s; zi.alt = e.dataset.t; zb.textContent = `${zk + 1}/${lst.length} · ${e.dataset.t}`; zs.textContent = e.dataset.d; zp.disabled = zk === 0; zn.disabled = zk === lst.length - 1; }
+document.querySelectorAll('.rail .et').forEach(b => b.addEventListener('click', () => { lst = [...b.closest('.rail').querySelectorAll('.et')]; zm.classList.add('on'); document.body.style.overflow = 'hidden'; ver(lst.indexOf(b)); }));
+const zc = () => { zm.classList.remove('on'); document.body.style.overflow = ''; };
+zm.addEventListener('click', e => { if (e.target === zm) zc(); }); zp.addEventListener('click', e => { e.stopPropagation(); ver(zk - 1); }); zn.addEventListener('click', e => { e.stopPropagation(); ver(zk + 1); });
+addEventListener('keydown', e => { if (!zm.classList.contains('on')) return; if (e.key === 'Escape') zc(); else if (e.key === 'ArrowRight') ver(zk + 1); else if (e.key === 'ArrowLeft') ver(zk - 1); });
+</script>
+</body>
+</html>

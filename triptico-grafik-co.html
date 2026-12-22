@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tríptico de sistema de impresión · Natalia Ortino</title>
+<link rel="stylesheet" href="botones.css"><script defer src="botones.js"></script>
+<style>
+  @font-face { font-family:"Barlow"; src:url("fuentes/barlow/Barlow-Regular.ttf"); font-weight:400; }
+  @font-face { font-family:"BarlowSC"; src:url("fuentes/barlow/BarlowSemiCondensed-SemiBold.ttf"); font-weight:600; }
+  :root { --negro:#2e2a26; --claro:#fbe6d4; --rojo:#ff2a3d; --azul:#3c489a; --menta:#9cd6c7; --pad:max(4vw, calc((100vw - 1100px) / 2)); }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { background:var(--negro); }
+  body { color:var(--claro); font:400 16px/1.4 "Barlow","Helvetica Neue",Arial,sans-serif; overflow-x:hidden; }
+  a { color:inherit; }
+  .barra { display:flex; justify-content:flex-start; align-items:center; padding:3vmin var(--pad) 0; font:400 12px/1 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; }
+  .migas { opacity:.65; } .migas a { text-decoration:none; } .migas a:hover { text-decoration:underline; } .migas i { font-style:normal; margin:0 .7em; opacity:.6; } .migas [aria-current] { opacity:1; }
+  .cabeza { padding:7vmin var(--pad) 1vmin; }
+  .cabeza h1 { font:600 clamp(40px,7.4vw,108px)/.95 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; text-wrap:balance; }
+  .pal { display:inline-block; white-space:nowrap; margin-right:.28em; } .pal b { font-weight:inherit; display:inline-block; font-variation-settings:"wdth" 68, "wght" var(--w); }
+  .cabeza .cat { display:flex; gap:.9em; align-items:baseline; margin-top:2.6vmin; font:400 12px/1 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; opacity:.85; }
+  .cabeza .cat b { font:400 15px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:none; letter-spacing:.01em; }
+  .cabeza p { max-width:38em; margin-top:3vmin; font:400 clamp(16px,1.3vw,19px)/1.45 "Barlow",sans-serif; text-wrap:pretty; }
+  .mock { margin:6vmin 0 0; } .mock img { display:block; width:100%; height:auto; }
+  .desp { padding:9vmin var(--pad) 2vmin; }
+  .desp h2, .duo h2 { font:600 clamp(32px,5vw,68px)/.95 "ArchivoBtn","Helvetica Neue",sans-serif; text-transform:uppercase; margin-bottom:.35em; text-wrap:balance; }
+  .desp > p, .duo p { max-width:36em; font:400 clamp(16px,1.3vw,19px)/1.45 "Barlow",sans-serif; text-wrap:pretty; }
+  .esc { perspective:2600px; margin:5vmin auto 0; width:min(100%, 105vh); aspect-ratio:1.4/.99; }
+  .cam { position:relative; width:100%; height:100%; transform-style:preserve-3d; }
+  .pn { position:absolute; top:0; height:100%; transform-style:preserve-3d; }
+  .pn.L { left:0; width:33.57%; transform-origin:100% 50%; } .pn.M { left:33.57%; width:33.43%; } .pn.R { left:67%; width:33%; transform-origin:0 50%; }
+  .cara { position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; background:#fff; line-height:0; overflow:hidden; }
+  .cara.ext { transform:rotateY(180deg); }
+  .cara img { width:100%; height:100%; display:block; }
+  .cara::after { content:""; position:absolute; inset:0; background:#120a04; opacity:var(--o,0); pointer-events:none; }
+  .abierto .cara { cursor:zoom-in; }
+  .nav { display:flex; gap:18px; align-items:center; justify-content:center; margin-top:3.5vmin; font:400 12px/1 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; }
+  .nav .bt.bt { --fondo:#fbe6d4; --tinta:#2e2a26; --sombra:#000; }
+  .duo { padding:9vmin var(--pad) 2vmin; }
+  .sw { display:flex; gap:0; margin-top:4vmin; max-width:640px; border-radius:6px; overflow:hidden; }
+  .sw div { flex:1; padding:7vmin 1.2em 1.2em; font:400 12px/1.2 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; }
+  .sw .a { background:var(--azul); color:#fff; } .sw .m { background:var(--menta); color:#1d2a6b; } .sw .b { background:#fff; color:#1d2a6b; }
+  .sw b { display:block; font:400 20px/1.1 "ArchivoBtn","Helvetica Neue",sans-serif; text-transform:none; letter-spacing:.01em; margin-bottom:.3em; }
+  .cierre { display:flex; justify-content:center; padding:8vmin 7vw 12vmin; }
+  .lb { position:fixed; inset:0; z-index:50; background:rgba(20,18,16,.95); display:none; align-items:center; justify-content:center; cursor:zoom-out; }
+  .lb.on { display:flex; } .lb img { max-width:96vw; max-height:94vh; }
+</style>
+</head>
+<body>
+<div class="barra"><nav class="migas" aria-label="Dónde estás"><a href="trabajos.html#todo">Trabajos</a><i>/</i><a href="trabajos.html#editorial">Editorial</a><i>/</i><span aria-current="page">Tríptico de impresión</span></nav></div>
+
+<header class="cabeza">
+  <h1 id="titulo" aria-label="Tríptico de sistema de impresión"></h1>
+  <p>Un tríptico para una imprenta ficticia, Grafik Co., que explica qué es la impresión tipográfica: cómo funciona, qué máquinas la hacen, cuáles son sus rasgos y dónde la encontramos, de los libros antiguos a la papelería de hoy. Está pensado para ser impreso solamente en dos colores.</p>
+  <div class="cat">Programas <b>Illustrator</b></div>
+</header>
+
+<figure class="mock"><img src="img/triptico/mockup.jpg" alt="Maqueta del tríptico de Grafik Co. cerrado y abierto, con su exterior y su interior" width="2400" height="1600"></figure>
+
+<section class="desp">
+  <h2>Abrilo y dalo vuelta</h2>
+  <p>Se pliega como un tríptico de verdad: primero se abre la tapa, después la solapa. Una vez abierto, dalo vuelta para ver el exterior y tocá cualquier panel para mirarlo en grande.</p>
+  <div class="esc"><div class="cam" id="cam">
+    <div class="pn L" id="pL"><div class="cara int" data-s="img/triptico/interior-1.jpg"><img src="img/triptico/interior-1.jpg" alt="Interior: qué es la impresión tipográfica"></div><div class="cara ext" data-s="img/triptico/exterior-3.jpg"><img src="img/triptico/exterior-3.jpg" alt="Tapa del tríptico"></div></div>
+    <div class="pn M" id="pM"><div class="cara int" data-s="img/triptico/interior-2.jpg"><img src="img/triptico/interior-2.jpg" alt="Interior: máquinas y características"></div><div class="cara ext" data-s="img/triptico/exterior-2.jpg"><img src="img/triptico/exterior-2.jpg" alt="Contratapa"></div></div>
+    <div class="pn R" id="pR"><div class="cara int" data-s="img/triptico/interior-3.jpg"><img src="img/triptico/interior-3.jpg" alt="Interior: soportes"></div><div class="cara ext" data-s="img/triptico/exterior-1.jpg"><img src="img/triptico/exterior-1.jpg" alt="Solapa: qué nos hace únicos"></div></div>
+  </div></div>
+  <div class="nav"><button type="button" class="bt chico" id="abre">Abrir el tríptico</button><button type="button" class="bt chico" id="giro">Dar la vuelta <span class="fl">↻</span></button></div>
+</section>
+
+<section class="duo">
+  <h2>Dos tintas</h2>
+  <p>Todo el diseño se resuelve con un azul, un verde menta y el blanco del papel. Las fotos son duotonos: el mismo azul y el mismo menta, sin ningún otro color, y la superposición entre ambos hace el resto.</p>
+  <div class="sw"><div class="a"><b>Azul</b>Tinta 1</div><div class="m"><b>Menta</b>Tinta 2</div><div class="b"><b>Blanco</b>Papel</div></div>
+</section>
+
+<div class="lb" id="lb" role="dialog" aria-label="Panel ampliado"><img alt=""></div>
+<section class="cierre"><a class="bt claro" href="trabajos.html"><span class="fl fl-izq">←</span> Volver a trabajos</a></section>
+
+<script>
+const CURVA = [150, 350, 600, 900, 600, 350, 150];
+const peso = t => { const x = t * (CURVA.length - 1), i = Math.min(CURVA.length - 2, Math.floor(x)); return Math.round(CURVA[i] + (CURVA[i + 1] - CURVA[i]) * (x - i)); };
+document.getElementById('titulo').innerHTML = 'Tríptico de sistema de impresión'.split(' ').map(p => { const l = [...p]; return `<span class="pal">${l.map((c, k) => `<b style="--w:${l.length < 3 ? 500 : peso(k / (l.length - 1))}">${c}</b>`).join('')}</span>`; }).join('');
+const cam = document.getElementById('cam'), pL = document.getElementById('pL'), pR = document.getElementById('pR'), pM = document.getElementById('pM');
+const abre = document.getElementById('abre'), giro = document.getElementById('giro'), lb = document.getElementById('lb');
+const cl = (x, a, b) => Math.max(a, Math.min(b, x)), ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+let T = 0, F = 0, tT = 0, tF = 0, raf = 0, last = 0;
+function dibujar() {
+  const fL = 1 - cl(T * 2, 0, 1), fR = 1 - cl(T * 2 - 1, 0, 1); // 1 = plegada
+  const eL = ease(fL), eR = ease(fR);
+  pL.style.transform = `translateZ(${(6 * eL).toFixed(2)}px) rotateY(${(180 * eL).toFixed(2)}deg)`;
+  pR.style.transform = `translateZ(${(3 * eR).toFixed(2)}px) rotateY(${(-180 * eR).toFixed(2)}deg)`;
+  const sh = (e, el) => el.querySelectorAll('.cara').forEach(c => c.style.setProperty('--o', (.42 * Math.sin(Math.PI * e)).toFixed(3)));
+  sh(eL, pL); sh(eR, pR);
+  const e = ease(T), s = 1;
+  cam.style.transform = `scale3d(${s},${s},${s}) rotateX(${(7 * (1 - e)).toFixed(2)}deg) rotateY(${(F + 14 * (1 - e)).toFixed(2)}deg)`;
+  const ab = T > .99; cam.parentNode.classList.toggle('abierto', ab);
+}
+function paso(ts) {
+  const dt = Math.min(.05, (ts - last) / 1000 || .016); last = ts;
+  const mv = (v, g, vel) => Math.abs(g - v) < vel * dt ? g : v + Math.sign(g - v) * vel * dt;
+  T = mv(T, tT, 1 / 2.4); F = mv(F, tF, 180 / 1.2); dibujar();
+  if (T !== tT || F !== tF) raf = requestAnimationFrame(paso); else raf = 0;
+}
+const ir = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(paso); } };
+function ponerTexto() { abre.removeAttribute('data-listo'); abre.textContent = tT ? 'Cerrar el tríptico' : 'Abrir el tríptico'; }
+abre.addEventListener('click', () => { tT = tT ? 0 : 1; ponerTexto(); ir(); });
+giro.addEventListener('click', () => { tF = tF ? 0 : 180; ir(); });
+dibujar();
+// se abre solo la primera vez que aparece
+new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); setTimeout(() => { if (!tT && !T) { tT = 1; ponerTexto(); ir(); } }, 500); } }, { threshold: .6 }).observe(cam.parentNode);
+cam.addEventListener('click', e => { if (T < .99 || F % 180) return; const f = [...e.target.closest('.pn')?.querySelectorAll('.cara') || []]; const c = F === 0 ? f.find(x => x.classList.contains('int')) : f.find(x => x.classList.contains('ext')); if (!c) return; lb.querySelector('img').src = c.dataset.s; lb.classList.add('on'); });
+lb.addEventListener('click', () => lb.classList.remove('on'));
+addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('on'); });
+</script>
+</body>
+</html>

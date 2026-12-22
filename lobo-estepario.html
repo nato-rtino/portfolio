@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El lobo estepario · Cubierta con solapas · Natalia Ortino</title>
+<link rel="stylesheet" href="botones.css"><script defer src="botones.js"></script>
+<style>
+  @font-face { font-family:"Barlow"; src:url("fuentes/barlow/Barlow-Regular.ttf"); font-weight:400; }
+  @font-face { font-family:"BarlowSC"; src:url("fuentes/barlow/BarlowSemiCondensed-SemiBold.ttf"); font-weight:600; }
+  @font-face { font-family:"Hypercrack"; src:url("fuentes/Punksandskins/OTF/punksandskins.otf"); }
+  :root { --negro:#2e2a26; --claro:#fbe6d4; --rojo:#ff2a3d; --naranja:#f26a21; --pad:max(4vw, calc((100vw - 1100px) / 2)); }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { background:var(--negro); }
+  body { color:var(--claro); font:400 16px/1.4 "Barlow","Helvetica Neue",Arial,sans-serif; overflow-x:hidden; }
+  a { color:inherit; }
+  .barra { display:flex; justify-content:flex-start; align-items:center; padding:3vmin var(--pad) 0; font:400 12px/1 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; }
+  .migas { opacity:.65; } .migas a { text-decoration:none; } .migas a:hover { text-decoration:underline; } .migas i { font-style:normal; margin:0 .7em; opacity:.6; } .migas [aria-current] { opacity:1; }
+
+  .cabeza { padding:7vmin var(--pad) 1vmin; }
+  .cabeza h1 { font:600 clamp(44px,8.6vw,124px)/.95 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; text-wrap:balance; }
+  .pal { display:inline-block; white-space:nowrap; margin-right:.28em; } .pal b { font-weight:inherit; display:inline-block; font-variation-settings:"wdth" 68, "wght" var(--w); }
+  .cabeza .cat { display:flex; gap:.9em; align-items:baseline; margin-top:2.6vmin; font:400 12px/1 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; opacity:.85; }
+  .cabeza .cat b { font:400 15px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:none; letter-spacing:.01em; }
+  .cabeza p { max-width:38em; margin-top:3vmin; font:400 clamp(16px,1.3vw,19px)/1.45 "Barlow",sans-serif; text-wrap:pretty; }
+
+  /* la cubierta que se pliega */
+  .mesa { display:flex; flex-direction:column; align-items:center; gap:2vh; padding:2vh 0 6vh; }
+  .escena { position:relative; width:min(100% - 8vw, 1240px); margin:0 auto; height:min(76vh, 120vw); min-height:420px; perspective:2600px; overflow:hidden; cursor:grab; touch-action:pan-y; user-select:none; -webkit-user-select:none; }
+  .escena.arrastra { cursor:grabbing; }
+  .cam { position:absolute; left:50%; top:50%; width:0; height:0; transform-style:preserve-3d; }
+  .libro { position:absolute; left:0; top:0; width:2400px; height:1138px; transform-style:preserve-3d; transform-origin:0 0; }
+  .pn { position:absolute; top:0; height:1138px; transform-style:preserve-3d; }
+  .pn > .a, .pn > .v { position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; }
+  .pn > .a { background:url("img/lobo/cubierta.jpg") 0 0 / 2400px 1138px no-repeat; background-position-x:calc(var(--x) * -1); }
+  .pn > .sh, .pn > .sp { position:absolute; inset:0; pointer-events:none; backface-visibility:hidden; -webkit-backface-visibility:hidden; opacity:0; }
+  .pn > .sh { background:#150f0a; }
+  .pn > .sp { background:linear-gradient(112deg, rgba(255,246,232,.55) 0%, rgba(255,246,232,.15) 28%, rgba(255,246,232,0) 55%); }
+  .pn > .v { transform:rotateY(180deg); background:#efe7da; }
+  .guia { position:absolute; top:-40px; bottom:-40px; width:0; border-left:3px dashed #5ad0e6; pointer-events:none; }
+  .rot { position:absolute; top:-118px; font:600 40px/1 "BarlowSC",sans-serif; letter-spacing:.14em; text-transform:uppercase; color:#5ad0e6; white-space:nowrap; text-align:center; pointer-events:none; }
+  .capa-guias { position:absolute; inset:0; transform-style:preserve-3d; pointer-events:none; }
+  .bl { position:absolute; transform-style:preserve-3d; }
+  .bl i { position:absolute; left:0; top:0; backface-visibility:visible; background:repeating-linear-gradient(90deg,#f5efe4 0 3px,#d8d0c1 3px 4px); }
+  .bl i.l, .bl i.r { background:linear-gradient(90deg,#d9d2c4 0,#f7f3ea 7%,#fbf8f1 100%); }
+  .bl i.t, .bl i.b { background:repeating-linear-gradient(0deg,#f5efe4 0 3px,#d8d0c1 3px 4px); }
+  [hidden] { display:none !important; }
+  .suelo { position:absolute; left:50%; top:50%; width:min(46vw,560px); height:60px; translate:-50% 330px; background:radial-gradient(ellipse at center, rgba(0,0,0,.5), transparent 68%); filter:blur(12px); opacity:0; pointer-events:none; }
+
+  .leyenda { text-align:center; font:600 18px/1.2 "BarlowSC",sans-serif; text-transform:uppercase; letter-spacing:.14em; min-height:1.3em; padding:0 4vw; }
+  .ctl { display:flex; gap:18px; align-items:center; flex-wrap:wrap; justify-content:center; padding:0 4vw; }
+  .ctl .bt.bt { --fondo:#fbe6d4; --tinta:#2e2a26; --sombra:#000; }
+  .tl { display:flex; align-items:center; gap:12px; font:400 12px/1 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; }
+  .tl input { width:min(46vw,420px); accent-color:#fbe6d4; height:28px; cursor:pointer; }
+  .pista { font:400 clamp(18px,1.7vw,24px)/1.1 "Hypercrack",cursive; text-transform:uppercase; color:var(--rojo); rotate:-1deg; text-align:center; min-height:1.2em; padding:0 4vw; }
+
+  @media (prefers-reduced-motion: reduce) { .escena { cursor:default; } }
+</style>
+</head>
+<body>
+<div class="barra"><nav class="migas" aria-label="Dónde estás"><a href="trabajos.html#todo">Trabajos</a><i>/</i><a href="trabajos.html#editorial">Editorial</a><i>/</i><span aria-current="page">El lobo estepario</span></nav></div>
+
+<header class="cabeza">
+  <h1 id="titulo" aria-label="El lobo estepario"></h1>
+  <p>Rediseño de la cubierta de la novela de Hermann Hesse. Es una sola hoja con solapas que se pliega en el lomo y se vuelve libro. Dale al botón para verla plegarse, y después girala con el dedo o el mouse.</p>
+  <div class="cat">Programas <b>Photoshop</b></div>
+</header>
+
+<section class="mesa" aria-label="La cubierta se pliega y se convierte en libro">
+  <div class="escena" id="escena">
+    <div class="suelo" id="suelo"></div>
+    <div class="cam" id="cam"><div class="libro" id="libro"></div></div>
+  </div>
+  <div class="leyenda" id="leyenda" aria-live="polite"></div>
+  <div class="ctl">
+    <button type="button" class="bt" id="play">Plegar la cubierta</button>
+    <button type="button" class="bt chico" id="abre" hidden>Abrir la tapa</button>
+    <button type="button" class="bt chico" id="abreB" hidden>Abrir la contratapa</button>
+    <label class="tl">Plano <input type="range" id="barra" min="0" max="1000" value="0" aria-label="De la hoja plana al libro armado"> Libro</label>
+  </div>
+  <div class="pista" id="pista"></div>
+</section>
+
+<section class="cierre"><a class="bt claro" href="trabajos.html"><span class="fl fl-izq">←</span> Volver a trabajos</a></section>
+
+<script>
+// titular con la gradación de peso
+const CURVA = [150, 350, 600, 900, 600, 350, 150];
+const peso = t => { const x = t * (CURVA.length - 1), i = Math.min(CURVA.length - 2, Math.floor(x)); return Math.round(CURVA[i] + (CURVA[i + 1] - CURVA[i]) * (x - i)); };
+document.getElementById('titulo').innerHTML = 'El lobo estepario'.split(' ').map(p => { const l = [...p]; return `<span class="pal">${l.map((c, k) => `<b style="--w:${l.length < 3 ? 500 : peso(k / (l.length - 1))}">${c}</b>`).join('')}</span>`; }).join('');
+
+const $ = id => document.getElementById(id);
+const abre = $('abre'), abreB = $('abreB');
+const escena = $('escena'), cam = $('cam'), libro = $('libro'), suelo = $('suelo'), barra = $('barra'), leyenda = $('leyenda'), pista = $('pista'), play = $('play');
+const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ── Medidas de la cubierta, en unidades del archivo (2400 × 1138). Las guías son las de tu composición.
+const SOL = 396, CTP = 742, LOMO = 124, ALTO = 1138;
+const XL = SOL + 0, X0 = 0;                 // x de cada tramo en el plano
+const X_CTP = SOL, X_LOMO = SOL + CTP, X_POR = X_LOMO + LOMO, X_SOL2 = X_POR + CTP;
+
+// Cada pieza cuelga de la anterior, así los pliegues se componen solos.
+const pieza = (cls, x, w, ox, art) => { const d = document.createElement('div'); d.className = 'pn ' + cls; d.style.cssText = `width:${w}px;transform-origin:${ox} 50%;--x:${art}px`; d.innerHTML = '<div class="a"></div><div class="sh"></div><div class="sp"></div><div class="v"></div>'; d.style.left = x + 'px'; return d; };
+const lomo = pieza('lomo', X_LOMO, LOMO, '50%', X_LOMO);
+const contra = pieza('contra', -CTP, CTP, '100%', X_CTP);
+const sol1 = pieza('sol1', -SOL, SOL, '100%', 0);
+const porta = pieza('porta', LOMO, CTP, '0%', X_POR);
+const sol2 = pieza('sol2', CTP, SOL, '0%', X_SOL2);
+contra.appendChild(sol1); porta.appendChild(sol2); lomo.appendChild(contra); lomo.appendChild(porta);
+
+// bloque de hojas entre las tapas (se ve al plegar)
+const bl = document.createElement('div'); bl.className = 'bl'; bl.style.cssText = `left:7px;top:34px;width:${LOMO - 14}px;height:${ALTO - 68}px`;
+bl.innerHTML = '<i class="f"></i><i class="t"></i><i class="b"></i><i class="l"></i><i class="r"></i>';
+lomo.appendChild(bl);
+const bL = bl.querySelector('.l'), bR = bl.querySelector('.r'), bF = bl.querySelector('.f'), bT = bl.querySelector('.t'), bB = bl.querySelector('.b');
+libro.appendChild(lomo);
+
+// guías y rótulos del plano
+const guias = document.createElement('div'); guias.className = 'capa-guias';
+[X_CTP, X_LOMO, X_POR, X_SOL2].forEach(x => { const g = document.createElement('div'); g.className = 'guia'; g.style.left = x + 'px'; guias.appendChild(g); });
+[['Solapa', 0, SOL], ['Contratapa', X_CTP, CTP], ['Lomo', X_LOMO, LOMO], ['Portada', X_POR, CTP], ['Solapa', X_SOL2, SOL]].forEach(([t, x, w]) => { const r = document.createElement('div'); r.className = 'rot'; r.style.left = x + 'px'; r.style.width = w + 'px'; r.textContent = t; if (w < 200) r.style.fontSize = '0'; guias.appendChild(r); });
+libro.appendChild(guias);
+
+const lim = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const suave = t => t * t * (3 - 2 * t);
+const tramo = (t, a, b) => suave(lim((t - a) / (b - a)));
+
+let oF = 0, oB = 0, mF = 0, mB = 0;   // tapa abierta, contratapa abierta, solapa desplegada (portada / contratapa)
+let t = 0, dRY = 0, dRX = 0, uFlat = .3, uFold = .4;
+function medir() {
+  const w = escena.clientWidth, h = escena.clientHeight;
+  uFlat = Math.min(w * .92 / (2400), h * .72 / ALTO);
+  uFold = Math.min(h * .8 / ALTO, w * .6 / 1000);
+}
+function dibujar() {
+  const g = tramo(t, 0, .34);          // solapas hacia adentro
+  const f = tramo(t, .36, .72);        // pliegue en el lomo
+  const c = tramo(t, .62, 1);          // la cámara rodea al libro
+  const aS1 = -180 * g * (1 - mB), aS2 = 180 * g * (1 - mF);
+  sol1.style.transform = `translateZ(${-2 * g * (1 - mB)}px) rotateY(${aS1}deg)`;
+  sol2.style.transform = `translateZ(${-2 * g * (1 - mF)}px) rotateY(${aS2}deg)`;
+  contra.style.transform = `rotateY(${-90 * f + 130 * oB}deg)`;
+  porta.style.transform = `rotateY(${90 * f - 130 * oF}deg)`;
+  const u = uFlat + (uFold - uFlat) * f;
+  libro.style.transform = `scale3d(${u}, ${u}, ${u}) translate3d(-1200px, ${-ALTO / 2}px, ${CTP / 2 * f}px)`;
+  const RY = (-40 * c) + dRY - 115 * oF + 195 * oB;
+  cam.style.transform = `rotateY(${RY}deg) rotateX(${(6 * c) + dRX + 8 * (oF + oB)}deg)`;
+  guias.style.opacity = 1 - lim(g * 2.5);
+  const d = CTP * f;
+  bl.style.display = f > .02 ? 'block' : 'none';
+  bF.style.cssText = `width:${LOMO - 14}px;height:${ALTO - 68}px;transform:translateZ(${-d + 4}px)`;
+  bT.style.cssText = `width:${LOMO - 14}px;height:${d}px;transform-origin:50% 0;transform:rotateX(-90deg)`;
+  bL.style.cssText = `width:${d}px;height:${ALTO - 68}px;transform-origin:0 0;transform:rotateY(90deg)`;
+  bR.style.cssText = `width:${d}px;height:${ALTO - 68}px;transform-origin:0 0;transform:translateX(${LOMO - 14}px) rotateY(90deg)`;
+  bB.style.cssText = `width:${LOMO - 14}px;height:${d}px;transform-origin:50% 0;transform:translateY(${ALTO - 68}px) rotateX(-90deg)`;
+  suelo.style.opacity = f * .8;
+  // luz: viene de arriba a la izquierda; cada cara se oscurece o brilla según hacia dónde mira
+  const ry = RY, rad = x => x * Math.PI / 180;
+  const luz = th => { const k = Math.sin(rad(th)) * -.5 + Math.cos(rad(th)) * .85; return k; };
+  const ilum = (el, th) => { const k = luz(th); el.querySelector('.sh').style.opacity = lim(.28 - k * .45, 0, .5); el.querySelector('.sp').style.opacity = lim(k - .35, 0, 1) * .9 * (.4 + .6 * f); };
+  const thC = -90 * f + 130 * oB + ry, thP = 90 * f - 130 * oF + ry;
+  ilum(lomo, ry); ilum(contra, thC); ilum(porta, thP); ilum(sol1, thC + aS1); ilum(sol2, thP + aS2);
+  const L = t < .04 ? ['El plano', 'Solapa, contratapa, lomo, portada y solapa: todo en una sola hoja.']
+    : t < .4 ? ['Las solapas se doblan hacia adentro', 'Una a cada lado: la de la contratapa y la de la portada.']
+    : t < .78 ? ['Se pliega en el lomo', 'Las tapas giran y envuelven el bloque de hojas.']
+    : ['El libro', 'La cubierta, plegada.'];
+  leyenda.textContent = L[0]; pista.textContent = t > .97 ? 'Arrastralo para darlo vuelta' : (t < .04 ? '' : L[1]);
+  if (t > .97 && oF > .5) { leyenda.textContent = 'La tapa abierta'; pista.textContent = mF > .5 ? 'La solapa se despliega: es la que lleva la cita' : 'Por dentro, la solapa va doblada'; }
+  if (t > .97 && oB > .5) { leyenda.textContent = 'La contratapa abierta'; pista.textContent = mB > .5 ? 'La solapa se despliega: es la del título' : 'Por dentro, la solapa va doblada'; }
+  barra.value = Math.round(t * 1000);
+  abre.hidden = abreB.hidden = t < .97;
+}
+
+// reproducción
+let anim = 0;
+function ir(a, b, ms) {
+  cancelAnimationFrame(anim);
+  const t0 = performance.now(), d = Math.abs(b - a) * ms;
+  if (quieto || d < 1) { t = b; dibujar(); botones(); return; }
+  const paso = now => { const k = lim((now - t0) / d); t = a + (b - a) * k; dibujar(); if (k < 1) anim = requestAnimationFrame(paso); else botones(); };
+  anim = requestAnimationFrame(paso);
+}
+function botones() { play.textContent = t > .97 ? 'Desplegar la hoja' : 'Plegar la cubierta'; }
+// abrir solo la tapa o la contratapa: la cubierta se abre, se despliega la solapa y todo vuelve a cerrarse
+const tween = (set, a, b, ms) => new Promise(res => { const t0 = performance.now(); const p = now => { const k = lim((now - t0) / ms); set(a + (b - a) * suave(k)); dibujar(); if (k < 1) requestAnimationFrame(p); else res(); }; if (quieto) { set(b); dibujar(); res(); } else requestAnimationFrame(p); });
+const espera = ms => new Promise(r => setTimeout(r, quieto ? 0 : ms));
+let ocupado = false;
+async function abrirTapa(btn, otro, sO, sM, gO, gM, nom) {
+  if (ocupado || t < .97) return; ocupado = true; otro.disabled = true; btn.disabled = true;
+  if (gO() < .5) {
+    await tween(sO, 0, 1, 2200); await espera(500); await tween(sM, 0, 1, 1800);
+    btn.textContent = 'Cerrar la ' + nom; btn.disabled = false; ocupado = false;
+  } else {
+    await tween(sM, 1, 0, 1500); await espera(300); await tween(sO, 1, 0, 2000);
+    btn.textContent = 'Abrir la ' + nom; otro.disabled = false; btn.disabled = false; ocupado = false;
+  }
+}
+abre.addEventListener('click', () => abrirTapa(abre, abreB, v => oF = v, v => mF = v, () => oF, () => mF, 'tapa'));
+abreB.addEventListener('click', () => abrirTapa(abreB, abre, v => oB = v, v => mB = v, () => oB, () => mB, 'contratapa'));
+function cerrarTodo() { oF = oB = mF = mB = 0; abre.textContent = 'Abrir la tapa'; abreB.textContent = 'Abrir la contratapa'; abre.disabled = abreB.disabled = false; ocupado = false; }
+play.addEventListener('click', () => { if (t > .97) cerrarTodo(); ir(t, t > .97 ? 0 : 1, 7000); });
+barra.addEventListener('input', () => { cancelAnimationFrame(anim); if (barra.value < 970) cerrarTodo(); t = barra.value / 1000; dibujar(); botones(); });
+
+// girar con el dedo o el mouse
+let p0 = null;
+escena.addEventListener('pointerdown', e => { p0 = [e.clientX, e.clientY, dRY, dRX]; escena.classList.add('arrastra'); escena.setPointerCapture(e.pointerId); });
+escena.addEventListener('pointermove', e => { if (!p0) return; dRY = p0[2] + (e.clientX - p0[0]) * .45; dRX = lim(p0[3] - (e.clientY - p0[1]) * .3, -40, 40); dibujar(); });
+const suelta = () => { p0 = null; escena.classList.remove('arrastra'); };
+escena.addEventListener('pointerup', suelta); escena.addEventListener('pointercancel', suelta);
+addEventListener('resize', () => { medir(); dibujar(); });
+
+medir(); dibujar();
+// se pliega sola la primera vez que aparece
+new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { ob.disconnect(); setTimeout(() => { if (t === 0) ir(0, 1, 7000); }, 900); } }, { threshold: .6 }).observe(escena);
+</script>
+</body>
+</html>

@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escena ¿feliz?</title>
+<link rel="stylesheet" href="botones.css"><script defer src="botones.js"></script>
+<link rel="stylesheet" href="https://use.typekit.net/gec5ayg.css">
+<style>
+  @font-face { font-family:"Hypercrack"; src:url("fuentes/Punksandskins/OTF/punksandskins.otf"); }
+  @font-face { font-family:"ArchivoV"; src:url("fuentes/archivo.ttf"); font-weight:100 900; font-stretch:62% 125%; }
+  @font-face { font-family:"Blockpaper"; src:url("fuentes/blockpaper-photocopy-street-display-font-01-2026-11-04-04-30-51-utc/OpenType-PS/Blockpaper Regular.otf"); }
+  /* titulo, composiciones de a pares, armado final y desarrollo */
+  .titulo { position:relative; background:#f4f2e6; color:#2e2a26; min-height:30vh; display:grid; grid-template-columns:1fr auto; grid-template-rows:auto auto; align-content:end; align-items:end; column-gap:4vw; padding:9vh 9vw 5vh; }
+  .titulo h1 { grid-column:1; font:400 clamp(28px,4.2vw,66px)/.9 "Blockpaper",sans-serif; text-transform:uppercase; }
+  .titulo h2 { grid-column:1; grid-row:2; align-self:start; margin:-.12em 0 0 7vw; position:relative; z-index:1; font:400 clamp(16px,2.1vw,32px)/1.05 "Hypercrack",cursive; text-transform:uppercase; color:#ff2a3d; rotate:-1.6deg; transform-origin:left; }
+  .titulo p { grid-column:2; grid-row:2; max-width:15em; padding-top:.7em; border-top:2px solid #2e2a26; margin-bottom:.4em; font:400 clamp(15px,1.5vw,21px)/1.25 "Hypercrack",cursive; text-transform:uppercase; }
+  .titulo .num { position:absolute; top:12vh; right:9vw; font:400 clamp(15px,1.5vw,21px)/1 "Hypercrack",cursive; text-transform:uppercase; color:#ff2a3d; rotate:3deg; }
+  .titulo > * { opacity:0; transform:translateY(22px); transition:opacity .6s, transform .6s; }
+  .titulo > .num { transform:rotate(3deg) translateY(22px); }
+  .titulo.ve > * { opacity:1; transform:none; } .titulo.ve > .num { transform:rotate(3deg); } .titulo.ve h2 { transition-delay:.25s; } .titulo.ve p, .titulo.ve .num { transition-delay:.5s; }
+  .marco canvas { position:absolute; inset:0; width:100%; height:100%; }
+  /* carrusel: tarjetas casi cuadradas, del color del fondo blanco, unidas en horizontal por un cuello ancho (el cordón) */
+  .carrusel { position:relative; height:80vh; min-height:520px; background:#2e2a26; color:#2e2a26; overflow:hidden; }
+  .recorrido { position:relative; }
+  .fondo-confeti { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+  .cadena { position:absolute; z-index:1; left:0; top:47%; display:flex; align-items:center; translate:0 -50%; transition:transform 1.15s cubic-bezier(.75,0,.2,1); --Hc:min(46vh, 420px); --W:calc(var(--Hc) * 1.38); --r:52px; --papel:#f4f2e6; }
+  .eslabon { flex:none; position:relative; width:var(--W); height:var(--Hc); background:var(--papel); border-radius:var(--r); }
+  .panel { position:relative; height:100%; display:flex; align-items:center; justify-content:center; gap:1.6vw; padding:clamp(14px,2.6vh,26px) clamp(14px,1.8vw,26px); transition:opacity .5s; }
+  .eslabon.inv .panel { flex-direction:row-reverse; }
+  .eslabon .panel { opacity:0; }
+  .eslabon.activo .panel { opacity:1; }
+  .eslabon.vista .panel { opacity:.36; }
+  .cuello { position:relative; z-index:1; margin:0 -1px; flex:none; width:calc(var(--Hc) * .2); height:var(--Hc); display:block; overflow:visible; }
+  .cuello path { fill:var(--papel); }
+  .marco { position:relative; height:100%; aspect-ratio:1061/1500; flex:none; }
+  .marco canvas { position:absolute; inset:0; width:100%; height:100%; }
+  .frase { flex:1 1 0; min-width:0; }
+  .frase small { display:block; font:400 clamp(13px,1.2vw,17px)/1 "Hypercrack",cursive; color:#ff2a3d; margin-bottom:.6em; }
+  .frase p { font:400 clamp(13px,1.2vw,17.5px)/1.25 "Hypercrack",cursive; text-transform:uppercase; }
+  .frase .w { opacity:0; transform:translateY(.35em); display:inline-block; transition:opacity .4s, transform .4s; white-space:pre; }
+  .frase .w.on { opacity:1; transform:none; }
+  .progreso { position:absolute; left:0; right:0; bottom:3.2vh; z-index:4; display:flex; justify-content:center; align-items:center; gap:10px; }
+  .progreso .seg { position:relative; width:46px; height:3px; padding:0; border:0; background:rgba(251,230,212,.28); cursor:pointer; }
+  .progreso .seg::before { content:""; position:absolute; inset:-12px -2px; }
+  .progreso .seg::after { content:""; position:absolute; left:0; top:0; bottom:0; width:0; background:#fbe6d4; }
+  .progreso .seg.hecho::after { width:100%; }
+  .progreso .seg.activo::after { background:#fbe6d4; animation:llena var(--dur,8s) linear forwards; }
+  .progreso .seg:focus-visible { outline:2px solid currentColor; outline-offset:6px; }
+  @keyframes llena { from { width:0; } to { width:100%; } }
+  .armado { background:#2e2a26; display:flex; flex-direction:column; align-items:center; gap:2.4vh; overflow:hidden; padding:4vh 0 12vh; }
+  .banda { position:relative; width:min(96vw, 104vh*1.061); aspect-ratio:3183/3000; }
+  .banda .pz { position:absolute; background-size:100% 100%; will-change:clip-path, transform; }
+  .banda .pz .arr { position:absolute; inset:0; background:url("img/papel/arrugado.jpg") center/cover; filter:brightness(.6) contrast(4) brightness(1.55); mix-blend-mode:multiply; pointer-events:none; }
+  .epi { position:absolute; left:68.5%; top:3%; z-index:20; font:400 clamp(26px,4.4vw,70px)/.95 "Hypercrack",cursive; text-transform:uppercase; color:#fbe6d4; opacity:0; transition:opacity .6s; }
+  .epi.ve { opacity:1; }
+  .banda.lista .pz { cursor:zoom-in; transition:scale .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s; }
+  .banda.lista .pz:hover, .banda.lista .pz.zoom { scale:1.7; z-index:15 !important; box-shadow:0 24px 60px rgba(0,0,0,.6); cursor:zoom-out; }
+  .banda.lista .pz:hover .arr { opacity:0 !important; }
+  .desarrollo { background:#2e2a26; padding:11vh 7vw 12vh; overflow:hidden; }
+    .cert { position:relative; max-width:1120px; margin:0 auto; background:#fbe6d4; color:#2e2a26; padding:clamp(34px,4.4vw,70px) clamp(26px,5vw,80px); isolation:isolate; }
+  .cert::before { content:""; position:absolute; inset:clamp(10px,1.2vw,18px); border:2px solid #2e2a26; outline:1px solid #2e2a26; outline-offset:5px; pointer-events:none; }
+  .cert::after { content:""; position:absolute; inset:0; z-index:-1; background:url("img/papel/arrugado.jpg") 40% 30%/200% auto; filter:brightness(.7) contrast(2.4) brightness(1.4); mix-blend-mode:multiply; opacity:.3; }
+  .cert header { text-align:center; margin-bottom:clamp(22px,3vw,40px); }
+  .cert .sup { font:400 clamp(15px,1.5vw,21px)/1 "Hypercrack",cursive; text-transform:uppercase; color:#ff2a3d; letter-spacing:.06em; }
+  .cert .gran { font:400 clamp(26px,3.8vw,56px)/1 "Blockpaper",sans-serif; text-transform:uppercase; margin:.35em 0 .3em; }
+  .cert .reg { height:0; border-top:1px solid #2e2a26; border-bottom:1px solid #2e2a26; padding-top:3px; width:min(360px,60%); margin:0 auto; }
+  .datos { display:grid; grid-template-columns:1.45fr .85fr 1.25fr 1.15fr; gap:0 2vw; margin-bottom:clamp(22px,3vw,40px); }
+  .datos div { border-bottom:1.5px dotted #2e2a26; padding-bottom:.3em; font:400 clamp(11px,.9vw,13px)/1 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.08em; }
+  .datos b { display:block; margin-top:.5em; font:400 clamp(17px,1.7vw,24px)/1.05 "Hypercrack",cursive; letter-spacing:0; color:#24357f; }
+  .clausulas { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(22px,3vw,44px) clamp(28px,4vw,64px); }
+  .clau { position:relative; } .clau.ancha { grid-column:1 / -1; }
+  .clau h3 { font:900 clamp(15px,1.45vw,21px)/1.1 "ArchivoV","Helvetica Neue",Arial,sans-serif; letter-spacing:0; text-transform:uppercase; color:#2e2a26; margin-bottom:.9em; }
+  .clau h3 span { color:#ff2a3d; margin-right:.4em; }
+  .clau p, .clau li { font:400 clamp(13px,1.05vw,15px)/1.55 "Helvetica Neue",Arial,sans-serif; margin-bottom:1em; }
+  .cert mark { color:inherit; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M1 7.2 C40 5.6 90 8.4 140 6.4 S190 5.8 199 6.6' fill='none' stroke='%2324357f' stroke-width='1.3' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M4 10 C50 8.8 100 10.8 150 9.4 S186 9 195 9.8' fill='none' stroke='%2324357f' stroke-width='1' stroke-linecap='round' opacity='.85' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 100%/100% .55em no-repeat; padding:0 .08em .12em; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+  .cert p, .cert li, .cert h3 { text-wrap:pretty; }
+  .clau ol { list-style:none; counter-reset:o; }
+  .clau li { counter-increment:o; position:relative; padding-left:2.4em; }
+  .clau li::before { content:counter(o); position:absolute; left:0; top:-.15em; font:400 2em/1 "Hypercrack",cursive; color:#ff2a3d; }
+  .leyes { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0 2.2vw; }
+  .leyes { container-type:inline-size; }
+  .leyes i { display:block; white-space:nowrap; font:400 min(21px,2.05cqw)/1.1 "Hypercrack",cursive; font-style:normal; text-transform:uppercase; color:#2e2a26; margin-bottom:.4em; min-height:2.2em; }
+  .firma { display:flex; justify-content:space-between; align-items:flex-end; margin-top:clamp(10px,2vw,30px); gap:4vw; }
+  .firma .linea { flex:0 1 300px; border-top:1.5px solid #2e2a26; padding-top:.5em; font:400 clamp(11px,.9vw,13px)/1 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.08em; position:relative; }
+  .firma .linea em { position:absolute; left:8%; bottom:.35em; font:400 clamp(30px,3.6vw,52px)/1 "Hypercrack",cursive; font-style:normal; text-transform:none; color:#24357f; rotate:-4deg; display:flex; }
+  .firma .linea em b { font-weight:400; display:block; clip-path:inset(-20% 100% -20% 0); }
+  .firma.escribe .linea em b { animation:traza .38s cubic-bezier(.45,.1,.6,1) forwards; animation-delay:calc(var(--i) * .3s + .2s); }
+  @keyframes traza { to { clip-path:inset(-20% -10% -20% 0); } }
+  @media (prefers-reduced-motion: reduce) { .firma .linea em b { clip-path:none; animation:none !important; } }
+  .sello { width:clamp(110px,12vw,168px); rotate:-12deg; flex:none; opacity:.88; mix-blend-mode:multiply; }
+  .sello text { font:400 15px "Hypercrack",cursive; fill:#ff2a3d; text-transform:uppercase; letter-spacing:.14em; }
+  .a1 { right:2.2vw; bottom:1vw; rotate:-7deg; } .a2 { right:2.5vw; bottom:.8vw; rotate:6deg; } .a3 { right:3vw; bottom:.8vw; rotate:-5deg; }
+  .cierre { background:#2e2a26; min-height:28vh; display:flex; align-items:center; justify-content:center; padding:6vh 7vw; }
+  @media (max-width:700px) {
+    .carrusel { height:84vh; }
+    .cadena { --Hc:min(58vh, 500px); --W:80vw; --r:36px; top:48%; }
+    .panel, .eslabon.inv .panel { flex-direction:column; justify-content:center; gap:1.4vh; padding:1.8vh 4vw; }
+    .marco { height:auto; width:min(25vh*1061/1500, 38vw); aspect-ratio:1061/1500; } .frase { flex:none; } .frase p { font-size:clamp(16px,4.6vw,21px); } .frase small { font-size:15px; margin-bottom:.4em; }
+    .progreso .seg { width:32px; }
+    .titulo { grid-template-columns:1fr; padding:14vh 7vw 4vh; } .titulo p { grid-column:1; grid-row:3; margin-top:1.6em; } .titulo .num { top:8vh; right:7vw; }
+    .clausulas, .datos { grid-template-columns:1fr; } .datos div { margin-bottom:1.2em; } .leyes { grid-template-columns:1fr; } .leyes i { min-height:0; font-size:clamp(16px,5vw,21px); } .firma { flex-direction:column; align-items:flex-start; }
+    .a1, .a2, .a3 { right:6vw; bottom:3vw; }
+    .banda { width:96vw; }
+  }
+</style>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { background:linear-gradient(#f7b9c4 50%, #2e2a26 50%); }   /* si se estira la página de más, arriba se ve el rosa de la escena y abajo el negro del cierre */
+  body { background:none; }
+  main { height:600vh; }
+  #escena { position:sticky; top:0; height:100vh; overflow:hidden; background:#f7b9c4; }
+  canvas { position:absolute; inset:0; width:100%; height:100%; }
+  #frente { pointer-events:none; }
+  #palabra { position:absolute; inset:0; font-family:"carrotflower",sans-serif; line-height:1; }
+  #palabra span { position:absolute; left:0; top:0; white-space:pre; will-change:transform; }
+  a.volver.bt.bt { position:fixed; top:18px; left:22px; z-index:10; }
+  #pista { position:absolute; bottom:3vh; width:100%; text-align:center; font:14px "Helvetica Neue",Arial,sans-serif; color:#24357f; }
+</style>
+</head>
+<body>
+<a class="volver bt chico" href="trabajos.html"><span class="fl fl-izq">←</span> Trabajos</a>
+<main>
+  <div id="escena" role="img" aria-label="La palabra feliz, festiva, que se transforma en la pregunta ¿feliz?">
+    <canvas></canvas>
+    <div id="palabra" aria-hidden="true"></div>
+    <canvas id="frente"></canvas>
+    <p id="pista">scrolleá despacio</p>
+  </div>
+</main>
+<div class="recorrido" id="recorrido">
+<section class="titulo" id="titulo"><h1>Adopción</h1><h2>y otros puntos de vista</h2><p>Un relato visual desde la mirada del adoptado.</p></section>
+<section class="carrusel" id="carrusel"><canvas class="fondo-confeti" id="fondoConfeti" aria-hidden="true"></canvas><div class="cadena" id="cadena" role="list"></div><div class="progreso" id="progreso" role="group" aria-label="Piezas"></div></section>
+<section class="armado"><div class="banda" id="banda"><p class="epi">las cinco<br>juntas</p></div></section>
+</div>
+<section class="desarrollo">
+ <article class="cert">
+  <header>
+    <div class="sup">certificado de adopción · n.º 0001</div>
+    <h2 class="gran">El desarrollo</h2>
+    <div class="reg"></div>
+  </header>
+  <div class="datos">
+    <div>Proyecto<b>Adopción y otros puntos de vista</b></div>
+    <div>Autora<b>Natalia Ortino</b></div>
+    <div>Mirada<b>la del adoptado</b></div>
+    <div>Programas<b>Illustrator y Photoshop</b></div>
+  </div>
+  <div class="clausulas">
+    <section class="clau">
+      <h3><span>I.</span>Introducción conceptual</h3>
+      <p>Este relato visual aborda la adopción desde la perspectiva del adoptado, especialmente en relación al cumpleaños. Mientras que para muchas personas este día representa alegría, para quienes fuimos separados de nuestra madre biológica al nacer, también puede significar <mark>pérdida, ruptura y duelo</mark>.</p>
+      <p>A través de cinco piezas gráficas interconectadas, se exploran conceptos como el <mark>trauma primario</mark>, la búsqueda de identidad y la complejidad emocional que acompaña a esta experiencia.</p>
+    </section>
+    <section class="clau">
+      <h3><span>II.</span>Objetivos del trabajo</h3>
+      <ol>
+        <li>Abordar visualmente una temática compleja a través de la pregnancia y los recursos simbólicos.</li>
+        <li>Explorar cómo las leyes de la Gestalt pueden reforzar la narrativa emocional: cierre, similaridad, proximidad y destino común.</li>
+        <li>Diseñar composiciones que funcionen tanto individualmente como en conjunto, respetando la tensión y el recorrido visual.</li>
+        <li>Comunicar un mensaje dirigido al público infantil, <mark>sin perder profundidad conceptual</mark>.</li>
+      </ol>
+    </section>
+    <section class="clau ancha">
+      <h3><span>III.</span>Recurso gráfico y composición</h3>
+      <div class="leyes">
+        <p><i>Teoría del todo<br>y las partes</i>Cada pieza está pensada como una unidad visual autónoma, pero al mismo tiempo forma parte de una narrativa más amplia. Se lee en conjunto, de izquierda a derecha y de arriba hacia abajo, construyendo un relato con progresión emocional.</p>
+        <p><i>Ley de<br>destino común</i>Los globos, hilos y trazos que atraviesan las piezas refuerzan el recorrido visual, guiando la mirada a través del relato.</p>
+        <p><i>Ley de proximidad<br>y similaridad</i>El uso de elementos repetidos (la figura infantil, el globo, las tipografías, las frutas, los colores) genera un sistema visual coherente y pregnante.</p>
+        <p><i>Ley de cierre</i>Algunos elementos aparecen fragmentados o sugeridos, invitando al espectador a completar visualmente y emocionalmente el significado.</p>
+      </div>
+    </section>
+  </div>
+  <div class="firma">
+    <div class="linea"><em aria-label="Nato"><b style="--i:0">N</b><b style="--i:1">a</b><b style="--i:2">t</b><b style="--i:3">o</b></em>Firma de la autora</div>
+    <svg class="sello" viewBox="0 0 200 200" aria-hidden="true">
+      <defs><path id="circ" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0"/></defs>
+      <circle cx="100" cy="100" r="92" fill="none" stroke="#ff2a3d" stroke-width="3"/><circle cx="100" cy="100" r="58" fill="none" stroke="#ff2a3d" stroke-width="1.5"/>
+      <text><textPath href="#circ" startOffset="0">herida · trauma · pérdida · duelo ·</textPath></text>
+      <text x="100" y="108" text-anchor="middle" style="font-size:19px;letter-spacing:0">¿feliz?</text>
+    </svg>
+  </div>
+ </article>
+</section>
+<section class="cierre"><a class="bt claro" href="trabajos.html"><span class="fl fl-izq">←</span> Volver a trabajos</a></section>
+<script>
+const escena = document.getElementById('escena');
+const palabra = document.getElementById('palabra');
+const lienzo = document.querySelector('canvas');
+const c = lienzo.getContext('2d');
+const main = document.querySelector('main');
+const limitar = v => Math.min(1, Math.max(0, v));
+const tramo = (p, a, b) => limitar((p - a) / (b - a));
+const frenar = t => 1 - Math.pow(1 - t, 3);
+const rebote = t => t === 0 ? 0 : 1 + 2.7 * Math.pow(t - 1, 3) + 1.7 * Math.pow(t - 1, 2);
+const mezcla = (a, b, t) => a + (b - a) * t;
+const color = (a, b, t) => `rgb(${a.map((v, k) => Math.round(mezcla(v, b[k], t)))})`;
+
+const letras = [...'feliz?'].map(l => {
+  const s = document.createElement('span'); s.textContent = l; palabra.appendChild(s); return s;
+});
+
+// Confeti en tres profundidades
+const colores = ['#24357f', '#2fa8dd', '#fbc344', '#d8505f', '#ffffff'];
+const papeles = Array.from({ length:260 }, (_, i) => ({
+  x: Math.random(), y: Math.random(), z: [.5, 1, 2.2][i % 7 === 0 ? 2 : i % 2],
+  giro: Math.random() * 6.3, vuelta: (Math.random() - .5) * 3, color: colores[i % colores.length]
+}));
+
+// Elementos sueltos de la pieza
+const foto = n => Object.assign(new Image(), { src:`img/${n}.png` });
+const nena = foto('nena'), lagrimas = foto('lagrimas'), burbujas = foto('burbujas'), globos = foto('globos');
+const lienzo2 = document.getElementById('frente');
+const c2 = lienzo2.getContext('2d');
+// recortes dentro de cada hoja: x, y, ancho, alto
+const G = { cian:[68,20,475,478], rosa:[623,27,455,461], azul:[1184,15,490,488], rosita:[63,512,367,362], chico:[543,567,273,277], claro:[921,592,229,231], bebe:[1248,532,412,322] };
+const gotas = [[300,185,82,145], [890,95,155,326], [218,640,235,435], [790,540,342,620]];
+// globos de la fiesta: cuál, x, y, tamaño, adelante, demora
+const fiesta = [
+  ['rosa',.13,.22,.30,0,0], ['cian',.84,.24,.34,0,.04], ['rosita',.70,.10,.20,0,.09], ['claro',.30,.09,.15,0,.06],
+  ['chico',.93,.55,.17,0,.02], ['cian',.02,.74,.40,1,.07], ['rosa',.22,.93,.27,1,.11]
+];
+const poner = (ctx, hoja, r, x, y, ancho) => ctx.drawImage(hoja, ...r, x - ancho/2, y - ancho*r[3]/r[2]/2, ancho, ancho*r[3]/r[2]);
+function hilo(ctx, x1, y1, x2, y2, onda) {
+  ctx.strokeStyle = '#24357f'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(x1, y1);
+  ctx.bezierCurveTo(x1 + onda, mezcla(y1, y2, .35), x2 - onda, mezcla(y1, y2, .65), x2, y2); ctx.stroke();
+}
+
+function actores(p, ahora, duda) {
+  const chico = Math.min(W, H);
+  c2.clearRect(0, 0, W, H);
+  for (const [cual, fx, fy, tam, adelante, demora] of fiesta) {
+    const sube = frenar(tramo(p, .08 + demora, .34 + demora));
+    const vuela = tramo(p, .46 + demora, .70 + demora) ** 2;
+    if (!sube || vuela === 1) continue;
+    const ctx = adelante ? c2 : c, ancho = chico * tam;
+    const x = fx * W + Math.sin(ahora/900 + fx*9) * 8 + (fx - .5) * W * .3 * vuela;
+    const y = mezcla(H + ancho, fy * H, sube) + Math.sin(ahora/700 + fy*7) * 9 - vuela * H * 1.4;
+    hilo(ctx, x, y + ancho * .48, x, y + ancho * 1.2, Math.sin(ahora/500 + fx*5) * 14);
+    poner(ctx, globos, G[cual], x, y, ancho);
+  }
+
+  const burbuja = tramo(p, .16, .34) * (1 - duda);
+  c.globalAlpha = burbuja;
+  poner(c, burbujas, [0,0,860,520], W*.22, H*.34 - tramo(p, .16, .7) * H * .2, chico * .55);
+  poner(c, burbujas, [1020,410,640,460], W*.76, H*.72 - tramo(p, .16, .7) * H * .35, chico * .4);
+  c.globalAlpha = 1;
+
+  // la nena cae y se queda
+  const cae = rebote(tramo(p, .30, .43));
+  const alto = Math.min(H * .5, W * .8), ancho = alto * 1055 / 1491;
+  const nx = W < 700 ? W * .5 - ancho/2 : W * .74 - ancho/2;
+  const ny = mezcla(-alto * 1.2, H - alto * 1.02, cae);
+
+  // el globo azul es el único que no se va
+  const llega = frenar(tramo(p, .20, .44));
+  const gAncho = chico * mezcla(.24, .32, duda);
+  const gx = mezcla(W * .62, nx + ancho * (W < 700 ? 1 : .9), duda) + Math.sin(ahora/1100) * 10;
+  const gy = mezcla(H + gAncho, mezcla(H * .15, H * .2, duda), llega) + Math.sin(ahora/800) * 8;
+  if (llega) {
+    if (cae) hilo(c2, gx, gy + gAncho * .48, nx + ancho * .42, ny + alto * .73, 40 + Math.sin(ahora/600) * 18);
+    poner(c2, globos, G.azul, gx, gy, gAncho);
+    c2.globalAlpha = duda; poner(c2, globos, G.bebe, gx, gy, gAncho * .68); c2.globalAlpha = 1;
+  }
+
+  if (!cae) return;
+  c2.drawImage(nena, nx, ny, ancho, alto);
+  const llanto = tramo(p, .64, .70);
+  if (!llanto) return;
+  gotas.forEach((r, k) => {
+    const t = (ahora / 1800 + k / 4) % 1;
+    const ojo = k % 2 ? [.50, .29] : [.43, .31];
+    const w = alto * (.018 + .085 * t);
+    c2.globalAlpha = llanto * (1 - tramo(t, .85, 1));
+    poner(c2, lagrimas, r, nx + ancho * ojo[0] + (k % 2 ? 1 : -1) * t * ancho * .12, ny + alto * ojo[1] + t * t * (H - ny - alto * ojo[1]), w);
+  });
+  c2.globalAlpha = 1;
+}
+
+let W, H, medidas = [];
+function medir() {
+  W = escena.clientWidth; H = escena.clientHeight;
+  const d = devicePixelRatio || 1;
+  for (const [l, ctx] of [[lienzo, c], [lienzo2, c2]]) { l.width = W * d; l.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); }
+  c.font = '100px carrotflower';
+  medidas = [...'feliz?'].map(l => c.measureText(l).width / 100);
+}
+
+let tiempo = 0, antes = performance.now();
+function cuadro(ahora) {
+  const dt = Math.min(.05, (ahora - antes) / 1000); antes = ahora;
+  const p = limitar(-main.getBoundingClientRect().top / (main.offsetHeight - innerHeight));
+  const duda = frenar(tramo(p, .46, .66));       // la fiesta se apaga
+  const crece = rebote(tramo(p, .56, .74));      // la F se impone
+  const signo = tramo(p, .80, .92);              // cae el signo
+  tiempo += dt * (1 - duda);                     // el confeti se congela
+
+  escena.style.background = color([247,185,196], [244,242,230], duda);
+
+  c.clearRect(0, 0, W, H);
+  const estallido = frenar(tramo(p, 0, .3));
+  for (const q of papeles) {
+    const yLibre = ((q.y + tiempo * .07 * q.z) % 1) * H * 1.1 - H * .05;
+    const x = mezcla(W / 2, q.x * W, estallido);
+    const y = mezcla(H / 2, yLibre, estallido) + duda * H * .12 * q.z;
+    c.save(); c.translate(x, y); c.rotate(q.giro + tiempo * q.vuelta);
+    c.globalAlpha = tramo(p, 0, .06) * (1 - duda * .75);
+    c.fillStyle = q.color; c.fillRect(-6 * q.z, -4 * q.z, 12 * q.z, 8 * q.z);
+    c.restore();
+  }
+
+  actores(p, ahora, duda);
+
+  // tamaño base para que la palabra entre en pantalla
+  const suma = medidas.slice(0, 5).reduce((a, b) => a + b, 0);
+  const base = Math.min(W * .86 / suma, H * .38);
+  const fFinal = base * 2.1;
+  const restoFinal = medidas.slice(1).reduce((a, b) => a + b, 0) * base * .72;
+  const escalaFinal = Math.min(1, W * .9 / (medidas[0] * fFinal + restoFinal));
+
+  const eje = H * (W < 700 ? .33 : .43);
+  let xFiesta = (W - suma * base) / 2;
+  let xDuda = (W - (medidas[0] * fFinal + restoFinal) * escalaFinal) / 2;
+  const desde = [[-1,-.6], [0,-1.2], [.4,1.2], [1,-.8], [1.2,.7]];
+  const caidas = [0, 14, -9, 11, -7];
+
+  letras.forEach((s, i) => {
+    const tamDuda = (i === 0 ? fFinal : base * .72) * escalaFinal;
+    const tam = mezcla(base, tamDuda, i === 0 ? crece : duda);
+    let x, y, giro;
+    if (i < 5) {
+      const entra = rebote(tramo(p, .05 + i * .035, .19 + i * .035));
+      const baile = Math.sin(ahora / 260 + i * 1.3) * (1 - duda);
+      x = mezcla(xFiesta, xDuda, duda) + desde[i][0] * W * (1 - entra);
+      y = eje - tam / 2 + desde[i][1] * H * (1 - entra) + baile * base * .05 + (i ? duda * base * .2 : 0);
+      giro = baile * 5 + (1 - entra) * 90 * (i % 2 ? 1 : -1) + duda * caidas[i];
+      s.style.color = color([251,183,40], [200,52,62], duda);
+      s.style.opacity = tramo(p, .05 + i * .035, .07 + i * .035);
+      xFiesta += medidas[i] * base;
+      xDuda += medidas[i] * tamDuda;
+    } else {
+      const golpe = frenar(signo) ** 2;
+      x = xDuda; y = mezcla(-tam * 2, eje - tam / 2 + base * .12, golpe);
+      giro = mezcla(-140, 9, golpe);
+      s.style.color = '#24357f';
+      s.style.opacity = signo > 0 ? 1 : 0;
+    }
+    s.style.fontSize = tam + 'px';
+    s.style.transform = `translate(${x}px, ${y}px) rotate(${giro}deg)`;
+  });
+
+  // sacudón cuando el signo toca su lugar
+  const sacude = p > .91 && p < .95 ? Math.sin(ahora / 18) * 9 * (1 - tramo(p, .91, .95)) : 0;
+  palabra.style.transform = `translateX(${sacude}px)`;
+  document.getElementById('pista').style.opacity = 1 - tramo(p, 0, .04);
+  requestAnimationFrame(cuadro);
+}
+
+// carrusel del cordón
+const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PASOS = [[.22,.3],[.22,0],[.13,.6],[.13,.2],[.075,.8],[0,0],[.04,.95],[0,1]];   // [tamaño del píxel (fracción del ancho), cuánto se ve]
+const PIEZAS = [
+  ['img/a5.jpg', 'Adopción: una historia que no empieza en una familia nueva, sino en una separación.'],
+  ['img/a4.jpg', 'Nací, pero también me perdí. Antes de tener una familia, tuve que decir adiós.'],
+  ['img/a3.jpg', 'No me siento parte de esta fiesta. A veces me gustaría que nadie supiera que es mi cumpleaños.'],
+  ['img/a2.jpg', 'El primer día no siempre es un comienzo feliz. Para el bebé adoptado, es el día en que perdió el único vínculo que conocía.'],
+  ['img/a1.jpg', 'No es fácil sonreír cuando lo que todos festejan me hace recordar que perdí algo que no entiendo.']
+];
+const cadena = document.getElementById('cadena'), carrusel = document.getElementById('carrusel'), progreso = document.getElementById('progreso');
+const N = PIEZAS.length, VUELTAS = 3, MEDIO = N;            // 3 copias de la cadena: se salta en silencio de una a otra para que el loop no se corte
+const segs = PIEZAS.map((_, n) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'seg'; b.setAttribute('aria-label', `Pieza ${n + 1} de ${N}`); b.onclick = () => ir(MEDIO + n); progreso.appendChild(b); return b; });
+const tarjetas = Array.from({ length:N * VUELTAS }, (_, g) => {
+  const n = g % N, [src, txt] = PIEZAS[n];
+  const el = document.createElement('article'); el.className = 'eslabon' + (n % 2 ? ' inv' : ''); el.setAttribute('role', 'listitem');
+  const panel = document.createElement('div'); panel.className = 'panel';
+  const marco = document.createElement('div'); marco.className = 'marco'; marco.innerHTML = '<canvas></canvas>';
+  const frase = document.createElement('div'); frase.className = 'frase';
+  frase.innerHTML = `<small>${n + 1} / ${N}</small><p>${txt.replace(/ (\S+)$/, '\u00a0$1').replace(/ (\S{1,3})\u00a0/, '\u00a0$1\u00a0').split(' ').map(w => `<span class="w">${w} </span>`).join('')}</p>`;
+  panel.append(marco, frase); el.appendChild(panel); cadena.appendChild(el);
+  if (g < N * VUELTAS - 1) { const c = document.createElement('div'); c.className = 'cuello'; c.innerHTML = '<svg viewBox="0 0 20 100" width="100%" height="100%" aria-hidden="true"><path d="M-1 27 H0 A10 10 0 0 0 20 27 H21 V73 H20 A10 10 0 0 0 0 73 H-1 Z"/></svg>'; cadena.appendChild(c); }
+  const img = new Image(); img.src = src;
+  return { el, img, cv: marco.querySelector('canvas'), palabras: [...frase.querySelectorAll('.w')], largo: txt.length };
+});
+let actual = MEDIO, ficha = 0, enMarcha = false, andado = false;
+const dormir = (ms, mia) => new Promise(r => setTimeout(() => r(mia === ficha), ms));
+function dibujar(cv, img) {
+  const d = devicePixelRatio || 1, w = cv.width = cv.clientWidth * d, h = cv.height = cv.clientHeight * d;
+  cv.getContext('2d').drawImage(img, 0, 0, w, h);
+}
+function vaciarTarjeta(t) { t.cv.getContext('2d').clearRect(0, 0, t.cv.width, t.cv.height); t.palabras.forEach(w => w.classList.remove('on')); t.el.classList.remove('activo', 'vista'); }
+function dejarVista(t) {            // la pieza anterior se queda, más tenue, para que la central tenga el protagonismo
+  const pintar = () => dibujar(t.cv, t.img);
+  t.img.complete ? pintar() : (t.img.onload = pintar);
+  t.palabras.forEach(w => w.classList.add('on')); t.el.classList.remove('activo'); t.el.classList.add('vista');
+}
+function estados(g) {
+  tarjetas.forEach((t, k) => { if (k === g - 1 && andado) dejarVista(t); else vaciarTarjeta(t); });
+  segs.forEach((sg, k) => { sg.classList.remove('activo'); sg.classList.toggle('hecho', k < g % N); });
+}
+function centrar(g, animar) {
+  const t = tarjetas[g].el;
+  cadena.style.transition = animar ? '' : 'none';
+  cadena.style.transform = `translateX(${carrusel.clientWidth / 2 - (t.offsetLeft + t.offsetWidth / 2)}px)`;
+  if (!animar) { void cadena.offsetWidth; cadena.style.transition = ''; }
+}
+async function ir(g, primera) {
+  const mia = ++ficha; enMarcha = true; actual = g;
+  estados(g); centrar(g, !primera);                                                          // la cadena se desliza hasta la tarjeta
+  if (!await dormir(primera || quieto ? 250 : 1250, mia)) return;
+  if (g < N || g >= N * 2) {                                                                 // salto silencioso a la copia del medio: el loop no se corta
+    g = MEDIO + (g % N); actual = g; estados(g); centrar(g, false);
+  }
+  const t = tarjetas[g]; t.el.classList.add('activo');
+  const sg = segs[g % N]; sg.style.setProperty('--dur', (.3 + t.palabras.length * .17 + (2400 + t.largo * 30) / 1000 + .2) + 's'); void sg.offsetWidth; sg.classList.add('activo');
+  if (!t.img.complete) await new Promise(r => { t.img.onload = r; t.img.onerror = r; });
+  dibujar(t.cv, t.img); andado = true;
+  for (const w of t.palabras) { w.classList.add('on'); if (!await dormir(quieto ? 0 : 170, mia)) return; }   // la frase aparece de a una palabra
+  if (quieto) { enMarcha = false; return; }
+  if (!await dormir(2400 + t.largo * 30, mia)) return;
+  ir(g + 1);                                                                                 // y vuelve a empezar, sin cortes
+}
+addEventListener('keydown', e => { const b = carrusel.getBoundingClientRect(); if (b.top > innerHeight * .5 || b.bottom < innerHeight * .5) return; if (e.key === 'ArrowRight') ir(actual + 1); if (e.key === 'ArrowLeft') ir(actual - 1); });
+addEventListener('resize', () => centrar(actual, false));
+new IntersectionObserver(es => es.forEach(e => {
+  if (e.intersectionRatio > .5 && !enMarcha) ir(actual, true);
+  else if (e.intersectionRatio < .05) { ficha++; enMarcha = false; }
+}), { threshold:[0, .05, .5] }).observe(carrusel);
+centrar(MEDIO, false);
+
+// papelitos de la escena, cayendo muy suaves por detrás del carrusel
+const cf = document.getElementById('fondoConfeti'), cfx = cf.getContext('2d');
+const COLORES_CF = ['#24357f', '#2fa8dd', '#fbc344', '#d8505f', '#ffffff'];
+const caen = Array.from({ length:110 }, (_, i) => ({ x: Math.random(), y: Math.random(), z: [.5, 1, 1.8][i % 3], giro: Math.random() * 6.3, vuelta: (Math.random() - .5) * 1.6, color: COLORES_CF[i % 5] }));
+let cfVisible = false, cfAntes = performance.now();
+function medirCf() { const d = devicePixelRatio || 1; cf.width = carrusel.clientWidth * d; cf.height = carrusel.clientHeight * d; cfx.setTransform(d, 0, 0, d, 0, 0); }
+function pintarCf(ahora) {
+  if (!cfVisible) return;
+  const dt = Math.min(.05, (ahora - cfAntes) / 1000); cfAntes = ahora;
+  const W = carrusel.clientWidth, H = carrusel.clientHeight;
+  cfx.clearRect(0, 0, W, H); cfx.globalAlpha = .17;
+  for (const q of caen) {
+    q.y += dt * .05 * q.z; if (q.y > 1.05) { q.y = -.05; q.x = Math.random(); }
+    q.giro += dt * q.vuelta;
+    cfx.save(); cfx.translate(q.x * W, q.y * H); cfx.rotate(q.giro); cfx.fillStyle = q.color; cfx.fillRect(-6 * q.z, -4 * q.z, 12 * q.z, 8 * q.z); cfx.restore();
+  }
+  requestAnimationFrame(pintarCf);
+}
+medirCf(); addEventListener('resize', medirCf);
+new IntersectionObserver(es => es.forEach(e => { const v = e.isIntersecting; if (v && !cfVisible) { cfVisible = true; cfAntes = performance.now(); if (!quieto) requestAnimationFrame(pintarCf); } else if (!v) cfVisible = false; }), { threshold:[0] }).observe(carrusel);
+
+// título: aparece cuando baja el signo de pregunta
+const tituloEl = document.getElementById('titulo');
+new IntersectionObserver(es => es.forEach(e => { if (e.intersectionRatio > .5) tituloEl.classList.add('ve'); else if (e.intersectionRatio < .05) tituloEl.classList.remove('ve'); }), { threshold:[0, .05, .5] }).observe(tituloEl);
+
+// las cinco juntas: se empapelan como afiches. Un pincel de engrudo las va pegando una por una, arrugadas, y se aplanan al secarse
+const banda = document.getElementById('banda'), epi = banda.querySelector('.epi');
+// posición de cada pieza dentro de la composición final (en % del conjunto)
+const LUGARES = [[0,0],[33.333,0],[0,50],[33.333,50],[66.667,27]];
+const trozos = LUGARES.map(([x, y], i) => {
+  const el = document.createElement('div'); el.className = 'pz';
+  el.style.transformOrigin = `${x < 1 ? 'left' : x > 60 ? 'right' : 'center'} ${y < 1 ? 'top' : y > 40 && y < 60 && x > 60 ? 'center' : y > 40 ? 'bottom' : 'top'}`;
+  el.style.cssText += `left:${x}%;top:${y}%;width:33.4%;height:50.1%;background-image:url(img/a${i + 1}.jpg)`;
+  const arr = document.createElement('div'); arr.className = 'arr'; arr.style.backgroundPosition = `${20 + i * 17}% ${(i * 37) % 100}%`; el.appendChild(arr);
+  banda.appendChild(el);
+  return { el, arr, demora: [0, .17, .34, .5, .72][i], giro: (i % 2 ? 1 : -1) * (1.5 + i * .4) };
+});
+banda.addEventListener('click', e => { const z = e.target.closest('.pz'); if (!z || !banda.classList.contains('lista')) return; const on = !z.classList.contains('zoom'); banda.querySelectorAll('.zoom').forEach(q => q.classList.remove('zoom')); if (on && matchMedia('(hover:none)').matches) z.classList.add('zoom'); });
+let armadoT0 = null, armadoOk = false;
+function armarBanda(ahora) {
+  if (armadoT0 === null) return;
+  const dur = 1100; let fin = true;
+  for (const z of trozos) {
+    const t = limitar((ahora - armadoT0) / (dur * 1.7) - z.demora);   // 0→1 de cada pieza
+    if (t < 1) fin = false;
+    const pincel = frenar(tramo(t, 0, .55));                          // el pincel barre la pieza en diagonal
+    const a = mezcla(-30, 130, pincel);
+    z.el.style.clipPath = pincel >= 1 ? 'none' : `polygon(0 0, 100% 0, 100% ${a}%, 0 ${a - 30}%)`;
+    const seca = frenar(tramo(t, .35, 1));                            // se aplana y se seca
+    z.el.style.transform = seca >= 1 ? 'none' : `scale(${1 + .07 * (1 - seca)}) rotate(${z.giro * (1 - seca)}deg)`;
+    z.el.style.zIndex = t < 1 ? 10 : 1;
+    z.arr.style.opacity = 1 - seca;
+    z.el.style.opacity = t > 0 ? 1 : 0;
+    z.el.style.filter = t < 1 ? `drop-shadow(0 ${8 * (1 - seca)}px ${14 * (1 - seca)}px rgba(46,42,38,.35))` : 'none';
+  }
+  if (fin) { armadoT0 = null; epi.classList.add('ve'); banda.classList.add('lista'); return; }
+  requestAnimationFrame(armarBanda);
+}
+const vaciar = () => trozos.forEach(z => { z.el.style.opacity = 0; z.el.style.clipPath = 'none'; });
+vaciar();
+new IntersectionObserver(es => es.forEach(e => {
+  if (e.intersectionRatio > .5 && !armadoOk) {
+    armadoOk = true;
+    if (quieto) { trozos.forEach(z => { z.el.style.opacity = 1; z.arr.style.opacity = 0; }); epi.classList.add('ve'); banda.classList.add('lista'); return; }
+    vaciar(); armadoT0 = performance.now(); requestAnimationFrame(armarBanda);
+  } else if (e.intersectionRatio < .05 && armadoOk) {
+    armadoOk = false; armadoT0 = null; epi.classList.remove('ve'); banda.classList.remove('lista'); banda.querySelectorAll('.zoom').forEach(z => z.classList.remove('zoom')); vaciar();
+  }
+}), { threshold:[0, .05, .5] }).observe(banda.parentNode);
+
+addEventListener('resize', medir);
+document.fonts.load('100px carrotflower').finally(() => { medir(); requestAnimationFrame(cuadro); });
+
+
+
+new IntersectionObserver((es, ob) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('escribe'); ob.disconnect(); } }), { threshold:.7 }).observe(document.querySelector('.firma'));
+// sin viudas: la última palabra de cada párrafo queda pegada a la anterior (espacio de no corte)
+document.querySelectorAll('.cert p, .cert li, .cert h3').forEach(el => {
+  let n = el.lastChild; while (n && n.nodeType === 1 && n.lastChild) n = n.lastChild;
+  if (n && n.nodeType === 3) n.nodeValue = n.nodeValue.replace(/ (\S+\s*)$/, '\u00a0$1').replace(/ (\S{1,3})\u00a0/, '\u00a0$1\u00a0');
+});
+</script>
+</body>
+</html>

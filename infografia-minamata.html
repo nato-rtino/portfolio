@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tratado de Minamata · Infografía A2 · Natalia Ortino</title>
+<link rel="stylesheet" href="botones.css"><script defer src="botones.js"></script>
+<style>
+  @font-face { font-family:"Barlow"; src:url("fuentes/barlow/Barlow-Regular.ttf"); font-weight:400; }
+  @font-face { font-family:"BarlowSC"; src:url("fuentes/barlow/BarlowSemiCondensed-SemiBold.ttf"); font-weight:600; }
+  @font-face { font-family:"Hypercrack"; src:url("fuentes/Punksandskins/OTF/punksandskins.otf"); }
+  :root { --negro:#2e2a26; --claro:#fbe6d4; --rojo:#ff2a3d; --pad:max(4vw, calc((100vw - 1100px) / 2)); }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { background:var(--negro); }
+  body { color:var(--claro); font:400 16px/1.4 "Barlow","Helvetica Neue",Arial,sans-serif; overflow-x:hidden; }
+  a { color:inherit; }
+  .barra { display:flex; justify-content:flex-start; align-items:center; padding:3vmin var(--pad) 0; font:400 12px/1 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; }
+  .migas { opacity:.65; } .migas a { text-decoration:none; } .migas a:hover { text-decoration:underline; } .migas i { font-style:normal; margin:0 .7em; opacity:.6; } .migas [aria-current] { opacity:1; }
+  .cabeza { padding:7vmin var(--pad) 3vmin; }
+  .cabeza h1 { font:600 clamp(44px,8.6vw,124px)/.95 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; text-wrap:balance; }
+  .pal { display:inline-block; white-space:nowrap; margin-right:.28em; } .pal b { font-weight:inherit; display:inline-block; font-variation-settings:"wdth" 68, "wght" var(--w); }
+  .cabeza .cat { display:flex; gap:.9em; align-items:baseline; margin-top:2.6vmin; font:400 12px/1 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; opacity:.85; }
+  .cabeza .cat b { font:400 15px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:none; letter-spacing:.01em; }
+  .cabeza p { max-width:38em; margin-top:3vmin; font:400 clamp(16px,1.3vw,19px)/1.45 "Barlow",sans-serif; text-wrap:pretty; }
+  .cabeza .cat { display:flex; gap:.9em; align-items:baseline; margin-top:2.6vmin; font:400 12px/1 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; opacity:.85; }
+  .cabeza .cat b { font:400 15px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:none; letter-spacing:.01em; }
+
+  .recorrido { position:relative; height:calc(100vh + 8 * 70vh); }
+  .fijo { position:sticky; top:0; height:100vh; overflow:hidden; background:#241f1c; touch-action:pan-y; }
+  .mundo { position:absolute; left:0; top:0; transform-origin:0 0; transition:transform 1.25s cubic-bezier(.55,.05,.2,1); }
+  .tiles { position:absolute; inset:0; pointer-events:none; } .tiles img { position:absolute; width:25.0%; height:16.6667%; opacity:0; transition:opacity .5s; box-shadow:none; } .tiles img.ok { opacity:1; }
+  .mundo > img { display:block; width:100%; height:100%; box-shadow:0 30px 80px rgba(0,0,0,.6); user-select:none; -webkit-user-drag:none; }
+  .fijo.libre .mundo { transition:none; cursor:grab; } .fijo.libre.arr .mundo { cursor:grabbing; } .fijo.libre { touch-action:none; }
+  .cap { position:absolute; left:0; right:0; bottom:0; padding:7vh var(--pad) 4.5vh; background:linear-gradient(0deg, rgba(36,31,28,.96) 45%, rgba(36,31,28,0)); pointer-events:none; display:flex; align-items:flex-end; justify-content:space-between; gap:24px; flex-wrap:wrap; }
+  .cap .n { font:400 clamp(20px,2vw,28px)/1 "Hypercrack",cursive; color:var(--rojo); text-transform:uppercase; }
+  .cap h2 { font:600 clamp(26px,3.6vw,52px)/.95 "ArchivoBtn","Helvetica Neue",sans-serif; text-transform:uppercase; margin:.15em 0 .3em; }
+  .cap p { max-width:34em; font:400 clamp(15px,1.2vw,18px)/1.4 "Barlow",sans-serif; text-wrap:pretty; }
+  .cap > div { transition:opacity .35s; }
+  .mando { display:flex; gap:10px; align-items:center; pointer-events:auto; }
+  .mando button { appearance:none; border:0; cursor:pointer; width:46px; height:46px; border-radius:50%; background:var(--claro); color:var(--negro); font:700 20px/1 "Helvetica Neue",Arial,sans-serif; box-shadow:0 4px 0 #b89b84; display:grid; place-items:center; transition:translate .15s, box-shadow .15s, opacity .3s; }
+  .mando button:active { translate:0 3px; box-shadow:0 1px 0 #b89b84; } .mando button:disabled { opacity:.25; box-shadow:none; cursor:default; }
+  .mando button:focus-visible { outline:2px solid var(--claro); outline-offset:3px; }
+  .mando .txt { width:auto; height:auto; border-radius:999px; padding:.8em 1.3em; font:600 13px/1 "BarlowSC",sans-serif; letter-spacing:.12em; text-transform:uppercase; }
+  .mini { position:absolute; top:3vh; right:3vw; width:clamp(64px,7vw,104px); aspect-ratio:1/1.414; background:#fff url("img/mina/infografia.jpg") center/100% 100%; border:2px solid rgba(251,230,212,.6); border-radius:3px; box-shadow:0 8px 24px rgba(0,0,0,.5); cursor:pointer; }
+  .mini i { position:absolute; border:2px solid var(--claro); background:rgba(251,230,212,.16); transition:all 1.25s cubic-bezier(.55,.05,.2,1); }
+  .fijo.libre .mini i { transition:none; }
+  .pista { position:absolute; top:38%; left:2.5vw; width:max(120px, calc((100vw - min(96vh / 1.414, 96vw)) / 2 - 4vw)); font:400 clamp(18px,1.7vw,24px)/1.2 "Hypercrack",cursive; text-transform:uppercase; color:var(--rojo); rotate:-2deg; transition:opacity .5s; pointer-events:none; }
+  .pista span { display:block; margin-top:.4em; font-size:2.2em; line-height:1; animation:baja 1.6s ease-in-out infinite; } @keyframes baja { 0%,100% { translate:0 0; } 50% { translate:0 10px; } }
+  @media (max-width:900px) { .pista { display:none; } }
+  @media (prefers-reduced-motion:reduce) { .pista span { animation:none; } }
+  .puntos { display:flex; gap:6px; margin-top:12px; } .puntos i { width:22px; height:3px; background:rgba(251,230,212,.3); transition:background .3s; } .puntos i.on { background:var(--claro); }
+  .cierre { display:flex; justify-content:center; padding:8vmin 7vw 12vmin; }
+  @media (max-width:700px) { .cap { padding-bottom:3vh; } .cap p { font-size:14px; } .mando button { width:42px; height:42px; } }
+  @media (prefers-reduced-motion:reduce) { .mundo, .mini i { transition:none; } }
+</style>
+</head>
+<body>
+<div class="barra"><nav class="migas" aria-label="Dónde estás"><a href="trabajos.html#todo">Trabajos</a><i>/</i><a href="trabajos.html#editorial">Editorial</a><i>/</i><span aria-current="page">Tratado de Minamata</span></nav></div>
+
+<header class="cabeza">
+  <h1 id="titulo" aria-label="Tratado de Minamata"></h1>
+  <p>Infografía en formato A2 sobre el Tratado de Minamata: el desastre de mercurio en Japón, el villano, las señales que nadie vio venir y el primer tratado mundial para frenarlo. Es un afiche para leer de cerca, así que la recorremos por partes.</p>
+  <div class="cat">Programas <b>InDesign · Photoshop</b></div>
+</header>
+
+<section class="recorrido" id="rec" aria-label="Recorrido por la infografía">
+  <div class="fijo" id="fijo">
+    <div class="mundo" id="mundo"><img src="img/mina/infografia.jpg" alt="Infografía A2 «Tratado de Minamata»: desastre, cronología, mercurio, señales, víctimas y tratado mundial" draggable="false"><div class="tiles" id="tiles" aria-hidden="true"></div></div>
+    <div class="pista" id="pista">Scrolleá para recorrerla<span aria-hidden="true">↓</span></div>
+    <div class="mini" id="mini" title="Dónde estás"><i id="vista"></i></div>
+    <div class="cap">
+      <div id="capt"><div class="n" id="cn"></div><h2 id="ct"></h2><p id="cp"></p><div class="puntos" id="pts"></div></div>
+      <div class="mando"><button type="button" id="ant" aria-label="Parte anterior">←</button><button type="button" id="sig" aria-label="Parte siguiente">→</button><button type="button" class="txt" id="lib">Explorar libre</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="cierre"><a class="bt claro" href="trabajos.html"><span class="fl fl-izq">←</span> Volver a trabajos</a></section>
+
+<script>
+const CURVA = [150, 350, 600, 900, 600, 350, 150];
+const peso = t => { const x = t * (CURVA.length - 1), i = Math.min(CURVA.length - 2, Math.floor(x)); return Math.round(CURVA[i] + (CURVA[i + 1] - CURVA[i]) * (x - i)); };
+document.getElementById('titulo').innerHTML = 'Tratado de Minamata'.split(' ').map(p => { const l = [...p]; return `<span class="pal">${l.map((c, k) => `<b style="--w:${l.length < 3 ? 500 : peso(k / (l.length - 1))}">${c}</b>`).join('')}</span>`; }).join(' ');
+
+// partes: [x0, y0, x1, y1] en fracciones del afiche
+const PARTES = [
+  { r:[0, 0, 1, 1], t:'Toda la infografía', p:'Un afiche A2 en dos mitades: a la izquierda el desastre y sus víctimas; a la derecha, el mercurio y el tratado que lo regula.' },
+  { r:[.03, .31, .58, .73], t:'Tratado de Minamata', p:'Título, el gato de porcelana azul y blanca como símbolo, y una cronología que arranca en 1932 y llega hasta hoy, cuando el coral vuelve a la bahía.' },
+  { r:[.03, .02, .53, .30], t:'El desastre', p:'La fábrica Chisso vertió metilmercurio al mar. Se acumuló en mariscos y peces, y quienes los comieron, bebés incluidos, quedaron con daño neurológico.' },
+  { r:[.03, .52, .58, .74], t:'Cronología de un horror', p:'De 1932 a 2013: los vertidos, los gatos «danzantes», los primeros muertos, el reconocimiento tardío del gobierno y la firma del tratado.' },
+  { r:[.52, .39, .99, .66], t:'El villano', p:'El mercurio, Hg 80: líquido, invisible en el agua y letal. Una de las diez sustancias que más preocupan a la OMS y un daño neurológico permanente.' },
+  { r:[.52, .66, .99, .89], t:'Nadie lo vio venir', p:'Seis señales en orden: peces muertos, algas, aves que caían en pleno vuelo, gatos, cerdos y, al final, las personas.' },
+  { r:[.52, .88, .99, .995], t:'Los gatos danzantes', p:'Las primeras víctimas fueron los gatos: convulsionaban y se tiraban al mar. Sus señales podrían alertar de futuras crisis de salud pública.' },
+  { r:[.03, .74, .52, .97], t:'Víctimas', p:'Cerca de 2.000 muertos, más de 2.000 certificados oficiales y 65.000 personas que solicitaron compensación.' },
+  { r:[.53, .02, .99, .38], t:'El tratado mundial', p:'Firmado en 2013 en Kumamoto, es el primer tratado global contra el mercurio: qué prohíbe, qué regula y el ciclo de la intoxicación. Hoy son 147 países parte.' }
+];
+const AR = 1.414;
+const fijo = document.getElementById('fijo'), mundo = document.getElementById('mundo'), rec = document.getElementById('rec'), vista = document.getElementById('vista'), mini = document.getElementById('mini');
+const cn = document.getElementById('cn'), ct = document.getElementById('ct'), cp = document.getElementById('cp'), pts = document.getElementById('pts'), ant = document.getElementById('ant'), sig = document.getElementById('sig'), lib = document.getElementById('lib'), pista = document.getElementById('pista');
+PARTES.forEach(() => pts.appendChild(document.createElement('i')));
+let W0 = 0, H0 = 0, SW = 0, SH = 0, cam = { s:1, x:0, y:0 }, k = -1, libre = false;
+function medir() { SW = fijo.clientWidth; SH = fijo.clientHeight; H0 = Math.min(SH * .96, SW * .96 * AR); W0 = H0 / AR; mundo.style.width = W0 + 'px'; mundo.style.height = H0 + 'px'; }
+const tiles = document.getElementById('tiles'), TI = [];
+for (let r = 0; r < 6; r++) for (let c = 0; c < 4; c++) { const e = document.createElement('img'); e.alt = ''; e.decoding = 'async'; e.dataset.src = `img/mina/t/r${r}c${c}.jpg`; e.style.left = c * 25 + '%'; e.style.top = r * 16.6667 + '%'; e.addEventListener('load', () => e.classList.add('ok')); tiles.appendChild(e); TI.push({ e, r, c }); }
+function cargarTiles() { const dpr = Math.min(2, devicePixelRatio || 1); if (cam.s * W0 * dpr < 2600) return; const tw = W0 * cam.s / 4, th = H0 * cam.s / 6;
+  TI.forEach(({ e, r, c }) => { if (e.src) return; const x = cam.x + c * tw, y = cam.y + r * th; if (x < SW * 1.1 && x + tw > -SW * .1 && y < SH * 1.1 && y + th > -SH * .1) e.src = e.dataset.src; }); }
+function aplicar() { cargarTiles(); mundo.style.transform = `translate(${cam.x}px,${cam.y}px) scale(${cam.s})`; const vw = SW / (W0 * cam.s), vh = SH / (H0 * cam.s), vx = -cam.x / (W0 * cam.s), vy = -cam.y / (H0 * cam.s);
+  const a = Math.max(0, vx), b = Math.max(0, vy), c = Math.min(1, vx + vw), d = Math.min(1, vy + vh); Object.assign(vista.style, { left:a * 100 + '%', top:b * 100 + '%', width:Math.max(0, c - a) * 100 + '%', height:Math.max(0, d - b) * 100 + '%' }); }
+function camDe(i) { const [x0, y0, x1, y1] = PARTES[i].r; if (i === 0) { return { s:1, x:(SW - W0) / 2, y:(SH - H0) / 2 }; }
+  const rw = (x1 - x0) * W0, rh = (y1 - y0) * H0, zonaH = SH * .72, s = Math.min(SW * .94 / rw, zonaH / rh), cx = (x0 + x1) / 2 * W0, cy = (y0 + y1) / 2 * H0;
+  return { s, x:SW / 2 - cx * s, y:zonaH / 2 + SH * .03 - cy * s }; }
+function ir(i) { i = Math.max(0, Math.min(PARTES.length - 1, i)); if (i === k && !libre) return; k = i; if (!libre) { cam = camDe(i); aplicar(); }
+  const P = PARTES[i]; document.getElementById('capt').style.opacity = 0; setTimeout(() => { cn.textContent = String(i + 1).padStart(2, '0') + ' / ' + String(PARTES.length).padStart(2, '0'); ct.textContent = P.t; cp.textContent = P.p; document.getElementById('capt').style.opacity = 1; }, 180);
+  [...pts.children].forEach((e, j) => e.classList.toggle('on', j <= i)); ant.disabled = i === 0; sig.disabled = i === PARTES.length - 1; pista.style.opacity = i === 0 ? 1 : 0; }
+function porScroll() { if (libre) return; const r = rec.getBoundingClientRect(), tot = rec.offsetHeight - innerHeight; const p = Math.max(0, Math.min(1, -r.top / tot)); ir(Math.round(p * (PARTES.length - 1))); }
+function saltar(i) { if (libre) { salirLibre(); } const tot = rec.offsetHeight - innerHeight, y = rec.getBoundingClientRect().top + scrollY - 0 + tot * (i / (PARTES.length - 1)) + 2; scrollTo({ top:y, behavior:'smooth' }); }
+ant.addEventListener('click', () => saltar(k - 1)); sig.addEventListener('click', () => saltar(k + 1));
+addEventListener('scroll', porScroll, { passive:true });
+mini.addEventListener('click', e => { if (libre) return; const r = mini.getBoundingClientRect(); const fy = (e.clientY - r.top) / r.height; let best = 1, bd = 9; PARTES.forEach((P, i) => { if (!i) return; const cy = (P.r[1] + P.r[3]) / 2, cx = (P.r[0] + P.r[2]) / 2, d = Math.hypot(cy - fy, cx - (e.clientX - r.left) / r.width); if (d < bd) { bd = d; best = i; } }); saltar(best); });
+// exploración libre: arrastrar, rueda / pellizco para acercar
+function salirLibre() { libre = false; fijo.classList.remove('libre'); lib.textContent = 'Explorar libre'; const i = k; k = -1; ir(i); }
+lib.addEventListener('click', () => { if (libre) { salirLibre(); return; } libre = true; fijo.classList.add('libre'); lib.textContent = 'Volver al recorrido'; pista.style.opacity = 0; cn.textContent = 'Exploración libre'; ct.textContent = 'Recorrela vos'; cp.textContent = 'Arrastrá para moverte y acercá con la rueda o con dos dedos. Doble clic para volver a ver todo.'; });
+const limitar = () => { const w = W0 * cam.s, h = H0 * cam.s; cam.x = Math.min(SW * .6, Math.max(SW * .4 - w, cam.x)); cam.y = Math.min(SH * .6, Math.max(SH * .4 - h, cam.y)); };
+function zoomEn(px, py, f) { const ns = Math.max(.6, Math.min(5, cam.s * f)); const r = ns / cam.s; cam.x = px - (px - cam.x) * r; cam.y = py - (py - cam.y) * r; cam.s = ns; limitar(); aplicar(); }
+fijo.addEventListener('wheel', e => { if (!libre) return; e.preventDefault(); const r = fijo.getBoundingClientRect(); zoomEn(e.clientX - r.left, e.clientY - r.top, Math.exp(-e.deltaY * .0016)); }, { passive:false });
+const ptr = new Map(); let d0 = 0, c0 = null;
+fijo.addEventListener('pointerdown', e => { if (!libre || e.target.closest('.mando,.mini')) return; fijo.setPointerCapture(e.pointerId); ptr.set(e.pointerId, { x:e.clientX, y:e.clientY }); fijo.classList.add('arr'); if (ptr.size === 2) { const [a, b] = [...ptr.values()]; d0 = Math.hypot(a.x - b.x, a.y - b.y); } });
+fijo.addEventListener('pointermove', e => { if (!libre || !ptr.has(e.pointerId)) return; const p = ptr.get(e.pointerId), dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
+  if (ptr.size === 1) { cam.x += dx; cam.y += dy; limitar(); aplicar(); } else if (ptr.size === 2) { const [a, b] = [...ptr.values()], d = Math.hypot(a.x - b.x, a.y - b.y), r = fijo.getBoundingClientRect(); zoomEn((a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top, d / d0); d0 = d; } });
+const fin = e => { ptr.delete(e.pointerId); if (!ptr.size) fijo.classList.remove('arr'); }; fijo.addEventListener('pointerup', fin); fijo.addEventListener('pointercancel', fin);
+fijo.addEventListener('dblclick', e => { if (libre) { cam = camDe(0); aplicar(); } });
+addEventListener('keydown', e => { if (e.key === 'ArrowRight' && !libre) { e.preventDefault(); saltar(k + 1); } else if (e.key === 'ArrowLeft' && !libre) { e.preventDefault(); saltar(k - 1); } });
+addEventListener('resize', () => { medir(); if (!libre) { cam = camDe(Math.max(0, k)); aplicar(); } });
+medir(); cam = camDe(0); aplicar(); ir(0); porScroll();
+</script>
+</body>
+</html>

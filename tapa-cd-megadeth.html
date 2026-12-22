@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tapa de CD: Countdown to Extinction · Natalia Ortino</title>
+<link rel="stylesheet" href="botones.css"><script defer src="botones.js"></script>
+<style>
+  @font-face { font-family:"Barlow"; src:url("fuentes/barlow/Barlow-Regular.ttf"); font-weight:400; }
+  @font-face { font-family:"BarlowSC"; src:url("fuentes/barlow/BarlowSemiCondensed-SemiBold.ttf"); font-weight:600; }
+  :root { --negro:#2e2a26; --claro:#fbe6d4; --rojo:#ff2a3d; --pad:max(4vw, calc((100vw - 1100px) / 2)); }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { background:var(--negro); }
+  body { color:var(--claro); font:400 16px/1.4 "Barlow","Helvetica Neue",Arial,sans-serif; overflow-x:hidden; }
+  a { color:inherit; }
+  .barra { display:flex; justify-content:flex-start; align-items:center; padding:3vmin var(--pad) 0; font:400 12px/1 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; }
+  .migas { opacity:.65; } .migas a { text-decoration:none; } .migas a:hover { text-decoration:underline; } .migas i { font-style:normal; margin:0 .7em; opacity:.6; } .migas [aria-current] { opacity:1; }
+  .cabeza { padding:7vmin var(--pad) 1vmin; }
+  .cabeza h1 { font:600 clamp(40px,7.4vw,108px)/.95 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; text-wrap:balance; }
+  .pal { display:inline-block; white-space:nowrap; margin-right:.28em; } .pal b { font-weight:inherit; display:inline-block; font-variation-settings:"wdth" 68, "wght" var(--w); }
+  .cabeza .cat { display:flex; gap:.9em; align-items:baseline; margin-top:2.6vmin; font:400 12px/1 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; opacity:.85; }
+  .cabeza .cat b { font:400 15px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:none; letter-spacing:.01em; }
+  .cabeza p, .sec > p { max-width:38em; margin-top:3vmin; font:400 clamp(16px,1.3vw,19px)/1.45 "Barlow",sans-serif; text-wrap:pretty; }
+  .mock { margin:6vmin 0 0; } .mock img { display:block; width:100%; height:auto; }
+  .sec { padding:9vmin var(--pad) 2vmin; }
+  .sec h2 { font:600 clamp(32px,5vw,68px)/.95 "ArchivoBtn","Helvetica Neue",sans-serif; text-transform:uppercase; text-wrap:balance; }
+  .sec > p { margin-top:2vmin; }
+  .arma { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:5vmin; align-items:center; margin-top:5vmin; }
+  .lienzo { position:relative; aspect-ratio:1; background:#000; box-shadow:0 24px 60px rgba(0,0,0,.5); overflow:hidden; }
+  .lienzo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .ctl input[type=range] { width:100%; accent-color:#fbe6d4; height:28px; cursor:pointer; }
+  .pasos { display:flex; flex-wrap:wrap; gap:8px; margin-top:2vmin; }
+  .pasos button { border:1px solid rgba(251,230,212,.35); background:none; color:inherit; border-radius:999px; padding:.45em .9em; font:400 12px/1 "Helvetica Neue",Arial,sans-serif; letter-spacing:.08em; text-transform:uppercase; cursor:pointer; }
+  .pasos button[aria-current="true"] { background:#fbe6d4; border-color:#fbe6d4; color:#2e2a26; }
+  .ctl .paso { margin-top:3vmin; min-height:4.4em; font:400 clamp(16px,1.3vw,19px)/1.45 "Barlow",sans-serif; max-width:26em; text-wrap:pretty; }
+  .nav { display:flex; gap:18px; flex-wrap:wrap; align-items:center; justify-content:center; margin-top:4vmin; }
+  .nav .bt.bt { --fondo:#fbe6d4; --tinta:#2e2a26; --sombra:#000; }
+  .vars { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:3vmin; }
+  .vars button { border:2px solid transparent; background:none; padding:0; cursor:pointer; opacity:.62; transition:opacity .2s; text-align:center; color:inherit; font:400 12px/1.2 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.08em; width:128px; }
+  .vars button img { width:100%; aspect-ratio:1; object-fit:cover; display:block; margin-bottom:6px; }
+  .vars button[aria-pressed="true"] { opacity:1; border-color:var(--claro); padding:0 0 6px; }
+  .vars button:hover { opacity:1; }
+  .cta { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(14px,2.2vw,32px); margin-top:6vmin; align-items:start; }
+  .cta figure { opacity:0; translate:0 28px; transition:opacity .9s ease, translate .9s cubic-bezier(.2,.8,.2,1); }
+  .cta figure.ve { opacity:1; translate:0 0; }
+  .cta .n { display:block; font:600 clamp(70px,9vw,128px)/.8 "ArchivoBtn","Helvetica Neue",sans-serif; font-variation-settings:"wdth" 68, "wght" 900; margin-bottom:.12em; }
+  .cta img { width:100%; aspect-ratio:1; object-fit:cover; display:block; box-shadow:0 18px 40px rgba(0,0,0,.45); }
+  .cta figcaption { margin-top:1.2vmin; font:400 12px/1.3 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.09em; opacity:.85; }
+  .cero { margin-top:clamp(28px,5vw,64px); opacity:0; translate:0 28px; transition:opacity 1s ease, translate 1s cubic-bezier(.2,.8,.2,1); position:relative; }
+  .cero.ve { opacity:1; translate:0 0; }
+  .cero img { width:100%; display:block; aspect-ratio:11/6; object-fit:cover; }
+  .cero::after { content:""; position:absolute; inset:0 0 auto 0; height:42%; background:linear-gradient(180deg, rgba(20,14,8,.78), rgba(20,14,8,0)); pointer-events:none; }
+  .cero .sobre { position:absolute; left:clamp(16px,3vw,40px); right:clamp(16px,3vw,40px); top:clamp(16px,2.6vw,34px); z-index:1; display:flex; align-items:center; gap:clamp(14px,2vw,28px); }
+  .cero .n { font:600 clamp(70px,9vw,128px)/.8 "ArchivoBtn","Helvetica Neue",sans-serif; font-variation-settings:"wdth" 68, "wght" 900; }
+  .cero p { max-width:26em; font:400 clamp(16px,1.5vw,21px)/1.35 "Barlow",sans-serif; text-wrap:pretty; }
+  .det { display:grid; grid-template-columns:1fr 1fr; gap:4vmin; align-items:center; margin-top:4vmin; }
+  .det img { width:100%; display:block; }
+  .det p { font:400 clamp(16px,1.3vw,19px)/1.45 "Barlow",sans-serif; max-width:30em; text-wrap:pretty; }
+  .rec { margin:4vmin 0 0; } .rec img { width:100%; display:block; }
+  .cierre { display:flex; justify-content:center; padding:8vmin 7vw 12vmin; }
+  .lb { position:fixed; inset:0; z-index:50; background:rgba(20,18,16,.95); display:none; align-items:center; justify-content:center; cursor:zoom-out; }
+  .lb.on { display:flex; } .lb img { max-width:96vw; max-height:94vh; }
+  @media (max-width:760px) { .cero img { aspect-ratio:4/5; } .arma { grid-template-columns:1fr; } .cta { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+</style>
+</head>
+<body>
+<div class="barra"><nav class="migas" aria-label="Dónde estás"><a href="trabajos.html#todo">Trabajos</a><i>/</i><a href="trabajos.html#fotomontaje">Fotomontaje</a><i>/</i><span aria-current="page">Tapa de CD</span></nav></div>
+
+<header class="cabeza">
+  <h1 id="titulo" aria-label="Countdown to Extinction"></h1>
+  <p>Rediseño conceptual de la tapa de un CD. La consigna era elegir una canción de una banda y llevarla al plano conceptual. Elegí “Countdown to Extinction”, de Megadeth, y analicé de qué habla: la caza como deporte, la “pseudo-safari” donde se mata a pocos metros de las jaulas, y una cuenta regresiva hacia la extinción. De ahí salió la imagen: un campo hermoso, una tormenta y los cuerpos de los animales.</p>
+  <div class="cat">Programas <b>Photoshop</b></div>
+</header>
+
+<figure class="mock"><img src="img/cd/mockup.jpg" alt="Mockup del librito del CD: la tapa cerrada y el interior abierto con la variante roja" width="2400" height="1600"></figure>
+
+<section class="sec">
+  <h2>Armá la escena</h2>
+  <p>La tapa es un fotomontaje de muchas capas. Deslizá para ir sumándolas, desde el paisaje vacío hasta la imagen terminada. Los primeros pasos muestran el armado antes de la corrección de color; el último es la tapa final.</p>
+  <div class="arma">
+    <div class="lienzo" id="lienzo"></div>
+    <div class="ctl">
+      <input type="range" id="rango" min="0" max="6" step="0.01" value="0" aria-label="Capas del fotomontaje">
+      <div class="pasos" id="pasos"></div>
+      <p class="paso" id="paso" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>Cuenta regresiva</h2>
+  <p>La canción es una cuenta hacia atrás, y la tapa también: cuatro versiones, de la cuatro a la uno, hasta llegar a cero.</p>
+  <div class="cta" id="cta">
+    <figure><span class="n" aria-hidden="true">4</span><img src="img/cd/sin-nombre.jpg" alt="Versión 4: la imagen sola, sin el nombre de la banda" loading="lazy"><figcaption>Sin el nombre de la banda</figcaption></figure>
+    <figure><span class="n" aria-hidden="true">3</span><img src="img/cd/con-nombre.jpg" alt="Versión 3: con el logo de Megadeth y el título de la canción" loading="lazy"><figcaption>Con el nombre de la banda</figcaption></figure>
+    <figure><span class="n" aria-hidden="true">2</span><img src="img/cd/abstracta.jpg" alt="Versión 2: la escena reducida a manchas rojas, blancos y negros" loading="lazy"><figcaption>Otro recurso gráfico</figcaption></figure>
+    <figure><span class="n" aria-hidden="true">1</span><img src="img/cd/tipografia.jpg" alt="Versión 1: la tipografía escrita sobre el césped" loading="lazy"><figcaption>La tipografía como imagen</figcaption></figure>
+  </div>
+  <div class="cero" id="cero">
+    <img src="img/cd/detalle.jpg" alt="Detalle del césped de la versión 1, donde se lee GAME OVER escrito muy sutilmente" loading="lazy">
+    <div class="sobre"><span class="n" aria-hidden="true">0</span><p>Mirá de cerca el césped de la versión 1: está escrito GAME&nbsp;OVER. Es la cuenta llegando a cero.</p></div>
+  </div>
+</section>
+
+<section class="cierre"><a class="bt claro" href="trabajos.html"><span class="fl fl-izq">←</span> Volver a trabajos</a></section>
+
+<script>
+const CURVA = [150, 350, 600, 900, 600, 350, 150];
+const peso = t => { const x = t * (CURVA.length - 1), i = Math.min(CURVA.length - 2, Math.floor(x)); return Math.round(CURVA[i] + (CURVA[i + 1] - CURVA[i]) * (x - i)); };
+document.getElementById('titulo').innerHTML = 'Countdown to Extinction'.split(' ').map(p => { const l = [...p]; return `<span class="pal">${l.map((c, k) => `<b style="--w:${l.length < 3 ? 500 : peso(k / (l.length - 1))}">${c}</b>`).join('')}</span>`; }).join('');
+const ve = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('ve'); ve.unobserve(e.target); } }), { threshold: .25 });
+[...document.querySelectorAll('#cta figure')].forEach((f, i) => { f.style.transitionDelay = (i * 0.35) + 's'; ve.observe(f); });
+ve.observe(document.getElementById('cero'));
+const CAPAS = [
+  ['El paisaje', 'Se empieza por un campo con montañas y una luz de atardecer, extendido con pasto para que alcance todo el cuadrado.'],
+  ['El cielo', 'Una tormenta con rayos reemplaza el cielo, y una luz de sol baja entra desde el fondo.'],
+  ['Los animales de fondo', 'Ciervos, elefante, rinoceronte, león, aves y ovejas, muy chicos y lejanos, cada uno con su sombra sobre el pasto.'],
+  ['La jirafa y el antílope', 'Los dos animales grandes del medio, integrados al pasto con sombras y luces propias.'],
+  ['El oso', 'El primer plano: el oso, enorme y cercano, con las sombras que lo apoyan en el suelo.'],
+  ['El cartel', 'Un cartel de advertencia: “Beware of humans”.'],
+  ['Color y luz', 'Por último, la corrección de color y la luz que unifica todo. Esta es la tapa final.']
+];
+const lienzo = document.getElementById('lienzo'), rango = document.getElementById('rango'), pasosEl = document.getElementById('pasos'), paso = document.getElementById('paso');
+lienzo.innerHTML = CAPAS.map((c, i) => `<img src="img/cd/arma/${i}.jpg" alt="${i === 6 ? 'Tapa final' : 'Paso ' + (i + 1) + ': ' + c[0].toLowerCase()}" ${i > 1 ? 'loading="lazy"' : ''}>`).join('');
+const imgs = [...lienzo.children];
+pasosEl.innerHTML = CAPAS.map((c, i) => `<button type="button" data-i="${i}">${i + 1}. ${c[0]}</button>`).join('');
+function ver(v) {
+  imgs.forEach((im, i) => { im.style.opacity = i === 0 ? 1 : Math.max(0, Math.min(1, v - (i - 1))); });
+  const k = Math.round(v); pasosEl.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-current', String(i === k)));
+  const c = CAPAS[k]; paso.textContent = c[1];
+}
+rango.addEventListener('input', () => { cancelAnimationFrame(anim); ver(+rango.value); });
+let anim = 0;
+function ir(a, b, dur) { cancelAnimationFrame(anim); const t0 = performance.now(); const f = ts => { const x = Math.min(1, (ts - t0) / dur), e = x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; const v = a + (b - a) * e; rango.value = v; ver(v); if (x < 1) anim = requestAnimationFrame(f); }; anim = requestAnimationFrame(f); }
+pasosEl.addEventListener('click', e => { const b = e.target.closest('button'); if (b) ir(+rango.value, +b.dataset.i, 900); });
+ver(0);
+new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); setTimeout(() => { if (+rango.value === 0) ir(0, 6, 9000); }, 700); } }, { threshold: .6 }).observe(lienzo);
+</script>
+</body>
+</html>

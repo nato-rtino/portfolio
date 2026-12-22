@@ -1,0 +1,24 @@
+/* Botones del sitio: dos piezas (solo la etiqueta), de color pleno y con volumen, como teclas. Nunca colorados: el rojo se reserva para los errores.
+   La tipografía variable (Archivo) mezcla letras livianas y pesadas dentro de la misma palabra (estático, sin efecto al pasar el mouse). La caja no se deforma:
+   botones.js le reserva el ancho de la versión más ancha. */
+@font-face { font-family:"ArchivoBtn"; src:url("fuentes/archivo.ttf"); font-weight:100 900; font-stretch:62% 125%; }
+.bt.bt { --fondo:#2e2a26; --tinta:#fbe6d4;
+  display:inline-flex; align-items:stretch; gap:6px; margin:0; padding:0 0 4px; border:0; background:none; cursor:pointer; color:var(--tinta);
+  font:600 18px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; font-stretch:100%; text-transform:uppercase; letter-spacing:.03em; text-decoration:none; white-space:nowrap;
+  transition:translate .2s cubic-bezier(.3,1.5,.5,1); -webkit-tap-highlight-color:transparent; }
+.bt.bt .tx, .bt.bt .fl { display:inline-flex; align-items:center; justify-content:center; background:linear-gradient(180deg, color-mix(in srgb, var(--fondo) 88%, #fff) 0, var(--fondo) 48%);
+  box-shadow:0 4px 0 color-mix(in srgb, var(--fondo) 62%, #000), 0 9px 12px rgba(0,0,0,.22), inset 0 2px 0 rgba(255,255,255,.4), inset 0 -4px 7px rgba(0,0,0,.14);
+  transition:box-shadow .2s, translate .2s cubic-bezier(.3,1.5,.5,1); }
+.bt.bt .tx { padding:.5em 1.35em; border-radius:999px; }
+.bt.bt .tx b { font-weight:inherit; display:inline-block; font-variation-settings:"wdth" var(--a), "wght" var(--w); }
+.bt.bt .fl { width:2.3em; border-radius:999px; font:700 1.15em/1 "Helvetica Neue",Arial,sans-serif; text-transform:none; transition-delay:0s; }
+.bt.bt .fl.fl-izq { order:-1; }
+.bt.bt .fl { display:none; }   /* un solo botón: sin la ficha de la flecha */
+.bt.bt:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
+.bt.bt:active { translate:0 3px; }
+.bt.bt:active .tx, .bt.bt:active .fl { box-shadow:0 1px 0 color-mix(in srgb, var(--fondo) 62%, #000), 0 2px 3px rgba(0,0,0,.25), inset 0 2px 0 rgba(255,255,255,.3), inset 0 -3px 6px rgba(0,0,0,.14); }
+.bt.bt .fl { transition:box-shadow .2s, translate .25s cubic-bezier(.3,1.6,.5,1); }
+.bt.bt.chico { font-size:15px; padding-bottom:4px; }
+.bt.bt.claro { --fondo:#fbe6d4; --tinta:#2e2a26; }          /* para fondos oscuros */
+.bt.bt.oscuro { --fondo:#2e2a26; --tinta:#fbe6d4; }
+@media (prefers-reduced-motion: reduce) { .bt.bt, .bt.bt * { transition:none !important; } }

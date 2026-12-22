@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Historias pares & dispares · Natalia Ortino</title>
+<link rel="stylesheet" href="botones.css"><script defer src="botones.js"></script>
+<style>
+  @font-face { font-family:"Barlow"; src:url("fuentes/barlow/Barlow-Regular.ttf"); font-weight:400; }
+  @font-face { font-family:"Barlow"; src:url("fuentes/barlow/Barlow-Bold.ttf"); font-weight:700; }
+  @font-face { font-family:"BarlowSC"; src:url("fuentes/barlow/BarlowSemiCondensed-SemiBold.ttf"); font-weight:600; }
+  @font-face { font-family:"Hypercrack"; src:url("fuentes/Punksandskins/OTF/punksandskins.otf"); }
+  :root { --negro:#2e2a26; --claro:#fbe6d4; --rojo:#ff2a3d; --azul:#24357f; --pad:max(4vw, calc((100vw - 1100px) / 2)); }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { background:var(--negro); }
+  body { color:var(--claro); font:400 16px/1.4 "Barlow","Helvetica Neue",Arial,sans-serif; overflow-x:hidden; }
+  a { color:inherit; }
+  .barra { display:flex; justify-content:flex-start; align-items:center; padding:3vmin var(--pad) 0; font:400 12px/1 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; }
+  .migas { opacity:.65; } .migas a { text-decoration:none; } .migas a:hover { text-decoration:underline; } .migas i { font-style:normal; margin:0 .7em; opacity:.6; } .migas [aria-current] { opacity:1; }
+
+  .cabeza { padding:8vmin var(--pad) 3vmin; }
+  .cabeza h1 { font:600 clamp(44px,8.6vw,124px)/.95 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; text-wrap:balance; }
+  .pal { display:inline-block; white-space:nowrap; margin-right:.28em; } .pal b { font-weight:inherit; display:inline-block; font-variation-settings:"wdth" 68, "wght" var(--w); }
+  .cabeza p { max-width:36em; margin-top:3vmin; font:400 clamp(16px,1.3vw,19px)/1.45 "Barlow",sans-serif; }
+  .programas { display:flex; gap:.9em; align-items:baseline; margin-top:2.6vmin; font:400 12px/1 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; opacity:.85; }
+  .programas b { font:400 15px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:none; letter-spacing:.01em; }
+  .cabeza .mano { display:block; margin-top:3.4vmin; font:400 clamp(20px,2vw,28px)/1 "Hypercrack",cursive; text-transform:uppercase; color:var(--rojo); rotate:-1.5deg; }
+
+  /* el anotador */
+  .mesa { display:flex; flex-direction:column; align-items:center; gap:2.4vh; padding:3vh 0 7vh; min-height:100vh; justify-content:center; }
+  .libro { --H:min(76vh, 56vw); position:relative; height:var(--H); width:calc(var(--H) * 1.4094); perspective:2800px; touch-action:none; }
+  .mitad { position:absolute; top:0; height:100%; background-repeat:no-repeat; }
+  .mitad.izq { right:50%; } .mitad.der { left:50%; }
+  .hoja { position:absolute; left:50%; top:0; height:100%; transform-origin:left center; transform-style:preserve-3d; display:none; }
+  .cara { position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; background-repeat:no-repeat; }
+  .cara.dorso { transform:rotateY(180deg); }
+  .cara::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(90deg, rgba(0,0,0,calc(var(--sh,0) * .5)), rgba(0,0,0,0) 60%); }
+  .cara.dorso::after { background:linear-gradient(270deg, rgba(0,0,0,calc(var(--sh,0) * .5)), rgba(0,0,0,0) 60%); }
+  .libro.dos::before { content:""; position:absolute; left:50%; top:0; bottom:0; width:5%; translate:-50% 0; pointer-events:none; background:linear-gradient(90deg, transparent, rgba(0,0,0,.26) 50%, transparent); z-index:30; }
+  .sombra { position:absolute; left:50%; bottom:-3%; width:96%; height:6%; translate:-50% 0; background:radial-gradient(ellipse at center, rgba(0,0,0,.55), transparent 70%); filter:blur(8px); }
+  #trazos { position:absolute; top:0; height:100%; z-index:20; touch-action:none; }
+  .libro.lapiz #trazos { cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24'><path d='M2 22 L4 15 L16 3 L21 8 L9 20 Z' fill='%23fbe6d4' stroke='%232e2a26' stroke-width='1.5'/></svg>") 2 22, crosshair; }
+  .libro.resalta #trazos { cursor:cell; } .libro.tacha #trazos { cursor:crosshair; } .libro.goma #trazos { cursor:not-allowed; }
+  .libro.ocupado #trazos { pointer-events:none; }
+  .hoy { position:absolute; z-index:25; font:400 clamp(16px,2.3vw,34px)/1 "Hypercrack",cursive; color:var(--claro); text-transform:uppercase; pointer-events:none; clip-path:inset(-20% 100% -20% 0); rotate:-3deg; }
+  .hoy.escribe { animation:traza .9s cubic-bezier(.45,.1,.6,1) forwards; }
+  @keyframes traza { to { clip-path:inset(-20% -10% -20% 0); } }
+
+  .escritorio { display:flex; align-items:center; justify-content:center; gap:clamp(12px,1.6vw,26px); }
+  .columna { display:flex; flex-direction:column; gap:2.4vh; align-items:center; }
+  .herramientas { display:flex; flex-direction:column; gap:6px; }
+  .tool { width:54px; padding:7px 0 5px; border:1px solid rgba(251,230,212,.28); border-radius:12px; background:none; color:var(--claro); cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:3px; font:400 9px/1 "Helvetica Neue",Arial,sans-serif; letter-spacing:.08em; text-transform:uppercase; }
+  .tool svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+  .tool:hover { border-color:var(--claro); }
+  .tool.on { background:var(--claro); color:var(--negro); border-color:var(--claro); }
+  .tool:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+  .nav { display:flex; align-items:center; justify-content:center; gap:18px; max-width:94vw; }
+  
+  .leyenda { text-align:center; font:600 18px/1.2 "BarlowSC",sans-serif; text-transform:uppercase; letter-spacing:.14em; min-height:2.4em; }
+  
+  .leyenda small { display:block; margin-top:.5em; font:400 16px/1 "Barlow",sans-serif; letter-spacing:.04em; text-transform:none; opacity:.7; }
+  .segs { display:none; }
+  .segs-old { display:flex; gap:3px; flex-wrap:wrap; justify-content:center; max-width:94vw; }
+  .segs button { width:26px; height:18px; border:0; background:none; cursor:pointer; position:relative; }
+  .segs button::before { content:""; position:absolute; left:0; right:0; top:8px; height:2px; background:rgba(251,230,212,.3); }
+  .segs button.on::before { background:var(--claro); height:3px; top:7px; }
+  .segs button:hover::before { background:var(--claro); }
+  .segs button:focus-visible { outline:2px solid currentColor; }
+  .aviso { font:400 17px/1 "Hypercrack",cursive; text-transform:uppercase; color:var(--rojo); opacity:.9; }
+
+  .peg { position:absolute; top:0; height:100%; z-index:22; pointer-events:none; }
+  .peg img { position:absolute; pointer-events:auto; cursor:grab; touch-action:none; user-select:none; -webkit-user-drag:none; filter:drop-shadow(0 2px 3px rgba(0,0,0,.45)); }
+  .peg img.agarrada { cursor:grabbing; filter:drop-shadow(0 8px 10px rgba(0,0,0,.5)); }
+  .libro.goma .peg img { cursor:not-allowed; }
+  .stickers { display:flex; flex-direction:column; align-items:center; gap:6px; width:54px; }
+  .stickers.vacia { display:none; }
+  .stickers > span { font:400 9px/1.2 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.08em; opacity:.75; text-align:center; }
+  .stickers button { width:48px; height:48px; border:0; background:rgba(251,230,212,.08); border-radius:50%; cursor:pointer; display:grid; place-items:center; transition:transform .15s; }
+  .stickers button:hover { transform:scale(1.18) rotate(-6deg); background:rgba(251,230,212,.16); } .stickers button:focus-visible { outline:2px solid currentColor; }
+  .stickers img { max-width:36px; max-height:36px; pointer-events:none; }
+  .extra { display:none; } .extra.ver { display:block; }
+  .objs { position:absolute; top:0; height:100%; z-index:21; pointer-events:none; perspective:1600px; }
+  .objs img { position:absolute; user-select:none; -webkit-user-drag:none; pointer-events:none; }
+  .objs.bajo { z-index:0; }
+  .objs .sombra-o { filter:drop-shadow(5px 7px 8px rgba(0,0,0,.45)); }
+  .objs .clic { pointer-events:auto; cursor:pointer; }
+  .objs .stkn { z-index:1; filter:drop-shadow(2px 4px 4px rgba(0,0,0,.35)); } .objs .hoja-s { z-index:2; filter:drop-shadow(0 6px 8px rgba(0,0,0,.4)); }
+  .objs .flap { z-index:3; backface-visibility:hidden; filter:drop-shadow(3px 4px 5px rgba(0,0,0,.3)); transition:transform .75s cubic-bezier(.3,.1,.2,1), opacity .15s; }
+  .objs .flap.izq { transform-origin:0 50%; } .objs .flap.der { transform-origin:100% 50%; }
+  .objs .flap.abierta.izq { transform:rotateY(-112deg); opacity:0; transition:transform .75s cubic-bezier(.3,.1,.2,1), opacity .12s .5s; }
+  .objs .flap.abierta.der { transform:rotateY(112deg); opacity:0; transition:transform .75s cubic-bezier(.3,.1,.2,1), opacity .12s .5s; }
+  .objs .acor { clip-path:inset(0 0 0 100%); transition:clip-path .95s cubic-bezier(.3,.1,.2,1); z-index:3; }
+  .objs .acor.abierta { clip-path:inset(0 0 0 0); }
+  .objs .entra-d { animation:entraD .8s ease-out both; } .objs .entra-i { animation:entraI .8s ease-out both; }
+  @keyframes entraD { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(-20% -20% -20% -20%); } }
+  @keyframes entraI { from { clip-path:inset(0 0 0 100%); } to { clip-path:inset(-20% -20% -20% -20%); } }
+  .libro.empuja { transition:translate .8s cubic-bezier(.3,.1,.2,1); }
+  .extra { display:none; text-align:center; font:400 clamp(18px,1.7vw,24px)/1.1 "Hypercrack",cursive; text-transform:uppercase; color:var(--rojo); rotate:-1deg; min-height:1.2em; } .extra.ver { display:block; }
+  .hoja { z-index:5; } .cara img.clon { position:absolute; pointer-events:none; }
+  .objs .flap.clic:hover:not(.abierta).izq { transform:rotateY(-12deg); } .objs .flap.clic:hover:not(.abierta).der { transform:rotateY(12deg); }
+  .objs .flap.espia.izq { animation:espiaI 1.3s ease .7s 2; } .objs .flap.espia.der { animation:espiaD 1.3s ease .7s 2; }
+  @keyframes espiaI { 40% { transform:rotateY(-20deg); } 70% { transform:rotateY(-6deg); } } @keyframes espiaD { 40% { transform:rotateY(20deg); } 70% { transform:rotateY(6deg); } }
+  .objs .tapa-a { z-index:3; transition:opacity .4s; filter:drop-shadow(1px 2px 3px rgba(0,0,0,.3)); animation:latido 2.4s ease-in-out 1s infinite; transform-origin:100% 50%; }
+  .objs .tapa-a.oculta { opacity:0; pointer-events:none; animation:none; }
+  @keyframes latido { 0%,100% { filter:drop-shadow(1px 2px 3px rgba(0,0,0,.3)); } 50% { filter:drop-shadow(0 0 14px rgba(255,255,255,.55)); } }
+  .objs .acor.abierta { pointer-events:auto; cursor:pointer; }
+  .objs .sacable { cursor:pointer; transition:transform .15s; } .objs .sacable:hover { transform:scale(1.12) rotate(4deg); }
+  .stickers.vacia { display:none; }
+  .plano { display:none; padding:2vmin 4vw 8vmin; }
+  .plano figure { margin:0 auto 4vmin; max-width:1100px; } .plano img { display:block; width:100%; height:auto; }
+  @media (max-width:700px), (prefers-reduced-motion:reduce) { .mesa { display:none; } .plano { display:block; } }
+  .cierre { display:flex; justify-content:center; padding:6vmin 7vw 12vmin; }
+</style>
+</head>
+<body>
+<div class="barra"><nav class="migas" aria-label="Dónde estás"><a href="trabajos.html#todo">Trabajos</a><i>/</i><a href="trabajos.html#campa%C3%B1a">Campaña</a><i>/</i><span aria-current="page">Historias pares & dispares</span></nav></div>
+
+<header class="cabeza">
+  <h1 id="titulo" aria-label="Historias pares y dispares"></h1>
+  <p>Tesis: Bioferia. Un librito interactivo: anotador y guía de la feria, 17 pliegos. Acá se hojea y, como pide el original, se anota: te damos un lápiz, un resaltador y la libertad de tachar lo que no te cierre.</p>
+  <div class="programas">Programas <b>InDesign · Photoshop</b></div>
+  <span class="mano">agarrá el lápiz: dejalo sobresalir</span>
+</header>
+
+<section class="mesa" id="mesa" aria-label="Historias pares y dispares, hojeable y anotable">
+  <div class="escritorio">
+  <div class="columna">
+    <div class="herramientas" id="herr" role="group" aria-label="Herramientas de anotación">
+      <button type="button" class="tool on" data-t="lapiz" title="Lápiz" aria-label="Lápiz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4.4L16.6 4.2a1.6 1.6 0 0 1 2.3 0l.9.9a1.6 1.6 0 0 1 0 2.3L8.4 18.8z M14.8 6l3.2 3.2"/></svg><span>Lápiz</span></button>
+      <button type="button" class="tool" data-t="resalta" title="Resaltador" aria-label="Resaltador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14l7-7 3 3-7 7z M9 14l-2 4 4-1.5 M4 21h9"/></svg><span>Resaltar</span></button>
+      <button type="button" class="tool" data-t="tacha" title="Tachar" aria-label="Tachar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14 M8.5 7.5c.7-1.4 2-2 3.5-2 2 0 3.5 1 3.5 2.6 M8.2 16.4c.6 1.5 2 2.3 3.8 2.3 2.1 0 3.7-1.1 3.7-2.7"/></svg><span>Tachar</span></button>
+      <button type="button" class="tool" data-t="goma" title="Goma" aria-label="Goma"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 15.5L13 6l6 6-6.5 6.5H8z M7 11.5l6 6 M11 20h9"/></svg><span>Goma</span></button>
+      <button type="button" class="tool" id="limpia" title="Limpiar el pliego" aria-label="Limpiar el pliego"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14 M9 7V4.5h6V7 M6.5 7l.9 12.5h9.2L17.5 7 M10 11v5 M14 11v5"/></svg><span>Limpiar</span></button>
+    </div>
+    <div class="stickers" id="stk" role="group" aria-label="Stickers para pegar"><span>Stickers</span></div>
+  </div>
+  <div class="libro lapiz" id="libro">
+    <div class="mitad izq" id="bizq"></div><div class="mitad der" id="bder"></div>
+    <div class="objs bajo" id="objsBajo"></div>
+    <div class="mitad izq" id="mizq"></div>
+    <div class="mitad der" id="mder"></div>
+    <div class="hoja" id="hoja"><div class="cara" id="frente"></div><div class="cara dorso" id="dorso"></div></div>
+    <canvas id="trazos"></canvas>
+    <div class="objs" id="objs"></div>
+    <div class="peg" id="peg"></div>
+    <span class="hoy" id="hoy"></span>
+    <div class="sombra"></div>
+  </div>
+  </div>
+  <div class="leyenda" id="leyenda" aria-live="polite"></div>
+  <div class="extra" id="extra"></div>
+  <div class="nav">
+    <button type="button" class="bt claro chico" id="ant" aria-label="Pliego anterior"><span class="fl fl-izq">←</span> Anterior</button>
+    <div class="segs" id="segs" role="group" aria-label="Ir a un pliego"></div>
+    <button type="button" class="bt claro chico" id="sig" aria-label="Pliego siguiente">Siguiente <span class="fl fl-der">→</span></button>
+  </div>
+  <div class="aviso">lo que anotás queda guardado en este navegador</div>
+</section>
+
+<section class="plano" aria-label="Historias pares y dispares en pliegos" id="plano"></section>
+
+<section class="cierre"><a class="bt claro" href="trabajos.html"><span class="fl fl-izq">←</span> Volver a trabajos</a></section>
+
+<script>
+// titular con la gradación de peso
+const CURVA = [150, 350, 600, 900, 600, 350, 150];
+const peso = t => { const x = t * (CURVA.length - 1), i = Math.min(CURVA.length - 2, Math.floor(x)); return Math.round(CURVA[i] + (CURVA[i + 1] - CURVA[i]) * (x - i)); };
+document.getElementById('titulo').innerHTML = 'Historias pares & dispares'.split(' ').map(p => { const l = [...p]; return `<span class="pal">${l.map((c, k) => `<b style="--w:${l.length < 3 ? 500 : peso(k / (l.length - 1))}">${c}</b>`).join('')}</span>`; }).join(' ');
+
+// los 17 pliegos del PDF. "tipo" queda previsto para las hojas que se cortan o se agregan (insertos).
+// medidas reales del PDF, en puntos (alto 595,276). wl / wr = ancho de la página izquierda / derecha del pliego.
+// Las hojas recortadas (la bolsa, el sobre, etc.) son más angostas que una A5: por eso los pliegos no miden todos lo mismo.
+const AH = 595.276, P = 419.528, F1 = 299.28, F2 = 359.41;
+// pliegos con la hoja troquelada (con la forma de la bolsa / del sobre): son webp con transparencia
+const TROQUELADOS = [6, 7, 11, 12];
+const MEDIDAS = n => n === 1 ? { wl:0, wr:P } : n === 17 ? { wl:P, wr:0 }
+  : (n === 6 || n === 11) ? { wl:P, wr:F1 } : (n === 7 || n === 12) ? { wl:F1, wr:F2 } : (n === 8 || n === 13) ? { wl:F2, wr:P } : { wl:P, wr:P };
+const PLIEGOS = [
+  ['Tapa', 'Anotador y guía de Bioferia · 9, 10 y 11 de abril de 2027'],
+  ['Hola', 'Esto es un anotador. También es una guía.'],
+  ['Coexistencia', 'Lo que quiere decir esta palabra · acá van las reglas'],
+  ['¿Coexistir qué?', 'Compartir el lugar, sostener la tensión, mirar de frente'],
+  ['Lo que se edita', '16, 17 y 18 de abril de 2027 · todo folleto edita'],
+  ['Mientras tanto, nosotros', 'Lo que quedó afuera de la página anterior'],
+  ['Llevala con vos', 'Una bolsa se rechaza. La otra se carga.'],
+  ['100% eco · Letra chica', 'Después pregunté de qué era la otra mitad'],
+  ['Mapa del predio', '¿Jugamos? Señalización Bioferia, edición con huecos'],
+  ['Tu recorrido', 'Paradas, pasos, huellas: marcá las zonas'],
+  ['El sobre', '¿Usás la misma vara para todos?'],
+  ['Una sola cosa', 'De todo lo que viste, elegí una cosa para hacer distinto'],
+  ['30 días', '¿Qué está faltando en tus hábitos para que el cambio sea total?'],
+  ['Sumate', 'A encontrar la pieza que falta'],
+  ['¿Qué esconde un bioparque?', 'Un día en el no-zoológico'],
+  ['Romantizar lo que es evidente', 'Lo que quedó afuera también se ve'],
+  ['El mismo camino', 'Un cuento para leer entero']
+].map(([t, s], i) => ({ n:i + 1, titulo:t, sub:s, src:`img/bio/p-${String(i + 1).padStart(2, '0')}.${TROQUELADOS.includes(i + 1) ? 'webp' : 'jpg'}`, tipo:'pliego', ...MEDIDAS(i + 1) }));
+const N = PLIEGOS.length;
+
+const libro = document.getElementById('libro'), bizq = document.getElementById('bizq'), bder = document.getElementById('bder'), mizq = document.getElementById('mizq'), mder = document.getElementById('mder'), hoja = document.getElementById('hoja'), frente = document.getElementById('frente'), dorso = document.getElementById('dorso');
+const leyenda = document.getElementById('leyenda'), segsEl = document.getElementById('segs'), cv = document.getElementById('trazos'), ctx = cv.getContext('2d'), hoy = document.getElementById('hoy');
+let idx = 0, ocupado = false;
+const U = () => libro.offsetHeight / AH;   // píxeles por punto
+// pinta una página (izquierda o derecha) de un pliego, con su proporción real
+function pagina(el, p, lado) {
+  const u = U(), w = (lado === 'der' ? p.wr : p.wl) * u;
+  el.style.backgroundImage = `url(${p.src})`; el.style.backgroundSize = `${(p.wl + p.wr) * u}px 100%`;
+  el.style.backgroundPosition = lado === 'der' ? `${-p.wl * u}px 0` : '0 0';
+  if (el.classList.contains('mitad')) el.style.width = w + 'px';
+}
+const desplazo = p => -((p.wr - p.wl) / 2) * U() + (typeof empuje === 'number' ? empuje : 0);   // centra el pliego aunque sea una sola página o una más angosta
+// ii = pliego cuya página izquierda se ve, di = pliego cuya página derecha se ve. Debajo van las hojas vecinas:
+// se asoman en los cortes (la bolsa, el sobre) y en los escalones de las hojas más angostas.
+function mitades(ii, di) {
+  pagina(mizq, PLIEGOS[ii], 'izq'); pagina(mder, PLIEGOS[di], 'der');
+  if (ii > 0) pagina(bizq, PLIEGOS[ii - 1], 'izq'); else bizq.style.backgroundImage = 'none';
+  if (di < N - 1) pagina(bder, PLIEGOS[di + 1], 'der'); else bder.style.backgroundImage = 'none';
+}
+function colocar(p) {
+  mitades(idx, idx); libro.classList.toggle('dos', p.wl > 0 && p.wr > 0);
+  const u = U(); cv.style.left = peg.style.left = objs.style.left = objsBajo.style.left = (libro.offsetWidth / 2 - p.wl * u) + 'px'; libro.style.setProperty('--u', u + 'px'); cv.style.width = peg.style.width = objs.style.width = objsBajo.style.width = ((p.wl + p.wr) * u) + 'px';
+  libro.style.translate = desplazo(p) + 'px 0';
+}
+const precargar = i => { if (PLIEGOS[i]) { const im = new Image(); im.src = PLIEGOS[i].src; } };
+
+// pliegos en versión de lectura (celular o movimiento reducido)
+document.getElementById('plano').innerHTML = PLIEGOS.map(p => `<figure style="max-width:${(p.wl + p.wr) / 839.056 * 1100}px"><img src="${p.src}" alt="${p.titulo}" loading="lazy"></figure>`).join('');
+
+// barra de pliegos
+const segs = PLIEGOS.map((p, i) => { const b = document.createElement('button'); b.type = 'button'; b.title = `${p.n}. ${p.titulo}`; b.setAttribute('aria-label', `${p.n}. ${p.titulo}`); b.addEventListener('click', () => ir(i)); segsEl.appendChild(b); return b; });
+function marcar() {
+  segs.forEach((s, i) => s.classList.toggle('on', i === idx));
+  leyenda.innerHTML = `${idx + 1} / ${N} · ${PLIEGOS[idx].titulo}<small>${PLIEGOS[idx].sub}</small>`;
+  hoy.classList.remove('escribe'); hoy.style.display = 'none';
+  if (idx === 1) {   // "HOY: / /" con la fecha de hoy, escrita a mano
+    const d = new Date(), z = n => String(n).padStart(2, '0');
+    hoy.innerHTML = `<span style="position:absolute;left:0">${z(d.getDate())}</span><span style="position:absolute;left:3.9vw">${z(d.getMonth() + 1)}</span><span style="position:absolute;left:7.4vw">${String(d.getFullYear()).slice(2)}</span>`;
+    posicionarHoy(); hoy.style.display = 'block'; void hoy.offsetWidth; hoy.classList.add('escribe');
+  }
+  redibujar(); if (typeof pintarPeg === 'function') { pintarPeg(); marcarExtra(); }
+}
+function posicionarHoy() {
+  const W = libro.offsetWidth, H = libro.offsetHeight; hoy.style.left = (.072 * W) + 'px'; hoy.style.top = (.508 * H) + 'px'; hoy.style.width = (.12 * W) + 'px'; hoy.style.height = '1em';
+  hoy.style.fontSize = (.0165 * W) + 'px';
+  hoy.querySelectorAll('span').forEach((s, i) => { s.style.left = ((i === 0 ? 0 : i === 1 ? .0375 : .0735) * W) + 'px'; });
+}
+
+// pasar de hoja: la hoja de la derecha se da vuelta (o la de la izquierda vuelve)
+const DUR = 850;
+function pasar(dir, rapido) {
+  const dest = idx + dir; if (dest < 0 || dest >= N) return Promise.resolve();
+  ocupado = true; libro.classList.add('ocupado'); hoy.style.display = 'none';
+  const dur = rapido ? 240 : DUR, a = PLIEGOS[idx], b = PLIEGOS[dest];
+  return new Promise(res => {
+    const fin = () => {
+      hoja.style.display = 'none'; hoja.style.transition = 'none';
+      dorso.innerHTML = ''; objs.style.zIndex = ''; idx = dest; medir(); cv.style.visibility = 'visible'; peg.style.visibility = 'visible'; objs.style.visibility = 'visible'; ocupado = false; libro.classList.remove('ocupado'); precargar(idx + 1); precargar(idx - 1); marcar(); res();
+    };
+    const sombra = t => { const s = Math.sin(Math.PI * t); [frente, dorso].forEach(c => c.style.setProperty('--sh', s.toFixed(2))); };
+    let t0 = null; const ini = dir > 0 ? 0 : 1, fin_ = dir > 0 ? 1 : 0;
+    cv.style.visibility = 'hidden'; peg.style.visibility = 'hidden'; libro.classList.remove('empuja'); libro.classList.add('dos'); pista.classList.remove('ver');
+    const izqStatic = dir > 0 ? idx : dest;   // la hoja «Mientras tanto» (pliego 6) queda pegada en la página izquierda mientras se pasa la hoja
+    objs.style.zIndex = 1; empuje = 0;
+    if (!(izqStatic === 6 && idx === 6)) objsBajo.innerHTML = '';
+    if (izqStatic === 5) { if (idx !== 5) pintarObjs(5); else { objs.querySelectorAll('.tapa-a,.acor').forEach(e => e.remove()); } pista.classList.remove('ver'); objs.style.visibility = 'visible'; }
+    else if (izqStatic === 6) { if (idx !== 6) pintarObjs(6); objs.innerHTML = ''; objs.style.visibility = 'hidden'; }
+    else { objs.innerHTML = ''; estado = {}; objs.style.visibility = 'hidden'; }
+    dorso.innerHTML = ''; if ((dir > 0 && dest === 5) || (dir < 0 && idx === 5)) clonarHoja(dorso, 5);
+    if (dir > 0) { mitades(idx, dest); pagina(frente, a, 'der'); pagina(dorso, b, 'izq'); hoja.style.width = a.wr * U() + 'px'; }
+    else { mitades(dest, idx); pagina(frente, b, 'der'); pagina(dorso, a, 'izq'); hoja.style.width = b.wr * U() + 'px'; }
+    const d0 = desplazo(a), d1 = desplazo(b);
+    hoja.style.display = 'block'; hoja.style.transition = 'none';
+    const suave = t => t * t * (3 - 2 * t);
+    const paso = ts => { if (t0 === null) t0 = ts; const k = Math.min(1, (ts - t0) / dur), e = suave(k), t = ini + (fin_ - ini) * e;
+      hoja.style.transform = `rotateY(${-180 * t}deg)`; libro.style.translate = (d0 + (d1 - d0) * e) + 'px 0'; sombra(t); if (k < 1) requestAnimationFrame(paso); else fin(); };
+    hoja.style.transform = `rotateY(${-180 * ini}deg)`; requestAnimationFrame(paso);
+  });
+}
+async function ir(i) {
+  if (ocupado || i === idx) return;
+  const dir = i > idx ? 1 : -1, rapido = Math.abs(i - idx) > 1;
+  while (idx !== i) await pasar(dir, rapido);
+}
+document.getElementById('sig').addEventListener('click', () => pasar(1));
+document.getElementById('ant').addEventListener('click', () => pasar(-1));
+addEventListener('keydown', e => { if (e.key === 'ArrowRight') pasar(1); if (e.key === 'ArrowLeft') pasar(-1); });
+precargar(1); precargar(2);
+
+// ---- piezas sueltas y hojas que se agregan, tal como van en la presentación del pitch.
+// Medidas del pitch (hoja de 444 × 630) pasadas a puntos del PDF; x, y, w, h en puntos desde la esquina superior izquierda del pliego.
+const F = AH / 630, O = 'img/bio/obj/';
+const objs = document.getElementById('objs'), objsBajo = document.getElementById('objsBajo'), pista = document.getElementById('extra');
+let empuje = 0, estado = {}, vuelta = false; const abiertas = new Set();   // formas de la hoja «Mientras tanto» que quedaron abiertas
+const AW = 867 * F, AHH = AW * 1149 / 2000;   // acordeón desplegado
+const OBJETOS = {
+  2:  [{ id:'acor', img:'img/bio/acordeon-frente.webp', x:-513.5, y:63.1, w:AW, cls:'acor sombra-o', alt:'Desplegable «¿Cómo usar?»: tachá, resaltá, superponé' },
+       { id:'tapa', img:'img/bio/acordeon-tapa.webp', x:113.2, y:63.1, w:650 / 2000 * AW, cls:'tapa-a clic', alt:'Acordeón plegado: tocá para desplegarlo' }],
+  5:  [{ id:'hoja', img:O + 'hoja-marco.webp', x:0, y:0, w:444 * F, cls:'hoja-s', pega:true, alt:'Hoja suelta «Mientras tanto», pegada sobre la página 8' },
+       { id:'ftl', img:O + 'flap-tl.webp', x:32.5 * F, y:192 * F, w:175.8 * F, cls:'flap izq clic espia', pega:true, alt:'Abrir esta forma' }, { id:'ftr', img:O + 'flap-tr.webp', x:191 * F, y:191 * F, w:191 * F, cls:'flap der clic espia', pega:true, alt:'Abrir esta forma' },
+       { id:'fbl', img:O + 'flap-bl.webp', x:37.6 * F, y:398.3 * F, w:192 * F, cls:'flap izq clic espia', pega:true, alt:'Abrir esta forma' }, { id:'fbr', img:O + 'flap-br.webp', x:207.3 * F, y:405.4 * F, w:179.8 * F, cls:'flap der clic espia', pega:true, alt:'Abrir esta forma' }],
+  14: [{ id:'t26', img:O + 'ticket26.webp', x:889.5 * F, y:247.4 * F, w:140.5 * F, cls:'sombra-o entra-d', alt:'Tique de la página 27, troquelado: sobresale por el borde' }],
+  15: [{ id:'t28', img:O + 'ticket28.webp', x:-170.3 * F, y:245.6 * F, w:170.3 * F, cls:'sombra-o entra-i', alt:'Tique de la página 28, troquelado' },
+       { id:'p29', img:O + 'pag29-troquel.webp', x:444.8 * F, y:-147 * F, w:606 * F, h:899.2 * F, cls:'sombra-o entra-d', alt:'Página 29 troquelada: la red y las figuras sobresalen del borde' }],
+  16: [{ id:'cf', img:O + 'contraforma.webp', x:-162.8 * F, y:-147 * F, w:606 * F, h:899.2 * F, bajo:true, cls:'sombra-o entra-i', alt:'Contraforma: el reverso de la página 29 sobresale' }]
+};
+const PISTAS = {
+  2: () => estado.acor ? 'tocalo para darlo vuelta · tocá dos veces para plegarlo' : 'tocá el acordeón para desplegarlo',
+  5: () => 'tocá cada forma para abrirla y mirar lo que hay abajo',
+  10: () => (notas.sacados || []).length < 8 ? 'sacá los stickers del sobre: tocalos y pegalos donde quieras' : 'ya están todos afuera: arrastralos y pegalos donde quieras'
+};
+const sacados = () => notas.sacados || (notas.sacados = []);
+function sacar(k) {
+  if (ocupado) return; const l = (notas['s' + idx] = notas['s' + idx] || []);
+  sacados().push(k); l.push({ f:k, x:.6 + Math.random() * .28, y:.25 + Math.random() * .5, w:.16, r:Math.round(Math.random() * 20 - 10) });
+  guardar(); pintarPeg(); pintarObjs(idx); pintarBandeja();
+}
+function pintarObjs(i) {
+  if (i === undefined) i = idx; const p = PLIEGOS[i], u = U();
+  objs.innerHTML = ''; objsBajo.innerHTML = ''; estado = {}; empuje = 0; vuelta = false; libro.style.translate = desplazo(p) + 'px 0';
+  objs.style.left = objsBajo.style.left = (libro.offsetWidth / 2 - p.wl * u) + 'px'; objs.style.width = objsBajo.style.width = ((p.wl + p.wr) * u) + 'px';
+  let lista = [...(OBJETOS[i] || [])];
+  // en el pliego siguiente, la hoja sigue pegada en la página 8, que ahora queda debajo del corte de la bolsa
+  if (i === 6) { const dx = -(PLIEGOS[5].wl - p.wl); OBJETOS[5].filter(o => o.pega).forEach(o => lista.push({ ...o, id:'b' + o.id, x:o.x + dx, bajo:true, cls:o.cls.replace(' clic', '').replace(' espia', '') })); }
+  if (i === 10) [[75, 195, -6], [142, 188, 5], [209, 196, -4], [276, 190, 6], [75, 318, 5], [142, 322, -5], [209, 316, 4], [276, 324, -6]].forEach(([x, y, rot], n) => { if (!sacados().includes(n + 1)) lista.push({ id:'sk' + (n + 1), k:n + 1, img:`img/bio/stk/s${n + 1}.webp`, x, y, w:62, rot, cls:'stkn clic sacable', alt:'Sticker: tocá para sacarlo del sobre' }); });
+  lista.forEach(o => {
+    const im = document.createElement(o.div ? 'div' : 'img'); im.className = o.cls || ''; im.dataset.id = o.id;
+    if (o.div) { im.style.backgroundImage = `url(${o.div})`; im.style.backgroundSize = `calc(var(--u) * ${AW}) 100%`; im.setAttribute('role', 'button'); im.setAttribute('aria-label', o.alt); } else { im.src = o.img; im.alt = o.alt || ''; im.draggable = false; }
+    im.style.left = `calc(var(--u) * ${o.x})`; im.style.top = `calc(var(--u) * ${o.y})`; im.style.width = `calc(var(--u) * ${o.w})`; if (o.h) im.style.height = `calc(var(--u) * ${o.h})`; if (o.rot) im.style.rotate = o.rot + 'deg';
+    if (o.cls && o.cls.includes('flap')) { const base = o.id.replace(/^b/, ''); im.classList.toggle('abierta', abiertas.has(base)); im.addEventListener('click', () => { im.classList.toggle('abierta'); im.classList.contains('abierta') ? abiertas.add(base) : abiertas.delete(base); }); }
+    if (o.id === 'tapa') im.addEventListener('click', () => alternar('acor'));
+    if (o.id === 'acor') { im.addEventListener('click', e => { if (e.detail === 1) { clearTimeout(im._t); im._t = setTimeout(darVuelta, 260); } }); im.addEventListener('dblclick', () => { clearTimeout(im._t); alternar('acor'); }); }
+    if (o.k) im.addEventListener('click', () => sacar(o.k));
+    (o.bajo ? objsBajo : objs).appendChild(im);
+  });
+  // lo que sobresale por arriba o por abajo necesita aire, para no pisar el título ni la leyenda
+  const os = OBJETOS[i] || [], ar = Math.max(0, ...os.map(o => -o.y)), ab = Math.max(0, ...os.map(o => o.h ? o.y + o.h - AH : 0));
+  libro.style.marginTop = (ar * u) + 'px'; libro.style.marginBottom = (ab * u) + 'px';
+  pintarPista();
+}
+function pintarPista() { const f = PISTAS[idx]; pista.classList.toggle('ver', !!f); pista.textContent = f ? f() : ''; }
+function alternar(que) {
+  estado[que] = !estado[que];
+  if (que === 'acor') {
+    objs.querySelector('.acor').classList.toggle('abierta', estado.acor); objs.querySelector('.tapa-a').classList.toggle('oculta', estado.acor);
+    empuje = estado.acor ? 513.5 * U() * .5 : 0;   // el libro se corre para que el acordeón entre en pantalla
+    libro.classList.add('empuja'); libro.style.translate = desplazo(PLIEGOS[idx]) + 'px 0'; setTimeout(() => libro.classList.remove('empuja'), 900);
+  }
+  pintarPista();
+}
+function darVuelta() { const a = objs.querySelector('.acor'); if (!a || !estado.acor) return; a.style.transition = 'transform .35s ease-in'; a.style.transform = 'rotateY(90deg)';
+  setTimeout(() => { vuelta = !vuelta; a.src = vuelta ? 'img/bio/acordeon-dorso.webp' : 'img/bio/acordeon-frente.webp'; a.style.transition = 'transform .35s ease-out'; a.style.transform = 'none'; setTimeout(() => a.style.transition = '', 400); }, 350); }
+function marcarExtra() { pintarObjs(idx); }
+// la hoja suelta va pegada sobre la página: cuando esa página se da vuelta, la hoja viaja con ella
+function clonarHoja(cara, i) { cara.innerHTML = ''; (OBJETOS[i] || []).filter(o => o.pega).forEach(o => { const im = document.createElement('img'); im.className = 'clon ' + (o.cls.includes('flap') ? 'flap' : 'hoja-s'); im.src = o.img; im.draggable = false; im.style.left = `calc(var(--u) * ${o.x})`; im.style.top = `calc(var(--u) * ${o.y})`; im.style.width = `calc(var(--u) * ${o.w})`; cara.appendChild(im); }); }
+
+// ---- stickers troquelados: se eligen de la bandeja, se pegan en el pliego y se mueven
+const peg = document.getElementById('peg'), stkEl = document.getElementById('stk');
+function pintarBandeja() {
+  stkEl.innerHTML = '<span>Tus stickers</span>'; const l = notas.sacados || [];
+  stkEl.classList.toggle('vacia', !l.length);
+  l.filter((k, i) => l.indexOf(k) === i).forEach(k => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Pegar sticker ' + k); b.innerHTML = `<img src="img/bio/stk/s${k}.webp" alt="">`; b.addEventListener('click', () => pegar(k)); stkEl.appendChild(b); });
+}
+const lista = () => notas['s' + idx] || (notas['s' + idx] = []);
+function pegar(k) { if (ocupado) return; lista().push({ f:k, x:.3 + Math.random() * .4, y:.3 + Math.random() * .3, w:.16, r:Math.round(Math.random() * 20 - 10) }); guardar(); pintarPeg(); }
+function pintarPeg() {
+  peg.innerHTML = '';
+  lista().forEach(o => {
+    const im = document.createElement('img'); im.src = `img/bio/stk/s${o.f}.webp`; im.alt = 'sticker'; im.draggable = false;
+    const pon = () => { im.style.width = (o.w * 100) + '%'; im.style.left = (o.x * 100) + '%'; im.style.top = (o.y * 100) + '%'; im.style.transform = `translate(-50%,-50%) rotate(${o.r}deg)`; }; pon();
+    im.addEventListener('pointerdown', e => {
+      e.stopPropagation(); if (ocupado) return;
+      if (herr === 'goma') { notas['s' + idx] = lista().filter(q => q !== o); guardar(); pintarPeg(); return; }
+      im.setPointerCapture(e.pointerId); im.classList.add('agarrada'); const r = peg.getBoundingClientRect(), dx = o.x - (e.clientX - r.left) / r.width, dy = o.y - (e.clientY - r.top) / r.height;
+      const mueve = ev => { o.x = Math.min(1.05, Math.max(-.05, (ev.clientX - r.left) / r.width + dx)); o.y = Math.min(1.05, Math.max(-.05, (ev.clientY - r.top) / r.height + dy)); pon(); };
+      const suelta = () => { im.classList.remove('agarrada'); im.removeEventListener('pointermove', mueve); im.removeEventListener('pointerup', suelta); im.removeEventListener('pointercancel', suelta); guardar(); };
+      im.addEventListener('pointermove', mueve); im.addEventListener('pointerup', suelta); im.addEventListener('pointercancel', suelta);
+    });
+    im.addEventListener('dblclick', () => { notas['s' + idx] = lista().filter(q => q !== o); guardar(); pintarPeg(); });
+    peg.appendChild(im);
+  });
+}
+
+// ---- dibujar encima: lápiz, resaltador, tachar, goma. Los trazos se guardan por pliego, en coordenadas relativas.
+const CLAVE = 'bioferia-anotador-v1';
+let notas = {}; try { notas = JSON.parse(localStorage.getItem(CLAVE) || '{}'); } catch { notas = {}; }
+const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(notas)); } catch {} };
+let herr = 'lapiz', trazo = null;
+document.querySelectorAll('#herr [data-t]').forEach(b => b.addEventListener('click', () => {
+  herr = b.dataset.t; document.querySelectorAll('#herr [data-t]').forEach(x => x.classList.toggle('on', x === b));
+  libro.classList.remove('lapiz', 'resalta', 'tacha', 'goma'); libro.classList.add(herr);
+}));
+document.getElementById('limpia').addEventListener('click', () => { if (ocupado) return; delete notas[idx]; delete notas['s' + idx]; guardar(); redibujar(); pintarPeg(); });
+function medir() { colocar(PLIEGOS[idx]); const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1; cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); redibujar(); posicionarHoy(); }
+function pintarTrazo(s) {
+  const W = cv.width, H = cv.height, u = W / 1000, p = s.p; if (!p.length) return;
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const ruta = (dx, dy) => { ctx.beginPath(); p.forEach(([x, y], i) => { const X = x * W + dx, Y = y * H + dy; i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); }); if (p.length === 1) ctx.lineTo(p[0][0] * W + dx + .1, p[0][1] * H + dy); ctx.stroke(); };
+  if (s.t === 'lapiz') { ctx.strokeStyle = 'rgba(251,230,212,.5)'; ctx.lineWidth = 5 * u; ruta(0, 0); ctx.strokeStyle = 'rgba(40,38,36,.9)'; ctx.lineWidth = 2.2 * u; ruta(0, 0); ctx.strokeStyle = 'rgba(40,38,36,.35)'; ctx.lineWidth = 1.2 * u; ruta(.6 * u, .5 * u); }
+  else if (s.t === 'resalta') { ctx.globalCompositeOperation = 'multiply'; ctx.strokeStyle = 'rgba(247,238,30,.75)'; ctx.lineWidth = 15 * u; ctx.lineCap = 'butt'; ruta(0, 0); }
+  else if (s.t === 'tacha') { ctx.strokeStyle = 'rgba(226,48,40,.92)'; ctx.lineWidth = 3 * u; ruta(0, 0); ctx.strokeStyle = 'rgba(226,48,40,.4)'; ctx.lineWidth = 1.4 * u; ruta(.8 * u, -.7 * u); }
+  ctx.restore();
+}
+function redibujar() { ctx.clearRect(0, 0, cv.width, cv.height); (notas[idx] || []).forEach(pintarTrazo); }
+function punto(e) { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; }
+function borrarCerca(pt) {
+  const lista = notas[idx] || [], r = cv.getBoundingClientRect(), rad = 16;
+  const antes = lista.length;
+  notas[idx] = lista.filter(s => !s.p.some(q => Math.hypot((q[0] - pt[0]) * r.width, (q[1] - pt[1]) * r.height) < rad));
+  if (notas[idx].length !== antes) { redibujar(); guardar(); }
+}
+cv.addEventListener('pointerdown', e => {
+  if (ocupado) return; cv.setPointerCapture(e.pointerId); const pt = punto(e);
+  if (herr === 'goma') { trazo = { goma:true }; borrarCerca(pt); return; }
+  trazo = { t:herr, p:[pt] }; (notas[idx] = notas[idx] || []).push(trazo); redibujar();
+});
+cv.addEventListener('pointermove', e => {
+  if (!trazo) return; const pt = punto(e);
+  if (trazo.goma) { borrarCerca(pt); return; }
+  const ult = trazo.p[trazo.p.length - 1]; if (Math.hypot(pt[0] - ult[0], pt[1] - ult[1]) < .0015) return;
+  trazo.p.push(pt); redibujar();
+});
+const soltar = () => { if (trazo && !trazo.goma) guardar(); trazo = null; };
+cv.addEventListener('pointerup', soltar); cv.addEventListener('pointercancel', soltar);
+new ResizeObserver(medir).observe(libro);
+pintarBandeja(); medir(); marcar();
+</script>
+</body>
+</html>
