@@ -108,8 +108,16 @@
   .stickers.vacia { display:none; }
   .plano { display:none; padding:2vmin 4vw 8vmin; }
   .plano figure { margin:0 auto 4vmin; max-width:1100px; } .plano img { display:block; width:100%; height:auto; }
-  .solo-movil { display:none; } @media (max-width:700px) { .solo-compu { display:none; } .solo-movil { display:inline; } }
-  @media (max-width:700px), (prefers-reduced-motion:reduce) { .mesa { display:none; } .plano { display:block; } }
+  .solo-movil { display:none; } @media (max-width:700px) { .solo-compu { display:none !important; } .extra { display:none !important; } .solo-movil { display:inline; } }
+  @media (max-width:700px), (prefers-reduced-motion:reduce) { .plano { display:block; } }
+  @media (max-width:700px) {
+    .mesa { min-height:0; padding:2vh 0 3vh; gap:1.6vh; justify-content:flex-start; }
+    .columna, .nav, .aviso { display:none; }
+    .libro { --H:64vw; touch-action:pan-y; } #trazos { pointer-events:none; } .peg img { pointer-events:none; }
+    .leyenda { font-size:14px; min-height:3.4em; } .leyenda small { font-size:13px; }
+    .plano h2 { font:600 15px/1 "BarlowSC",sans-serif; letter-spacing:.14em; text-transform:uppercase; padding:0 4vw 2vh; opacity:.85; }
+    .plano { padding:3vh 0 8vh; }
+  }
   .cierre { display:flex; justify-content:center; padding:6vmin 7vw 12vmin; }
 </style>
 </head>
@@ -224,7 +232,13 @@ function colocar(p) {
 const precargar = i => { if (PLIEGOS[i]) { const im = new Image(); im.src = PLIEGOS[i].src; } };
 
 // pliegos en versión de lectura (celular o movimiento reducido)
-addEventListener('DOMContentLoaded', () => MovilLibro(document.getElementById('plano'), PLIEGOS.map(p => ({ src:p.src, cap:p.titulo, sub:p.sub, v:(p.wl && p.wr) ? 'h' : 'v' }))));
+addEventListener('DOMContentLoaded', () => { const pl = document.getElementById('plano'); pl.innerHTML = '<h2>Todos los diseños · tocá uno para verlo grande</h2><div id="mos"></div>'; MovilMosaico(document.getElementById('mos'), PLIEGOS.map(p => ({ src:p.src, cap:p.titulo, v:(p.wl && p.wr) ? 'h' : 'v' }))); });
+// celular: el librito pasa las hojas solo (y también con el dedo)
+{ const movil = matchMedia('(max-width:700px)'); let tocado = false, visible = false;
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold:.5 }).observe(libro);
+  let x0 = null; libro.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; tocado = true; }, { passive:true });
+  libro.addEventListener('touchend', e => { if (x0 === null) return; const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) pasar(d < 0 ? 1 : -1); x0 = null; });
+  setInterval(() => { if (!movil.matches || tocado || !visible || ocupado) return; if (idx >= N - 1) ir(0); else pasar(1); }, 3600); }
 
 // barra de pliegos
 const segs = PLIEGOS.map((p, i) => { const b = document.createElement('button'); b.type = 'button'; b.title = `${p.n}. ${p.titulo}`; b.setAttribute('aria-label', `${p.n}. ${p.titulo}`); b.addEventListener('click', () => ir(i)); segsEl.appendChild(b); return b; });

@@ -59,8 +59,9 @@
   /* versión de lectura: pliegos uno debajo del otro (celular o movimiento reducido) */
   .plano { display:none; padding:2vmin 4vw 8vmin; }
   .plano figure { margin:0 auto 5vmin; max-width:1100px; } .plano img { display:block; width:100%; height:auto; } .plano figcaption { margin-top:1.2vmin; font:600 13px/1.2 "BarlowSC",sans-serif; text-transform:uppercase; letter-spacing:.14em; opacity:.8; }
-  .solo-movil { display:none; } @media (max-width:700px) { .solo-compu { display:none; } .solo-movil { display:inline; } }
-  @media (max-width:700px), (prefers-reduced-motion:reduce) { .recorrido { display:none; } .plano { display:block; } }
+  @media (prefers-reduced-motion:reduce) { .recorrido { display:none; } }
+  @media (max-width:700px), (prefers-reduced-motion:reduce) { .plano { display:block; } }
+  @media (max-width:700px) { .libro { --H:64vw; } .segs button { width:34px; } .plano h2 { font:600 15px/1 "BarlowSC",sans-serif; letter-spacing:.14em; text-transform:uppercase; padding:0 4vw 2vh; opacity:.85; } .plano { padding:4vh 0 8vh; } }
 
   .cierre { display:flex; justify-content:center; padding:10vmin 7vw 12vmin; }
 </style>
@@ -70,9 +71,9 @@
 
 <header class="cabeza">
   <h1 id="titulo" aria-label="Revista Riot"></h1>
-  <p>Mini revista y flyer. Acá están los diseños crudos, sin mockup: la tapa, tres pliegos y la contratapa. <span class="solo-compu">Seguí scrolleando para darle vuelta a las hojas.</span><span class="solo-movil">Se pasa sola; también podés deslizar con el dedo.</span></p>
+  <p>Mini revista y flyer. Acá están los diseños crudos, sin mockup: la tapa, tres pliegos y la contratapa. Seguí scrolleando para darle vuelta a las hojas.</p>
   <div class="programas">Programas <b>InDesign · Photoshop</b></div>
-  <span class="mano solo-compu">scrolleá para hojearla</span>
+  <span class="mano">scrolleá para hojearla</span>
 </header>
 
 <section class="recorrido" id="recorrido" aria-label="Revista Riot, hojeable">
@@ -189,7 +190,7 @@ addEventListener('resize', () => { ajustarStop(); ajustarTapa(); pintar(); });
 ajustarStop(); ajustarTapa(); pintar();
 document.fonts.load('800 100px BarlowCond').then(ajustarTapa);
 document.fonts.load('100px modula-tall').then(ajustarStop);
-addEventListener('DOMContentLoaded', () => { const pl = document.querySelector('.plano'); const it = [...pl.querySelectorAll('figure')].map(f => { const im = f.querySelector('img'); return { src:im.getAttribute('src'), cap:f.querySelector('figcaption').textContent, v:im.style.maxWidth ? 'v' : 'h' }; }); MovilLibro(pl, it); });
+addEventListener('DOMContentLoaded', () => { const pl = document.querySelector('.plano'); const it = [...pl.querySelectorAll('figure')].map(f => { const im = f.querySelector('img'); return { src:im.getAttribute('src'), cap:f.querySelector('figcaption').textContent, v:im.style.maxWidth ? 'v' : 'h' }; }); pl.innerHTML = '<h2>Todos los diseños · tocá uno para verlo grande</h2><div id="mos"></div>'; MovilMosaico(document.getElementById('mos'), it); });
 </script>
 </body>
 </html>

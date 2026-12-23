@@ -31,6 +31,17 @@
     const gira = apaisado && innerHeight > innerWidth;
     im.className = gira ? 'gira' : 'recto'; lb.classList.add('on');
   };
+  const cssM = `
+  .mm { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; padding:0 4vw; }
+  .mm button { display:block; width:100%; padding:0; border:0; background:rgba(251,230,212,.07); border-radius:4px; cursor:zoom-in; aspect-ratio:var(--asp,4/3); overflow:hidden; color:inherit; position:relative; }
+  .mm img { width:100%; height:100%; object-fit:contain; display:block; }
+  .mm span { position:absolute; left:0; right:0; bottom:0; padding:14px 6px 5px; background:linear-gradient(transparent, rgba(0,0,0,.55)); color:#fbe6d4; font:600 9.5px/1.15 "BarlowSC","Helvetica Neue",Arial,sans-serif; letter-spacing:.1em; text-transform:uppercase; text-align:left; }
+  `;
+  const st2 = document.createElement('style'); st2.textContent = cssM; document.head.appendChild(st2);
+  window.MovilMosaico = (host, items, op = {}) => {
+    host.innerHTML = `<div class="mm" style="${op.cols ? `grid-template-columns:repeat(${op.cols},minmax(0,1fr));` : ''}${op.aspecto ? `--asp:${op.aspecto}` : ''}">${items.map((it, i) => `<button type="button" data-i="${i}" aria-label="Ampliar: ${it.cap || i + 1}"><img src="${it.src}" alt="${it.cap || ''}" loading="lazy"><span>${it.cap || ''}</span></button>`).join('')}</div>`;
+    host.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (!b) return; const it = items[+b.dataset.i]; ampliar(it.grande || it.src, it.v === 'h'); });
+  };
   window.MovilLibro = (host, items, op = {}) => {
     host.classList.add('ml');
     host.innerHTML = `<div class="ml-pista">${items.map((it, i) => `<figure class="ml-s ${it.mitad || it.v === 'm' ? 'ml-m' : it.v === 'v' ? 'ml-v' : 'ml-h'}"><button type="button" data-i="${i}" aria-label="Ampliar: ${it.cap || i + 1}">${it.mitad ? `<div class="ml-img" role="img" aria-label="${it.cap || ''}" style="background-image:url(${it.src});background-size:200% 100%;background-position:${it.mitad === 'izq' ? '0' : '100%'} 0"></div>` : `<img src="${it.src}" alt="${it.cap || ''}" ${i < 2 ? '' : 'loading="lazy"'}>`}</button><figcaption>${it.cap || ''}${it.sub ? `<small>${it.sub}</small>` : ''}</figcaption></figure>`).join('')}</div><div class="ml-cuenta"></div><div class="ml-barra"><i></i></div>`;
