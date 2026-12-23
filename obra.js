@@ -7,7 +7,7 @@
   if (k < 0) return;
   const esta = OBRAS[k], sig = OBRAS[(k + 1) % OBRAS.length], ant = OBRAS[(k - 1 + OBRAS.length) % OBRAS.length];
   const css = `
-  .sig-obra { display:block; position:relative; margin:0 auto; max-width:1100px; text-decoration:none; color:#fbe6d4; padding:8vmin 4vw 2vmin; }
+  .sig-obra { display:block; position:relative; margin:0; max-width:none; text-decoration:none; color:#fbe6d4; padding:8vmin var(--pad,4vw) 2vmin; }
   .sig-obra small { display:block; font:400 12px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.14em; opacity:.7; margin-bottom:1.4vh; }
   .sig-obra .caja { position:relative; display:block; aspect-ratio:5/2; border-radius:8px; overflow:hidden; background:#38332e; }
   .sig-obra .caja img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .6s cubic-bezier(.2,.7,.2,1); }
