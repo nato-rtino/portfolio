@@ -140,7 +140,7 @@
     /* libro y revista: lomo claro con el título vertical, para que se note contra el fondo */
     .tapa .lomo { flex:none; width:20px; background:linear-gradient(90deg,#d9bfa6,#f4dcc6 40%,#d9bfa6); border-radius:3px 0 0 3px; display:grid; place-items:center; overflow:hidden; box-shadow:inset -2px 0 3px rgba(0,0,0,.25); }
     .tapa .lomo i { writing-mode:vertical-rl; rotate:180deg; font:700 9px/1 "ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; color:#2e2a26; white-space:nowrap; }
-    .t-revista .lomo { width:8px; background:#e8d3bf; } .t-revista .lomo i { display:none; }
+    .t-revista .lomo { width:15px; } .t-revista .lomo i { font-size:8px; }
     .t-libro .cara, .t-manual .cara, .t-revista .cara { border-radius:0 8px 8px 0; }
     .t-manual .cara { background-size:188.7% 100%; background-position:4.3% center; }
     /* fanzine: hoja fotocopiada, engrapada y pegada con cinta */
@@ -299,11 +299,11 @@ const FORMATO = {
   'sharenting.html': { t:'afiche', img:'img/sh/s1.jpg', ar:1415/2000, n:'Afiches' },
   'fanzine-santo-archivo.html': { t:'fanzine', img:'img/fanzine/p1.jpg', ar:900/1290, n:'Fanzine' },
   'fanzine-foco.html': { t:'fanzine', img:'img/foco/p1.jpg', ar:1240/1754, n:'Fanzine' },
-  'revista-riot.html': { t:'revista', img:'img/riot/tapa.jpg', ar:1285/1800, n:'Revista' },
+  'revista-riot.html': { t:'revista', img:'img/riot/tapa.jpg', ar:1285/1800, n:'Revista', lomo:'Riot' },
   'senaletica-bodleian.html': { t:'manual', img:'img/bab/s01.jpg', ar:1872*.53/1053, n:'Manual de señalética', lomo:'Manual de señalética' },
   'lobo-estepario.html': { t:'mockup', img:'img/lobo/mockup-frente.webp', ar:1080/1456, n:'Libro · cubierta con solapas' },
   'fotolibro-peluchicidio.html': { t:'libro', img:'img/fotolibro/pg/p1.jpg', ar:1.25, n:'Fotolibro horizontal', lomo:'Peluchicidio' },
-  'revista-gm2.html': { t:'revista', img:'img/gm2/p00.jpg', ar:2000/2828, n:'Revista' },
+  'revista-gm2.html': { t:'revista', img:'img/gm2/p00.jpg', ar:2000/2828, n:'Revista', lomo:'Segunda Guerra Mundial' },
   'egg-lab.html': { t:'folleto', img:'img/egg/fuera-der.jpg', ar:1500/4243, n:'Brochure díptico', H:'78vw' },
   'infografia-minamata.html': { t:'afiche', img:'img/mina/infografia.jpg', ar:4200/5940, n:'Infografía A2' },
   'packaging-dog-up.html': { t:'caja', img:'img/pack/tapa.jpg', ar:1412/828, n:'Packaging', lat:'#e9502d', H:'48vw' },
