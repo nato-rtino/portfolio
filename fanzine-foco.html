@@ -57,6 +57,14 @@
   .acciones .bt.bt { --fondo:#fbe6d4; --tinta:#2e2a26; --sombra:#000; }
   .pista { font:400 clamp(18px,1.7vw,24px)/1.1 "Hypercrack",cursive; text-transform:uppercase; color:var(--rojo); rotate:-1deg; text-align:center; min-height:1.2em; }
   .cierre { display:flex; justify-content:center; padding:4vmin 7vw 12vmin; }
+  .mas { padding:clamp(36px,8vmin,90px) var(--pad) 0; }
+  .mas h2 { font:600 clamp(24px,3.4vw,44px)/1 "ArchivoBtn",sans-serif; text-transform:uppercase; margin:0 0 .6em; }
+  .mas ul { list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; }
+  .mas a { display:block; text-decoration:none; }
+  .mas img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:4px; }
+  .mas b { display:block; margin-top:.6em; font:600 14px/1.2 "ArchivoBtn",sans-serif; letter-spacing:.1em; text-transform:uppercase; }
+  .mas span { display:block; margin-top:.25em; font:400 14px/1.35 "Barlow",sans-serif; opacity:.75; }
+  .mas a:hover b { text-decoration:underline; }
 </style>
 </head>
 <body>
@@ -86,6 +94,7 @@
   <div class="pista" id="pista"></div>
 </section>
 
+<section class="mas" aria-label="Más de Foco"><h2>Más de Foco</h2><ul><li><a href="papeleria-foco.html"><img src="img/foco/carpeta.webp" alt="" loading="lazy"><b>Papelería</b><span>Carpeta, sobre, tarjeta y hoja membretada.</span></a></li><li><a href="postales-foco.html"><img src="img/foco/po1.webp" alt="" loading="lazy"><b>Postales</b><span>Tres postales de la agencia.</span></a></li><li><a href="diptico-foco.html"><img src="img/foco/dx-r.webp" alt="" loading="lazy"><b>Díptico</b><span>Se abre: afuera la tapa, adentro lo que hacemos.</span></a></li></ul></section>
 <section class="cierre"><a class="bt claro" href="trabajos.html"><span class="fl fl-izq">←</span> Volver a trabajos</a></section>
 
 <script>

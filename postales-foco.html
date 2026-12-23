@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Postales Foco · Foco · Natalia Ortino</title>
+<link rel="stylesheet" href="botones.css?v=4"><script defer src="botones.js?v=4"></script><script defer src="movil.js?v=4"></script>
+<style>
+  @font-face { font-family:"Barlow"; src:url("fuentes/barlow/Barlow-Regular.ttf"); font-weight:400; }
+  @font-face { font-family:"ArchivoBtn"; src:url("fuentes/barlow/BarlowSemiCondensed-SemiBold.ttf"); font-weight:600; }
+  @font-face { font-family:"Hypercrack"; src:url("fuentes/Punksandskins/OTF/punksandskins.otf"); }
+  :root { --negro:#2e2a26; --claro:#fbe6d4; --rojo:#ff2a3d; --pad:max(4vw, calc((100vw - 1100px) / 2)); }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { background:var(--negro); }
+  body { color:var(--claro); font:400 16px/1.4 "Barlow","ArchivoBtn","Helvetica Neue",Arial,sans-serif; overflow-x:hidden; }
+  a { color:inherit; }
+  .barra { display:flex; align-items:center; padding:3vmin var(--pad) 0; font:400 12px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; }
+  .migas { opacity:.65; } .migas a { text-decoration:none; } .migas a:hover { text-decoration:underline; } .migas i { font-style:normal; margin:0 .7em; opacity:.6; } .migas [aria-current] { opacity:1; }
+  .cabeza { padding:7vmin var(--pad) 1vmin; }
+  .cabeza h1 { font:600 clamp(44px,8.6vw,124px)/.95 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; text-wrap:balance; }
+  .pal { display:inline-block; white-space:nowrap; margin-right:.28em; } .pal b { font-weight:inherit; display:inline-block; font-variation-settings:"wdth" 68, "wght" var(--w); }
+  .cabeza p { max-width:38em; margin-top:3vmin; font:400 clamp(16px,1.3vw,19px)/1.45 "Barlow",sans-serif; text-wrap:pretty; text-align:left; }
+  h2.t { padding:0 var(--pad); font:600 clamp(24px,3.4vw,44px)/1 "ArchivoBtn",sans-serif; text-transform:uppercase; margin:0 0 .5em; }
+  .sec { padding:clamp(28px,6vmin,64px) var(--pad) 0; }
+  .sec > p { max-width:38em; margin:0 0 3vmin; font:400 clamp(16px,1.3vw,19px)/1.45 "Barlow",sans-serif; text-align:left; }
+  .sec h2 { font:600 clamp(24px,3.4vw,44px)/1 "ArchivoBtn",sans-serif; text-transform:uppercase; margin:0 0 .5em; }
+  .cap { display:block; margin-top:.7em; font:600 12px/1.25 "ArchivoBtn",sans-serif; letter-spacing:.12em; text-transform:uppercase; opacity:.85; text-align:left; }
+  .zb { display:block; width:100%; padding:0; border:0; background:none; cursor:zoom-in; color:inherit; }
+  .zb img { display:block; width:100%; height:auto; border-radius:4px; }
+  .pista { font:400 clamp(18px,1.7vw,24px)/1.1 "Hypercrack",cursive; text-transform:uppercase; color:var(--rojo); rotate:-1deg; text-align:center; }
+  .acc { display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:1.6vmin; }
+  .pill { appearance:none; border:0; cursor:pointer; background:var(--negro); color:var(--claro); outline:2px solid var(--claro); outline-offset:-2px; border-radius:999px; padding:.85em 1.6em; font:600 14px/1 "ArchivoBtn",sans-serif; text-transform:uppercase; letter-spacing:.12em; }
+  .pill.cl { background:var(--claro); color:var(--negro); outline:0; }
+  .pill:focus-visible { outline:3px solid var(--claro); outline-offset:3px; }
+  .mas { padding:clamp(36px,8vmin,90px) var(--pad) 0; }
+  .mas h2 { font:600 clamp(24px,3.4vw,44px)/1 "ArchivoBtn",sans-serif; text-transform:uppercase; margin:0 0 .6em; }
+  .mas ul { list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; }
+  .mas a { display:block; text-decoration:none; }
+  .mas img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:4px; }
+  .mas b { display:block; margin-top:.6em; font:600 14px/1.2 "ArchivoBtn",sans-serif; letter-spacing:.1em; text-transform:uppercase; }
+  .mas span { display:block; margin-top:.25em; font:400 14px/1.35 "Barlow",sans-serif; opacity:.75; }
+  .mas a:hover b { text-decoration:underline; }
+  .cierre { display:flex; justify-content:center; padding:6vmin 7vw 12vmin; }
+  .tira { display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; padding:clamp(14px,3vmin,28px) var(--pad) 4px; scrollbar-width:none; }
+  .tira::-webkit-scrollbar { display:none; }
+  .tira .it { flex:none; scroll-snap-align:center; }
+  .it.h { width:min(86vw,640px); } .it.v { width:min(62vw,440px); }
+  @media (min-width:900px) { .tira { overflow:visible; align-items:center; } .it { flex:var(--a) 1 0; width:auto !important; min-width:0; } }
+  .cuenta { margin-top:2vmin; padding:0 var(--pad); font:600 12px/1 "ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; opacity:.8; }
+  @media (min-width:900px) { .cuenta { display:none; } }
+
+</style>
+</head>
+<body>
+<div class="barra"><nav class="migas" aria-label="Dónde estás"><a href="trabajos.html#todo">Trabajos</a><i>/</i><a href="trabajos.html#identidad">Identidad</a><i>/</i><span aria-current="page">Postales Foco</span></nav></div>
+
+<header class="cabeza">
+  <h1 id="titulo" aria-label="Postales Foco"></h1>
+  <p>Tres postales para Foco, una agencia de diseño ficticia: imágenes que pasan del desenfoque al foco, con el logo y la frase «Ponemos el foco en tu marca».</p>
+</header>
+<section class="sec"><h2>Las tres postales</h2><p>Retratos que se desdibujan y vuelven a tomar foco, con el logo como firma. Deslizá para pasar de una a otra y tocá para ampliar.</p></section>
+<div class="tira" id="tira"><button type="button" class="it h zb" style="--a:1.418" data-zoom="0"><img src="img/foco/po1.webp" alt="Postal 1" width="1600" height="1128" loading="lazy"></button><button type="button" class="it v zb" style="--a:0.704" data-zoom="1"><img src="img/foco/po2.webp" alt="Postal 2" width="1200" height="1703" loading="lazy"></button><button type="button" class="it h zb" style="--a:1.418" data-zoom="2"><img src="img/foco/po3.webp" alt="Postal 3" width="1600" height="1128" loading="lazy"></button></div>
+<div class="cuenta" id="cuenta">1 / 3</div>
+<section class="mas" aria-label="Más de Foco"><h2>Más de Foco</h2><ul><li><a href="fanzine-foco.html"><img src="img/foco/p1.jpg" alt="" loading="lazy"><b>Fanzine</b><span>Una hoja A3 que se pliega en librito.</span></a></li><li><a href="papeleria-foco.html"><img src="img/foco/carpeta.webp" alt="" loading="lazy"><b>Papelería</b><span>Carpeta, sobre, tarjeta y hoja membretada.</span></a></li><li><a href="diptico-foco.html"><img src="img/foco/dx-r.webp" alt="" loading="lazy"><b>Díptico</b><span>Se abre: afuera la tapa, adentro lo que hacemos.</span></a></li></ul></section>
+<section class="cierre"><a class="bt claro" href="trabajos.html"><span class="fl fl-izq">←</span> Volver a trabajos</a></section>
+<script>
+const CURVA = [150, 350, 600, 900, 600, 350, 150];
+const peso = t => { const x = t * (CURVA.length - 1), i = Math.min(CURVA.length - 2, Math.floor(x)); return Math.round(CURVA[i] + (CURVA[i + 1] - CURVA[i]) * (x - i)); };
+document.getElementById('titulo').innerHTML = 'Postales Foco'.split(' ').map(p => { const l = [...p]; return `<span class="pal">${l.map((c, k) => `<b style="--w:${l.length < 3 ? 500 : peso(k / (l.length - 1))}">${c}</b>`).join('')}</span>`; }).join(' ');
+
+const LIS = [['img/foco/po1.webp', 1600, 1128], ['img/foco/po2.webp', 1200, 1703], ['img/foco/po3.webp', 1600, 1128]].map(([src,width,height]) => ({src,width,height}));
+document.querySelectorAll('[data-zoom]').forEach(b => b.addEventListener('click', () => window.MovilZoom && MovilZoom(LIS, +b.dataset.zoom)));
+const tira = document.getElementById('tira'), its = [...tira.children];
+tira.addEventListener('scroll', () => { const c = tira.scrollLeft + tira.clientWidth / 2; let m = 0, d = 1e9; its.forEach((h, i) => { const q = Math.abs(h.offsetLeft + h.offsetWidth / 2 - c); if (q < d) { d = q; m = i; } }); document.getElementById('cuenta').textContent = (m + 1) + ' / ' + its.length; }, { passive:true });
+
+</script>
+</body>
+</html>
