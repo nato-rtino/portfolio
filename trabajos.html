@@ -119,8 +119,8 @@
   .card { padding:12px 12px 16px; border:2px solid rgba(251,230,212,.4); border-radius:26px; }
   .card.crema { border-color:#2e2a26; }
   .card .im { border-radius:16px; }
-  .card .chips { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:.8em; }
-  .card .chip { padding:.5em .85em; border:1.5px solid currentColor; border-radius:999px; font:600 11px/1 "ArchivoBtn",sans-serif; letter-spacing:.1em; text-transform:uppercase; opacity:.8; }
+  .card .chips { display:flex; flex-wrap:wrap; gap:4px 0; margin-bottom:.8em; }
+  .card .chip { font:600 11px/1.2 "ArchivoBtn",sans-serif; letter-spacing:.1em; text-transform:uppercase; opacity:.75; } .card .chip + .chip::before { content:"·"; margin:0 .55em; }
   .card .ver { display:inline-block; margin-top:16px; padding:.85em 1.3em; border-radius:999px; background:#fbe6d4; color:#2e2a26; font:600 12px/1 "ArchivoBtn",sans-serif; letter-spacing:.12em; text-transform:uppercase; box-shadow:none; transition:translate .15s, box-shadow .15s; }
   .card.crema .ver { background:#2e2a26; color:#fbe6d4; box-shadow:none; }
   .card:hover .ver { translate:3px 0; }
@@ -218,14 +218,14 @@
     .tira { padding:0; }
     .tira small { display:none; }
     .tira b { font-size:9.5px; letter-spacing:.06em; }
-    .bloque { display:block; margin:3.2vmin 4vw 0; padding:14px 0 16px; border:1.5px solid rgba(251,230,212,.28); border-radius:18px; background:rgba(251,230,212,.04); }
-    .bloque .migas { margin-bottom:.8vmin; padding:0 16px; }
-    .bloque .cat { padding:0 16px; margin-bottom:1.2vmin; font-size:34px; }
+    .bloque { display:block; margin:3.2vmin 0 0; padding:6px 0 4px; }
+    .bloque .migas { margin-bottom:.8vmin; padding:0 4vw; }
+    .bloque .cat { padding:0 4vw; margin-bottom:1.2vmin; font-size:34px; }
     .bloque .estante { margin:0; }
-    .bloque .estante .lbl { padding:0 16px 2px; }
+    .bloque .estante .lbl { padding:0 4vw 2px; }
     .bloque .estante .pila { padding-top:6px; padding-bottom:30px; }
     .bloque .estante .tapa { --H:52vw; }
-    .bloque .estante .info { padding:0 12px; }
+    .bloque .estante .info { padding:0 4vw; }
     .sub-r { display:block; margin:34px 4vw 14px; padding-top:22px; border-top:1px solid rgba(251,230,212,.3); font:600 12px/1 "ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; opacity:.75; }
   }
   @media (prefers-reduced-motion:reduce) { .tapa { transition:none; } }

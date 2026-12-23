@@ -57,7 +57,7 @@
   .sombra { position:absolute; left:50%; bottom:3%; width:60%; height:4%; translate:-50% 0; background:radial-gradient(ellipse at center, rgba(0,0,0,.5), transparent 70%); filter:blur(10px); pointer-events:none; }
   .ley { text-align:center; font:600 18px/1.2 "ArchivoBtn",sans-serif; text-transform:uppercase; letter-spacing:.14em; margin-top:1vmin; }
   .ley small { display:block; margin-top:.5em; font:400 16px/1 "Barlow",sans-serif; letter-spacing:.04em; text-transform:none; opacity:.7; }
-  .mesa .acc { margin-top:2.4vmin; } .mesa .pista { margin-top:2.4vmin; }
+  #sel .pill { font-size:12px; padding:.7em 1.3em; } .mesa .acc { margin-top:12px; } .mesa .ley + .acc { margin-top:2.4vmin; } .mesa .pista { margin-top:2.4vmin; }
   .escena { --pr:.6988; }
   .hj { left:calc(var(--pw) * -1); transform-origin:right center; transform:translateZ(-2px) rotateY(-180deg); }
   .escena.ab .hj { transform:none; }
@@ -82,13 +82,13 @@
 </header>
 <section class="sec"><h2>La carpeta</h2><p>Dos versiones: la hoja impresa se pliega en carpeta. Tocala para plegarla o desplegarla, y dala vuelta para ver la contratapa.</p></section>
 <section class="mesa" aria-label="Carpeta Foco, se pliega">
-  <div class="acc" id="sel" style="margin:0 0 2vmin" role="group" aria-label="Elegir carpeta"><button class="pill cl" type="button" data-c="1" aria-pressed="true">Carpeta 1</button><button class="pill" type="button" data-c="2" aria-pressed="false">Carpeta 2</button></div>
   <div class="escena ab" id="escena" role="button" tabindex="0" aria-label="Carpeta Foco, se pliega">
     <div class="cen"><div class="gi"><div class="pa"><div class="fr"><img src="img/foco/carpeta-r.webp" alt="" width="1000" height="1414"></div><div class="bk" style="background:#0c0a2f"><img style="visibility:hidden" src="img/foco/carpeta-r.webp" alt="" width="1000" height="1414"></div></div>
       <div class="hj"><div class="fr"><img src="img/foco/carpeta-l.webp" alt="" width="1000" height="1414"></div><div class="bk"><img src="img/foco/carpeta-l.webp" alt="" width="1000" height="1414"></div></div></div></div>
     <div class="sombra"></div>
   </div>
   <div class="ley" id="ley" aria-live="polite"></div>
+  <div class="acc" id="sel" role="group" aria-label="Elegir carpeta"><button class="pill cl" type="button" data-c="1" aria-pressed="true">Carpeta 1</button><button class="pill" type="button" data-c="2" aria-pressed="false">Carpeta 2</button></div>
   <div class="acc"><button class="pill cl" type="button" id="bt"></button><button class="pill" type="button" id="bv">↻ Dar vuelta</button></div>
   <p class="pista" id="pista"></p>
 </section>
