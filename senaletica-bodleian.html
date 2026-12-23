@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bodleian × Babel · Sistema de señalética · Natalia Ortino</title>
-<link rel="stylesheet" href="botones.css?v=4"><script defer src="botones.js?v=4"></script><script defer src="movil.js?v=5"></script>
+<link rel="stylesheet" href="botones.css?v=4"><script defer src="botones.js?v=5"></script><script defer src="movil.js?v=6"></script>
 <style>
   @font-face { font-family:"Barlow"; src:url("fuentes/barlow/Barlow-Regular.ttf"); font-weight:400; }
   @font-face { font-family:"ArchivoBtn"; src:url("fuentes/barlow/BarlowSemiCondensed-SemiBold.ttf"); font-weight:600; }
@@ -118,7 +118,7 @@
   .par i { display:none; }
   .cita { margin-top:clamp(24px,5vmin,44px); max-width:32em; font:600 clamp(20px,2.4vw,30px)/1.2 "ArchivoBtn",sans-serif; }
   .ejes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:clamp(20px,4vmin,36px); }
-  .eje { padding:20px 20px 22px; border-radius:18px; }
+  .eje { padding:20px 20px 22px; border-radius:18px; overflow:hidden; } .sec .eje h3, .eje em, .eje p { overflow-wrap:anywhere; hyphens:auto; }
   .eje small { display:block; font:700 14px/1 "ArchivoBtn",sans-serif; letter-spacing:.12em; opacity:.7; }
   .sec .eje h3 { margin:.5em 0 .2em; font:600 clamp(26px,3vw,38px)/1 "ArchivoBtn",sans-serif; letter-spacing:0; text-transform:uppercase; opacity:1; }
   .eje em { display:block; font:400 17px/1.2 "Barlow",sans-serif; font-style:italic; opacity:.85; margin-bottom:.8em; }
@@ -137,7 +137,7 @@
     .cab-par { display:grid; grid-template-columns:1fr 3.2em 1fr; margin-top:clamp(20px,4vmin,36px); font:600 14px/1 "ArchivoBtn",sans-serif; letter-spacing:.12em; text-transform:uppercase; } .cab-par + .pares { margin-top:10px; }
     .par { grid-template-columns:1fr 3.2em 1fr; align-items:stretch; } .par i { display:grid; place-items:center; font:700 22px/1 "ArchivoBtn",sans-serif; font-style:normal; opacity:.6; }
     .datos { grid-template-columns:repeat(3,minmax(0,1fr)); } .datos.dos { grid-template-columns:repeat(4,minmax(0,1fr)); }
-    .ejes { grid-template-columns:repeat(4,minmax(0,1fr)); } .pn2 { grid-template-columns:repeat(4,minmax(0,1fr)); }
+    .ejes { grid-template-columns:repeat(4,minmax(0,1fr)); } .sec .eje h3 { font-size:clamp(17px,1.45vw,22px); } .pn2 { grid-template-columns:repeat(4,minmax(0,1fr)); }
    
   }
   @media (max-width:640px) {

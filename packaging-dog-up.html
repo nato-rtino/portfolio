@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dog Up! · Rediseño de packaging · Natalia Ortino</title>
-<link rel="stylesheet" href="botones.css?v=4"><script defer src="botones.js?v=4"></script>
+<link rel="stylesheet" href="botones.css?v=4"><script defer src="botones.js?v=5"></script>
 <style>
   @font-face { font-family:"Barlow"; src:url("fuentes/barlow/Barlow-Regular.ttf"); font-weight:400; }
   @font-face { font-family:"ArchivoBtn"; src:url("fuentes/barlow/BarlowSemiCondensed-SemiBold.ttf"); font-weight:600; }
@@ -280,7 +280,7 @@ function pintar(t) {
     : t < .43 ? ['Dando vuelta', 'Aparece el diseño exterior.']
     : t < .95 ? ['Plegando', 'Primero las solapas, después tapa, trasera y lengüeta.']
     : ['Caja armada', 'Arrastrá para girarla.'];
-  leyenda.textContent = fase[0]; pista.textContent = fase[1];
+  leyenda.textContent = fase[0]; pista.textContent = (t >= .95 && innerWidth >= 768) ? '' : fase[1]; if (window.gestoCaja) gestoCaja(t >= .95);
   barra.value = Math.round(t * 1000);
 }
 
@@ -301,6 +301,7 @@ function parar(fin) { cancelAnimationFrame(raf); raf = 0; play.textContent = fin
 play.addEventListener('click', () => { raf ? parar() : reproducir(); });
 barra.addEventListener('input', () => { parar(); pintar(barra.value / 1000); if (T_ >= .999) play.textContent = 'Volver a empezar'; });
 
+addEventListener('DOMContentLoaded', () => { if (window.MovilGesto) window.gestoCaja = MovilGesto(escena, null, { dx:() => Math.min(innerWidth * .3, 330), texto:'Arrastrala para girarla' }); });
 // ── Arrastrar para girar
 let arr = null;
 escena.addEventListener('pointerdown', e => { arr = { x:e.clientX, y:e.clientY, ox, oy }; escena.classList.add('arrastra'); escena.setPointerCapture(e.pointerId); });
@@ -365,6 +366,7 @@ window.__dog = { pintar, get T() { return T_; }, ang: (x, y) => { ox = x; oy = y
     cam.style.transform = `scale(${s}) rotateX(${8 * g + oy}deg) rotateY(${-15 * g + ox}deg)`;
   }
   br.addEventListener('input', () => { cancelAnimationFrame(raf); pintar(br.value / 1000); });
+  addEventListener('DOMContentLoaded', () => { if (window.MovilGesto) { const g = MovilGesto(esc, null, { dx:() => Math.min(innerWidth * .2, 290), texto:'Arrastralo' }); new IntersectionObserver(es => g(es[0].isIntersecting), { threshold:.6 }).observe(esc); } });
   let raf = 0, visto = false;
   function reproducir() { const t0 = performance.now(); const paso = n => { const t = (n - t0) / 4800; if (t >= 1) { pintar(1); return; } pintar(t); raf = requestAnimationFrame(paso); }; raf = requestAnimationFrame(paso); }
   new IntersectionObserver(es => { if (es[0].isIntersecting && !visto) { visto = true; reproducir(); } }, { threshold: .25 }).observe(esc);
@@ -406,5 +408,6 @@ window.__dog = { pintar, get T() { return T_; }, ang: (x, y) => { ox = x; oy = y
 })();
 </script>
 <script src="obra.js?v=8"></script>
+<script defer src="movil.js?v=6"></script>
 </body>
 </html>

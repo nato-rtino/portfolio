@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Epic Butter · Violife · Del envase al flyer · Natalia Ortino</title>
-<link rel="stylesheet" href="botones.css?v=4"><script defer src="botones.js?v=4"></script>
+<link rel="stylesheet" href="botones.css?v=4"><script defer src="botones.js?v=5"></script>
 <style>
   @font-face { font-family:"Barlow"; src:url("fuentes/barlow/Barlow-Regular.ttf"); font-weight:400; }
   @font-face { font-family:"ArchivoBtn"; src:url("fuentes/barlow/BarlowSemiCondensed-SemiBold.ttf"); font-weight:600; }
@@ -209,8 +209,9 @@ const ZONAS = [{"n": "01", "t": "Sembrá el cambio", "c": "#2D8B57", "img": ["z1
     lib.style.transform = `translateX(${-pw / 2 * (1 - ap)}px)`;
     cam.style.transform = `rotateX(${(26 + 16 * sm(.3, 1, t)) + oy}deg) rotateY(${ox}deg)`;
     ab.value = Math.round(t * 1000);
-    pista.textContent = t < .05 ? 'Tocá el flyer para abrirlo' : t > .95 ? 'Abierto: arrastrá para girarlo, tocá para cerrarlo' : 'Abrilo, algo cambia.';
+    pista.textContent = t < .05 ? 'Tocá el flyer para abrirlo' : t > .95 ? (innerWidth >= 768 ? 'Abierto: tocá para cerrarlo' : 'Abierto: arrastrá para girarlo, tocá para cerrarlo') : 'Abrilo, algo cambia.'; if (window.gestoFlyer) gestoFlyer(t > .95);
   }
+  addEventListener('DOMContentLoaded', () => { if (window.MovilGesto) window.gestoFlyer = MovilGesto(esc, null, { dx:() => Math.min(innerWidth * .3, 360), texto:'Arrastralo para girarlo' }); });
   function ir(a, b, d) { cancelAnimationFrame(raf); const t0 = performance.now(); const paso = n => { const k = Math.min(1, (n - t0) / d); pintar(a + (b - a) * (k * k * (3 - 2 * k))); if (k < 1) raf = requestAnimationFrame(paso); }; raf = requestAnimationFrame(paso); }
   ab.addEventListener('input', () => { cancelAnimationFrame(raf); pintar(ab.value / 1000); });
   let arr = null, mov = false;
@@ -224,5 +225,6 @@ const ZONAS = [{"n": "01", "t": "Sembrá el cambio", "c": "#2D8B57", "img": ["z1
 })();
 </script>
 <script src="obra.js?v=8"></script>
+<script defer src="movil.js?v=6"></script>
 </body>
 </html>

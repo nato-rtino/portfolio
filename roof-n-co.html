@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Roof n' Co. · Marca de adopción de perros · Natalia Ortino</title>
-<link rel="stylesheet" href="botones.css?v=4"><script defer src="botones.js?v=4"></script><script defer src="movil.js?v=5"></script>
+<link rel="stylesheet" href="botones.css?v=4"><script defer src="botones.js?v=5"></script><script defer src="movil.js?v=6"></script>
 <style>
   @font-face { font-family:"Barlow"; src:url("fuentes/barlow/Barlow-Regular.ttf"); font-weight:400; }
   @font-face { font-family:"ArchivoBtn"; src:url("fuentes/barlow/BarlowSemiCondensed-SemiBold.ttf"); font-weight:600; }
@@ -65,11 +65,12 @@
   .lt { transform:rotateY(-90deg) translateZ(calc(var(--s) / 2)); } .rt { transform:rotateY(90deg) translateZ(calc(var(--s) / 2)); }
   .lt img, .rt img { position:absolute; left:0; top:0; width:var(--s); height:var(--d); transform-origin:0 0; transform:translateX(var(--d)) rotate(90deg); }
   .sombra { position:absolute; left:50%; bottom:6%; width:50%; height:5%; translate:-50% 0; background:radial-gradient(ellipse at center, rgba(0,0,0,.5), transparent 70%); filter:blur(10px); pointer-events:none; }
+  @media (min-width:768px) { #pista { display:none; } }
   .pista { font:400 clamp(18px,1.7vw,24px)/1.1 "Hypercrack",cursive; text-transform:uppercase; color:var(--rojo); rotate:-1deg; text-align:center; margin-top:1.4vmin; }
   .kit { list-style:none; margin:0 0 3vmin; display:grid; gap:.4em; font:400 clamp(16px,1.3vw,19px)/1.4 "Barlow",sans-serif; } .kit li::before { content:"· "; }
-  .mos { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:3vmin; }
+  .mos { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; margin-top:3vmin; }
   .mos button { padding:0; border:0; background:none; cursor:zoom-in; } .mos img { display:block; width:100%; height:auto; border-radius:6px; } .mos .ancho { grid-column:1 / -1; }
-  @media (min-width:900px) { .mos { grid-template-columns:repeat(4,minmax(0,1fr)); } .mos .ancho { grid-column:span 2; } }
+  @media (min-width:900px) { .mos { grid-template-columns:minmax(0,1fr); } }
   .cierre { display:flex; justify-content:center; padding:6vmin 7vw 12vmin; }
 </style>
 </head>
@@ -140,10 +141,11 @@ function tira(id, items) {
 tira('tiraCoach', [['img/roof/id.webp',1500,1125,'Credencial del taller'],['img/roof/pulseras.webp',1500,1125,'Pulseras'],['img/roof/brochure.webp',1500,844,'Folleto'],['img/roof/columna.webp',1500,1071,'En la calle'],['img/roof/trofeo.webp',1500,1125,'Trofeo']]);
 tira('tiraKit', [['img/roof/hex1.webp',1500,1001,'Hexágonos de consejos'],['img/roof/hex2.webp',1500,1001,'Hexágonos, en blanco y azul'],['img/roof/cinta.webp',1500,1125,'Cinta del kit']]);
 // el resto del set
-{ const M = [['img/roof/cajas.webp',1800,1350,'Las cajas del kit','ancho'],['img/roof/st1.webp',1200,1200,'Sticker verde',''],['img/roof/st2.webp',1200,1200,'Sticker bordó',''],['img/roof/env1.webp',1200,1200,'Papel de envoltorio verde',''],['img/roof/env2.webp',1200,1200,'Papel de envoltorio violeta','']], L = M.map(([src, w, h]) => ({ src, width:w, height:h }));
+{ const M = [['img/roof/cajas.webp',1800,1350,'Las cajas del kit','ancho']], L = M.map(([src, w, h]) => ({ src, width:w, height:h }));
   const h = document.getElementById('mos'); h.innerHTML = M.map(([src, w, hh, t, c], i) => `<button type="button" class="${c}" data-i="${i}"><img src="${src}" alt="${t}" width="${w}" height="${hh}" loading="lazy"></button>`).join('');
   h.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) Z(L, +b.dataset.i); }); }
 // la caja en 3D: se arrastra, o se da vuelta con el botón
+addEventListener('load', () => { if (window.MovilGesto) { const g = MovilGesto(document.getElementById('escena'), null, { dx:() => Math.min(innerWidth * .58, 300) * .85, texto:'Arrastrala para girarla' }); new IntersectionObserver(es => g(es[0].isIntersecting), { threshold:.6 }).observe(document.getElementById('escena')); } });
 { const cubo = document.getElementById('cubo'), esc = document.getElementById('escena'); let ry = -28, rx = -16, auto = true, arr = false, x0 = 0, y0 = 0, ry0 = 0, rx0 = 0, anim = null;
   const pone = () => { cubo.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`; }; pone();
   esc.addEventListener('pointerdown', e => { arr = true; auto = false; x0 = e.clientX; y0 = e.clientY; ry0 = ry; rx0 = rx; esc.setPointerCapture(e.pointerId); document.getElementById('pista').style.opacity = .0; });

@@ -39,12 +39,12 @@
   .mm button { display:block; width:100%; padding:0; border:0; background:rgba(251,230,212,.07); border-radius:4px; cursor:zoom-in; aspect-ratio:var(--asp,4/3); overflow:hidden; color:inherit; position:relative; }
   .mm img { width:100%; height:100%; object-fit:contain; display:block; }
   .mm span { position:absolute; left:0; right:0; bottom:0; padding:14px 6px 5px; background:linear-gradient(transparent, rgba(0,0,0,.55)); color:#fbe6d4; font:600 9.5px/1.15 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; letter-spacing:.1em; text-transform:uppercase; text-align:left; }
-  @media (min-width:768px){ .mm { grid-template-columns:repeat(var(--dc,3),minmax(0,1fr)) !important; padding:0 var(--pad,4vw); gap:14px; } }
+  @media (min-width:768px){ .mm { grid-template-columns:repeat(var(--dc,4),minmax(0,1fr)) !important; padding:0 var(--pad,4vw); gap:14px; } }
   `;
   const st2 = document.createElement('style'); st2.textContent = cssM; document.head.appendChild(st2);
   window.MovilZoom = (lista, k) => ampliarGaleria(lista, k || 0);
   window.MovilMosaico = (host, items, op = {}) => {
-    host.innerHTML = `<div class="mm" style="${op.cols ? `grid-template-columns:repeat(${op.cols},minmax(0,1fr));` : ''}${op.aspecto ? `--asp:${op.aspecto};` : ''}--dc:${op.dcols||3};">${items.map((it, i) => `<button type="button" data-i="${i}" aria-label="Ampliar: ${it.cap || i + 1}"><img src="${it.src}" alt="${it.cap || ''}" loading="lazy"><span>${it.cap || ''}</span></button>`).join('')}</div>`;
+    host.innerHTML = `<div class="mm" style="${op.cols ? `grid-template-columns:repeat(${op.cols},minmax(0,1fr));` : ''}${op.aspecto ? `--asp:${op.aspecto};` : ''}--dc:${op.dcols||4};">${items.map((it, i) => `<button type="button" data-i="${i}" aria-label="Ampliar: ${it.cap || i + 1}"><img src="${it.src}" alt="${it.cap || ''}" loading="lazy"><span>${it.cap || ''}</span></button>`).join('')}</div>`;
     host.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (!b) return; const it = items[+b.dataset.i]; ampliarGaleria(items.map(x => x.grande || x.src), +b.dataset.i); });
   };
   window.MovilLibro = (host, items, op = {}) => {
@@ -62,5 +62,66 @@
       setInterval(() => { if (tocado || !visible) return; ir((k + 1) % items.length); }, op.cada || 3400);
     }
     return { ir };
+  };
+  // tiras que se desplazan al costado: flechas a los lados y, en las de mockups, avance lento y solo, en bucle
+  const cssT = `
+  .mt-w { position:relative; }
+  .mt-b { position:absolute; top:50%; translate:0 -50%; z-index:4; appearance:none; border:0; width:46px; height:46px; border-radius:50%; background:#fbe6d4; color:#2e2a26; font:700 20px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; cursor:pointer; display:grid; place-items:center; transition:opacity .25s; padding:0; }
+  .mt-b.a { left:max(8px, calc(var(--pad,4vw) - 23px)); } .mt-b.s { right:max(8px, calc(var(--pad,4vw) - 23px)); }
+  .mt-b:disabled { opacity:0; pointer-events:none; }
+  @media (max-width:767px) { .mt-b { width:38px; height:38px; font-size:17px; } .mt-b.a { left:6px; } .mt-b.s { right:6px; } }
+  `;
+  const stT = document.createElement('style'); stT.textContent = cssT; document.head.appendChild(stT);
+  window.MovilTira = (t, op = {}) => {
+    if (!t || t.dataset.mt) return; t.dataset.mt = '1';
+    const w = document.createElement('div'); w.className = 'mt-w'; t.parentNode.insertBefore(w, t); w.appendChild(t);
+    const a = document.createElement('button'), s = document.createElement('button');
+    a.type = s.type = 'button'; a.className = 'mt-b a'; s.className = 'mt-b s'; a.textContent = '←'; s.textContent = '→'; a.setAttribute('aria-label', 'Anterior'); s.setAttribute('aria-label', 'Siguiente');
+    w.append(a, s);
+    const hijo = () => t.children[0], paso = () => (hijo() ? hijo().getBoundingClientRect().width : 300) + 14;
+    const estado = () => { a.disabled = t.scrollLeft < 8; s.disabled = t.scrollLeft > t.scrollWidth - t.clientWidth - 8; };
+    t.addEventListener('scroll', estado, { passive:true }); addEventListener('resize', estado); estado(); setTimeout(estado, 600);
+    let tocado = false; const snap = t.style.scrollSnapType;
+    const parar = () => { tocado = true; t.style.scrollSnapType = ''; };
+    a.onclick = () => { parar(); t.scrollBy({ left:-paso(), behavior:'smooth' }); };
+    s.onclick = () => { parar(); t.scrollBy({ left:paso(), behavior:'smooth' }); };
+    ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(ev => t.addEventListener(ev, parar, { passive:true }));
+    if (op.auto && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      let vis = false, pausa = 0, x = 0;
+      new IntersectionObserver(es => { vis = es[0].isIntersecting; }, { threshold:.3 }).observe(t);
+      t.style.scrollSnapType = 'none';
+      const paso2 = () => {
+        if (!tocado) {
+          if (vis && t.scrollWidth > t.clientWidth + 8) {
+            if (pausa > 0) { pausa--; }
+            else {
+              x = t.scrollLeft + .6; t.scrollLeft = x;
+              if (t.scrollLeft < x - 1 || t.scrollLeft >= t.scrollWidth - t.clientWidth - 1) { pausa = 120; setTimeout(() => { if (!tocado) { t.scrollTo({ left:0, behavior:'smooth' }); pausa = 90; } }, 1800); }
+            }
+          }
+          requestAnimationFrame(paso2);
+        }
+      };
+      requestAnimationFrame(paso2);
+    }
+  };
+  const iniciar = () => {
+    document.querySelectorAll('.mp-tira, .mi-tira, #tiraCoach, #tiraKit').forEach(t => MovilTira(t, { auto:true }));
+    document.querySelectorAll('.tira, .rail').forEach(t => { if (!t.closest('#lista, .estante') && !t.classList.contains('va') && !t.classList.contains('vuelve') && t.id !== 'tiraCoach' && t.id !== 'tiraKit' && t.scrollWidth > t.clientWidth + 20) MovilTira(t); });
+  };
+  addEventListener('DOMContentLoaded', () => setTimeout(iniciar, 300)); addEventListener('load', () => setTimeout(iniciar, 800));
+  // pista de "arrastrá para girarlo": flecha roja que sale del costado del objeto, solo en pantallas anchas
+  const stG = document.createElement('style'); stG.textContent = `.mg { position:absolute; top:50%; z-index:5; display:flex; align-items:center; gap:10px; translate:0 -50%; pointer-events:none; font:400 clamp(18px,1.7vw,24px)/1.1 "Hypercrack",cursive; text-transform:uppercase; color:#ff2a3d; opacity:0; transition:opacity .4s; white-space:nowrap; } .mg.on { opacity:1; } .mg svg { width:clamp(56px,6vw,90px); height:auto; flex:none; } .mg svg path { fill:none; stroke:#ff2a3d; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; } @media (max-width:767px) { .mg { display:none; } }`; document.head.appendChild(stG);
+  window.MovilGesto = (esc, obj, op = {}) => {
+    const g = document.createElement('div'); g.className = 'mg'; g.setAttribute('aria-hidden', 'true');
+    g.innerHTML = '<svg viewBox="0 0 90 40"><path d="M4 28 C 30 4, 58 4, 84 20 M70 8 L85 20 L68 30"/></svg><span>' + (op.texto || 'Arrastralo para darlo vuelta') + '</span>';
+    esc.appendChild(g); let usado = false;
+    esc.addEventListener('pointerdown', () => { usado = true; g.classList.remove('on'); });
+    return v => {
+      if (usado || !v || innerWidth < 768) { g.classList.remove('on'); return; }
+      const e = esc.getBoundingClientRect(), b = obj ? obj.getBoundingClientRect() : null;
+      let x = b && b.width > 4 ? b.right - e.left + 14 : e.width / 2 + (op.dx ? op.dx() : 160);
+      g.style.left = Math.max(8, Math.min(x, e.width - g.offsetWidth - 8)) + 'px'; g.classList.add('on');
+    };
   };
 })();

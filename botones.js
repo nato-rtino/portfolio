@@ -1,7 +1,8 @@
 // Botones: parte el texto en letras para dar a cada letra un peso distinto de Archivo condensada: 150-350-600-900-600-350-150 a lo largo de la palabra (fijo, sin animación).
 (() => {
   const armar = bt => {
-    if (bt.dataset.listo) return; bt.dataset.listo = 1;
+    const crudo = [...bt.childNodes].some(n => n.nodeType === 3 && n.nodeValue.trim());
+    if (bt.dataset.listo && !crudo) return; bt.dataset.listo = 1;
     [...bt.childNodes].forEach(n => {
       if (n.nodeType !== 3 || !n.nodeValue.trim()) { if (n.nodeType === 3) n.remove(); return; }
       const tx = document.createElement('span'); tx.className = 'tx';
@@ -18,7 +19,7 @@
       n.replaceWith(tx);
     });
   };
-  const todos = () => document.querySelectorAll('.bt:not([data-listo])').forEach(armar);
+  const todos = () => document.querySelectorAll('.bt').forEach(armar);
   const iniciar = () => { todos(); new MutationObserver(todos).observe(document.body, { childList:true, subtree:true }); };
   document.readyState === 'loading' ? addEventListener('DOMContentLoaded', iniciar) : iniciar();
 })();
