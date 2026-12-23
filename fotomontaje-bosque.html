@@ -106,18 +106,7 @@
   <p class="lead" id="texto-paso" style="margin:2.4vmin auto 0;max-width:1000px;min-height:3em"></p>
   <div class="puntos"><button type="button" class="bt claro chico" id="pa">← Anterior</button><span id="pt"></span><button type="button" class="bt chico" id="ps">Siguiente →</button></div>
 </section>
-<section class="capas" id="capas">
-  <div class="num">Por dentro</div>
-  <h2>Así está armado</h2>
-  <p class="lead">Son 80 capas en Photoshop. Deslizá el control y el fotomontaje se separa en sus piezas: el bosque, el humo, la casa, la chica del diario, el tronco, la ardilla y el retrato que se funde con todo. Elegí una capa de la lista para verla sola.</p>
-  <div class="capas-grid">
-    <div>
-      <div class="escena3d" id="esc3d"><div class="cuerpo" id="cuerpo"></div></div>
-      <div class="mando"><button type="button" class="bt" id="desarmar" hidden>Desarmar las capas</button><label for="sl">Armado</label><input type="range" id="sl" min="0" max="100" value="0" aria-label="Separar las capas"><label for="sl">Desarmado</label></div>
-    </div>
-    <ol class="lista" id="lista" aria-label="Capas, de abajo hacia arriba"></ol>
-  </div>
-</section>
+
 <section class="cierre"><a class="bt claro" href="trabajos.html"><span class="fl fl-izq">←</span> Volver a trabajos</a></section>
 
 <script>
@@ -134,33 +123,7 @@ document.querySelectorAll('.lupa-caja').forEach(box => {
   box.addEventListener('pointermove', mover); box.addEventListener('pointerdown', mover);
   box.addEventListener('pointerleave', () => box.classList.remove('on')); box.addEventListener('pointerup', e => { if (e.pointerType === 'touch') box.classList.remove('on'); });
 });
-const FINAL = "img/fm/chica-llamas.jpg";
-(() => {
-  const CAPAS = [{"src": "img/fm/capas/ll-fondo.webp", "n": "El fuego de fondo", "x": 0.0, "y": 0.0, "w": 1.0, "h": 1.0}, {"src": "img/fm/capas/ll-bosque.webp", "n": "El bosque", "x": 0.0, "y": 0.0, "w": 1.0, "h": 1.0}, {"src": "img/fm/capas/ll-humob.webp", "n": "Humo blanco", "x": 0.11248, "y": 0.0744, "w": 0.83632, "h": 0.61545}, {"src": "img/fm/capas/ll-humon.webp", "n": "Humo negro", "x": 0.54969, "y": 0.0, "w": 0.45031, "h": 0.689}, {"src": "img/fm/capas/ll-casa.webp", "n": "La casa en llamas", "x": 0.59585, "y": 0.22092, "w": 0.40415, "h": 0.40878}, {"src": "img/fm/capas/ll-fuego1.webp", "n": "Fuego detrás del tronco", "x": 0.16912, "y": 0.29675, "w": 0.21568, "h": 0.46123}, {"src": "img/fm/capas/ll-fuego2.webp", "n": "Fuego frente a la casa", "x": 0.49647, "y": 0.25456, "w": 0.21588, "h": 0.46123}, {"src": "img/fm/capas/ll-roca.webp", "n": "La roca", "x": 0.2816, "y": 0.69726, "w": 0.48458, "h": 0.30274}, {"src": "img/fm/capas/ll-chica.webp", "n": "La chica del diario", "x": 0.32534, "y": 0.27281, "w": 0.33501, "h": 0.71009}, {"src": "img/fm/capas/ll-tronco.webp", "n": "El tronco", "x": 0.0, "y": 0.0, "w": 0.78855, "h": 1.0}, {"src": "img/fm/capas/ll-silla.webp", "n": "La silla", "x": 0.60431, "y": 0.34778, "w": 0.39569, "h": 0.52936}, {"src": "img/fm/capas/ll-ardilla.webp", "n": "La ardilla", "x": 0.5769, "y": 0.78136, "w": 0.08708, "h": 0.10832}, {"src": "img/fm/capas/ll-retrato.webp", "n": "El retrato", "x": 0.33925, "y": 0.01226, "w": 0.54425, "h": 0.98774}], AR = 4961 / 3508;
-  const esc = document.getElementById('esc3d'), cuerpo = document.getElementById('cuerpo'), lista = document.getElementById('lista'), sl = document.getElementById('sl'), bt = document.getElementById('desarmar');
-  cuerpo.insertAdjacentHTML('beforeend', `<img class="final" src="${FINAL}" alt="" aria-hidden="true">`);
-  const els = CAPAS.map((c, i) => { const d = document.createElement('div'); d.className = 'cap'; d.style.cssText = `left:${c.x * 100}%;top:${c.y * 100}%;width:${c.w * 100}%;height:${c.h * 100}%`; d.innerHTML = `<img src="${c.src}" alt="${c.n}" loading="lazy">`; cuerpo.appendChild(d);
-    const li = document.createElement('li'); li.innerHTML = `<button type="button"><i>${String(i + 1).padStart(2, '0')}</i>${c.n}</button>`; lista.appendChild(li); li.firstChild.addEventListener('mouseenter', () => aislar(i)); li.firstChild.addEventListener('focus', () => aislar(i)); li.firstChild.addEventListener('click', () => aislar(i, true));
-    return d; });
-  const botones = [...lista.querySelectorAll('button')]; let fijo = -1, sel = -1;
-  function aislar(i, f) { if (f) fijo = fijo === i ? -1 : i; sel = fijo >= 0 ? fijo : i; pintar(); }
-  esc.addEventListener('mouseleave', () => {}); lista.addEventListener('mouseleave', () => { sel = fijo; pintar(); });
-  let s = 0, rx = 0, ry = 0;
-  function pintar() {
-    const w = esc.clientWidth, g = w * 0.035 * s, f = Math.min(1, s * 10);
-    esc.style.setProperty('--s', s.toFixed(3));
-    cuerpo.style.transform = `translateZ(${-g * CAPAS.length * .35}px) scale(${1 - .2 * s}) rotateX(${44 * s + rx}deg) rotateZ(${-22 * s + ry}deg)`;
-    cuerpo.querySelector('.final').style.opacity = 1 - f;
-    els.forEach((d, i) => { d.style.transform = `translateZ(${i * g}px)`; d.style.opacity = (sel >= 0 ? (sel === i ? 1 : .12) : 1) * f; });
-    botones.forEach((b, i) => b.classList.toggle('on', i === sel));
-  }
-  function poner(v) { s = Math.max(0, Math.min(1, v)); sl.value = Math.round(s * 100); pintar(); }
-  sl.addEventListener('input', () => poner(sl.value / 100));
-  let anim = null; bt.addEventListener('click', () => { const a = s, b = s < .5 ? 1 : 0, t0 = performance.now(), D = 1700; cancelAnimationFrame(anim); const st = n => { const k = Math.min(1, (n - t0) / D), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; poner(a + (b - a) * e); bt.textContent = b ? 'Armar de nuevo' : 'Desarmar las capas'; if (k < 1) anim = requestAnimationFrame(st); }; anim = requestAnimationFrame(st); });
-  esc.addEventListener('pointermove', e => { if (s < .05) return; const r = esc.getBoundingClientRect(); rx = ((e.clientY - r.top) / r.height - .5) * -10; ry = ((e.clientX - r.left) / r.width - .5) * 10; pintar(); });
-  new IntersectionObserver((es, o) => { es.forEach(x => { if (x.isIntersecting) { o.disconnect(); setTimeout(() => bt.click(), 600); } }); }, { threshold:.6 }).observe(esc);
-  addEventListener('resize', pintar); pintar();
-})();
+
 (() => {
   const TX = [["El bosque", "La base: una foto de un bosque ya en llamas, con humo y rayos de luz."], ["El humo", "Dos nubes de humo, una blanca y una negra, suman profundidad y oscurecen el cielo."], ["La casa", "Una casa en llamas, recortada de su foto, entra a la derecha del bosque."], ["El fuego", "Dos fuegos más, sacados de otra foto, para que el incendio rodee a la escena."], ["La chica del diario", "Una chica sentada leyendo, recortada de una foto de calle, se apoya sobre una roca cubierta de musgo."], ["El tronco y la silla", "Un tronco quemado que enmarca la escena y una silla donde el diario ya se prendió fuego."], ["La ardilla", "Un animal tranquilo en medio del desastre: la única que parece no enterarse."], ["El retrato", "Entra la segunda chica, mucho más grande, que se funde con el paisaje como doble exposición."], ["Niebla, luz y color", "Se suma la niebla blanca, el fuego de fondo y los ajustes de color. La escena queda como una sola imagen de doble exposición."]], ims = [...document.querySelectorAll('#vista img')], rot = document.getElementById('rot'), pt = document.getElementById('pt');
   let k = 0, tm = null, auto = true;

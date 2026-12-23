@@ -107,18 +107,7 @@
   <p class="lead" id="texto-paso" style="margin:2.4vmin auto 0;max-width:1080px;min-height:3em"></p>
   <div class="puntos"><button type="button" class="bt claro chico" id="pa">← Anterior</button><span id="pt"></span><button type="button" class="bt chico" id="ps">Siguiente →</button></div>
 </section>
-<section class="capas" id="capas">
-  <div class="num">Por dentro</div>
-  <h2>Así está armado</h2>
-  <p class="lead">Son 57 capas en Photoshop. Deslizá el control y el fotomontaje se separa en sus planos: el puerto, los perros, el reflejo, el agua y las salpicaduras que los unen. Elegí una capa de la lista para verla sola.</p>
-  <div class="capas-grid">
-    <div>
-      <div class="escena3d" id="esc3d"><div class="cuerpo" id="cuerpo"></div></div>
-      <div class="mando"><button type="button" class="bt" id="desarmar" hidden>Desarmar las capas</button><label for="sl">Armado</label><input type="range" id="sl" min="0" max="100" value="0" aria-label="Separar las capas"><label for="sl">Desarmado</label></div>
-    </div>
-    <ol class="lista" id="lista" aria-label="Capas, de abajo hacia arriba"></ol>
-  </div>
-</section>
+
 <section class="cierre"><a class="bt claro" href="trabajos.html"><span class="fl fl-izq">←</span> Volver a trabajos</a></section>
 
 <script>
@@ -135,33 +124,7 @@ document.querySelectorAll('.lupa-caja').forEach(box => {
   box.addEventListener('pointermove', mover); box.addEventListener('pointerdown', mover);
   box.addEventListener('pointerleave', () => box.classList.remove('on')); box.addEventListener('pointerup', e => { if (e.pointerType === 'touch') box.classList.remove('on'); });
 });
-const FINAL = "img/fm/perros-gigantes.jpg";
-(() => {
-  const CAPAS = [{"src": "img/fm/capas/pe-fondo.webp", "n": "El puerto", "x": 0.0, "y": 0.0, "w": 1.0, "h": 1.0}, {"src": "img/fm/capas/pe-planos.webp", "n": "Planos de profundidad", "x": 0.0, "y": 0.13251, "w": 1.0, "h": 0.86749}, {"src": "img/fm/capas/pe-perros.webp", "n": "Los perros", "x": 0.39537, "y": 0.16078, "w": 0.60463, "h": 0.73498}, {"src": "img/fm/capas/pe-reflejo.webp", "n": "El reflejo en el agua", "x": 0.39074, "y": 0.89576, "w": 0.60926, "h": 0.10424}, {"src": "img/fm/capas/pe-agua.webp", "n": "Agua en movimiento", "x": 0.0, "y": 0.21908, "w": 1.0, "h": 0.78092}, {"src": "img/fm/capas/pe-salpicadas.webp", "n": "Salpicaduras", "x": 0.15, "y": 0.38163, "w": 0.85, "h": 0.61837}, {"src": "img/fm/capas/pe-espuma.webp", "n": "Espuma", "x": 0.08889, "y": 0.79152, "w": 0.91111, "h": 0.20848}, {"src": "img/fm/capas/pe-ursi.webp", "n": "El perro del cielo", "x": 0.04259, "y": 0.08481, "w": 0.25185, "h": 0.5477}], AR = 1080 / 566;
-  const esc = document.getElementById('esc3d'), cuerpo = document.getElementById('cuerpo'), lista = document.getElementById('lista'), sl = document.getElementById('sl'), bt = document.getElementById('desarmar');
-  cuerpo.insertAdjacentHTML('beforeend', `<img class="final" src="${FINAL}" alt="" aria-hidden="true">`);
-  const els = CAPAS.map((c, i) => { const d = document.createElement('div'); d.className = 'cap'; d.style.cssText = `left:${c.x * 100}%;top:${c.y * 100}%;width:${c.w * 100}%;height:${c.h * 100}%`; d.innerHTML = `<img src="${c.src}" alt="${c.n}" loading="lazy">`; cuerpo.appendChild(d);
-    const li = document.createElement('li'); li.innerHTML = `<button type="button"><i>${String(i + 1).padStart(2, '0')}</i>${c.n}</button>`; lista.appendChild(li); li.firstChild.addEventListener('mouseenter', () => aislar(i)); li.firstChild.addEventListener('focus', () => aislar(i)); li.firstChild.addEventListener('click', () => aislar(i, true));
-    return d; });
-  const botones = [...lista.querySelectorAll('button')]; let fijo = -1, sel = -1;
-  function aislar(i, f) { if (f) fijo = fijo === i ? -1 : i; sel = fijo >= 0 ? fijo : i; pintar(); }
-  esc.addEventListener('mouseleave', () => {}); lista.addEventListener('mouseleave', () => { sel = fijo; pintar(); });
-  let s = 0, rx = 0, ry = 0;
-  function pintar() {
-    const w = esc.clientWidth, g = w * 0.05 * s, f = Math.min(1, s * 10);
-    esc.style.setProperty('--s', s.toFixed(3));
-    cuerpo.style.transform = `translateZ(${-g * CAPAS.length * .35}px) scale(${1 - .2 * s}) rotateX(${44 * s + rx}deg) rotateZ(${-22 * s + ry}deg)`;
-    cuerpo.querySelector('.final').style.opacity = 1 - f;
-    els.forEach((d, i) => { d.style.transform = `translateZ(${i * g}px)`; d.style.opacity = (sel >= 0 ? (sel === i ? 1 : .12) : 1) * f * (CAPAS[i].src.includes('-agua') ? .45 : 1); });
-    botones.forEach((b, i) => b.classList.toggle('on', i === sel));
-  }
-  function poner(v) { s = Math.max(0, Math.min(1, v)); sl.value = Math.round(s * 100); pintar(); }
-  sl.addEventListener('input', () => poner(sl.value / 100));
-  let anim = null; bt.addEventListener('click', () => { const a = s, b = s < .5 ? 1 : 0, t0 = performance.now(), D = 1700; cancelAnimationFrame(anim); const st = n => { const k = Math.min(1, (n - t0) / D), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; poner(a + (b - a) * e); bt.textContent = b ? 'Armar de nuevo' : 'Desarmar las capas'; if (k < 1) anim = requestAnimationFrame(st); }; anim = requestAnimationFrame(st); });
-  esc.addEventListener('pointermove', e => { if (s < .05) return; const r = esc.getBoundingClientRect(); rx = ((e.clientY - r.top) / r.height - .5) * -10; ry = ((e.clientX - r.left) / r.width - .5) * 10; pintar(); });
-  new IntersectionObserver((es, o) => { es.forEach(x => { if (x.isIntersecting) { o.disconnect(); setTimeout(() => bt.click(), 600); } }); }, { threshold:.6 }).observe(esc);
-  addEventListener('resize', pintar); pintar();
-})();
+
 
 (() => {
   const TX = [["Un puerto de postal", "El punto de partida: una foto del puerto con su puente y el cielo al atardecer."], ["Los planos de profundidad", "Se recortan el edificio, el puente y los barcos en planos para que los perros puedan pasar por delante."], ["Entran los perros", "Dos perros de otra foto, recortados pelo por pelo, a una escala imposible."], ["El reflejo", "Su reflejo en el agua los apoya en la escena."], ["Salpicaduras", "Agua que salta alrededor de las patas: es lo que cose a los perros con el puerto."], ["El perro del cielo", "Un tercer perro, gigante, jugando con una soga sobre el edificio."], ["Luz, color y agua", "Se ajustan curvas, niveles y color de todas las capas, se suman espuma y oleaje, y recién ahí todo parece una sola foto."]], ims = [...document.querySelectorAll('#vista img')], rot = document.getElementById('rot'), pt = document.getElementById('pt');

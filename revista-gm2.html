@@ -54,7 +54,11 @@
   .cierre { display:flex; justify-content:center; padding:4vmin 7vw 12vmin; }
   .solo-movil { display:none; } .mosaico-gm h2 { font:600 15px/1 "ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; padding:0 4vw 2vh; opacity:.85; }
   .solo-cel { display:none; }
-  .flip::after { content:"↻"; position:absolute; right:8px; bottom:8px; z-index:3; width:30px; height:30px; border-radius:50%; background:#fbe6d4; color:#2e2a26; display:grid; place-items:center; font:700 16px/1 "ArchivoBtn",sans-serif; pointer-events:none; }
+  .flip::after { content:"↻  Girar"; position:absolute; right:10px; bottom:10px; z-index:3; padding:.7em 1.1em; border-radius:999px; background:#fbe6d4; color:#2e2a26; font:600 13px/1 "ArchivoBtn",sans-serif; letter-spacing:.1em; text-transform:uppercase; pointer-events:none; animation:late 2.4s ease-in-out infinite; }
+  .flip.v::after { content:"↻  Volver"; }
+  .flips.sen .flip::after { right:50%; translate:50% 0; bottom:8px; font-size:11px; padding:.65em .9em; white-space:nowrap; }
+  @keyframes late { 0%,100% { scale:1; } 50% { scale:1.1; } }
+  @media (prefers-reduced-motion:reduce) { .flip::after { animation:none; } }
   @media (max-width:700px) { .libro { --H:64vw; } .capitulos { display:none; } .solo-compu { display:none; } .solo-cel { display:inline; }
     .fila-libro { gap:0; position:relative; }
     .flecha { position:absolute; top:50%; translate:0 -50%; z-index:30; width:40px; height:56px; aspect-ratio:auto; border-radius:0; background:none; color:#fbe6d4; } .flecha:active { translate:0 -50%; opacity:.6; } #fI { left:0; } #fD { right:0; }

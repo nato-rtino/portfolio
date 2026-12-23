@@ -66,10 +66,16 @@
   .ch { display:none; }
   @media (max-width:700px) {
     .escenario { height:auto; top:8vh; justify-content:flex-start; padding:0 0 3vh; gap:2.4vh; }
-    .escenario .ch { display:grid; place-items:center; position:absolute; top:32vw; translate:0 -50%; z-index:60; width:40px; height:56px; padding:0; border:0; background:none; cursor:pointer; color:#fbe6d4; -webkit-tap-highlight-color:transparent; }
+    .escenario .ch { display:grid; place-items:center; position:absolute; top:calc(2vh + 32vw); translate:0 -50%; z-index:60; width:40px; height:56px; padding:0; border:0; background:none; cursor:pointer; color:#fbe6d4; -webkit-tap-highlight-color:transparent; }
     .ch svg { width:26px; height:26px; fill:none; stroke:currentColor; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 1px 3px rgba(0,0,0,.7)); }
     .ch-izq { left:0; } .ch-der { right:0; } .ch:active { opacity:.6; }
     .cabeza .mano { margin-top:3vh; }
+  }
+  .solo-cel, .pista-movil { display:none; }
+  @media (max-width:700px) {
+    .solo-compu { display:none; } .solo-cel { display:inline; } .leyenda small { display:none; }
+    .recorrido { height:auto; } .escenario { position:relative; top:auto; padding:2vh 0 1vh; touch-action:pan-y; }
+    .pista-movil { display:block; text-align:center; font:600 12px/1.3 "ArchivoBtn",sans-serif; letter-spacing:.1em; text-transform:uppercase; opacity:.7; margin:0; }
   }
   .cierre { display:flex; justify-content:center; padding:10vmin 7vw 12vmin; }
 </style>
@@ -79,9 +85,9 @@
 
 <header class="cabeza">
   <h1 id="titulo" aria-label="Revista Riot"></h1>
-  <p>Mini revista y flyer. Acá están los diseños crudos, sin mockup: la tapa, tres pliegos y la contratapa. Seguí scrolleando para darle vuelta a las hojas.</p>
+  <p>Mini revista y flyer. Acá están los diseños crudos, sin mockup: la tapa, tres pliegos y la contratapa. <span class="solo-compu">Seguí scrolleando para darle vuelta a las hojas.</span><span class="solo-cel">Deslizá el dedo para darle vuelta a las hojas.</span></p>
   <div class="programas">Programas <b>InDesign · Photoshop</b></div>
-  <span class="mano">scrolleá para hojearla</span>
+  <span class="mano"><span class="solo-compu">scrolleá para hojearla</span><span class="solo-cel">deslizá para hojearla</span></span>
 </header>
 
 <section class="recorrido" id="recorrido" aria-label="Revista Riot, hojeable">
@@ -90,6 +96,7 @@
     <button class="ch ch-izq" id="chIzq" type="button" aria-label="Página anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button><button class="ch ch-der" id="chDer" type="button" aria-label="Página siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
     <div class="leyenda" id="leyenda" aria-live="polite"></div>
     <div class="segs" id="segs" role="group" aria-label="Ir a"></div>
+    <p class="pista-movil">Deslizá hacia la izquierda<br>para pasar de página</p>
   </div>
 </section>
 
@@ -160,11 +167,13 @@ function ajustarTapa() {
   const cap = .446 * .88 * Wp * .7;   // el zoom crece desde el centro de la franja visible del NOESNO (centro de la página, a media altura de las mayúsculas)
   cubierta.style.transformOrigin = `${(Wp / 2).toFixed(0)}px ${(Hp * TAPA[1] - cap / 2).toFixed(0)}px`;
 }
+const MOV = () => matchMedia('(max-width:700px)').matches;
+let uM = 0;
 const TAPA = [.004, .193];   // centro horizontal y línea de base, como fracción de la página
 let ultimo = -1;
 function pintar() {
   const r = rec.getBoundingClientRect(), total = rec.offsetHeight - alto();
-  const p = limitar(-r.top / total), u = p * (4 + U0) - U0;
+  const p = limitar(-r.top / total), u = MOV() ? uM : p * (4 + U0) - U0;
   const ts = hojas.map((_, i) => suave(limitar((u - i - .2) / .6)));
   hojas.forEach((h, i) => {
     const t = ts[i], vuelo = t > 0 && t < 1, z = vuelo ? 12 : (t >= 1 ? (i + 1) * .8 : (4 - i) * .8);
@@ -190,10 +199,14 @@ function pintar() {
     segs.forEach((s, i) => s.classList.toggle('on', i === k));
   }
 }
+let animM = 0;
+function irM(k) { cancelAnimationFrame(animM); const a = uM, t0 = performance.now(), D = 900; const paso = n => { const t = Math.min(1, (n - t0) / D); uM = a + (k - a) * suave(t); pintar(); if (t < 1) animM = requestAnimationFrame(paso); }; animM = requestAnimationFrame(paso); }
 function ir(i) {
+  if (MOV()) { irM(Math.max(0, Math.min(4, i))); return; }
   const total = rec.offsetHeight - alto(), top = rec.getBoundingClientRect().top + scrollY;
   scrollTo({ top: top + ((i + U0) / (4 + U0)) * total + 2, behavior: 'smooth' });
 }
+(() => { let x0 = null; const lib = document.querySelector('.escenario'); lib.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive:true }); lib.addEventListener('touchend', e => { if (x0 == null || !MOV()) return; const d = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(d) > 40) ir(Math.round(uM) + (d < 0 ? 1 : -1)); }); })();
 document.getElementById('chIzq').addEventListener('click', () => ir(Math.max(0, ultimo - 1)));
 document.getElementById('chDer').addEventListener('click', () => ir(Math.min(4, ultimo + 1)));
 let pend = false;

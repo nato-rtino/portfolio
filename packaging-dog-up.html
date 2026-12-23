@@ -45,7 +45,7 @@
   .pista { font:400 clamp(18px,1.7vw,24px)/1.1 "Hypercrack",cursive; text-transform:uppercase; color:var(--rojo); rotate:-1deg; text-align:center; min-height:1.2em; }
 
   .sec { padding:6vmin var(--pad) 0; }
-  .sec h2 { font:400 13px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.12em; opacity:.8; margin-bottom:1.4vmin; }
+  .sec h2 { font:600 clamp(28px,4.4vw,56px)/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; margin-bottom:.4em; text-wrap:balance; }
   .sec p { max-width:36em; font:400 clamp(16px,1.25vw,18px)/1.45 "Barlow",sans-serif; text-wrap:pretty; }
   .mesa2 { display:flex; flex-direction:column; align-items:center; gap:1.4vh; padding:0 0 4vh; }
   .escena2 { position:relative; width:min(100% - 8vw, 1240px); margin:0 auto; height:min(72vh, 100vw); perspective:2200px; overflow:hidden; cursor:grab; touch-action:pan-y; user-select:none; -webkit-user-select:none; }
@@ -314,7 +314,7 @@ window.__dog = { pintar, get T() { return T_; }, ang: (x, y) => { ox = x; oy = y
 // ── Packaging secundario: la lámina se enrolla, se infla y se crimpa (malla de parches con matrix3d)
 (() => {
   const esc = document.getElementById('escena2'), cam = document.getElementById('cam2'), br = document.getElementById('barra2');
-  const L = 593, H = 547, NU = 48, NF = 34, F0 = -.453, F1 = .547, FC = .212, TY = 248;
+  const MOV = matchMedia('(max-width:700px)').matches, L = 593, H = 547, NU = MOV ? 26 : 48, NF = MOV ? 20 : 34, F0 = -.453, F1 = .547, FC = .212, TY = 248;
   const R = H / (2 * Math.PI), RY = 104, RZ = 62, PY = 116;
   const sm = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
   const cw = L / NU, ch = H / NF, B = 1.4, quads = [];
@@ -366,8 +366,8 @@ window.__dog = { pintar, get T() { return T_; }, ang: (x, y) => { ox = x; oy = y
   }
   br.addEventListener('input', () => { cancelAnimationFrame(raf); pintar(br.value / 1000); });
   let raf = 0, visto = false;
-  function reproducir() { const t0 = performance.now(); const paso = n => { const t = (n - t0) / 6500; if (t >= 1) { pintar(1); return; } pintar(t); raf = requestAnimationFrame(paso); }; raf = requestAnimationFrame(paso); }
-  new IntersectionObserver(es => { if (es[0].isIntersecting && !visto) { visto = true; reproducir(); } }, { threshold: .55 }).observe(esc);
+  function reproducir() { const t0 = performance.now(); const paso = n => { const t = (n - t0) / 4800; if (t >= 1) { pintar(1); return; } pintar(t); raf = requestAnimationFrame(paso); }; raf = requestAnimationFrame(paso); }
+  new IntersectionObserver(es => { if (es[0].isIntersecting && !visto) { visto = true; reproducir(); } }, { threshold: .25 }).observe(esc);
   let arr = null;
   esc.addEventListener('pointerdown', e => { arr = { x:e.clientX, y:e.clientY, ox, oy }; esc.classList.add('arrastra'); esc.setPointerCapture(e.pointerId); cancelAnimationFrame(raf); });
   esc.addEventListener('pointermove', e => { if (!arr) return; ox = Math.max(-170, Math.min(170, arr.ox + (e.clientX - arr.x) * .5)); oy = Math.max(-60, Math.min(60, arr.oy - (e.clientY - arr.y) * .3)); ajustar(); });
