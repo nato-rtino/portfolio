@@ -22,3 +22,13 @@
 .bt.bt.claro { --fondo:#fbe6d4; --tinta:#2e2a26; }          /* para fondos oscuros */
 .bt.bt.oscuro { --fondo:#2e2a26; --tinta:#fbe6d4; }
 @media (prefers-reduced-motion: reduce) { .bt.bt, .bt.bt * { transition:none !important; } }
+
+/* celular: nunca debe sobrar scroll de costado; botones más chicos; líneas de datos que se acomodan */
+html, body { overflow-x:clip; max-width:100%; }
+.cabeza .cat { flex-wrap:wrap; row-gap:.6em; }
+@media (max-width:700px) {
+  .bt.bt { font-size:14px; }
+  .bt.bt.chico { font-size:12.5px; }
+  .bt.bt .tx { padding:.5em 1.1em; }
+}
+.cabeza .cat b { white-space:nowrap; }

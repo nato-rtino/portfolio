@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Peluchicidio · Fotolibro · Natalia Ortino</title>
-<link rel="stylesheet" href="botones.css"><script defer src="botones.js"></script>
+<link rel="stylesheet" href="botones.css"><script defer src="botones.js"></script><script defer src="movil.js"></script>
 <style>
   @font-face { font-family:"Barlow"; src:url("fuentes/barlow/Barlow-Regular.ttf"); font-weight:400; }
   @font-face { font-family:"BarlowSC"; src:url("fuentes/barlow/BarlowSemiCondensed-SemiBold.ttf"); font-weight:600; }
@@ -20,7 +20,7 @@
   .cabeza { padding:7vmin var(--pad) 1vmin; }
   .cabeza h1 { font:600 clamp(44px,8.6vw,124px)/.95 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; text-wrap:balance; }
   .pal { display:inline-block; white-space:nowrap; margin-right:.28em; } .pal b { font-weight:inherit; display:inline-block; font-variation-settings:"wdth" 68, "wght" var(--w); }
-  .cabeza .cat { display:flex; gap:.9em; align-items:baseline; margin-top:2.6vmin; font:400 12px/1 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; opacity:.85; }
+  .cabeza .cat { display:flex; gap:.6em 2.2em; align-items:baseline; margin-top:2.6vmin; font:400 12px/1 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; opacity:.85; }
   .cabeza .cat b { font:400 15px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:none; letter-spacing:.01em; }
   .cabeza p { max-width:38em; margin-top:3vmin; font:400 clamp(16px,1.3vw,19px)/1.45 "Barlow",sans-serif; text-wrap:pretty; }
 
@@ -60,6 +60,8 @@
   .tiras button { padding:0; border:2px solid transparent; background:none; cursor:pointer; opacity:.6; line-height:0; }
   .tiras button img { height:44px; width:auto; display:block; }
   .tiras button[aria-current="true"] { border-color:var(--claro); opacity:1; }
+  .solo-movil { display:none; }
+  @media (max-width:700px) { .visor, .nav { display:none; } .solo-movil { display:block; margin-top:3vh; } .solo-compu { display:none; } .libro { padding:7vmin 0 2vmin; } .libro h2, .libro > p { padding:0 var(--pad); } .video { margin-top:3vmin; } }
   .lb { position:fixed; inset:0; z-index:50; background:rgba(20,18,16,.95); display:none; align-items:center; justify-content:center; cursor:zoom-out; }
   .lb.on { display:flex; } .lb img { max-width:96vw; max-height:94vh; }
 </style>
@@ -70,7 +72,7 @@
 <header class="cabeza">
   <h1 id="titulo" aria-label="Peluchicidio"></h1>
   <p>Un fotolibro de investigación policial: los cadáveres de los peluches de la casa y una sospechosa, Ámbar. Entre las fotos de la escena y los expedientes, hay que descubrir qué pasó. Primero el video; después, el fotolibro para hojear.</p>
-  <div class="cat">Programas <b>InDesign · Photoshop</b> · Video <b>CapCut</b></div>
+  <div class="cat"><span>Programas <b>InDesign · Photoshop</b></span><span>Video <b>CapCut</b></span></div>
 </header>
 
 <section class="video" aria-label="Video del fotolibro Peluchicidio">
@@ -81,7 +83,8 @@
 
 <section class="libro">
   <h2>El fotolibro</h2>
-  <p>Cada pliego es de 50 × 20 cm. Pasá las páginas tocándolas, con Anterior y Siguiente, o deslizando.</p>
+  <p>Cada pliego es de 50 × 20 cm. <span class="solo-compu">Pasá las páginas tocándolas, con Anterior y Siguiente, o deslizando.</span><span class="solo-movil" style="display:none">Se pasa solo; también podés deslizar con el dedo. Tocá una página para verla grande.</span></p>
+  <div class="solo-movil" id="mpel"></div>
   <div class="visor" id="visor"></div>
   <div class="nav"><button type="button" class="bt chico" id="ant"><span class="fl fl-izq">←</span> Anterior</button><span id="cuenta"></span><button type="button" class="bt chico" id="ampliar">Ver en grande</button><button type="button" class="bt chico" id="sig">Siguiente <span class="fl">→</span></button></div>
   <div class="tiras" id="tiras" hidden></div>
@@ -167,6 +170,7 @@ lb.addEventListener('click', () => lb.classList.remove('on'));
 addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('on'); if (e.key === 'ArrowRight') pasar(1); if (e.key === 'ArrowLeft') pasar(-1); });
 let x0 = null; visor.addEventListener('touchstart', e => x0 = e.touches[0].clientX, { passive:true }); visor.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) pasar(dx < 0 ? 1 : -1); x0 = null; });
 ver(0);
+addEventListener('DOMContentLoaded', () => { const it = [{ src:'img/fotolibro/pg/p1.jpg', cap:'Tapa', v:'m' }]; for (let n = 2; n <= 14; n++) ['izq', 'der'].forEach(l => it.push({ src:`img/fotolibro/pg/p${n}.jpg`, mitad:l, v:'h', cap:`Pliego ${n - 1}`, grande:`img/fotolibro/pg/p${n}.jpg` })); MovilLibro(document.getElementById('mpel'), it); });
 </script>
 </body>
 </html>
