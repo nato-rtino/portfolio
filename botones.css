@@ -32,3 +32,9 @@ html, body { overflow-x:clip; max-width:100%; }
   .bt.bt .tx { padding:.5em 1.1em; }
 }
 .cabeza .cat b { white-space:nowrap; }
+
+/* transición suave entre páginas (Chrome y Safari recientes; el resto navega normal) */
+@view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation:.25s ease both vt-fuera; } ::view-transition-new(root) { animation:.35s ease both vt-entra; }
+  @keyframes vt-fuera { to { opacity:0; } } @keyframes vt-entra { from { opacity:0; translate:0 14px; } }
+  @media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation:none !important; } }

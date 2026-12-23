@@ -213,5 +213,6 @@ medir(); dibujar();
 // se pliega sola la primera vez que aparece
 new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { ob.disconnect(); setTimeout(() => { if (t === 0) ir(0, 1, 7000); }, 900); } }, { threshold: .6 }).observe(escena);
 </script>
+<script src="obra.js"></script>
 </body>
 </html>

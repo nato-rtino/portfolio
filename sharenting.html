@@ -44,7 +44,7 @@
   .nota { padding:6vmin var(--pad) 2vmin; font:400 12px/1.5 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; opacity:.7; max-width:60em; }
   .cierre { display:flex; justify-content:center; padding:4vmin 7vw 12vmin; }
   /* celular: los cuatro afiches se pasan con el dedo, uno por pantalla (Swiper) */
-  .piezas .swiper { overflow:hidden; padding-bottom:44px; }
+  .piezas .swiper { overflow:hidden; position:relative; }
   .piezas .swiper-slide { height:auto; box-sizing:border-box; }
   .piezas .swiper-pagination { bottom:6px !important; }
   .piezas .swiper-pagination-bullet { background:#fbe6d4; opacity:.35; width:9px; height:9px; }
@@ -52,11 +52,18 @@
   @media (max-width:700px) {
     .que { padding:7vh var(--pad) 1vh; gap:3vh; } .que h2 { margin-bottom:1vh; }
     .piezas { padding:6vh 0 2vh; } .piezas > h2 { padding:0 var(--pad); }
-    .piezas .swiper-slide { display:flex; flex-direction:column; gap:2.4vh; padding:2vh 0 1vh; }
+    .piezas .swiper { height:calc(100svh - 176px); min-height:430px; padding-bottom:30px; }
+    .piezas .swiper-slide { display:flex; flex-direction:column; gap:1.2vh; padding:0; height:100%; }
     .piezas .rev { opacity:1; translate:none; }
-    .pieza { display:flex; }
-    .img img { max-height:62vh; margin:0 auto; width:auto; max-width:100%; }
-    .txt { padding:0 2px; } .dato { font-size:64px; } .txt p { font-size:15px; } .num { font-size:20px; }
+    .pieza { display:flex; padding:0; }
+    .pieza .img { flex:1 1 0; min-height:0; display:flex; align-items:center; justify-content:center; }
+    .img img { max-height:100%; width:auto; max-width:100%; height:auto; margin:0 auto; object-fit:contain; }
+    .txt { flex:none; padding:0 2px; display:grid; grid-template-columns:auto 1fr; column-gap:12px; align-items:baseline; }
+    .num { grid-column:1 / -1; font-size:17px; } .dato { font-size:46px; margin:0; } .dato small { font-size:.34em; }
+    .txt p { font-size:13.5px; line-height:1.35; grid-column:1 / -1; margin-top:.4em; } .fuente { grid-column:1 / -1; margin-top:.6em; font-size:10.5px; }
+    .sw-flecha { position:absolute; top:38%; z-index:5; width:44px; height:44px; border:0; border-radius:50%; background:#fbe6d4; color:#2e2a26; font:700 20px/1 "Helvetica Neue",Arial,sans-serif; box-shadow:0 4px 0 #b89b84, 0 6px 14px rgba(0,0,0,.35); cursor:pointer; display:grid; place-items:center; }
+    .sw-flecha:active { translate:0 3px; box-shadow:0 1px 0 #b89b84; } .sw-flecha.swiper-button-disabled { opacity:.25; }
+    .sw-flecha.ant { left:4px; } .sw-flecha.sig { right:4px; }
   }
   @media (max-width:820px) { .que, .pieza { grid-template-columns:1fr; } .pieza:nth-of-type(even) .img { order:0; } }
   @media (prefers-reduced-motion:reduce) { .rev { opacity:1; translate:none; transition:none; } }
@@ -117,7 +124,8 @@ addEventListener('DOMContentLoaded', () => {
   const sec = document.querySelector('.piezas'), arts = [...sec.querySelectorAll('.pieza')];
   const sw = document.createElement('div'); sw.className = 'swiper'; sw.innerHTML = '<div class="swiper-wrapper"></div><div class="swiper-pagination"></div>';
   const w = sw.querySelector('.swiper-wrapper'); arts.forEach(a => { a.classList.add('swiper-slide'); w.appendChild(a); }); sec.appendChild(sw);
-  new Swiper(sw, { slidesPerView:1.12, spaceBetween:14, centeredSlides:true, autoHeight:false, grabCursor:true, pagination:{ el:sw.querySelector('.swiper-pagination'), clickable:true }, a11y:{ enabled:true }, keyboard:{ enabled:true } });
+  sw.insertAdjacentHTML('beforeend', '<button type="button" class="sw-flecha ant" aria-label="Afiche anterior">←</button><button type="button" class="sw-flecha sig" aria-label="Afiche siguiente">→</button>');
+  new Swiper(sw, { slidesPerView:1, spaceBetween:14, grabCursor:true, navigation:{ prevEl:sw.querySelector('.sw-flecha.ant'), nextEl:sw.querySelector('.sw-flecha.sig'), disabledClass:'swiper-button-disabled' }, pagination:{ el:sw.querySelector('.swiper-pagination'), clickable:true }, a11y:{ enabled:true }, keyboard:{ enabled:true } });
   const fotos = arts.map(a => a.querySelector('img').src);
   arts.forEach((a, i) => a.querySelector('.img').addEventListener('click', e => { e.stopImmediatePropagation(); MovilZoom(fotos, i); }, true));
 });
@@ -135,5 +143,6 @@ const lb = document.getElementById('lb');
 document.querySelectorAll('.img').forEach(b => b.addEventListener('click', () => { lb.querySelector('img').src = b.querySelector('img').src; lb.querySelector('img').alt = b.querySelector('img').alt; lb.classList.add('on'); }));
 lb.addEventListener('click', () => lb.classList.remove('on')); addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('on'); });
 </script>
+<script src="obra.js"></script>
 </body>
 </html>
