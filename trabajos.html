@@ -130,9 +130,9 @@
   .estante { display:none; }
   @media (max-width:767px) {
     .estante { display:block; margin:0 0 30px; }
-    .estante .pila { display:flex; align-items:flex-end; gap:0; overflow-x:auto; scroll-snap-type:x mandatory; padding:14px calc((100vw - 60vw) / 2) 40px; perspective:900px; scrollbar-width:none; overscroll-behavior-x:contain; touch-action:pan-x pan-y; background:linear-gradient(0deg,transparent 30px,#8a735f 30px,#8a735f 38px,#4d4036 38px,#4d4036 41px,transparent 41px); }
+    .estante .pila { display:flex; align-items:center; gap:0; overflow-x:auto; scroll-snap-type:x mandatory; padding:14px calc((100vw - 60vw) / 2) 40px; perspective:900px; scrollbar-width:none; overscroll-behavior-x:contain; touch-action:pan-x pan-y;  }
     .estante .pila::-webkit-scrollbar { display:none; }
-    .tapa { --H:60vw; position:relative; flex:none; width:min(66vw, calc(var(--H) * var(--ar))); margin:0 -1vw; scroll-snap-align:center; display:block; text-decoration:none; color:inherit; transform-style:preserve-3d; will-change:transform; transition:transform .12s linear; }
+    .tapa { --H:60vw; position:relative; flex:none; width:min(66vw, calc(var(--H) * var(--ar))); margin:0 var(--mr,0) 0 var(--ml,0); translate:0 var(--dy,0); scroll-snap-align:center; display:block; text-decoration:none; color:inherit; transform-style:preserve-3d; will-change:transform; transition:transform .12s linear; }
     .tapa .f { position:relative; display:flex; width:100%; aspect-ratio:var(--ar); }
     .tapa img { display:block; width:100%; height:100%; object-fit:cover; }
     .tapa .cara { position:relative; flex:1; min-width:0; overflow:hidden; background:#38332e; box-shadow:0 14px 24px rgba(0,0,0,.55); }
@@ -175,6 +175,7 @@
     /* mockup con fondo transparente */
     .t-mockup .cara { background:none; box-shadow:none; overflow:visible; } .t-mockup img { object-fit:contain; filter:drop-shadow(0 12px 14px rgba(0,0,0,.55)); }
     /* fotomontaje: ventana de un editor de imagen, con barra de pestaña, herramientas y estado */
+    .t-ps { width:min(76vw, calc(var(--H) * var(--ar))); }
     .t-ps .cara { background:#535353; padding:22px 16px 18px 20px; border-radius:6px; box-shadow:0 14px 22px rgba(0,0,0,.55); border:1px solid #1f1f1f; }
     .t-ps .cara::before { content:""; position:absolute; left:0; right:0; top:0; height:20px; background:#2b2b2b; border-bottom:1px solid #1a1a1a; }
     .t-ps .cara .pest { position:absolute; left:6px; top:4px; right:6px; height:16px; display:flex; align-items:center; gap:4px; font:600 8px/1 "ArchivoBtn",sans-serif; letter-spacing:.06em; color:#d6d6d6; white-space:nowrap; overflow:hidden; z-index:1; }
@@ -192,7 +193,6 @@
     .t-cd .disco { position:absolute; right:-18%; top:6%; width:88%; aspect-ratio:1; border-radius:50%; background:radial-gradient(circle,#2e2a26 0 11%,#d8dbe0 11.5% 17%,transparent 17.5%),conic-gradient(#d9dde2,#a8aeb8,#eef0f3,#9aa1ac,#dfe3e8,#b4bac4,#d9dde2); box-shadow:0 8px 16px rgba(0,0,0,.45); }
     .t-cd .lomo { width:9px; background:linear-gradient(90deg,#15110f,#3a3430); border-radius:2px 0 0 2px; box-shadow:none; } .t-cd .lomo i { display:none; }
     .t-cd .cara { z-index:1; border-radius:0 2px 2px 0; }
-    .t-cd { margin-right:14vw; }
     /* naipes en abanico */
     .t-naipes .f { aspect-ratio:1; }
     .t-naipes .n { position:absolute; left:50%; top:50%; width:100%; aspect-ratio:16/9; translate:-50% -50%; border-radius:6% / 10%; overflow:hidden; background:#fff; border:5px solid #fff; box-shadow:0 8px 16px rgba(0,0,0,.5); transform-origin:50% 120%; }
@@ -333,40 +333,40 @@ function mostrar(id, inicial) {
 
 // cada obra se muestra con su formato real: libro, revista, fanzine, afiche, díptico, caja, disco, naipes...
 const FORMATO = {
-  'escena-feliz.html': { t:'folleto', img:'img/a5.jpg', ar:1061/1500, n:'Editorial plegable', H:'64vw' },
-  'historias-pares.html': { t:'libro', img:'img/bio/p-01.jpg', ar:2000/2837, n:'Libro', lomo:'Historias pares & dispares', H:'64vw' },
-  'epic-butter.html': { t:'folleto', img:'img/eb/dip-tapa.jpg', ar:1400/1964, n:'Díptico pop-up', H:'64vw' },
-  'sharenting.html': { t:'afiche', img:'img/sh/s1.jpg', ar:1415/2000, n:'Afiches', H:'64vw' },
-  'fanzine-santo-archivo.html': { t:'fanzine', img:'img/fanzine/p1.jpg', pags:[1,2,3,4].map(n => `img/fanzine/p${n}.jpg`), ar:1.2, pa:(900/1290).toFixed(4), H:'84vw', n:'Fanzine semiabierto' },
-  'fanzine-foco.html': { t:'fanzine', img:'img/foco/p1.jpg', pags:[1,2,3,4].map(n => `img/foco/p${n}.jpg`), ar:1.2, pa:(1240/1754).toFixed(4), H:'84vw', n:'Fanzine semiabierto' },
-  'papeleria-foco.html': { t:'folleto', img:'img/foco/carpeta-r.webp', ar:1100/1574, n:'Carpeta', H:'60vw' },
-  'postales-foco.html': { t:'afiche', img:'img/foco/po1.webp', ar:1600/1128, n:'Postales', H:'48vw', up:'5vw' },
-  'diptico-foco.html': { t:'folleto', img:'img/foco/dx-r.webp', ar:1000/1414, n:'Díptico', H:'64vw' },
-  'roof-n-co.html': { t:'caja', img:'img/roof/f1.webp', ar:1, n:'Caja del kit', lat:'#0f5a4e', H:'52vw' },
-  'fernet-branca.html': { t:'afiche', img:'img/fer/a1.webp', ar:1100/1555, n:'Afiches', H:'60vw' },
-  'revista-riot.html': { t:'revista', img:'img/riot/tapa.jpg', ar:1285/1800, n:'Revista', lomo:'Riot', H:'64vw' },
-  'senaletica-bodleian.html': { t:'manual', img:'img/bab/s01.jpg', ar:1872*.53/1053, n:'Manual de señalética', lomo:'Manual de señalética', H:'62vw' },
-  'lobo-estepario.html': { t:'libro', img:'img/lobo/tapa-frente.jpg', ar:880/1358, n:'Libro · cubierta con solapas', lomo:'El lobo estepario', H:'66vw' },
-  'fotolibro-peluchicidio.html': { t:'libro', img:'img/fotolibro/pg/p1.jpg', ar:1.25, n:'Fotolibro horizontal', lomo:'Peluchicidio' },
-  'revista-gm2.html': { t:'revista', img:'img/gm2/p00.jpg', ar:2000/2828, n:'Revista', lomo:'Segunda Guerra Mundial', H:'60vw' },
-  'egg-lab.html': { t:'folleto', img:'img/egg/fuera-der.jpg', ar:1500/4243, n:'Brochure díptico', H:'62vw' },
-  'infografia-minamata.html': { t:'afiche', img:'img/mina/infografia.jpg', ar:4200/5940, n:'Infografía A2', H:'60vw' },
-  'packaging-dog-up.html': { t:'caja', img:'img/pack/tapa.jpg', ar:1412/828, n:'Packaging', lat:'#e9502d', H:'50vw', up:'5vw' },
-  'fotomontaje-bosque.html': { t:'ps', img:'img/fm/chica-llamas.jpg', ar:4961/3508*0.86, n:'Fotomontaje', H:'56vw', arch:'arde-el-bosque.psd' },
-  'fotomontaje-pekin.html': { t:'ps', img:'img/fm/pekin.jpg', ar:1080/1350*0.86, n:'Fotomontaje', H:'60vw', arch:'pekin.psd' },
-  'fotomontaje-pastas.html': { t:'ps', img:'img/fm/pastas.jpg', ar:1754/2480*0.86, n:'Fotomontaje', H:'60vw', arch:'good-hair-day-pasta.psd' },
-  'fotomontaje-perros.html': { t:'ps', img:'img/fm/perros-gigantes.jpg', ar:1080/566*0.8, n:'Fotomontaje', H:'42vw', arch:'gigantes-al-agua.psd' },
-  'tapa-cd-megadeth.html': { t:'cd', img:'img/cd/con-nombre.jpg', ar:1, n:'Tapa de CD', H:'52vw', up:'3vw' },
-  'tipografia-de-frente-al-mar.html': { t:'afiche', img:'img/tipo/poster1.jpg', ar:1694/2400, n:'Póster tipográfico', H:'64vw' },
-  'cartas-sumner-stone.html': { t:'naipes', imgs:['img/sumner/f1.jpg','img/sumner/m1.jpg','img/sumner/v1.jpg'], ar:1, n:'Naipes tipográficos', H:'62vw' },
-  'adolescencia-afiches.html': { t:'afiche', img:'img/adol/a1.jpg', ar:1400/1981, n:'Afiches', H:'60vw' },
-  'triptico-grafik-co.html': { t:'triptico', img:'img/triptico/exterior.jpg', ar:1.5, n:'Tríptico semiabierto', H:'66vw' }
+  'escena-feliz.html': { t:'folleto', img:'img/a5.jpg', ar:1061/1500, n:'Editorial plegable', H:'64vw', m:[2.5,4.6] },
+  'historias-pares.html': { t:'libro', img:'img/bio/p-01.jpg', ar:2000/2837, n:'Libro', lomo:'Historias pares & dispares', H:'64vw', m:[2.4,2.7] },
+  'epic-butter.html': { t:'folleto', img:'img/eb/dip-tapa.jpg', ar:1400/1964, n:'Díptico pop-up', H:'64vw', m:[0.9,4.8], dy:-1.0 },
+  'sharenting.html': { t:'afiche', img:'img/sh/s1.jpg', ar:1415/2000, n:'Afiches', H:'64vw', m:[0.7,-2.7], dy:2.8 },
+  'fanzine-santo-archivo.html': { t:'fanzine', img:'img/fanzine/p1.jpg', pags:[1,2,3,4].map(n => `img/fanzine/p${n}.jpg`), ar:1.2, pa:(900/1290).toFixed(4), H:'84vw', n:'Fanzine semiabierto', m:[-13.9,10.8], dy:9.5 },
+  'fanzine-foco.html': { t:'fanzine', img:'img/foco/p1.jpg', pags:[1,2,3,4].map(n => `img/foco/p${n}.jpg`), ar:1.2, pa:(1240/1754).toFixed(4), H:'84vw', n:'Fanzine semiabierto', m:[-13.9,10.8], dy:9.7 },
+  'papeleria-foco.html': { t:'folleto', img:'img/foco/carpeta-r.webp', ar:1100/1574, n:'Carpeta', H:'60vw', m:[2.6,4.7] },
+  'postales-foco.html': { t:'afiche', img:'img/foco/po1.webp', ar:1600/1128, n:'Postales', H:'48vw', m:[2.7,2.6] },
+  'diptico-foco.html': { t:'folleto', img:'img/foco/dx-r.webp', ar:1000/1414, n:'Díptico', H:'64vw', m:[2.8,4.8] },
+  'roof-n-co.html': { t:'caja', img:'img/roof/f1.webp', ar:1, n:'Caja del kit', lat:'#0f5a4e', H:'52vw', m:[2.6,2.3] },
+  'fernet-branca.html': { t:'afiche', img:'img/fer/a1.webp', ar:1100/1555, n:'Afiches', H:'60vw', m:[2.5,2.8] },
+  'revista-riot.html': { t:'revista', img:'img/riot/tapa.jpg', ar:1285/1800, n:'Revista', lomo:'Riot', H:'64vw', m:[2.9,2.2] },
+  'senaletica-bodleian.html': { t:'manual', img:'img/bab/s01.jpg', ar:1872*.53/1053, n:'Manual de señalética', lomo:'Manual de señalética', H:'62vw', m:[2.5,-4.5] },
+  'lobo-estepario.html': { t:'libro', img:'img/lobo/tapa-frente.jpg', ar:880/1358, n:'Libro · cubierta con solapas', lomo:'El lobo estepario', H:'66vw', m:[2.7,2.3] },
+  'fotolibro-peluchicidio.html': { t:'libro', img:'img/fotolibro/pg/p1.jpg', ar:1.25, n:'Fotolibro horizontal', lomo:'Peluchicidio', m:[2.8,2.4] },
+  'revista-gm2.html': { t:'revista', img:'img/gm2/p00.jpg', ar:2000/2828, n:'Revista', lomo:'Segunda Guerra Mundial', H:'60vw', m:[2.9,2.3] },
+  'egg-lab.html': { t:'folleto', img:'img/egg/fuera-der.jpg', ar:1500/4243, n:'Brochure díptico', H:'62vw', m:[2.8,4.5] },
+  'infografia-minamata.html': { t:'afiche', img:'img/mina/infografia.jpg', ar:4200/5940, n:'Infografía A2', H:'60vw', m:[2.8,2.2] },
+  'packaging-dog-up.html': { t:'caja', img:'img/pack/tapa.jpg', ar:1412/828, n:'Packaging', lat:'#e9502d', H:'50vw', m:[2.8,3.0] },
+  'fotomontaje-bosque.html': { t:'ps', img:'img/fm/chica-llamas.jpg', ar:4961/3508*0.86, n:'Fotomontaje', H:'56vw', arch:'arde-el-bosque.psd', m:[0.8,2.3] },
+  'fotomontaje-pekin.html': { t:'ps', img:'img/fm/pekin.jpg', ar:1080/1350*0.86, n:'Fotomontaje', H:'60vw', arch:'pekin.psd', m:[0.7,2.1] },
+  'fotomontaje-pastas.html': { t:'ps', img:'img/fm/pastas.jpg', ar:1754/2480*0.86, n:'Fotomontaje', H:'60vw', arch:'good-hair-day-pasta.psd', m:[0.7,2.3] },
+  'fotomontaje-perros.html': { t:'ps', img:'img/fm/perros-gigantes.jpg', ar:1080/566*0.8, n:'Fotomontaje', H:'52vw', arch:'gigantes-al-agua.psd', m:[1.1,1.9] },
+  'tapa-cd-megadeth.html': { t:'cd', img:'img/cd/con-nombre.jpg', ar:1, n:'Tapa de CD', H:'52vw', m:[2.5,11.7] },
+  'tipografia-de-frente-al-mar.html': { t:'afiche', img:'img/tipo/poster1.jpg', ar:1694/2400, n:'Póster tipográfico', H:'64vw', m:[2.9,2.2], dy:1.0 },
+  'cartas-sumner-stone.html': { t:'naipes', imgs:['img/sumner/f1.jpg','img/sumner/m1.jpg','img/sumner/v1.jpg'], ar:1, n:'Naipes tipográficos', H:'62vw', m:[10.9,11.2], dy:2.3 },
+  'adolescencia-afiches.html': { t:'afiche', img:'img/adol/a1.jpg', ar:1400/1981, n:'Afiches', H:'60vw', m:[2.8,2.3] },
+  'triptico-grafik-co.html': { t:'triptico', img:'img/triptico/exterior.jpg', ar:1.5, n:'Tríptico semiabierto', H:'66vw', m:[-13.8,-3.1], dy:6.7 }
 };
 const CINTA = '<img class="cinta" src="img/papel/cinta-scotch-alfa.png" alt="">';
 const nido = (imgs, estilo, k = 0, num = '') => `<span class="hj${k ? '' : ' c'}" style="background-image:url(${imgs[k]});${estilo ? estilo(k) : ''}">${k ? '' : num}${k + 1 < imgs.length ? nido(imgs, estilo, k + 1) : ''}</span>`;
 function figura(o, k) {
   if (!o[4]) return `<a class="tapa t-vacio" href="#" data-n="Próximamente" aria-label="${o[1]} (próximamente)" style="--ar:.78;--H:54vw"><span class="f"><span class="lomo"><i>${o[1]}</i></span><span class="cara"><span class="nota">${o[1]}<em>Próximamente</em></span><b>${String(k + 1).padStart(2, '0')}</b></span></span></a>`;
-  const F = FORMATO[o[4]] || { t:'afiche', img:o[5], ar:5/2, n:'Obra' }, num = `<b>${String(k + 1).padStart(2, '0')}</b>`, st = `--ar:${F.ar.toFixed(4)};${F.H ? '--H:' + F.H + ';' : ''}${F.lat ? '--lat:' + F.lat + ';' : ''}${F.up ? 'margin-bottom:' + F.up + ';' : ''}`;
+  const F = FORMATO[o[4]] || { t:'afiche', img:o[5], ar:5/2, n:'Obra' }, num = `<b>${String(k + 1).padStart(2, '0')}</b>`, st = `--ar:${F.ar.toFixed(4)};${F.H ? '--H:' + F.H + ';' : ''}${F.lat ? '--lat:' + F.lat + ';' : ''}${F.m ? '--ml:' + F.m[0] + 'vw;--mr:' + F.m[1] + 'vw;' : ''}${F.dy ? '--dy:' + F.dy + 'vw;' : ''}`;
   const im = `<img src="${F.img}" alt="" loading="${k < 4 ? 'eager' : 'lazy'}">`;
   let f;
   if (F.t === 'libro' || F.t === 'revista') f = `<span class="lomo"><i>${F.lomo || ''}</i></span><span class="cara">${im}${num}</span>`;
