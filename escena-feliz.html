@@ -118,6 +118,45 @@
   .migas a { color:inherit; text-decoration:none; } .migas a:hover, .migas a:focus-visible { text-decoration:underline; outline:none; } .migas i { font-style:normal; margin:0 .7em; opacity:.6; }
   #pista { position:absolute; bottom:3vh; width:100%; text-align:center; font:14px "Helvetica Neue",Arial,sans-serif; color:#24357f; }
 </style>
+<style>
+  /* celular: el carrusel y el certificado se pasan con el dedo (scroll horizontal con imán) */
+  .movil, .pager { display:none; }
+  .pistas, .hojas { position:relative; }
+  .pager { align-items:center; justify-content:center; gap:14px; }
+  .pager button.fl2 { flex:none; width:44px; aspect-ratio:1; border:0; border-radius:50%; background:#fbe6d4; color:#2e2a26; cursor:pointer; display:grid; place-items:center; box-shadow:0 4px 0 #b89b84; }
+  .pager button.fl2:active { translate:0 3px; box-shadow:0 1px 0 #b89b84; } .pager button.fl2:disabled { opacity:.3; box-shadow:none; }
+  .pager button.fl2 svg { width:46%; height:46%; }
+  .pager .pts { display:flex; gap:8px; align-items:center; }
+  .pager .pts button { width:9px; height:9px; padding:0; border:0; border-radius:50%; background:currentColor; opacity:.3; cursor:pointer; position:relative; }
+  .pager .pts button::before { content:""; position:absolute; inset:-10px; }
+  .pager .pts button[aria-current="true"] { opacity:1; width:22px; border-radius:6px; }
+  .lbm { position:fixed; inset:0; z-index:60; background:rgba(20,18,16,.96); display:none; align-items:center; justify-content:center; padding:2vh 2vw; cursor:zoom-out; } .lbm.on { display:flex; } .lbm img { max-width:100%; max-height:96vh; object-fit:contain; }
+  @media (max-width:700px) {
+    .carrusel { display:none; }
+    .movil { display:block; background:#2e2a26; color:#fbe6d4; padding:7vh 0 6vh; }
+    .movil h2 { font:400 15px/1 "Hypercrack",cursive; text-transform:uppercase; padding:0 9vw 2vh; opacity:.8; }
+    .pistas { display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; padding:0 8vw; scrollbar-width:none; overscroll-behavior-x:contain; }
+    .pistas::-webkit-scrollbar { display:none; }
+    .slide { flex:0 0 84vw; scroll-snap-align:center; }
+    .slide button { display:block; width:100%; padding:0; border:0; background:none; cursor:zoom-in; }
+    .slide img { display:block; width:100%; aspect-ratio:1061/1500; height:auto; border-radius:6px; box-shadow:0 14px 34px rgba(0,0,0,.45); }
+    .slide p { margin-top:1.4vh; font:400 13px/1.3 "Hypercrack",cursive; text-transform:uppercase; opacity:.85; }
+    .slide small { color:#fbe6d4; opacity:.6; margin-right:.5em; }
+    .movil .pager { display:flex; margin-top:3vh; }
+    .hojas { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; overscroll-behavior-x:contain; }
+    .hojas::-webkit-scrollbar { display:none; }
+    .hojas > .datos, .hojas > .clausulas > .clau, .hojas > .firma { flex:0 0 100%; min-width:0; scroll-snap-align:start; padding:0 2px; margin:0; }
+    .hojas > .clausulas { display:contents; }
+    .hojas > .datos { display:flex; flex-direction:column; justify-content:center; gap:1.6em; } .hojas > .datos div { margin:0; font-size:12px; } .hojas > .datos b { font-size:26px; }
+    .hojas > .firma { flex-direction:column; align-items:center; justify-content:center; gap:5vh; padding-top:6vh; }
+    .hojas > .firma .linea { flex:none; width:80%; }
+    .hojas > .firma .linea em { font-size:46px; left:12%; bottom:.5em; }
+    .hojas > .firma .sello { width:128px; }
+    .cert > .pager { display:flex; margin-top:3vh; color:#2e2a26; }
+    .cert .pager button.fl2 { background:#2e2a26; color:#fbe6d4; box-shadow:0 4px 0 #000; }
+    .desarrollo { padding:9vh 5vw 10vh; }
+  }
+</style>
 </head>
 <body>
 <nav class="migas" aria-label="Dónde estás"><a href="trabajos.html#todo">Trabajos</a><i>/</i><a href="trabajos.html#editorial">Editorial</a><i>/</i><span aria-current="page">Adopción</span></nav>
@@ -132,6 +171,7 @@
 <div class="recorrido" id="recorrido">
 <section class="titulo" id="titulo"><h1>Adopción</h1><h2>y otros puntos de vista</h2><p>Un relato visual desde la mirada del adoptado.</p></section>
 <section class="carrusel" id="carrusel"><canvas class="fondo-confeti" id="fondoConfeti" aria-hidden="true"></canvas><div class="cadena" id="cadena" role="list"></div><div class="progreso" id="progreso" role="group" aria-label="Piezas"></div></section>
+<section class="movil" id="movil" aria-label="Las cinco piezas"><h2>Deslizá para ver las cinco piezas</h2><div class="pistas" id="pistas"></div><div class="pager" id="pgm"></div></section>
 <section class="armado"><div class="banda" id="banda"><p class="epi">las cinco<br>juntas</p></div></section>
 </div>
 <section class="desarrollo">
@@ -141,6 +181,7 @@
     <h2 class="gran">El desarrollo</h2>
     <div class="reg"></div>
   </header>
+  <div class="hojas" id="hojas">
   <div class="datos">
     <div>Proyecto<b>Adopción y otros puntos de vista</b></div>
     <div>Autora<b>Natalia Ortino</b></div>
@@ -181,6 +222,8 @@
       <text x="100" y="108" text-anchor="middle" style="font-size:19px;letter-spacing:0">¿feliz?</text>
     </svg>
   </div>
+  </div>
+  <div class="pager" id="pgc"></div>
  </article>
 </section>
 <section class="cierre"><a class="bt claro" href="trabajos.html"><span class="fl fl-izq">←</span> Volver a trabajos</a></section>
@@ -509,6 +552,25 @@ document.querySelectorAll('.cert p, .cert li, .cert h3').forEach(el => {
   let n = el.lastChild; while (n && n.nodeType === 1 && n.lastChild) n = n.lastChild;
   if (n && n.nodeType === 3) n.nodeValue = n.nodeValue.replace(/ (\S+\s*)$/, '\u00a0$1').replace(/ (\S{1,3})\u00a0/, '\u00a0$1\u00a0');
 });
+// celular: pasar con el dedo, con puntos y flechas como pista
+const FLE = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+function pager(pista, host, hijos, etiqueta) {
+  host.innerHTML = `<button type="button" class="fl2" aria-label="Anterior">${FLE('M15 4l-8 8 8 8')}</button><div class="pts">${hijos.map((_, i) => `<button type="button" aria-label="${etiqueta} ${i + 1} de ${hijos.length}"></button>`).join('')}</div><button type="button" class="fl2" aria-label="Siguiente">${FLE('M9 4l8 8-8 8')}</button>`;
+  const [a, b] = host.querySelectorAll('.fl2'), pts = [...host.querySelectorAll('.pts button')];
+  let k = 0;
+  const ir = i => { i = Math.max(0, Math.min(hijos.length - 1, i)); const h = hijos[i]; pista.scrollTo({ left: h.offsetLeft - (pista.clientWidth - h.offsetWidth) / 2, behavior: 'smooth' }); };
+  const marca = () => { const c = pista.scrollLeft + pista.clientWidth / 2; let m = 0, d = 1e9; hijos.forEach((h, i) => { const q = Math.abs(h.offsetLeft + h.offsetWidth / 2 - c); if (q < d) { d = q; m = i; } }); k = m; pts.forEach((p, i) => p.setAttribute('aria-current', String(i === k))); a.disabled = k === 0; b.disabled = k === hijos.length - 1; };
+  a.onclick = () => ir(k - 1); b.onclick = () => ir(k + 1); pts.forEach((p, i) => p.onclick = () => ir(i));
+  pista.addEventListener('scroll', marca, { passive:true }); addEventListener('resize', marca); marca();
+}
+const pistas = document.getElementById('pistas');
+pistas.innerHTML = PIEZAS.map(([src, txt], n) => `<figure class="slide"><button type="button" data-src="${src}" aria-label="Ampliar la pieza ${n + 1}"><img src="${src}" alt="Pieza ${n + 1} de 5" loading="lazy"></button><p><small>${n + 1} / ${N}</small>${txt}</p></figure>`).join('');
+pager(pistas, document.getElementById('pgm'), [...pistas.children], 'Pieza');
+const hojas = document.getElementById('hojas');
+pager(hojas, document.getElementById('pgc'), [hojas.querySelector('.datos'), ...hojas.querySelectorAll('.clau'), hojas.querySelector('.firma')], 'Hoja');
+const lbm = document.createElement('div'); lbm.className = 'lbm'; lbm.setAttribute('role', 'dialog'); lbm.innerHTML = '<img alt="">'; document.body.appendChild(lbm);
+pistas.addEventListener('click', e => { const b = e.target.closest('button[data-src]'); if (!b) return; lbm.querySelector('img').src = b.dataset.src; lbm.classList.add('on'); });
+lbm.addEventListener('click', () => lbm.classList.remove('on')); addEventListener('keydown', e => { if (e.key === 'Escape') lbm.classList.remove('on'); });
 </script>
 </body>
 </html>
