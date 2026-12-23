@@ -4,7 +4,7 @@
   const DATOS = [
     { t:'mail', q:'Mail',     v:'nmortino@gmail.com',          h:'mailto:nmortino@gmail.com' },
     { t:'wa',   q:'WhatsApp', v:'+34 665 575134',               h:'https://wa.me/34665575134' },
-    { t:'in',   q:'LinkedIn', v:'linkedin.com/in/tu-usuario',  h:'https://www.linkedin.com/' },
+    { t:'in',   q:'LinkedIn', v:'linkedin.com/in/natalia-maria-ortino-biscione-0a6221170',  h:'https://www.linkedin.com/in/natalia-maria-ortino-biscione-0a6221170' },
     { t:'be',   q:'Behance',  pronto:true }
   ];
   const base = (document.currentScript && document.currentScript.src) ? new URL('.', document.currentScript.src).href : '';
