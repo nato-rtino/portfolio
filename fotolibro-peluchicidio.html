@@ -65,7 +65,7 @@
   @media (max-width:700px) { .nav { display:none; } .visor { margin-top:3vh; } .solo-movil { display:block; margin-top:3vh; } .solo-compu { display:none; } .libro { padding:7vmin 0 2vmin; } .libro h2, .libro > p { padding:0 var(--pad); } .visor { aspect-ratio:5/2; width:100%; } .video { margin-top:3vmin; } }
   .mocks-pl { margin-top:5vmin; } .mocks-pl h3 { padding:0 var(--pad); font:600 14px/1.2 "ArchivoBtn",sans-serif; letter-spacing:.12em; text-transform:uppercase; opacity:.85; margin-bottom:1.4vmin; }
   .mp-tira { display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; padding:0 var(--pad); scrollbar-width:none; } .mp-tira::-webkit-scrollbar { display:none; }
-  .mp-tira img { flex:0 0 min(86vw,720px); width:min(86vw,720px); height:auto; scroll-snap-align:center; background:linear-gradient(160deg,#3a3530,#26231f); border-radius:10px; padding:4vw; box-sizing:border-box; object-fit:contain; aspect-ratio:3/2; }
+  .mp-tira img { flex:0 0 min(86vw,980px); width:min(86vw,980px); height:auto; scroll-snap-align:center; background:linear-gradient(160deg,#3a3530,#26231f); border-radius:10px; padding:4vw; box-sizing:border-box; object-fit:contain; aspect-ratio:3/2; }
   .mp-dots { display:flex; gap:8px; justify-content:center; margin-top:12px; } .mp-dots i { width:22px; height:3px; background:#fbe6d4; opacity:.3; } .mp-dots i.on { opacity:1; }
   .vwrap { position:relative; }
   .pista-movil, .ch { display:none; }
@@ -192,7 +192,7 @@ let x0 = null; visor.addEventListener('touchstart', e => x0 = e.touches[0].clien
 document.getElementById('chIzq').addEventListener('click', () => pasar(-1));
 document.getElementById('chDer').addEventListener('click', () => pasar(1));
 ver(0);
-addEventListener('DOMContentLoaded', () => { const it = [{ src:'img/fotolibro/pg/p1.jpg', cap:'Tapa', v:'h' }]; for (let n = 2; n <= 14; n++) it.push({ src:`img/fotolibro/pg/p${n}.jpg`, cap:`Pliego ${n - 1}`, v:'h' }); document.getElementById('mpel').innerHTML = '<div id="mos"></div>'; MovilMosaico(document.getElementById('mos'), it, { cols:1, aspecto:'5/2', dcols:2 }); });
+addEventListener('DOMContentLoaded', () => { const it = [{ src:'img/fotolibro/pg/p1.jpg', cap:'Tapa', v:'h' }]; for (let n = 2; n <= 14; n++) it.push({ src:`img/fotolibro/pg/p${n}.jpg`, cap:`Pliego ${n - 1}`, v:'h' }); document.getElementById('mpel').innerHTML = '<div id="mos"></div>'; MovilMosaico(document.getElementById('mos'), it, { cols:1, aspecto:'5/2', dcols:4 }); });
 { let tocado = false, visible = false; const movil = matchMedia('(max-width:700px)');
   new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold:.5 }).observe(visor);
   visor.addEventListener('touchstart', () => { tocado = true; }, { passive:true });
@@ -200,6 +200,6 @@ addEventListener('DOMContentLoaded', () => { const it = [{ src:'img/fotolibro/pg
 
 { const t = document.getElementById('mpTira'), d = [...document.querySelectorAll('#mpDots i')]; t.addEventListener('scroll', () => { const k = Math.round(t.scrollLeft / (t.scrollWidth - t.clientWidth) * (d.length - 1)); d.forEach((x, j) => x.classList.toggle('on', j === k)); }, { passive:true }); }
 </script>
-<script src="obra.js?v=8"></script>
+<script src="obra.js?v=9"></script>
 </body>
 </html>

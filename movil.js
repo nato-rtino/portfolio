@@ -38,8 +38,8 @@
   .mm { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; padding:0 4vw; }
   .mm button { display:block; width:100%; padding:0; border:0; background:rgba(251,230,212,.07); border-radius:4px; cursor:zoom-in; aspect-ratio:var(--asp,4/3); overflow:hidden; color:inherit; position:relative; }
   .mm img { width:100%; height:100%; object-fit:contain; display:block; }
-  .mm span { position:absolute; left:0; right:0; bottom:0; padding:14px 6px 5px; background:linear-gradient(transparent, rgba(0,0,0,.55)); color:#fbe6d4; font:600 9.5px/1.15 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; letter-spacing:.1em; text-transform:uppercase; text-align:left; }
-  @media (min-width:768px){ .mm { grid-template-columns:repeat(var(--dc,4),minmax(0,1fr)) !important; padding:0 var(--pad,4vw); gap:14px; } }
+  .mm span { position:absolute; left:0; right:0; bottom:0; padding:14px 6px 5px; background:linear-gradient(transparent, rgba(0,0,0,.55)); color:#fbe6d4; font:600 9.5px/1.15 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; letter-spacing:.1em; text-transform:uppercase; text-align:left; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  @media (min-width:768px){ .mm { grid-template-columns:repeat(var(--dc,4),minmax(0,1fr)) !important; padding:0 3vw; gap:14px; } .mm button:last-child:nth-child(4n+1) { grid-column:2 / span 2; } }
   `;
   const st2 = document.createElement('style'); st2.textContent = cssM; document.head.appendChild(st2);
   window.MovilZoom = (lista, k) => ampliarGaleria(lista, k || 0);
@@ -78,31 +78,40 @@
     const a = document.createElement('button'), s = document.createElement('button');
     a.type = s.type = 'button'; a.className = 'mt-b a'; s.className = 'mt-b s'; a.textContent = '←'; s.textContent = '→'; a.setAttribute('aria-label', 'Anterior'); s.setAttribute('aria-label', 'Siguiente');
     w.append(a, s);
-    const hijo = () => t.children[0], paso = () => (hijo() ? hijo().getBoundingClientRect().width : 300) + 14;
-    const estado = () => { a.disabled = t.scrollLeft < 8; s.disabled = t.scrollLeft > t.scrollWidth - t.clientWidth - 8; };
-    t.addEventListener('scroll', estado, { passive:true }); addEventListener('resize', estado); estado(); setTimeout(estado, 600);
-    let tocado = false; const snap = t.style.scrollSnapType;
-    const parar = () => { tocado = true; t.style.scrollSnapType = ''; };
+    const orig = [...t.children], N = orig.length;
+    const bucle = !!op.auto && N > 1;
+    if (bucle) {
+      // cinta sin fin: se repiten las piezas a ambos lados y, al llegar a un extremo, se salta una vuelta
+      const clon = () => orig.map((b, i) => { const c = b.cloneNode(true); c.dataset.cl = i; c.setAttribute('aria-hidden', 'true'); c.tabIndex = -1; c.querySelectorAll('button,a').forEach(x => { x.tabIndex = -1; }); return c; });
+      t.prepend(...clon()); t.append(...clon());
+      t.style.scrollSnapType = 'none';
+      t.addEventListener('click', e => { const c = e.target.closest('[data-cl]'); if (!c) return; e.stopPropagation(); e.preventDefault(); const o = orig[+c.dataset.cl]; (o.querySelector('button,a,img') && o.tagName !== 'BUTTON' && o.tagName !== 'A' && o.tagName !== 'IMG' ? o.querySelector('button,a,img') : o).dispatchEvent(new MouseEvent('click', { bubbles:true })); }, true);
+    }
+    const W = () => bucle ? t.children[N].offsetLeft - t.children[0].offsetLeft : 0;
+    const centrar = () => { if (bucle) t.scrollLeft = W(); };
+    const paso = () => ((t.children[0] ? t.children[0].getBoundingClientRect().width : 300) + 14);
+    const estado = () => { if (bucle) { a.disabled = s.disabled = false; return; } a.disabled = t.scrollLeft < 8; s.disabled = t.scrollLeft > t.scrollWidth - t.clientWidth - 8; };
+    let salto = false;
+    const ajusta = () => { if (!bucle || salto) return; const L = W(); if (!L) return; if (t.scrollLeft < L * .5) { salto = true; t.scrollLeft += L; salto = false; } else if (t.scrollLeft > L * 1.5) { salto = true; t.scrollLeft -= L; salto = false; } };
+    t.addEventListener('scroll', () => { ajusta(); estado(); }, { passive:true }); addEventListener('resize', () => { centrar(); estado(); }); estado();
+    if (bucle) { centrar(); setTimeout(centrar, 400); addEventListener('load', () => setTimeout(centrar, 300)); }
+    let quieta = false, tmr = 0;
+    const parar = (ms = 6000) => { quieta = true; clearTimeout(tmr); tmr = setTimeout(() => { quieta = false; }, ms); };
     a.onclick = () => { parar(); t.scrollBy({ left:-paso(), behavior:'smooth' }); };
     s.onclick = () => { parar(); t.scrollBy({ left:paso(), behavior:'smooth' }); };
-    ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(ev => t.addEventListener(ev, parar, { passive:true }));
-    if (op.auto && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      let vis = false, pausa = 0, x = 0;
-      new IntersectionObserver(es => { vis = es[0].isIntersecting; }, { threshold:.3 }).observe(t);
-      t.style.scrollSnapType = 'none';
-      const paso2 = () => {
-        if (!tocado) {
-          if (vis && t.scrollWidth > t.clientWidth + 8) {
-            if (pausa > 0) { pausa--; }
-            else {
-              x = t.scrollLeft + .6; t.scrollLeft = x;
-              if (t.scrollLeft < x - 1 || t.scrollLeft >= t.scrollWidth - t.clientWidth - 1) { pausa = 120; setTimeout(() => { if (!tocado) { t.scrollTo({ left:0, behavior:'smooth' }); pausa = 90; } }, 1800); }
-            }
-          }
-          requestAnimationFrame(paso2);
-        }
-      };
-      requestAnimationFrame(paso2);
+    ['touchstart', 'wheel', 'keydown'].forEach(ev => t.addEventListener(ev, () => parar(), { passive:true }));
+    t.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { quieta = true; clearTimeout(tmr); } });
+    t.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') parar(800); });
+    // arrastrar con el mouse
+    let dn = false, x0 = 0, s0 = 0, mov = false;
+    t.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; dn = true; mov = false; x0 = e.clientX; s0 = t.scrollLeft; });
+    addEventListener('pointermove', e => { if (!dn) return; const d = e.clientX - x0; if (Math.abs(d) > 6) mov = true; if (mov) t.scrollLeft = s0 - d; });
+    addEventListener('pointerup', () => { dn = false; }); t.addEventListener('click', e => { if (mov) { e.stopPropagation(); e.preventDefault(); mov = false; } }, true);
+    if (bucle && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      let vis = false, x = 0, ult = performance.now();
+      new IntersectionObserver(es => { vis = es[0].isIntersecting; }, { threshold:.2 }).observe(t);
+      const anda = n => { const dt = Math.min(64, n - ult); ult = n; if (vis && !quieta && !dn) { x += dt * .045; if (Math.abs(t.scrollLeft - Math.round(x)) > 3) x = t.scrollLeft; const antes = t.scrollLeft; t.scrollLeft = x; if (t.scrollLeft === antes && x - antes > 1) x = antes; } else x = t.scrollLeft; requestAnimationFrame(anda); };
+      requestAnimationFrame(anda);
     }
   };
   const iniciar = () => {

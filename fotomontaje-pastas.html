@@ -96,6 +96,11 @@
   .comp .nota { max-width:44em; text-transform:none; letter-spacing:.02em; font:400 14px/1.4 "Barlow",sans-serif; }
   .vista { aspect-ratio:877/1240 !important; max-width:520px; }
   .cred { padding:0 var(--pad) 6vmin; } .cred .nota { max-width:44em; text-transform:none; letter-spacing:.02em; font:400 14px/1.4 "Barlow",sans-serif; }
+  .nota.nota-lupa { opacity:1; justify-content:center; max-width:1080px; margin-left:auto; margin-right:auto; display:flex; align-items:center; flex-wrap:wrap; gap:6px 18px; margin-top:2vmin; text-transform:none; letter-spacing:0; }
+  .nota-lupa .cue { display:inline-flex; align-items:center; gap:10px; font:400 clamp(20px,1.9vw,27px)/1 "Hypercrack",cursive; text-transform:uppercase; color:var(--rojo); rotate:-1deg; }
+  .nota-lupa .cue svg { width:clamp(30px,2.8vw,42px); height:auto; flex:none; } .nota-lupa .cue svg path { fill:none; stroke:var(--rojo); stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+  .nota-lupa .med { font:400 12px/1.3 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; opacity:.65; }
+  .nota-lupa .tc { display:none; } @media (hover:none) { .nota-lupa .mc { display:none; } .nota-lupa .tc { display:inline; } .nota-lupa .cue svg { display:none; } }
 </style>
 </head>
 <body>
@@ -109,7 +114,7 @@
 
 <section class="obra">
   <div class="lupa-caja chica" data-z="2.2" style="max-width:620px"><img src="img/fm/pastas.jpg" alt="Afiche publicitario: la caja de Good Hair Day Pasta, Fettuccine al Vino, con cintas de fettuccine borgoña como cabello, uvas, parmesano y albahaca" width="1754" height="2480"><div class="lente"></div></div>
-  <div class="nota">Pasá el cursor para ampliar · Afiche A3 vertical</div>
+  <div class="nota nota-lupa"><span class="cue"><svg viewBox="0 0 50 44" aria-hidden="true"><path d="M34 40 C 10 34, 8 14, 26 5 M12 9 L27 4 L28 20"/></svg><span class="mc">Pasá el cursor para ampliar</span><span class="tc">Pasá el dedo para ampliar</span></span><span class="med">Afiche A3 vertical · 1754 × 2480 px</span></div>
 </section>
 
 <section class="pasos-fm" id="piezas">
@@ -121,7 +126,7 @@
   <div class="puntos"><button type="button" class="bt claro chico" id="pa">← Anterior</button><span id="pt"></span><button type="button" class="bt chico" id="ps">Siguiente →</button></div>
 </section>
 
-<section class="cred"><p class="nota cred">El packaging de la caja pertenece al diseño original de Nikita Konkin (Golden A' Design Award 2017). El afiche parte de ese concepto y lo extiende.</p></section>
+<section class="cred"><p class="nota">El packaging de la caja pertenece al diseño original de Nikita Konkin (Golden A' Design Award 2017). El afiche parte de ese concepto y lo extiende.</p></section>
 
 <section class="cierre"><a class="bt claro" href="trabajos.html"><span class="fl fl-izq">←</span> Volver a trabajos</a></section>
 
@@ -152,7 +157,7 @@ document.querySelectorAll('.lupa-caja').forEach(box => {
   ir(0);
 })();
 </script>
-<script src="obra.js?v=8"></script>
+<script src="obra.js?v=9"></script>
 <script defer src="movil.js?v=6"></script>
 </body>
 </html>

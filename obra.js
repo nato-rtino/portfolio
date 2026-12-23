@@ -17,6 +17,7 @@
   .sig-obra i { position:absolute; right:14px; bottom:12px; z-index:1; width:46px; height:46px; border-radius:50%; background:#fbe6d4; color:#2e2a26; display:grid; place-items:center; font:700 22px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; font-style:normal; box-shadow:none; }
   .sig-obra:active i { translate:0 3px; box-shadow:none; }
   .dock { display:none; }
+  .barra.barra { padding-top:max(3vmin,16px); padding-bottom:max(3vmin,18px); position:relative; z-index:2; }
   .hero-obra { position:absolute; inset:0; z-index:-1; pointer-events:none; overflow:hidden; }
   .hero-obra::before { content:""; position:absolute; inset:-6% 0 0; background:var(--hero) center/cover; opacity:.36; transform:scale(1.04); }
   .hero-obra::after { content:""; position:absolute; inset:0; background:linear-gradient(rgba(46,42,38,.1), rgba(46,42,38,.6) 50%, #2e2a26 92%); }
