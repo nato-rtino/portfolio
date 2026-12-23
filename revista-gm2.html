@@ -53,10 +53,18 @@
   .pista { font:400 clamp(18px,1.7vw,24px)/1.2 "Hypercrack",cursive; text-transform:uppercase; color:var(--rojo); rotate:-1deg; text-align:center; }
   .cierre { display:flex; justify-content:center; padding:4vmin 7vw 12vmin; }
   .solo-movil { display:none; } .mosaico-gm h2 { font:600 15px/1 "ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; padding:0 4vw 2vh; opacity:.85; }
-  @media (max-width:700px) { .libro { --H:64vw; } .flecha, .capitulos, .pista { display:none; } .fila-libro { gap:0; } .mesa { padding-bottom:3vh; } .solo-movil { display:block; padding:3vh 0 6vh; } }
+  .solo-cel { display:none; }
+  .flip::after { content:"↻"; position:absolute; right:8px; bottom:8px; z-index:3; width:30px; height:30px; border-radius:50%; background:#fbe6d4; color:#2e2a26; display:grid; place-items:center; font:700 16px/1 "ArchivoBtn",sans-serif; pointer-events:none; }
+  @media (max-width:700px) { .libro { --H:64vw; } .capitulos { display:none; } .solo-compu { display:none; } .solo-cel { display:inline; }
+    .fila-libro { gap:0; position:relative; }
+    .flecha { position:absolute; top:50%; translate:0 -50%; z-index:30; width:40px; height:56px; aspect-ratio:auto; border-radius:0; background:none; color:#fbe6d4; } .flecha:active { translate:0 -50%; opacity:.6; } #fI { left:0; } #fD { right:0; }
+    .flecha svg { width:26px; height:26px; filter:drop-shadow(0 1px 3px rgba(0,0,0,.7)); }
+    .pista { display:block; font:600 12px/1.3 "ArchivoBtn",sans-serif; letter-spacing:.1em; color:#fbe6d4; rotate:0deg; opacity:.7; margin-top:1vh; }
+    .leyenda small { display:none; } .leyenda { min-height:0; } .pista { margin-bottom:2vh; } .mesa { padding-bottom:0; } .solo-movil { display:block; padding:1vh 0 6vh; }
+    .piezas .afiche img { max-width:62%; max-height:56vh; } }
   @media (max-width:820px) {
     .flips > div { background:#fff7ee; padding:10px 10px 14px; border-radius:16px; box-shadow:0 16px 36px rgba(46,42,38,.22); }
-    .flips .pie { margin-top:10px; } .flips .pie::after { content:" · ↻ tocá"; opacity:.6; }
+    .flips .pie { margin-top:10px; } .flips .pie::after { content:""; }
     .flips.sen > div:nth-child(1) { rotate:0deg; } .flips.sen > div:nth-child(2) { rotate:3.5deg; margin-top:4vmin; } .flips.sen > div:nth-child(3) { rotate:-3deg; margin-top:1.5vmin; }
     .flips.sen { gap:3vw; } .flips.sen > div { padding:6px 6px 10px; border-radius:12px; } .flips.sen .pie { font-size:9px; letter-spacing:.06em; } .flips.sen .pie::after { content:""; }
     .piezas .swiper { overflow:hidden; padding:8px 0 40px; } .piezas .swiper-slide { height:auto; width:78%; } .piezas .swiper-pagination { bottom:6px !important; }
@@ -102,7 +110,7 @@
   <button type="button" class="flecha" id="fD" aria-label="Página siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4l8 8-8 8"/></svg></button></div>
   <div class="leyenda" id="leyenda" aria-live="polite"></div>
   <div class="capitulos" id="caps" role="group" aria-label="Ir a" hidden></div>
-  <div class="pista" id="pista">Tocá la página, o usá las flechas, para darla vuelta</div>
+  <div class="pista" id="pista"><span class="solo-compu">Tocá la página, o usá las flechas, para darla vuelta</span><span class="solo-cel">Deslizá hacia la izquierda<br>para pasar de página</span></div>
 </section>
 
 <section class="solo-movil mosaico-gm" aria-label="Todas las páginas"><h2>Todas las páginas · tocá una para verla grande</h2><div id="mgm"></div></section>
@@ -110,12 +118,12 @@
 <section class="piezas" aria-label="Piezas del sistema">
   <div class="num">Más piezas del sistema</div>
   <h2>El dossier sale de la revista</h2>
-  <p class="lead">La misma estética de papeles rotos, cintas y sellos se extiende a un afiche A2, tres postales y tres señaladores, cada uno con su frente y su dorso.</p>
+  <p class="lead">La misma estética de papeles rotos, cintas y sellos se extiende a un afiche A2, tres postales y tres señaladores.</p>
   <h3>Afiche A2 <small>42 × 59,4 cm</small></h3>
-  <div class="afiche"><button type="button" id="zafi" aria-label="Ampliar el afiche"><img src="img/gm2/piezas/afiche.jpg" alt="Afiche A2 Segunda Guerra Mundial 1939" loading="lazy"></button><p>Septiembre de 1939 como punto de partida: el título gigante, los recortes de aviones, tanques y personajes ordenados sobre círculos de alcance, y un papel roto como mapa. Tocá el afiche para verlo grande.</p></div>
-  <h3>Postales <small>frente y dorso · tocá para dar vuelta</small></h3>
+  <div class="afiche"><button type="button" id="zafi" aria-label="Ampliar el afiche"><img src="img/gm2/piezas/afiche.jpg" alt="Afiche A2 Segunda Guerra Mundial 1939" loading="lazy"></button><p>Septiembre de 1939 como punto de partida: el título gigante, los recortes de aviones, tanques y personajes ordenados sobre círculos de alcance, y un papel roto como mapa.</p></div>
+  <h3>Postales</h3>
   <div class="flips"><div><button type="button" class="flip" aria-label="Ración de guerra · 1939/45: dar vuelta"><span class="gira"><img src="img/gm2/piezas/post1-frente.jpg" alt="Ración de guerra · 1939/45, frente" loading="lazy"><img src="img/gm2/piezas/post1-dorso.jpg" alt="Ración de guerra · 1939/45, dorso" loading="lazy"></span></button><div class="pie">Ración de guerra · 1939/45</div></div><div><button type="button" class="flip" aria-label="Uniformes · 1939: dar vuelta"><span class="gira"><img src="img/gm2/piezas/post2-frente.jpg" alt="Uniformes · 1939, frente" loading="lazy"><img src="img/gm2/piezas/post2-dorso.jpg" alt="Uniformes · 1939, dorso" loading="lazy"></span></button><div class="pie">Uniformes · 1939</div></div><div><button type="button" class="flip" aria-label="Auschwitz · 1945: dar vuelta"><span class="gira"><img src="img/gm2/piezas/post3-frente.jpg" alt="Auschwitz · 1945, frente" loading="lazy"><img src="img/gm2/piezas/post3-dorso.jpg" alt="Auschwitz · 1945, dorso" loading="lazy"></span></button><div class="pie">Auschwitz · 1945</div></div></div>
-  <h3>Señaladores <small>frente y dorso · tocá para dar vuelta</small></h3>
+  <h3>Señaladores</h3>
   <div class="flips sen"><div><button type="button" class="flip" aria-label="Las brujas del cielo oscuro: dar vuelta"><span class="gira"><img src="img/gm2/piezas/sen1-frente.jpg" alt="Las brujas del cielo oscuro, frente" loading="lazy"><img src="img/gm2/piezas/sen1-dorso.jpg" alt="Las brujas del cielo oscuro, dorso" loading="lazy"></span></button><div class="pie">Las brujas del cielo oscuro</div></div><div><button type="button" class="flip" aria-label="Rosie the Riveter: dar vuelta"><span class="gira"><img src="img/gm2/piezas/sen2-frente.jpg" alt="Rosie the Riveter, frente" loading="lazy"><img src="img/gm2/piezas/sen2-dorso.jpg" alt="Rosie the Riveter, dorso" loading="lazy"></span></button><div class="pie">Rosie the Riveter</div></div><div><button type="button" class="flip" aria-label="Violette Szabo: dar vuelta"><span class="gira"><img src="img/gm2/piezas/sen3-frente.jpg" alt="Violette Szabo, frente" loading="lazy"><img src="img/gm2/piezas/sen3-dorso.jpg" alt="Violette Szabo, dorso" loading="lazy"></span></button><div class="pie">Violette Szabo</div></div></div>
 </section>
 <div class="zoom" id="zoom"><img src="img/gm2/piezas/afiche.jpg" alt="Afiche A2 ampliado"></div>

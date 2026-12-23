@@ -65,8 +65,8 @@
 
   .ch { display:none; }
   @media (max-width:700px) {
-    .escenario { justify-content:flex-start; padding-top:6vh; gap:2.4vh; }
-    .escenario .ch { display:grid; place-items:center; position:absolute; top:calc(6vh + 32vw); translate:0 -50%; z-index:60; width:40px; height:56px; padding:0; border:0; background:none; cursor:pointer; color:#fbe6d4; -webkit-tap-highlight-color:transparent; }
+    .escenario { height:auto; top:8vh; justify-content:flex-start; padding:0 0 3vh; gap:2.4vh; }
+    .escenario .ch { display:grid; place-items:center; position:absolute; top:32vw; translate:0 -50%; z-index:60; width:40px; height:56px; padding:0; border:0; background:none; cursor:pointer; color:#fbe6d4; -webkit-tap-highlight-color:transparent; }
     .ch svg { width:26px; height:26px; fill:none; stroke:currentColor; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 1px 3px rgba(0,0,0,.7)); }
     .ch-izq { left:0; } .ch-der { right:0; } .ch:active { opacity:.6; }
     .cabeza .mano { margin-top:3vh; }
@@ -150,6 +150,7 @@ function ajustarStop() {
   stop.style.transformOrigin = `${((BOX[0] + BOX[2] / 2) * W).toFixed(0)}px ${((BOX[1] + BOX[3] / 2) * H).toFixed(0)}px`;
 }
 // el "NOESNO" de la tapa: Barlow Condensed 253 pt sobre una página de 567 pt de ancho, tracking -40; NO y NO en ExtraBold, ES en Regular
+const escE = document.querySelector('.escenario'), alto = () => matchMedia('(max-width:700px)').matches ? escE.offsetHeight + parseFloat(getComputedStyle(escE).top) : innerHeight;
 const U0 = .4;   // recorrido extra al principio, para que la tapa tenga su momento
 function ajustarTapa() {
   const Wp = libro.offsetWidth / 2, Hp = libro.offsetHeight, t = document.getElementById('noesno');
@@ -162,7 +163,7 @@ function ajustarTapa() {
 const TAPA = [.004, .193];   // centro horizontal y línea de base, como fracción de la página
 let ultimo = -1;
 function pintar() {
-  const r = rec.getBoundingClientRect(), total = rec.offsetHeight - innerHeight;
+  const r = rec.getBoundingClientRect(), total = rec.offsetHeight - alto();
   const p = limitar(-r.top / total), u = p * (4 + U0) - U0;
   const ts = hojas.map((_, i) => suave(limitar((u - i - .2) / .6)));
   hojas.forEach((h, i) => {
@@ -190,7 +191,7 @@ function pintar() {
   }
 }
 function ir(i) {
-  const total = rec.offsetHeight - innerHeight, top = rec.getBoundingClientRect().top + scrollY;
+  const total = rec.offsetHeight - alto(), top = rec.getBoundingClientRect().top + scrollY;
   scrollTo({ top: top + ((i + U0) / (4 + U0)) * total + 2, behavior: 'smooth' });
 }
 document.getElementById('chIzq').addEventListener('click', () => ir(Math.max(0, ultimo - 1)));

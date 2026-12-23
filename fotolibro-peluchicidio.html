@@ -62,6 +62,15 @@
   .tiras button[aria-current="true"] { border-color:var(--claro); opacity:1; }
   .solo-movil { display:none; }
   @media (max-width:700px) { .nav { display:none; } .visor { margin-top:3vh; } .solo-movil { display:block; margin-top:3vh; } .solo-compu { display:none; } .libro { padding:7vmin 0 2vmin; } .libro h2, .libro > p { padding:0 var(--pad); } .visor { aspect-ratio:5/2; width:100%; } .video { margin-top:3vmin; } }
+  .vwrap { position:relative; }
+  .pista-movil, .ch { display:none; }
+  @media (max-width:700px) {
+    .ch { display:grid; place-items:center; position:absolute; top:50%; translate:0 -50%; z-index:30; width:40px; height:56px; padding:0; border:0; background:none; cursor:pointer; color:#fbe6d4; -webkit-tap-highlight-color:transparent; }
+    .ch svg { width:26px; height:26px; fill:none; stroke:currentColor; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 1px 3px rgba(0,0,0,.7)); }
+    .ch-izq { left:0; } .ch-der { right:0; } .ch:active { opacity:.6; }
+    .pista-movil { display:block; margin:1.6vh 0 0; text-align:center; font:600 12px/1.3 "ArchivoBtn",sans-serif; letter-spacing:.1em; text-transform:uppercase; opacity:.7; }
+    #mpel { margin-top:3vh; }
+  }
   .lb { position:fixed; inset:0; z-index:50; background:rgba(20,18,16,.95); display:none; align-items:center; justify-content:center; cursor:zoom-out; }
   .lb.on { display:flex; } .lb img { max-width:96vw; max-height:94vh; }
 </style>
@@ -83,11 +92,12 @@
 
 <section class="libro">
   <h2>El fotolibro</h2>
-  <p>Cada pliego es de 50 × 20 cm. <span class="solo-compu">Pasá las páginas tocándolas, con Anterior y Siguiente, o deslizando.</span><span class="solo-movil" style="display:none">Se pasa solo; también podés deslizar con el dedo. Abajo están todos los pliegos para verlos grandes.</span></p>
-  <div class="solo-movil" id="mpel"></div>
-  <div class="visor" id="visor"></div>
+  <p>Cada pliego es de 50 × 20 cm. <span class="solo-compu">Pasá las páginas tocándolas, con Anterior y Siguiente, o deslizando.</span><span class="solo-movil" style="display:none">Abajo están todos los pliegos para verlos grandes.</span></p>
+  <div class="vwrap"><div class="visor" id="visor"></div><button class="ch ch-izq" id="chIzq" type="button" aria-label="Página anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button><button class="ch ch-der" id="chDer" type="button" aria-label="Página siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button></div>
+  <p class="pista-movil">Deslizá hacia la izquierda<br>para pasar de página</p>
   <div class="nav"><button type="button" class="bt chico" id="ant"><span class="fl fl-izq">←</span> Anterior</button><span id="cuenta"></span><button type="button" class="bt chico" id="ampliar">Ver en grande</button><button type="button" class="bt chico" id="sig">Siguiente <span class="fl">→</span></button></div>
   <div class="tiras" id="tiras" hidden></div>
+  <div class="solo-movil" id="mpel"></div>
 </section>
 <div class="lb" id="lb" role="dialog" aria-label="Página ampliada"><img alt=""></div>
 
@@ -169,6 +179,8 @@ document.getElementById('ampliar').addEventListener('click', () => { lbi.src = '
 lb.addEventListener('click', () => lb.classList.remove('on'));
 addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('on'); if (e.key === 'ArrowRight') pasar(1); if (e.key === 'ArrowLeft') pasar(-1); });
 let x0 = null; visor.addEventListener('touchstart', e => x0 = e.touches[0].clientX, { passive:true }); visor.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) pasar(dx < 0 ? 1 : -1); x0 = null; });
+document.getElementById('chIzq').addEventListener('click', () => pasar(-1));
+document.getElementById('chDer').addEventListener('click', () => pasar(1));
 ver(0);
 addEventListener('DOMContentLoaded', () => { const it = [{ src:'img/fotolibro/pg/p1.jpg', cap:'Tapa', v:'h' }]; for (let n = 2; n <= 14; n++) it.push({ src:`img/fotolibro/pg/p${n}.jpg`, cap:`Pliego ${n - 1}`, v:'h' }); document.getElementById('mpel').innerHTML = '<div id="mos"></div>'; MovilMosaico(document.getElementById('mos'), it, { cols:1, aspecto:'5/2' }); });
 { let tocado = false, visible = false; const movil = matchMedia('(max-width:700px)');

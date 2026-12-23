@@ -92,6 +92,63 @@
   .elige button svg { width:100%; height:100%; fill:var(--claro); } .elige button.on { border-color:var(--claro); background:rgba(251,230,212,.15); }
   .arma .dato { margin-top:2.4vmin; font:400 13px/1.4 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.08em; opacity:.7; }
   @media (max-width:820px) { .arma-grid { grid-template-columns:1fr; } }
+
+  /* contenido propio, pensado para leerse en pantalla chica */
+  .sec { padding:clamp(40px,8vmin,90px) var(--pad); }
+  .sec.osc, .sec.cierra { background:var(--negro); color:var(--claro); }
+  .sec h3 { margin:clamp(28px,5vmin,48px) 0 14px; }
+  .az { color:#0055d5; } .sec.osc .az { color:#6c9bff; }
+  .cifras { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:clamp(20px,4vmin,36px); }
+  .cifras > div { border-top:2px solid currentColor; padding-top:10px; }
+  .cifras b { display:block; font:700 clamp(40px,8vw,104px)/.95 "ArchivoBtn",sans-serif; font-variation-settings:"wdth" 68; }
+  .cifras span { display:block; margin-top:.5em; font:400 15px/1.3 "Barlow",sans-serif; }
+  .linea { list-style:none; display:grid; gap:0; border-left:2px solid rgba(46,42,38,.35); margin-left:6px; }
+  .linea li { position:relative; padding:0 0 18px 22px; display:grid; grid-template-columns:4.2em 1fr; gap:10px; align-items:baseline; }
+  .linea li::before { content:""; position:absolute; left:-7px; top:.55em; width:12px; height:12px; border-radius:50%; background:#0055d5; }
+  .linea b { font:700 clamp(26px,3vw,36px)/1 "ArchivoBtn",sans-serif; } .linea span { font:400 16px/1.4 "Barlow",sans-serif; max-width:34em; }
+  .datos { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  .datos.dos { margin-top:0; }
+  .datos > div { padding:14px 16px 16px; border-radius:14px; border:2px solid rgba(46,42,38,.25); }
+  .datos i { display:block; font:600 12px/1 "ArchivoBtn",sans-serif; letter-spacing:.12em; text-transform:uppercase; font-style:normal; color:#0055d5; margin-bottom:.6em; }
+  .datos p { font:400 15px/1.4 "Barlow",sans-serif; }
+  .cab-par { display:none; }
+  .pares { display:grid; gap:12px; margin-top:clamp(20px,4vmin,36px); }
+  .par { display:grid; grid-template-columns:1fr; gap:0; border:2px solid rgba(251,230,212,.25); border-radius:14px; overflow:hidden; }
+  .par p { padding:12px 16px; font:400 16px/1.35 "Barlow",sans-serif; }
+  .par p:last-child { background:#0055d5; color:#fbe6d4; }
+  .par i { display:none; }
+  .cita { margin-top:clamp(24px,5vmin,44px); max-width:32em; font:600 clamp(20px,2.4vw,30px)/1.2 "ArchivoBtn",sans-serif; }
+  .ejes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:clamp(20px,4vmin,36px); }
+  .eje { padding:20px 20px 22px; border-radius:18px; }
+  .eje small { display:block; font:700 14px/1 "ArchivoBtn",sans-serif; letter-spacing:.12em; opacity:.7; }
+  .sec .eje h3 { margin:.5em 0 .2em; font:600 clamp(26px,3vw,38px)/1 "ArchivoBtn",sans-serif; letter-spacing:0; text-transform:uppercase; opacity:1; }
+  .eje em { display:block; font:400 17px/1.2 "Barlow",sans-serif; font-style:italic; opacity:.85; margin-bottom:.8em; }
+  .eje p { font:400 15px/1.45 "Barlow",sans-serif; }
+  .e1 { background:#2e2a26; color:#fbe6d4; } .e2 { background:#0055d5; color:#fbe6d4; } .e3 { background:#fbf3ea; color:#2e2a26; border:2px solid rgba(46,42,38,.25); } .e4 { background:#2e2a26; color:#fbe6d4; }
+  .pn2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:clamp(20px,4vmin,36px); }
+  .pn2 figure { border-radius:16px; padding:14px 14px 16px; text-align:center; }
+  .pn2 .pos { background:#fbe6d4; color:#2e2a26; } .pn2 .neg { background:#1a1a1a; color:#fbe6d4; border:2px solid rgba(251,230,212,.25); }
+  .pn2 figcaption { font:600 11px/1.2 "ArchivoBtn",sans-serif; letter-spacing:.1em; text-transform:uppercase; opacity:.75; }
+  .pn2 svg { display:block; width:78%; margin:12px auto 6px; } .pn2 .pv { fill:currentColor; fill-rule:evenodd; stroke:none; }
+  .pn2 small { font:600 14px/1 "ArchivoBtn",sans-serif; }
+  .mocks { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:clamp(20px,4vmin,36px); }
+  .mocks .mk img { aspect-ratio:4/3; object-fit:cover; }
+  .mocks .mk:first-child { grid-column:1 / -1; } .mocks .mk:first-child img { aspect-ratio:3/2; }
+  .sec .lead.fin { margin-top:clamp(28px,5vmin,48px); }
+  .sec.luz .aviso { background:rgba(46,42,38,.07); }
+  .sec.cierra { padding-bottom:12px; } .hojear { padding-top:0 !important; }
+  @media (min-width:900px) {
+    .cab-par { display:grid; grid-template-columns:1fr 3.2em 1fr; margin-top:clamp(20px,4vmin,36px); font:600 14px/1 "ArchivoBtn",sans-serif; letter-spacing:.12em; text-transform:uppercase; } .cab-par + .pares { margin-top:10px; }
+    .par { grid-template-columns:1fr 3.2em 1fr; align-items:stretch; } .par i { display:grid; place-items:center; font:700 22px/1 "ArchivoBtn",sans-serif; font-style:normal; opacity:.6; }
+    .datos { grid-template-columns:repeat(3,minmax(0,1fr)); } .datos.dos { grid-template-columns:repeat(4,minmax(0,1fr)); }
+    .ejes { grid-template-columns:repeat(4,minmax(0,1fr)); } .pn2 { grid-template-columns:repeat(4,minmax(0,1fr)); }
+    .mocks { grid-template-columns:repeat(6,minmax(0,1fr)); } .mocks .mk { grid-column:span 2; } .mocks .mk:first-child { grid-column:span 3; } .mocks .mk:nth-child(2) { grid-column:span 3; } .mocks .mk:first-child img { aspect-ratio:4/3; }
+  }
+  @media (max-width:640px) {
+    .cifras b { font-size:clamp(34px,11vw,48px); } .cifras { gap:10px; } .cifras span { font-size:13px; }
+    .datos, .ejes { grid-template-columns:1fr; } .pn2 { grid-template-columns:1fr 1fr; } .mocks { grid-template-columns:1fr; } .mocks .mk:first-child { grid-column:auto; } .mocks .mk img, .mocks .mk:first-child img { aspect-ratio:4/3; }
+    .linea li { grid-template-columns:3.6em 1fr; }
+  }
 </style>
 </head>
 <body>
@@ -99,11 +156,11 @@
 
 <header class="cabeza">
   <h1 id="titulo" aria-label="Bodleian por Babel"></h1>
-  <p>Sistema de señalética para la Bodleian Library, la biblioteca de Oxford, pensado desde «La Biblioteca de Babel» de Borges: dos bibliotecas que acumulan todo el conocimiento sin jerarquía y que nadie logra recorrer entera. Un manual de 75 láminas, de la investigación a los soportes en su espacio.</p>
+  <p>Sistema de señalética para la Bodleian Library, la biblioteca de Oxford, pensado desde «La Biblioteca de Babel» de Borges: dos bibliotecas que acumulan todo el conocimiento sin jerarquía y que nadie logra recorrer entera.</p>
   <div class="cat">Programas <b>Illustrator · Figma · Photoshop</b></div>
 </header>
 
-<div class="portada"><button type="button" class="lam" data-l="1"><img src="img/bab/s01.jpg" alt="Portada del manual de señalética Bodleian × Babel"><span class="n">Abrir el manual</span></button></div>
+
 
 <section class="arma" id="arma">
   <div class="num">Lo central · El pictograma</div>
@@ -128,48 +185,89 @@
 <section class="sec luz">
   <div class="num">01 · La investigación</div>
   <h2>Un espacio con un problema genuino</h2>
-  <p class="lead">Buscamos un lugar donde la señalética tuviera que hacer algo más difícil que orientar. La Bodleian existe desde 1602; «La Biblioteca de Babel» se publicó en 1941. Entre una y otra, 339 años y la misma idea: el conocimiento como algo infinito e inhabitable.</p>
-  <div class="tira" id="t-inv" aria-label="Láminas de la investigación"></div>
+  <p class="lead">Buscamos un lugar donde la señalética tuviera que hacer algo más difícil que orientar.</p>
+  <div class="cifras">
+    <div><b class="az">1602</b><span>se funda la Bodleian</span></div>
+    <div><b>1941</b><span>se publica «La Biblioteca de Babel»</span></div>
+    <div><b class="az">339</b><span>años de diferencia, la misma idea</span></div>
+  </div>
+  <h3>400 años, en cinco fechas</h3>
+  <ol class="linea">
+    <li><b>1488</b><span>Se construye la Divinity School, el edificio más antiguo del complejo.</span></li>
+    <li><b>1602</b><span>Apertura oficial con 2.000 volúmenes. Hoy tiene 13 millones.</span></li>
+    <li><b>1610</b><span>Primer acuerdo de depósito legal: recibe todo lo que se publica en el Reino Unido.</span></li>
+    <li><b>1749</b><span>Se inaugura la Radcliffe Camera, el único edificio de biblioteca circular de Oxford.</span></li>
+    <li><b>2015</b><span>Reabre la Weston Library, con premio RIBA. Es la nueva entrada principal.</span></li>
+  </ol>
+  <h3>Datos que casi nadie sabe</h3>
+  <div class="datos">
+    <div><i>Colección</i><p>Tiene una Biblia de Gutenberg, la primera edición del Quijote (1605) y el Codex Mendoza azteca.</p></div>
+    <div><i>Bajo tierra</i><p>Hay más Bodleian bajo tierra que encima. Las estanterías se extienden varios pisos.</p></div>
+    <div><i>Política</i><p>28 primeros ministros británicos estudiaron en Oxford y usaron la Bodleian.</p></div>
+    <div><i>Depósito legal</i><p>Es el archivo legal más antiguo del mundo en funcionamiento continuo: desde 1610, sin parar.</p></div>
+    <div><i>Tolkien</i><p>Estudió manuscritos medievales en estas salas, en la base de su lenguaje élfico.</p></div>
+    <div><i>Cine</i><p>Aparece en Harry Potter, The Golden Compass y Transformers.</p></div>
+  </div>
+  <h3>Y Borges, en el medio</h3>
+  <div class="datos dos">
+    <div><i>1955</i><p>Borges es nombrado director de la Biblioteca Nacional y ese mismo año queda completamente ciego.</p></div>
+    <div><i>1970</i><p>Recibe un doctorado honoris causa en Oxford. Recorre las salas que describió 29 años antes, sin poder verlas.</p></div>
+    <div><i>Carlos I</i><p>La única excepción al «no se presta» fue el rey. Pidió un libro y nunca lo devolvió.</p></div>
+    <div><i>Almagro, 1941</i><p>Escribe la Babel mientras cataloga libros en una biblioteca que consideraba irrelevante: nació del aburrimiento.</p></div>
+  </div>
 </section>
 
-<section class="sec">
+<section class="sec osc">
   <div class="num">02 · La relación</div>
   <h2>La Bodleian es Babel, en la vida real</h2>
-  <p class="lead">Se cruzaron ambas bibliotecas punto por punto: hexágonos que se repiten y edificios que se conectan, túneles verticales y túneles subterráneos, libros que no pueden sacarse y libros que nunca salen del edificio. De ahí salió el concepto.</p>
-  <div class="rejilla c2" id="g-rel"></div>
+  <p class="lead">Se cruzaron ambas bibliotecas punto por punto. Son estructuralmente idénticas: acumulan todo sin jerarquía y son inalcanzables en su totalidad.</p>
+  <div class="cab-par"><b>Biblioteca de Babel</b><span></span><b class="az">Bodleian Library</b></div>
+  <div class="pares">
+    <div class="par"><p>Hexágonos que se repiten infinitamente</p><i>=</i><p>Edificios que se conectan sin lógica aparente</p></div>
+    <div class="par"><p>Contiene todos los libros posibles</p><i>=</i><p>Recibe todo lo publicado en el Reino Unido desde 1610</p></div>
+    <div class="par"><p>Túneles verticales entre niveles</p><i>=</i><p>Túneles subterráneos entre edificios</p></div>
+    <div class="par"><p>Nadie puede recorrerla entera</p><i>=</i><p>120 km de estanterías: imposible verlo todo</p></div>
+    <div class="par"><p>Los libros no pueden sacarse</p><i>=</i><p>Los libros nunca salen del edificio</p></div>
+    <div class="par"><p>Acumula todo, sin jerarquía</p><i>=</i><p>Recibe todo sin elegir, sin descartar</p></div>
+    <div class="par"><p>El conocimiento está presente e inalcanzable</p><i>=</i><p>El libro existe, pero requiere credencial y espera</p></div>
+    <div class="par"><p>400 años de historia continua</p><i>=</i><p>Nació antes que cualquier habitante vivo</p></div>
+  </div>
+  <p class="cita">«El conocimiento como infinito inhabitable.» Por eso este sistema no elimina la desorientación: la administra.</p>
 </section>
 
 <section class="sec luz">
   <div class="num">03 · Cuatro partidos conceptuales</div>
-  <h2>Lo laberíntico, la fragmentación, la sustracción y la locura</h2>
-  <p class="lead">Del cruce salieron cuatro ideas. Con cada una se trabajó cómo construir los pictogramas: qué se abre, qué se rompe, qué se quita y qué queda inconcluso.</p>
-  <div class="grande" id="g-4"></div>
-  <div class="rejilla c2" id="g-4b"></div>
+  <h2>Cómo se construye un pictograma</h2>
+  <p class="lead">Del cruce salieron cuatro ideas. Cada una decide qué se abre, qué se rompe, qué se quita y qué queda inconcluso.</p>
+  <div class="ejes">
+    <article class="eje e1"><small>01</small><h3>Lo laberíntico</h3><em>El camino que no cierra.</em><p>Los espacios negativos crean recorridos sin entrada ni salida clara: no es la falta de camino, sino el exceso de caminos posibles. Algunos no llevan a ningún lado.</p></article>
+    <article class="eje e2"><small>02</small><h3>La fragmentación</h3><em>La geometría rota.</em><p>Ningún pictograma es una forma continua: son tres o cuatro formas independientes que el ojo agrupa como una sola. Como la Bodleian, con edificios de cinco épocas que conviven sin fundirse.</p></article>
+    <article class="eje e3"><small>03</small><h3>La sustracción</h3><em>Lo que queda cuando nada sobra.</em><p>La figura emerge de lo que se quita. El espacio negativo no es el fondo: es la decisión, y define la forma con la misma fuerza que el negro.</p></article>
+    <article class="eje e4"><small>04</small><h3>La locura</h3><em>El vacío que no termina.</em><p>El espacio negativo abierto hacia afuera comunica algo que empieza pero no tiene fin visible. La locura de quien tiene acceso a todo y no puede acceder a nada.</p></article>
+  </div>
 </section>
 
-<section class="sec">
+<section class="sec osc">
   <div class="num">04 · Los pictogramas</div>
-  <h2>Un solo sistema, en positivo y en negativo</h2>
-  <p class="lead">Una grilla común, una tipografía propia para los pictogramas y reglas claras de color, de idioma y de tamaño. Cada pictograma tiene su versión positiva y su versión negativa, y todas siguen los cuatro partidos.</p>
-  <div class="rejilla c2" id="g-pic"></div>
-  <h3>El catálogo, pictograma por pictograma</h3>
-  <div class="tira" id="t-cat" aria-label="Catálogo de pictogramas"></div>
+  <h2>Positivo y negativo</h2>
+  <p class="lead">El color de fondo del soporte decide qué versión se usa. Los 32 pictogramas tienen las dos y no se mezclan en la misma pieza.</p>
+  <div class="pn2" id="pn2"></div>
 </section>
 
 <section class="sec luz">
   <div class="num">05 · Los soportes</div>
   <h2>El contenedor es el mensaje</h2>
-  <p class="lead">El soporte no es un marco para el pictograma: es parte del sistema conceptual. Cada uno se pensó en tres pasos: la idea, su ficha técnica con medidas y cómo queda en el edificio.</p>
+  <div class="mocks" id="mocks"></div>
+  <p class="lead fin">El soporte no es un marco para el pictograma: es parte del sistema. Cada uno se pensó en tres pasos: la idea, su ficha técnica con medidas y cómo queda en el edificio. Los hay de muro, de pie, colgantes y de patrimonio, con mapas calados sobre la piedra.</p>
   <p class="aviso">Los mockups «en contexto» están hechos con IA y retocados en Photoshop. Los pictogramas, la grilla y los soportes se diseñaron en Illustrator y Figma.</p>
-  <div id="soportes"></div>
 </section>
 
-<section class="sec">
+<section class="sec cierra">
   <div class="num">06 · El manual completo</div>
   <h2>Todo el sistema, lámina por lámina</h2>
-  <p class="lead">Normativa, tipografía, color, catálogo y anexo con toda la investigación. Se hojea con las flechas del teclado o con los botones.</p>
+  <p class="lead">Normativa, tipografía, color, catálogo y anexo con toda la investigación.</p>
 </section>
-<div class="hojear"><button type="button" class="bt" id="hojear">Hojear las 75 láminas</button></div>
+<div class="hojear"><button type="button" class="bt claro" id="hojear">Hojear las 75 láminas</button></div>
 <section class="cierre"><a class="bt claro" href="trabajos.html"><span class="fl fl-izq">←</span> Volver a trabajos</a></section>
 
 <div class="vis" id="vis" role="dialog" aria-label="Manual de señalética, lámina a lámina">
@@ -189,21 +287,9 @@ const CAPS = [['Introducción', 1], ['Identidad', 7], ['Pictogramas', 13], ['Cat
 const TIT = { 1:'Portada', 2:'Índice', 4:'El concepto', 5:'Análisis comparativo', 8:'Colores', 10:'Tipografía', 11:'Brulia', 14:'Cuatro ejes', 17:'Sistema de grilla', 18:'Positivo y negativo', 19:'Categorías', 20:'Reglas de idioma', 21:'Tamaños', 25:'Sistema completo · positivo', 26:'Sistema completo · negativo', 40:'Listado de señales', 61:'Prohibido', 63:'El punto de partida', 64:'Historia', 65:'Complejo de edificios', 66:'Datos', 68:'Borges', 71:'La estructura matemática', 73:'Identidad en 7 dimensiones', 74:'Vectores aplicados', 44:'En contexto · mockup con IA', 45:'En contexto · mockup con IA', 48:'En contexto · mockup con IA', 51:'En contexto · mockup con IA', 54:'En contexto · mockup con IA', 59:'En contexto · mockup con IA' };
 const lam = (n, cap) => `<button type="button" class="lam" data-l="${n}"><img src="${img(n)}" alt="Lámina ${n} del manual" loading="lazy"><span class="n">Lámina ${n} / 75</span>${cap ? `<span class="cp">${cap}</span>` : ''}</button>`;
 const put = (id, arr) => { document.getElementById(id).innerHTML = arr.map(a => Array.isArray(a) ? lam(a[0], a[1]) : lam(a, TIT[a] || '')).join(''); };
-put('t-inv', [[63, 'El punto de partida'], [64, 'Su historia'], [65, 'Una red, no un edificio'], [66, 'Datos que nadie sabe'], [68, 'La paradoja del bibliotecario'], [71, 'La estructura matemática'], [73, 'Identidad en 7 dimensiones'], [74, 'Los 7 vectores aplicados'], [75, 'Anécdotas']]);
-put('g-rel', [[4, 'El concepto'], [5, 'Paralelos estructurales']]);
-document.getElementById('g-4').innerHTML = lam(14, 'Cuatro ejes conceptuales');
-put('g-4b', [[15, 'Lo laberíntico · La fragmentación'], [16, 'La sustracción · La locura']]);
-put('g-pic', [[17, 'Sistema de grilla'], [18, 'Positivo y negativo'], [25, 'Sistema completo · positivo'], [26, 'Sistema completo · negativo']]);
-put('t-cat', Array.from({ length:12 }, (_, i) => [27 + i, 'Catálogo ' + (i + 1) + ' / 12']));
-const SOP = [
-  ['Direccional de muro', [[41, 'La idea'], [43, 'Ficha técnica'], [44, 'En contexto · mockup con IA']]],
-  ['Tótem de pie', [[46, 'La idea'], [47, 'Ficha técnica'], [48, 'En contexto · mockup con IA']]],
-  ['Señal colgante', [[49, 'La idea'], [50, 'Ficha técnica'], [51, 'En contexto · mockup con IA']]],
-  ['Tótem patrimonio', [[52, 'La idea'], [53, 'Ficha técnica'], [54, 'En contexto · mockup con IA']]],
-  ['Orientación exterior', [[57, 'La idea'], [58, 'Ficha técnica'], [59, 'En contexto · mockup con IA']]]
-];
-document.getElementById('soportes').innerHTML = SOP.map(([t, a]) => `<div class="sop"><h3>${t}</h3><div class="pasos">${a.map(x => lam(x[0], x[1])).join('')}</div></div>`).join('');
-
+const MOCK = [['Direccional de muro', 44], ['Tótem de pie', 48], ['Señal colgante', 51], ['Tótem patrimonio', 54], ['Orientación exterior', 59]];
+document.getElementById('mocks').innerHTML = MOCK.map(([t, n], i) => `<button type="button" class="lam mk" data-l="${n}" data-m="${i}"><img src="img/bab/m${i + 1}.jpg" alt="${t}, en contexto" loading="lazy"><span class="cp">${t}</span></button>`).join('');
+const MOCKIMG = [[970, 650], [948, 762], [938, 706], [844, 818], [816, 628]].map(([w, h], i) => ({ src:`img/bab/m${i + 1}.jpg`, width:w, height:h }));
 
 // armado del pictograma
 (() => {
@@ -223,6 +309,13 @@ document.getElementById('soportes').innerHTML = SOP.map(([t, a]) => `<div class=
   io.observe(lienzo);
 })();
 
+// positivo y negativo, con los mismos pictogramas del armado
+(() => {
+  const gs = [...document.querySelectorAll('#lienzo .pp')], cont = document.getElementById('pn2'), NOM = ['Archivo', 'Escuela de Teología'];
+  const tile = (g, k, neg) => `<figure class="${neg ? 'neg' : 'pos'}"><figcaption>${neg ? 'Negativo · crema sobre negro' : 'Positivo · negro sobre crema'}</figcaption><svg viewBox="0 0 181.57 181.57" role="img" aria-label="${NOM[k]}, versión ${neg ? 'negativa' : 'positiva'}"><g transform="${g.getAttribute('transform') || ''}">${g.innerHTML.replace(/class="pic"/g, 'class="pv"')}</g></svg><small>${NOM[k]}</small></figure>`;
+  cont.innerHTML = gs.slice(0, 2).map((g, k) => tile(g, k, false) + tile(g, k, true)).join('');
+})();
+
 // visor
 const vis = document.getElementById('vis'), vi = document.getElementById('vi'), vn = document.getElementById('vn'), vt = document.getElementById('vt'), va = document.getElementById('va'), vs = document.getElementById('vs'), vcaps = document.getElementById('vcaps');
 let cur = 1;
@@ -232,7 +325,7 @@ function ver(n) { cur = Math.max(1, Math.min(N, n)); vi.src = img(cur); vi.alt =
   [cur + 1, cur - 1].forEach(q => { if (q >= 1 && q <= N) new Image().src = img(q); }); }
 function abrir(n) { vis.classList.add('on'); document.body.style.overflow = 'hidden'; ver(n); }
 function cerrar() { vis.classList.remove('on'); document.body.style.overflow = ''; }
-document.addEventListener('click', e => { const l = e.target.closest('.lam'); if (!l) return; if (matchMedia('(max-width:700px)').matches && window.MovilZoom) { MovilZoom(Array.from({ length:N }, (_, i) => ({ src:img(i + 1), width:1872, height:1053 })), +l.dataset.l - 1); return; } abrir(+l.dataset.l); });
+document.addEventListener('click', e => { const l = e.target.closest('.lam'); if (!l) return; if (matchMedia('(max-width:700px)').matches && window.MovilZoom) { if (l.dataset.m != null) MovilZoom(MOCKIMG, +l.dataset.m); else MovilZoom(Array.from({ length:N }, (_, i) => ({ src:img(i + 1), width:1872, height:1053 })), +l.dataset.l - 1); return; } abrir(+l.dataset.l); });
 document.getElementById('hojear').addEventListener('click', () => { if (matchMedia('(max-width:700px)').matches && window.MovilZoom) MovilZoom(Array.from({ length:N }, (_, i) => ({ src:img(i + 1), width:1872, height:1053 })), 0); else abrir(1); });
 document.getElementById('vc').addEventListener('click', cerrar); va.addEventListener('click', () => ver(cur - 1)); vs.addEventListener('click', () => ver(cur + 1));
 addEventListener('keydown', e => { if (!vis.classList.contains('on')) return; if (e.key === 'Escape') cerrar(); else if (e.key === 'ArrowRight') ver(cur + 1); else if (e.key === 'ArrowLeft') ver(cur - 1); });
