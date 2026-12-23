@@ -30,7 +30,7 @@
   let psw;
   const ampliarGaleria = async (lista, k) => {
     if (!psw) { const [m] = await Promise.all([import(base + 'vendor/pswp/photoswipe.esm.min.js')]); psw = m.default; if (!document.getElementById('pswp-css')) { const l = document.createElement('link'); l.id = 'pswp-css'; l.rel = 'stylesheet'; l.href = base + 'vendor/pswp/photoswipe.css'; document.head.appendChild(l); } }
-    const items = await Promise.all(lista.map(medida));
+    const items = await Promise.all(lista.map(x => typeof x === 'string' ? medida(x) : Promise.resolve(x)));
     const g = new psw({ dataSource:items, index:k, bgOpacity:.96, wheelToZoom:true, maxWidthToAnimate:0, showHideAnimationType:'fade', initialZoomLevel:'fit', secondaryZoomLevel:2.5, maxZoomLevel:5, closeTitle:'Cerrar', zoomTitle:'Zoom', arrowPrevTitle:'Anterior', arrowNextTitle:'Siguiente', counter:true });
     g.init();
   };
@@ -41,6 +41,7 @@
   .mm span { position:absolute; left:0; right:0; bottom:0; padding:14px 6px 5px; background:linear-gradient(transparent, rgba(0,0,0,.55)); color:#fbe6d4; font:600 9.5px/1.15 "BarlowSC","Helvetica Neue",Arial,sans-serif; letter-spacing:.1em; text-transform:uppercase; text-align:left; }
   `;
   const st2 = document.createElement('style'); st2.textContent = cssM; document.head.appendChild(st2);
+  window.MovilZoom = (lista, k) => ampliarGaleria(lista, k || 0);
   window.MovilMosaico = (host, items, op = {}) => {
     host.innerHTML = `<div class="mm" style="${op.cols ? `grid-template-columns:repeat(${op.cols},minmax(0,1fr));` : ''}${op.aspecto ? `--asp:${op.aspecto}` : ''}">${items.map((it, i) => `<button type="button" data-i="${i}" aria-label="Ampliar: ${it.cap || i + 1}"><img src="${it.src}" alt="${it.cap || ''}" loading="lazy"><span>${it.cap || ''}</span></button>`).join('')}</div>`;
     host.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (!b) return; const it = items[+b.dataset.i]; ampliarGaleria(items.map(x => x.grande || x.src), +b.dataset.i); });
