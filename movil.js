@@ -67,7 +67,7 @@
   const cssT = `
   .mt-w { position:relative; }
   .mt-b { position:absolute; top:50%; translate:0 -50%; z-index:4; appearance:none; border:0; width:46px; height:46px; border-radius:50%; background:#fbe6d4; color:#2e2a26; font:700 20px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; cursor:pointer; display:grid; place-items:center; transition:opacity .25s; padding:0; }
-  .mt-b.a { left:max(8px, calc(var(--pad,4vw) - 23px)); } .mt-b.s { right:max(8px, calc(var(--pad,4vw) - 23px)); }
+  .mt-b.a { left:16px; } .mt-b.s { right:16px; }
   .mt-b:disabled { opacity:0; pointer-events:none; }
   @media (max-width:767px) { .mt-b { width:38px; height:38px; font-size:17px; } .mt-b.a { left:6px; } .mt-b.s { right:6px; } }
   `;
