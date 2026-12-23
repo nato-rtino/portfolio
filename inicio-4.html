@@ -194,7 +194,7 @@
   .jauria h2 span { display:block; position:relative; font:400 1.12em/1 "Hypercrack",cursive; color:var(--rojo); margin-top:-.3em; margin-left:.12em; rotate:-7deg; }
   @media (max-aspect-ratio: 4/5) {
     .acto.jauria { --an:88vw; --al:calc(88vw * .8); --cw:27vw; }
-    .jauria h2 { top:17vh; font-size:54px; }
+    .jauria h2 { top:calc(50vh - 35.2vw + 1.5vh); font-size:54px; }   /* el título va sobre la pared del fondo, no sobre el techo */
     .jauria h2 span { margin-left:0; }
   }
   @media (prefers-reduced-motion: reduce) { .aristas, .izquierda, .derecha { display:none; } }
@@ -1089,5 +1089,6 @@ function cuadro() {
 }
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(cuadro);
 </script>
+<script defer src="footer.js?v=8"></script>
 </body>
 </html>

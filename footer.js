@@ -1,6 +1,6 @@
 // Footer de contacto: volante con papelitos para arrancar. Los datos se cambian acá, en un solo lugar.
 (() => {
-  if (document.getElementById('pn')) return;
+  if (document.getElementById('pn-host')) return;
   const DATOS = [
     { t:'mail', q:'Mail',     v:'nmortino@gmail.com',          h:'mailto:nmortino@gmail.com' },
     { t:'wa',   q:'WhatsApp', v:'+34 665 575134',               h:'https://wa.me/34665575134' },
@@ -22,8 +22,8 @@
   .pn .hola em { font-style:normal; display:inline-block; rotate:-4deg; translate:0 -.05em; }
   .pn .fila2 { display:grid; grid-template-columns:1fr; gap:10px 32px; margin-top:clamp(12px,2vw,22px); }
   @media (min-width:800px) { .pn .fila2 { grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); align-items:end; } }
-  .pn .txt { margin:0; font:400 clamp(15px,1.2vw,17px)/1.45 "Barlow",sans-serif; max-width:28em; text-align:left; } .pn .txt b { font-weight:700; }
-  .pn .nota { margin:0; font:400 clamp(19px,1.8vw,25px)/1.05 "Hypercrack",cursive; text-transform:uppercase; color:#ff2a3d; rotate:-2deg; display:flex; align-items:center; gap:10px; }
+  .pn .txt { margin:0; font:400 clamp(15px,1.2vw,17px)/1.45 "PnBarlow","Barlow",sans-serif; max-width:28em; text-align:left; } .pn .txt b { font-weight:700; }
+  .pn .nota { margin:0; font:400 clamp(19px,1.8vw,25px)/1.05 "PnHyper","Hypercrack",cursive; text-transform:uppercase; color:#ff2a3d; rotate:-2deg; display:flex; align-items:center; gap:10px; }
   .pn .nota svg { width:clamp(28px,3vw,42px); flex:none; } .pn .nota svg path { fill:none; stroke:#ff2a3d; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
   .pn .paps { display:flex; gap:3px; margin:0 clamp(14px,5vw,60px); position:relative; z-index:1; }
   .pn .cel { position:relative; flex:1; height:clamp(96px,11vw,128px); }
@@ -55,7 +55,12 @@
   @media (max-width:600px) { .pn .base span:nth-child(2) { display:none; } }
   @media (prefers-reduced-motion:reduce) { .pn .pap, .pn .cel.ida .pap { transition:none; } .pn .ficha .dato { animation:none; } }
   `;
-  const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+  const ff = document.createElement('style');
+  ff.textContent = `@font-face{font-family:"PnBarlow";font-weight:400;src:url("${base}fuentes/barlow/Barlow-Regular.ttf")} @font-face{font-family:"PnBarlow";font-weight:600 800;src:url("${base}fuentes/barlow/Barlow-Bold.ttf")} @font-face{font-family:"PnHyper";src:url("${base}fuentes/Punksandskins/OTF/punksandskins.otf")}`;
+  document.head.appendChild(ff);
+  const host = document.createElement('div'); host.id = 'pn-host'; host.style.cssText = 'display:block;position:relative;z-index:30';
+  const sh = host.attachShadow({ mode:'open' });
+  const st = document.createElement('style'); st.textContent = css; sh.appendChild(st);
   const f = document.createElement('footer'); f.className = 'pn'; f.id = 'pn';
   const cin = base + 'img/papel/cinta-scotch.png';
   f.innerHTML = `
@@ -73,7 +78,7 @@
   </div>
   <div class="ficha" id="pnFicha" aria-live="polite"><span class="q" id="pnGuia">Tocá un papelito para ver el dato</span></div>
   <div class="base"><span>© 2026 Natalia Ortino · Margen de error</span><span>Hecho a mano · HTML, CSS y paciencia</span><button type="button" class="arriba" id="pnArriba">↑ Volver arriba</button></div>`;
-  document.body.appendChild(f);
+  sh.appendChild(f); document.body.appendChild(host);
   const ficha = f.querySelector('#pnFicha');
   f.querySelector('#pnTiras').addEventListener('click', e => {
     const t = e.target.closest('.pap'); if (!t || t.disabled) return;
