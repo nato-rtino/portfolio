@@ -45,6 +45,7 @@
   .libro3 .pag.i { left:0; background-size:200% 100%; background-position:0 0; }
   .libro3 .pag.d { left:50%; background-size:200% 100%; background-position:100% 0; }
   .libro3 .pag.d.tapa { background-size:100% 100%; background-position:0 0; }
+  .libro3 .pag.i.contra { background-size:100% 100%; background-position:0 0; }
   .libro3 .pag.vacia { visibility:hidden; }
   .libro3 .pag::after { content:""; position:absolute; inset:0; pointer-events:none; background:#120a04; opacity:var(--o,0); }
   .libro3 .pag.i::before, .libro3 .pag.d::before { content:""; position:absolute; top:0; bottom:0; width:9%; pointer-events:none; z-index:1; }
@@ -124,8 +125,8 @@ v.addEventListener('click', () => { if (v.paused) v.play(); else v.pause(); esta
 snd.addEventListener('click', () => { v.muted = !v.muted; snd.setAttribute('aria-pressed', String(!v.muted)); sndt.textContent = v.muted ? 'Activar sonido' : 'Silenciar'; if (!v.muted && v.paused) v.play(); });
 
 // el fotolibro: tapa y pliegos
-const PAGS = [1,2,3,4,5,6,7,8,9,10,11,12,13,14];
-const NOM = n => n === 1 ? 'Tapa' : n === 14 ? '' : 'Pliego ' + (n - 1);   // la última apertura es solo retiración en blanco: sin rótulo
+const PAGS = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15];
+const NOM = n => n === 1 ? 'Tapa' : n === 15 ? 'Contratapa' : n === 14 ? '' : 'Pliego ' + (n - 1);   // la última apertura es solo retiración en blanco: sin rótulo
 const visor = document.getElementById('visor'), cuenta = document.getElementById('cuenta'), tiras = document.getElementById('tiras');
 let cur = 0;
 tiras.innerHTML = PAGS.map((n, i) => `<button type="button" data-i="${i}" aria-label="${NOM(n)}"><img src="img/fotolibro/pg/p${n}.jpg" alt="" loading="lazy"></button>`).join('');
@@ -134,11 +135,12 @@ visor.innerHTML = '<div class="libro3" id="l3"><div class="pag i" id="pi"></div>
 const l3 = document.getElementById('l3'), pi = document.getElementById('pi'), pd = document.getElementById('pd'), hj = document.getElementById('hj');
 const hf = hj.querySelector('.frente'), hd = hj.querySelector('.dorso');
 let ocupado = false;
-const lado = (el, img, tipo) => { el.style.backgroundImage = img || 'none'; el.classList.toggle('vacia', !img); el.classList.toggle('tapa', tipo === 'tapa'); el.style.setProperty('--o', 0); };
+const lado = (el, img, tipo) => { el.style.backgroundImage = img || 'none'; el.classList.toggle('vacia', !img); el.classList.toggle('tapa', tipo === 'tapa'); el.classList.toggle('contra', tipo === 'contra'); el.style.setProperty('--o', 0); };
 // pantalla k: 0 = tapa cerrada; k >= 1 = pliego p(k+1), con su página izquierda y su derecha
 function fijar(k) {
-  lado(pi, k >= 1 ? IMG(k + 1) : null); lado(pd, IMG(k === 0 ? 1 : k + 1), k === 0 ? 'tapa' : ''); hj.style.display = 'none';
-  l3.style.translate = k === 0 ? '-25% 0' : '0 0';
+  const fin = k === PAGS.length - 1;
+  lado(pi, k >= 1 ? IMG(k + 1) : null, fin ? 'contra' : ''); lado(pd, fin ? null : IMG(k === 0 ? 1 : k + 1), k === 0 ? 'tapa' : ''); hj.style.display = 'none';
+  l3.style.translate = k === 0 ? '-25% 0' : fin ? '25% 0' : '0 0';
 }
 function etiquetas() {
   cuenta.textContent = (NOM(PAGS[cur]) ? NOM(PAGS[cur]) + ' · ' : '') + (cur + 1) + ' / ' + PAGS.length;
@@ -152,18 +154,19 @@ function pasar(dir) {                           // dir = 1 hacia adelante, -1 ha
   let frente, dorso, izqBajo, derBajo, tapaFrente = false;
   if (dir === 1) {                              // la página derecha gira hacia la izquierda
     frente = IMG(k === 0 ? 1 : k + 1); tapaFrente = k === 0; dorso = IMG(k + 2);
-    izqBajo = k >= 1 ? IMG(k + 1) : null; derBajo = IMG(k + 2);
+    izqBajo = k >= 1 ? IMG(k + 1) : null; derBajo = dest === PAGS.length - 1 ? null : IMG(k + 2);
   } else {                                      // la izquierda gira hacia la derecha
     frente = IMG(k === 1 ? 1 : k); tapaFrente = k === 1; dorso = IMG(k + 1);
-    izqBajo = k >= 2 ? IMG(k) : null; derBajo = IMG(k + 1);
+    izqBajo = k >= 2 ? IMG(k) : null; derBajo = k === PAGS.length - 1 ? null : IMG(k + 1);
   }
   lado(pi, izqBajo); lado(pd, derBajo);
   if (dir === 1 && k === 0) pi.classList.add('vacia');
   hf.style.backgroundImage = frente; hf.style.backgroundSize = tapaFrente ? '100% 100%' : '200% 100%'; hf.style.backgroundPosition = tapaFrente ? '0 0' : '100% 0';
-  hd.style.backgroundImage = dorso; hd.style.backgroundSize = '200% 100%'; hd.style.backgroundPosition = '0 0';
+  const dorsoUno = (dir === 1 && dest === PAGS.length - 1) || (dir === -1 && k === PAGS.length - 1);
+  hd.style.backgroundImage = dorso; hd.style.backgroundSize = dorsoUno ? '100% 100%' : '200% 100%'; hd.style.backgroundPosition = '0 0';
   hj.style.display = 'block';
   const ini = dir === 1 ? 0 : -180, fin = dir === 1 ? -180 : 0, dur = 1000, t0 = performance.now();
-  const desp0 = k === 0 ? -25 : 0, desp1 = dest === 0 ? -25 : 0;
+  const FIN = PAGS.length - 1, desp0 = k === 0 ? -25 : k === FIN ? 25 : 0, desp1 = dest === 0 ? -25 : dest === FIN ? 25 : 0;
   const paso = now => {
     const u = Math.min(1, (now - t0) / dur), e = suave(u), ang = ini + (fin - ini) * e;
     hj.style.transform = `rotateY(${ang}deg)`;
@@ -192,7 +195,7 @@ let x0 = null; visor.addEventListener('touchstart', e => x0 = e.touches[0].clien
 document.getElementById('chIzq').addEventListener('click', () => pasar(-1));
 document.getElementById('chDer').addEventListener('click', () => pasar(1));
 ver(0);
-addEventListener('DOMContentLoaded', () => { const it = [{ src:'img/fotolibro/pg/p1.jpg', cap:'Tapa', v:'h' }]; for (let n = 2; n <= 14; n++) it.push({ src:`img/fotolibro/pg/p${n}.jpg`, cap:n === 14 ? '' : `Pliego ${n - 1}`, v:'h' }); document.getElementById('mpel').innerHTML = '<div id="mos"></div>'; MovilMosaico(document.getElementById('mos'), it, { cols:1, aspecto:'5/2', dcols:4 }); });
+addEventListener('DOMContentLoaded', () => { const it = [{ src:'img/fotolibro/pg/p1.jpg', cap:'Tapa', v:'h' }]; for (let n = 2; n <= 15; n++) it.push({ src:`img/fotolibro/pg/p${n}.jpg`, cap:n === 15 ? 'Contratapa' : n === 14 ? '' : `Pliego ${n - 1}`, v:'h' }); document.getElementById('mpel').innerHTML = '<div id="mos"></div>'; MovilMosaico(document.getElementById('mos'), it, { cols:1, aspecto:'5/2', dcols:4 }); });
 { let tocado = false, visible = false; const movil = matchMedia('(max-width:700px)');
   new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold:.5 }).observe(visor);
   visor.addEventListener('touchstart', () => { tocado = true; }, { passive:true });
