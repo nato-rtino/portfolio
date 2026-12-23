@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Propuesta de footer · Natalia Ortino</title>
+<link rel="stylesheet" href="botones.css?v=4"><script defer src="botones.js?v=5"></script>
+<style>
+  @font-face { font-family:"Barlow"; src:url("fuentes/barlow/Barlow-Regular.ttf"); font-weight:400; }
+  @font-face { font-family:"Barlow"; src:url("fuentes/barlow/Barlow-SemiBold.ttf"); font-weight:600; }
+  @font-face { font-family:"Hypercrack"; src:url("fuentes/Punksandskins/OTF/punksandskins.otf"); }
+  :root { --negro:#2e2a26; --claro:#fbe6d4; --rojo:#ff2a3d; --azul:#24357f; }
+  :root { --grano:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .32  0 0 0 0 .24  0 0 0 0 .17  0 0 0 .18 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+          --mancha:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='.008 .012' numOctaves='3' seed='5' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .36  0 0 0 0 .25  0 0 0 .10 0'/></filter><rect width='100%' height='100%' filter='url(%23m)'/></svg>");
+          --luz:linear-gradient(102deg, rgba(255,255,255,.42) 0%, rgba(255,255,255,0) 26%, rgba(0,0,0,0) 62%, rgba(60,30,10,.10) 100%); }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { background:var(--negro); }
+  body { color:var(--claro); font:16px/1.4 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; overflow-x:hidden; }
+  a { color:inherit; }
+  .antes { min-height:50vh; display:grid; place-items:center; font:400 14px/1.3 "Barlow",sans-serif; opacity:.6; text-align:center; padding:4vw; }
+
+  /* ===== FOOTER ===== */
+  .pie { position:relative; padding:clamp(70px,12vmin,150px) 4vw clamp(26px,4vmin,44px); overflow:hidden; }
+  .pie .vol { position:relative; width:min(94vw,1080px); margin:0 auto; rotate:-1.2deg; filter:drop-shadow(0 18px 20px rgba(0,0,0,.5)) drop-shadow(0 2px 2px rgba(0,0,0,.35)); }
+  .hoja { position:relative; background-color:var(--claro); background-image:var(--luz), var(--grano), var(--mancha); color:var(--negro); padding:clamp(28px,5vw,64px) clamp(22px,5vw,70px) clamp(30px,4vw,54px); }
+  .hoja::before { content:""; position:absolute; inset:0; background:url("img/papel/arrugado.jpg") 40% 30%/190% auto; filter:brightness(.6) contrast(4) brightness(1.55); mix-blend-mode:multiply; opacity:.55; pointer-events:none; }
+  .hoja > * { position:relative; }
+  .cinta { position:absolute; width:clamp(90px,14vw,170px); z-index:3; pointer-events:none; }
+  .cinta.a { left:-3%; top:-4%; rotate:-32deg; } .cinta.b { right:-3%; top:-4%; rotate:28deg; }
+  .cuerpo { display:grid; grid-template-columns:1fr; gap:clamp(18px,3vw,40px); }
+  .fila2 { display:grid; grid-template-columns:1fr; gap:14px 40px; margin-top:clamp(18px,3vw,36px); } @media (min-width:900px) { .fila2 { grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); align-items:end; } }
+  .sobre { font:600 12px/1 "ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; color:var(--rojo); margin-bottom:1.2em; }
+  .hola { white-space:nowrap; font:600 clamp(40px,11vw,168px)/.84 "ArchivoBtn",sans-serif; font-stretch:75%; text-transform:uppercase; letter-spacing:-.01em; }
+  .hola em { font-style:normal; display:inline-block; rotate:-4deg; translate:0 -.06em; }
+  .txt { font:400 clamp(16px,1.35vw,19px)/1.45 "Barlow",sans-serif; max-width:26em; text-align:left; }
+  .txt b { font-weight:600; }
+  .nota { margin-top:1.3em; font:400 clamp(20px,2vw,28px)/1.05 "Hypercrack",cursive; text-transform:uppercase; color:var(--rojo); rotate:-2deg; display:flex; align-items:center; gap:10px; }
+  .nota svg { width:clamp(34px,3.6vw,52px); flex:none; } .nota svg path { fill:none; stroke:var(--rojo); stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+
+  /* papelitos para arrancar */
+  .tiras { display:flex; gap:3px; margin:0 clamp(18px,6vw,80px); position:relative; z-index:1; }
+  .cel { position:relative; flex:1; height:clamp(150px,17vw,210px); }
+  .cel .hueco { position:absolute; left:2%; right:2%; top:-1px; height:10px; background:linear-gradient(#e9cdb6,var(--claro) 70%); clip-path:polygon(0 0,100% 0,100% 35%,95.8% 95%,91.7% 60%,87.5% 100%,83.3% 80%,79.2% 95%,75% 55%,70.8% 35%,66.7% 80%,62.5% 55%,58.3% 80%,54.2% 35%,50% 95%,45.8% 55%,41.7% 80%,37.5% 95%,33.3% 100%,29.2% 80%,25% 100%,20.8% 35%,16.7% 55%,12.5% 80%,8.3% 80%,4.2% 80%,0 95%); opacity:0; transition:opacity .3s; }
+  .cel.ida .hueco { opacity:1; }
+  .tira { position:absolute; inset:0; width:100%; background-color:var(--claro); background-image:var(--luz), var(--grano), var(--mancha); color:var(--negro); border:0; border-left:1px dashed rgba(46,42,38,.55); border-right:1px dashed rgba(46,42,38,.55); cursor:pointer; transform-origin:50% 0; transition:transform .25s cubic-bezier(.3,1.5,.5,1), opacity .5s .35s; font:inherit; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1em; padding:0 3px; rotate:var(--r,0deg); }
+  .cel:nth-child(4n+1) .tira { --r:.35deg; } .cel:nth-child(4n+2) .tira { --r:-.3deg; } .cel:nth-child(4n+3) .tira { --r:.15deg; } .cel:nth-child(4n) .tira { --r:-.45deg; }
+  .tira::after { content:""; position:absolute; inset:0; pointer-events:none; background:url("img/papel/arrugado.jpg") var(--px,0%) var(--py,0%)/600% auto; filter:brightness(.6) contrast(4) brightness(1.55); mix-blend-mode:multiply; opacity:.5; }
+  .cel:nth-child(2n) .tira { --px:30%; --py:60%; } .cel:nth-child(3n) .tira { --px:70%; --py:20%; }
+  .tira:hover, .tira:focus-visible { transform:translateY(5px) rotate(2.5deg); outline:none; }
+  .tira b { font:700 clamp(12px,1.4vw,17px)/1 "ArchivoBtn",sans-serif; text-transform:uppercase; letter-spacing:.1em; writing-mode:vertical-rl; rotate:180deg; white-space:nowrap; }
+  .tira small { font:700 clamp(11px,1.1vw,13px)/1 "ArchivoBtn",sans-serif; color:var(--rojo); letter-spacing:.1em; }
+  .tira.pronto { cursor:default; filter:grayscale(.3); } .tira.pronto:hover { transform:none; }
+  .cel.ida .tira { transform:translateY(130%) rotate(24deg); opacity:0; pointer-events:none; transition:transform .7s cubic-bezier(.5,0,1,.6), opacity .5s .3s; }
+
+  /* el dato aparece al arrancar */
+  .ficha { max-width:min(94vw,1080px); margin:clamp(26px,4vmin,44px) auto 0; min-height:54px; display:flex; flex-wrap:wrap; gap:10px 12px; align-items:center; justify-content:center; }
+  .ficha .dato { display:inline-flex; align-items:center; gap:12px; animation:entra .5s cubic-bezier(.3,1.4,.5,1) both; }
+  @keyframes entra { from { translate:0 -26px; opacity:0; rotate:-6deg; } }
+  .ficha .q { font:600 11px/1 "ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; opacity:.7; }
+  .ficha .vacio { font:400 clamp(18px,1.8vw,26px)/1 "Hypercrack",cursive; text-transform:uppercase; color:var(--rojo); opacity:.0; }
+
+  /* cierre */
+  .base { max-width:min(94vw,1080px); margin:clamp(34px,6vmin,70px) auto 0; padding-top:18px; border-top:1px solid rgba(251,230,212,.22); display:flex; flex-wrap:wrap; gap:12px 28px; align-items:center; justify-content:space-between; font:400 12px/1.3 "ArchivoBtn",sans-serif; letter-spacing:.1em; text-transform:uppercase; opacity:.9; }
+  .base span { opacity:.65; }
+  .base .arriba { appearance:none; border:0; cursor:pointer; padding:.9em 1.5em; border-radius:999px; background:#fbe6d4; color:#2e2a26; font:600 12px/1 "ArchivoBtn",sans-serif; letter-spacing:.1em; text-transform:uppercase; }
+  .cinta { display:block; }
+  @media (prefers-reduced-motion:reduce) { .tira, .cel.ida .tira { transition:none; } .ficha .dato { animation:none; } }
+</style></head>
+<body>
+<div class="antes">(Acá termina el contenido de la página)</div>
+
+<footer class="pie" id="contacto">
+  <div class="vol">
+    <img class="cinta a" src="img/papel/cinta-scotch.png" alt=""><img class="cinta b" src="img/papel/cinta-scotch.png" alt="">
+    <div class="hoja">
+      <div class="cuerpo">
+        <div>
+          <p class="sobre">Natalia Ortino · Diseño gráfico</p>
+          <h2 class="hola">¿Ha<em>bla</em>mos?</h2>
+        </div>
+      </div>
+      <div class="fila2">
+        <div>
+          <p class="txt"><b>Estoy empezando y tengo ganas de hacer cosas grandes.</b> Si buscás a alguien para un proyecto, una primera experiencia o una colaboración, escribime. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        </div>
+        <div>
+          <p class="nota"><svg viewBox="0 0 50 44" aria-hidden="true"><path d="M30 6 C 8 12, 8 32, 26 40 M12 36 L27 41 L28 25"/></svg>arrancá un papelito</p>
+        </div>
+      </div>
+    </div>
+    <div class="tiras" id="tiras">
+      <div class="cel"><span class="hueco"></span><button type="button" class="tira" data-t="mail" data-v="tu@mail.com" data-h="mailto:tu@mail.com" data-q="Mail"><small>01</small><b>Mail</b></button></div>
+      <div class="cel"><span class="hueco"></span><button type="button" class="tira" data-t="wa" data-v="+54 9 11 0000 0000" data-h="https://wa.me/5491100000000" data-q="WhatsApp"><small>02</small><b>WhatsApp</b></button></div>
+      <div class="cel"><span class="hueco"></span><button type="button" class="tira" data-t="in" data-v="linkedin.com/in/tu-usuario" data-h="https://www.linkedin.com/" data-q="LinkedIn"><small>03</small><b>LinkedIn</b></button></div>
+      <div class="cel"><span class="hueco"></span><button type="button" class="tira pronto" disabled aria-label="Behance, próximamente"><small>pronto</small><b>Behance</b></button></div>
+    </div>
+  </div>
+
+  <div class="ficha" id="ficha" aria-live="polite"><span class="q" id="guia">Tocá un papelito para ver el dato</span></div>
+
+  <div class="base">
+    <span>© 2026 Natalia Ortino · Margen de error</span>
+    <span>Hecho a mano · HTML, CSS y paciencia</span>
+    <button type="button" class="arriba" id="arriba">↑ Volver arriba</button>
+  </div>
+</footer>
+<script>
+const ficha = document.getElementById('ficha'), guia = document.getElementById('guia');
+document.getElementById('tiras').addEventListener('click', e => {
+  const t = e.target.closest('.tira'); if (!t || t.disabled) return;
+  const cel = t.parentElement; if (cel.classList.contains('ida')) return;
+  cel.classList.add('ida'); if (guia) guia.remove();
+  const d = document.createElement('div'); d.className = 'dato';
+  d.innerHTML = '<span class="q">' + t.dataset.q + '</span><a class="bt claro" href="' + t.dataset.h + '" target="_blank" rel="noopener">' + t.dataset.v + '</a>' + (t.dataset.t === 'mail' ? '<button type="button" class="bt chico" data-c="' + t.dataset.v + '">Copiar</button>' : '');
+  setTimeout(() => ficha.appendChild(d), 450);
+});
+ficha.addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; navigator.clipboard && navigator.clipboard.writeText(b.dataset.c); b.textContent = '¡Copiado!'; setTimeout(() => { b.textContent = 'Copiar'; }, 1600); });
+document.getElementById('arriba').addEventListener('click', () => scrollTo({ top:0, behavior:'smooth' }));
+</script>
+</body></html>
