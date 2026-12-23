@@ -24,7 +24,7 @@
 @media (prefers-reduced-motion: reduce) { .bt.bt, .bt.bt * { transition:none !important; } }
 
 /* celular: nunca debe sobrar scroll de costado; botones más chicos; líneas de datos que se acomodan */
-html, body { overflow-x:clip; max-width:100%; }
+html, body { overflow-x:clip !important; max-width:100%; }
 .cabeza .cat { flex-wrap:wrap; row-gap:.6em; }
 @media (max-width:700px) {
   .bt.bt { font-size:14px; }
