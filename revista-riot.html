@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Revista Riot · Natalia Ortino</title>
-<link rel="stylesheet" href="https://use.typekit.net/gec5ayg.css"><link rel="stylesheet" href="botones.css?v=4"><script defer src="botones.js?v=4"></script><script defer src="movil.js?v=4"></script>
+<link rel="stylesheet" href="https://use.typekit.net/gec5ayg.css"><link rel="stylesheet" href="botones.css?v=4"><script defer src="botones.js?v=4"></script><script defer src="movil.js?v=5"></script>
 <style>
   @font-face { font-family:"Barlow"; src:url("fuentes/barlow/Barlow-Regular.ttf"); font-weight:400; }
   @font-face { font-family:"Barlow"; src:url("fuentes/barlow/Barlow-Bold.ttf"); font-weight:700; }
@@ -57,7 +57,7 @@
   .sigue { position:absolute; bottom:3vh; font:400 18px/1 "Hypercrack",cursive; text-transform:uppercase; color:var(--rojo); opacity:.9; transition:opacity .4s; }
 
   /* versión de lectura: pliegos uno debajo del otro (celular o movimiento reducido) */
-  .plano { display:none; padding:2vmin 4vw 8vmin; }
+  .plano { display:block; padding:2vmin 0 8vmin; } .plano h2 { font:600 15px/1 "ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; padding:0 var(--pad,4vw) 2vh; opacity:.85; }
   .plano figure { margin:0 auto 5vmin; max-width:1100px; } .plano img { display:block; width:100%; height:auto; } .plano figcaption { margin-top:1.2vmin; font:600 13px/1.2 "ArchivoBtn",sans-serif; text-transform:uppercase; letter-spacing:.14em; opacity:.8; }
   @media (prefers-reduced-motion:reduce) { .recorrido { display:none; } }
   @media (max-width:700px), (prefers-reduced-motion:reduce) { .plano { display:block; } }

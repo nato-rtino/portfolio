@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Historias pares & dispares · Natalia Ortino</title>
-<link rel="stylesheet" href="botones.css?v=4"><script defer src="botones.js?v=4"></script><script defer src="movil.js?v=4"></script>
+<link rel="stylesheet" href="botones.css?v=4"><script defer src="botones.js?v=4"></script><script defer src="movil.js?v=5"></script>
 <style>
   @font-face { font-family:"Barlow"; src:url("fuentes/barlow/Barlow-Regular.ttf"); font-weight:400; }
   @font-face { font-family:"Barlow"; src:url("fuentes/barlow/Barlow-Bold.ttf"); font-weight:700; }
@@ -106,7 +106,7 @@
   .objs .acor.abierta { pointer-events:auto; cursor:pointer; }
   .objs .sacable { cursor:pointer; transition:transform .15s; } .objs .sacable:hover { transform:scale(1.12) rotate(4deg); }
   .stickers.vacia { display:none; }
-  .plano { display:none; padding:2vmin 4vw 8vmin; }
+  .plano { display:block; padding:2vmin 0 8vmin; } .plano h2 { font:600 15px/1 "ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; padding:0 var(--pad,4vw) 2vh; opacity:.85; }
   .plano figure { margin:0 auto 4vmin; max-width:1100px; } .plano img { display:block; width:100%; height:auto; }
   .solo-movil { display:none; } @media (max-width:700px) { .solo-compu { display:none !important; } .extra { display:none !important; } .solo-movil { display:inline; } }
   @media (max-width:700px), (prefers-reduced-motion:reduce) { .plano { display:block; } }
@@ -121,10 +121,11 @@
   .impreso { padding:clamp(28px,6vmin,64px) 0 clamp(8px,2vmin,24px); }
   .impreso h2 { padding:0 var(--pad); font:600 clamp(28px,4.4vw,56px)/1 "ArchivoBtn",sans-serif; text-transform:uppercase; margin-bottom:.4em; }
   .impreso > p { padding:0 var(--pad); max-width:calc(36em + var(--pad) * 2); font:400 clamp(16px,1.3vw,19px)/1.45 "Barlow",sans-serif; text-align:left; }
-  .ri-tira { display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; padding:clamp(14px,3vmin,28px) var(--pad); scrollbar-width:none; } .ri-tira::-webkit-scrollbar { display:none; }
+  .ri-tira { display:flex; gap:12px; overflow-x:auto; cursor:grab; touch-action:pan-x pan-y; padding:clamp(14px,3vmin,28px) var(--pad); scrollbar-width:none; } .ri-tira::-webkit-scrollbar { display:none; }
   .ri { flex:0 0 min(64vw,340px); scroll-snap-align:start; padding:0; border:0; background:none; cursor:zoom-in; text-align:left; color:inherit; }
   .ri img { display:block; width:100%; height:auto; aspect-ratio:1086/1448; object-fit:cover; border-radius:8px; background:#e9e1d6; }
   .ri span { display:block; margin-top:.6em; font:600 11px/1.25 "ArchivoBtn",sans-serif; letter-spacing:.1em; text-transform:uppercase; opacity:.85; }
+  .ri-guia { display:flex; align-items:center; gap:12px; padding:0 var(--pad); margin-top:10px; font:600 11px/1.2 "ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; opacity:.85; } .ri-guia span { flex:1; } .ri-guia button { appearance:none; border:0; width:42px; height:42px; border-radius:50%; background:#fbe6d4; color:#2e2a26; font:700 18px/1 "ArchivoBtn",sans-serif; cursor:pointer; }
   .impreso .ri-nota { font:400 13px/1.4 "Barlow",sans-serif; opacity:.7; }
   .pista-movil, .ch { display:none; }
   .cabeza .fecha { font-weight:600; }
@@ -190,6 +191,7 @@
   <h2>Así quedó impreso</h2>
   <p>Lo imprimí, lo recorté y lo armé a mano: el acordeón, los troqueles, los bolsillos y el pop-up funcionan de verdad. Estas son fotos del librito real.</p>
   <div class="ri-tira" id="riTira"><button type="button" class="ri" data-i="0"><img src="img/bio/real/r01.webp" alt="Librito impreso: La portada, recortada a mano" loading="lazy" width="1086" height="1448"><span>La portada, recortada a mano</span></button><button type="button" class="ri" data-i="1"><img src="img/bio/real/r02.webp" alt="Librito impreso: Coexistencia: las reglas" loading="lazy" width="1086" height="1448"><span>Coexistencia: las reglas</span></button><button type="button" class="ri" data-i="2"><img src="img/bio/real/r03.webp" alt="Librito impreso: Instrucciones extendidas" loading="lazy" width="1086" height="1448"><span>Instrucciones extendidas</span></button><button type="button" class="ri" data-i="3"><img src="img/bio/real/r04.webp" alt="Librito impreso: El acordeón, en detalle" loading="lazy" width="1086" height="1448"><span>El acordeón, en detalle</span></button><button type="button" class="ri" data-i="4"><img src="img/bio/real/r05.webp" alt="Librito impreso: Pop-up de líneas" loading="lazy" width="1086" height="1448"><span>Pop-up de líneas</span></button><button type="button" class="ri" data-i="5"><img src="img/bio/real/r06.webp" alt="Librito impreso: Las solapas" loading="lazy" width="1086" height="1448"><span>Las solapas</span></button><button type="button" class="ri" data-i="6"><img src="img/bio/real/r07.webp" alt="Librito impreso: La bolsa desplegable" loading="lazy" width="1086" height="1448"><span>La bolsa desplegable</span></button><button type="button" class="ri" data-i="7"><img src="img/bio/real/r08.webp" alt="Librito impreso: El bolsillo del osito" loading="lazy" width="1086" height="1448"><span>El bolsillo del osito</span></button><button type="button" class="ri" data-i="8"><img src="img/bio/real/r09.webp" alt="Librito impreso: Troqueles y tickets" loading="lazy" width="1086" height="1448"><span>Troqueles y tickets</span></button><button type="button" class="ri" data-i="9"><img src="img/bio/real/r10.webp" alt="Librito impreso: El mismo camino" loading="lazy" width="1086" height="1448"><span>El mismo camino</span></button></div>
+  <div class="ri-guia"><button type="button" id="riA" aria-label="Anterior">←</button><span>Seguí deslizando · da la vuelta sin fin</span><button type="button" id="riS" aria-label="Siguiente">→</button></div>
   <p class="ri-nota">Fotos del impreso real, retocadas con IA para mejorarlas y quitar mi mano.</p>
 </section>
 
@@ -468,7 +470,23 @@ document.getElementById('chIzq').addEventListener('click', () => document.getEle
 document.getElementById('chDer').addEventListener('click', () => document.getElementById('sig').click());
 </script>
 <script>
-document.querySelectorAll('.ri').forEach(b => b.addEventListener('click', () => { const l = [...document.querySelectorAll('.ri img')].map(m => ({ src:m.getAttribute('src'), width:1086, height:1448 })); if (window.MovilZoom) MovilZoom(l, +b.dataset.i); }));
+(() => { const t = document.getElementById('riTira'); const orig = [...t.children]; const N = orig.length;
+  const lista = orig.map(b => ({ src:b.querySelector('img').getAttribute('src'), width:1086, height:1448 }));
+  const clon = () => orig.map(b => { const c = b.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.tabIndex = -1; return c; });
+  t.prepend(...clon()); t.append(...clon());
+  t.addEventListener('click', e => { if (moved) return; const b = e.target.closest('.ri'); if (b && window.MovilZoom) MovilZoom(lista, +b.dataset.i); });
+  let W = 0; const medir = () => { W = orig[0].offsetWidth * 0 + (t.children[N].offsetLeft - t.children[0].offsetLeft); }; 
+  const centrar = () => { medir(); t.scrollLeft = W; }; addEventListener('load', centrar); centrar();
+  let sal = false; const ajustar = () => { if (sal || !W) return; if (t.scrollLeft < W * .5) { sal = true; t.scrollLeft += W; sal = false; } else if (t.scrollLeft > W * 1.5) { sal = true; t.scrollLeft -= W; sal = false; } };
+  t.addEventListener('scroll', ajustar, { passive:true });
+  const paso = () => t.children[0].offsetWidth + 12;
+  document.getElementById('riS').onclick = () => t.scrollBy({ left:paso() * 2, behavior:'smooth' });
+  document.getElementById('riA').onclick = () => t.scrollBy({ left:-paso() * 2, behavior:'smooth' });
+  let moved = false, dn = false, x0 = 0, s0 = 0;
+  t.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; dn = true; moved = false; x0 = e.clientX; s0 = t.scrollLeft; });
+  addEventListener('pointermove', e => { if (!dn) return; const d = e.clientX - x0; if (Math.abs(d) > 5) { moved = true; t.style.cursor = 'grabbing'; } if (moved) t.scrollLeft = s0 - d; });
+  addEventListener('pointerup', () => { if (dn) { dn = false; t.style.cursor = ''; setTimeout(() => { moved = false; }, 0); } });
+})();
 </script>
 <script src="obra.js?v=7"></script>
 </body>

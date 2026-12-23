@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Peluchicidio · Fotolibro · Natalia Ortino</title>
-<link rel="stylesheet" href="botones.css?v=4"><script defer src="botones.js?v=4"></script><script defer src="movil.js?v=4"></script>
+<link rel="stylesheet" href="botones.css?v=4"><script defer src="botones.js?v=4"></script><script defer src="movil.js?v=5"></script>
 <style>
   @font-face { font-family:"Barlow"; src:url("fuentes/barlow/Barlow-Regular.ttf"); font-weight:400; }
   @font-face { font-family:"ArchivoBtn"; src:url("fuentes/barlow/BarlowSemiCondensed-SemiBold.ttf"); font-weight:600; }
@@ -60,7 +60,7 @@
   .tiras button { padding:0; border:2px solid transparent; background:none; cursor:pointer; opacity:.6; line-height:0; }
   .tiras button img { height:44px; width:auto; display:block; }
   .tiras button[aria-current="true"] { border-color:var(--claro); opacity:1; }
-  .solo-movil { display:none; }
+  .solo-movil { display:none; } #mpel.solo-movil { display:block; padding:4vh 0 8vh; }
   @media (max-width:700px) { .nav { display:none; } .visor { margin-top:3vh; } .solo-movil { display:block; margin-top:3vh; } .solo-compu { display:none; } .libro { padding:7vmin 0 2vmin; } .libro h2, .libro > p { padding:0 var(--pad); } .visor { aspect-ratio:5/2; width:100%; } .video { margin-top:3vmin; } }
   .mocks-pl { margin-top:5vmin; } .mocks-pl h3 { padding:0 var(--pad); font:600 14px/1.2 "ArchivoBtn",sans-serif; letter-spacing:.12em; text-transform:uppercase; opacity:.85; margin-bottom:1.4vmin; }
   .mp-tira { display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; padding:0 var(--pad); scrollbar-width:none; } .mp-tira::-webkit-scrollbar { display:none; }
@@ -191,7 +191,7 @@ let x0 = null; visor.addEventListener('touchstart', e => x0 = e.touches[0].clien
 document.getElementById('chIzq').addEventListener('click', () => pasar(-1));
 document.getElementById('chDer').addEventListener('click', () => pasar(1));
 ver(0);
-addEventListener('DOMContentLoaded', () => { const it = [{ src:'img/fotolibro/pg/p1.jpg', cap:'Tapa', v:'h' }]; for (let n = 2; n <= 14; n++) it.push({ src:`img/fotolibro/pg/p${n}.jpg`, cap:`Pliego ${n - 1}`, v:'h' }); document.getElementById('mpel').innerHTML = '<div id="mos"></div>'; MovilMosaico(document.getElementById('mos'), it, { cols:1, aspecto:'5/2' }); });
+addEventListener('DOMContentLoaded', () => { const it = [{ src:'img/fotolibro/pg/p1.jpg', cap:'Tapa', v:'h' }]; for (let n = 2; n <= 14; n++) it.push({ src:`img/fotolibro/pg/p${n}.jpg`, cap:`Pliego ${n - 1}`, v:'h' }); document.getElementById('mpel').innerHTML = '<div id="mos"></div>'; MovilMosaico(document.getElementById('mos'), it, { cols:1, aspecto:'5/2', dcols:2 }); });
 { let tocado = false, visible = false; const movil = matchMedia('(max-width:700px)');
   new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold:.5 }).observe(visor);
   visor.addEventListener('touchstart', () => { tocado = true; }, { passive:true });

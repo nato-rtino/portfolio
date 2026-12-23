@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Revista GM II · Segunda Guerra Mundial · Natalia Ortino</title>
-<link rel="stylesheet" href="botones.css?v=4"><script defer src="botones.js?v=4"></script><script defer src="movil.js?v=4"></script><link rel="stylesheet" href="vendor/swiper/swiper-bundle.min.css"><script defer src="vendor/swiper/swiper-bundle.min.js"></script>
+<link rel="stylesheet" href="botones.css?v=4"><script defer src="botones.js?v=4"></script><script defer src="movil.js?v=5"></script><link rel="stylesheet" href="vendor/swiper/swiper-bundle.min.css"><script defer src="vendor/swiper/swiper-bundle.min.js"></script>
 <style>
   @font-face { font-family:"Barlow"; src:url("fuentes/barlow/Barlow-Regular.ttf"); font-weight:400; }
   @font-face { font-family:"ArchivoBtn"; src:url("fuentes/barlow/BarlowSemiCondensed-SemiBold.ttf"); font-weight:600; }
@@ -52,7 +52,7 @@
   .flecha svg { width:46%; height:46%; } .flecha:disabled { opacity:.25; cursor:default; box-shadow:none; }
   .pista { font:400 clamp(18px,1.7vw,24px)/1.2 "Hypercrack",cursive; text-transform:uppercase; color:var(--rojo); rotate:-1deg; text-align:center; }
   .cierre { display:flex; justify-content:center; padding:4vmin 7vw 12vmin; }
-  .solo-movil { display:none; } .mosaico-gm h2 { font:600 15px/1 "ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; padding:0 4vw 2vh; opacity:.85; }
+  .solo-movil { display:none; } .mosaico-gm { display:block; padding:4vh 0 8vh; } .mosaico-gm h2 { font:600 15px/1 "ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; padding:0 var(--pad,4vw) 2vh; opacity:.85; }
   .solo-cel { display:none; }
   .flip::after { content:"↻  Girar"; position:absolute; right:10px; bottom:10px; z-index:3; padding:.7em 1.1em; border-radius:999px; background:#2e2a26; color:#fbe6d4; font:600 13px/1 "ArchivoBtn",sans-serif; letter-spacing:.1em; text-transform:uppercase; pointer-events:none; animation:late 2.4s ease-in-out infinite; }
   .flip.v::after { content:"↻  Volver"; }
@@ -189,7 +189,7 @@ addEventListener('DOMContentLoaded', () => {
     new Swiper(sw, { slidesPerView:'auto', centeredSlides:true, spaceBetween:14, pagination:{ el:sw.querySelector('.swiper-pagination'), clickable:true }, a11y:{ enabled:true } });
   }
 });
-addEventListener('DOMContentLoaded', () => MovilMosaico(document.getElementById('mgm'), Array.from({ length:NP }, (_, i) => ({ src:pag(i), cap:i === 0 ? 'Tapa' : i === NP - 1 ? 'Contratapa' : 'Página ' + (i + 1), v:'v' })), { cols:3, aspecto:'3/4' }));
+addEventListener('DOMContentLoaded', () => MovilMosaico(document.getElementById('mgm'), Array.from({ length:NP }, (_, i) => ({ src:pag(i), cap:i === 0 ? 'Tapa' : i === NP - 1 ? 'Contratapa' : 'Página ' + (i + 1), v:'v' })), { cols:3, aspecto:'3/4', dcols:5 }));
 { let tocado = false, visible = false; const movil = matchMedia('(max-width:700px)');
   new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold:.5 }).observe(document.getElementById('libro'));
   document.getElementById('libro').addEventListener('touchstart', () => { tocado = true; }, { passive:true });
