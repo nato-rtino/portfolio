@@ -45,6 +45,7 @@
   .pn .ficha { width:min(92vw,860px); margin:clamp(16px,2.6vmin,28px) auto 0; min-height:46px; display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; justify-content:center; }
   .pn .ficha .dato { display:inline-flex; align-items:center; gap:10px; animation:pnEntra .5s cubic-bezier(.3,1.4,.5,1) both; }
   @keyframes pnEntra { from { translate:0 -22px; opacity:0; rotate:-6deg; } }
+  .pn .ficha .dato { max-width:100%; } .pn .ficha .dato .pil:first-of-type { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; display:block; }
   .pn .q { font:600 11px/1 "ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; opacity:.7; }
   .pn .base { width:min(92vw,860px); margin:clamp(18px,3vmin,34px) auto 0; padding-top:14px; border-top:1px solid rgba(251,230,212,.22); display:flex; flex-wrap:wrap; gap:10px 24px; align-items:center; justify-content:space-between; font:400 11px/1.3 "ArchivoBtn",sans-serif; letter-spacing:.1em; text-transform:uppercase; }
   .pn .base span { opacity:.65; }
