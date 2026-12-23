@@ -56,7 +56,7 @@
 
     // hoja que se pliega al entrar (no al volver atrás ni con reducción de movimiento)
     const nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !(nav && nav.type === 'back_forward') && !location.hash) {
+    if (false && !matchMedia('(prefers-reduced-motion: reduce)').matches && !(nav && nav.type === 'back_forward') && !location.hash) {   // efecto de hoja al entrar: desactivado a pedido de Nato
       const h = document.createElement('div'); h.className = 'hoja-ent'; h.setAttribute('aria-hidden', 'true');
       h.innerHTML = `<div class="h"><small>${esta[3]} · ${String(k + 1).padStart(2, '0')} / ${String(OBRAS.length).padStart(2, '0')}</small><b>${esta[0]}</b></div><div class="sombra"></div>`;
       document.body.appendChild(h); h.querySelector('.h').addEventListener('animationend', () => h.remove()); setTimeout(() => h.remove(), 2600);

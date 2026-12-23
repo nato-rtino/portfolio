@@ -125,7 +125,7 @@ snd.addEventListener('click', () => { v.muted = !v.muted; snd.setAttribute('aria
 
 // el fotolibro: tapa y pliegos
 const PAGS = [1,2,3,4,5,6,7,8,9,10,11,12,13,14];
-const NOM = n => n === 1 ? 'Tapa' : 'Pliego ' + (n - 1);
+const NOM = n => n === 1 ? 'Tapa' : n === 14 ? '' : 'Pliego ' + (n - 1);   // la última apertura es solo retiración en blanco: sin rótulo
 const visor = document.getElementById('visor'), cuenta = document.getElementById('cuenta'), tiras = document.getElementById('tiras');
 let cur = 0;
 tiras.innerHTML = PAGS.map((n, i) => `<button type="button" data-i="${i}" aria-label="${NOM(n)}"><img src="img/fotolibro/pg/p${n}.jpg" alt="" loading="lazy"></button>`).join('');
@@ -141,7 +141,7 @@ function fijar(k) {
   l3.style.translate = k === 0 ? '-25% 0' : '0 0';
 }
 function etiquetas() {
-  cuenta.textContent = NOM(PAGS[cur]) + ' · ' + (cur + 1) + ' / ' + PAGS.length;
+  cuenta.textContent = (NOM(PAGS[cur]) ? NOM(PAGS[cur]) + ' · ' : '') + (cur + 1) + ' / ' + PAGS.length;
   [...tiras.children].forEach((b, k) => b.setAttribute('aria-current', k === cur ? 'true' : 'false'));
 }
 const suave = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -192,7 +192,7 @@ let x0 = null; visor.addEventListener('touchstart', e => x0 = e.touches[0].clien
 document.getElementById('chIzq').addEventListener('click', () => pasar(-1));
 document.getElementById('chDer').addEventListener('click', () => pasar(1));
 ver(0);
-addEventListener('DOMContentLoaded', () => { const it = [{ src:'img/fotolibro/pg/p1.jpg', cap:'Tapa', v:'h' }]; for (let n = 2; n <= 14; n++) it.push({ src:`img/fotolibro/pg/p${n}.jpg`, cap:`Pliego ${n - 1}`, v:'h' }); document.getElementById('mpel').innerHTML = '<div id="mos"></div>'; MovilMosaico(document.getElementById('mos'), it, { cols:1, aspecto:'5/2', dcols:4 }); });
+addEventListener('DOMContentLoaded', () => { const it = [{ src:'img/fotolibro/pg/p1.jpg', cap:'Tapa', v:'h' }]; for (let n = 2; n <= 14; n++) it.push({ src:`img/fotolibro/pg/p${n}.jpg`, cap:n === 14 ? '' : `Pliego ${n - 1}`, v:'h' }); document.getElementById('mpel').innerHTML = '<div id="mos"></div>'; MovilMosaico(document.getElementById('mos'), it, { cols:1, aspecto:'5/2', dcols:4 }); });
 { let tocado = false, visible = false; const movil = matchMedia('(max-width:700px)');
   new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold:.5 }).observe(visor);
   visor.addEventListener('touchstart', () => { tocado = true; }, { passive:true });
@@ -200,6 +200,6 @@ addEventListener('DOMContentLoaded', () => { const it = [{ src:'img/fotolibro/pg
 
 { const t = document.getElementById('mpTira'), d = [...document.querySelectorAll('#mpDots i')]; t.addEventListener('scroll', () => { const k = Math.round(t.scrollLeft / (t.scrollWidth - t.clientWidth) * (d.length - 1)); d.forEach((x, j) => x.classList.toggle('on', j === k)); }, { passive:true }); }
 </script>
-<script src="obra.js?v=9"></script>
+<script src="obra.js?v=10"></script>
 </body>
 </html>
