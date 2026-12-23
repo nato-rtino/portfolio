@@ -335,6 +335,6 @@ addEventListener('keydown', e => { if (!vis.classList.contains('on')) return; if
 let tx = null; vis.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive:true }); vis.addEventListener('touchend', e => { if (tx == null) return; const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 50) ver(cur + (d < 0 ? 1 : -1)); tx = null; });
 vis.addEventListener('click', e => { if (e.target === vis) cerrar(); });
 </script>
-<script src="obra.js?v=4"></script>
+<script src="obra.js?v=5"></script>
 </body>
 </html>

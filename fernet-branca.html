@@ -88,5 +88,6 @@ document.getElementById('titulo').innerHTML = 'Fernet Branca'.split(' ').map(p =
 const LISTAS = {"a1": [["img/fer/a1.webp", 1100, 1555]], "a2": [["img/fer/a2.webp", 1100, 1555]], "a3": [["img/fer/a3.webp", 1100, 1555]]};
 document.addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (!b || !window.MovilZoom) return; MovilZoom(LISTAS[b.dataset.l].map(([src, width, height]) => ({ src, width, height })), +b.dataset.i); });
 </script>
+<script src="obra.js?v=5"></script>
 </body>
 </html>
