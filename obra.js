@@ -9,15 +9,12 @@
   if (k < 0) return;
   const esta = OBRAS[k], sig = OBRAS[(k + 1) % OBRAS.length], ant = OBRAS[(k - 1 + OBRAS.length) % OBRAS.length];
   const css = `
-  .sig-obra { display:block; position:relative; margin:0; max-width:none; text-decoration:none; color:#fbe6d4; padding:8vmin var(--pad,4vw) 2vmin; }
-  .sig-obra small { display:block; font:400 12px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.14em; opacity:.7; margin-bottom:1.4vh; }
-  .sig-obra .caja { position:relative; display:block; aspect-ratio:5/2; border-radius:8px; overflow:hidden; background:#38332e; }
-  .sig-obra .caja img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .6s cubic-bezier(.2,.7,.2,1); }
-  .sig-obra:hover .caja img, .sig-obra:focus-visible .caja img { transform:scale(1.05); }
-  .sig-obra .caja::after { content:""; position:absolute; inset:0; background:linear-gradient(transparent 35%, rgba(20,18,16,.78)); }
-  .sig-obra b { position:absolute; left:16px; right:70px; bottom:14px; z-index:1; font:600 clamp(24px,5.4vw,46px)/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; text-wrap:balance; }
-  .sig-obra i { position:absolute; right:14px; bottom:12px; z-index:1; width:46px; height:46px; border-radius:50%; background:#fbe6d4; color:#2e2a26; display:grid; place-items:center; font:700 22px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; font-style:normal; box-shadow:none; }
-  .sig-obra:active i { translate:0 3px; box-shadow:none; }
+  .sig-obra { display:flex; justify-content:space-between; gap:20px; margin:clamp(34px,7vmin,70px) var(--pad,4vw) 0; padding:16px 0 0; border-top:1px solid rgba(251,230,212,.22); color:#fbe6d4; }
+  .sig-obra a { display:block; min-width:0; max-width:48%; text-decoration:none; color:inherit; opacity:.72; transition:opacity .2s; }
+  .sig-obra a:hover, .sig-obra a:focus-visible { opacity:1; }
+  .sig-obra a:last-child { text-align:right; margin-left:auto; }
+  .sig-obra small { display:block; font:400 11px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.14em; opacity:.8; margin-bottom:.6em; }
+  .sig-obra b { display:block; font:600 clamp(13px,1.2vw,16px)/1.2 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.04em; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .dock { display:none; }
   .barra.barra { padding-top:max(3vmin,16px); padding-bottom:max(3vmin,18px); position:relative; z-index:2; }
   .hero-obra { position:absolute; inset:0; z-index:-1; pointer-events:none; overflow:hidden; }
@@ -68,7 +65,7 @@
     if (cab && !cab.querySelector('.hero-obra')) { cab.classList.add('con-hero'); const h = document.createElement('div'); h.className = 'hero-obra'; h.style.setProperty('--hero', `url("${esta[2]}")`); h.setAttribute('aria-hidden', 'true'); cab.prepend(h); }
     // siguiente trabajo
     const cierre = document.querySelector('.cierre');
-    const a = document.createElement('a'); a.className = 'sig-obra'; a.href = sig[1]; a.innerHTML = `<small>Siguiente trabajo</small><span class="caja"><img src="${sig[2]}" alt="" loading="lazy"><b>${sig[0]}</b><i aria-hidden="true">→</i></span>`;
+    const a = document.createElement('nav'); a.className = 'sig-obra'; a.setAttribute('aria-label', 'Trabajo anterior y siguiente'); a.innerHTML = `<a href="${ant[1]}" rel="prev"><small>← Anterior</small><b>${ant[0]}</b></a><a href="${sig[1]}" rel="next"><small>Siguiente →</small><b>${sig[0]}</b></a>`;
     if (cierre) cierre.parentNode.insertBefore(a, cierre); else document.body.appendChild(a);
     // barra inferior
     const d = document.createElement('nav'); d.className = 'dock'; d.setAttribute('aria-label', 'Moverse entre trabajos');
