@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roof n' Co. · Marca de adopción de perros · Natalia Ortino</title>
+<link rel="stylesheet" href="botones.css?v=4"><script defer src="botones.js?v=4"></script><script defer src="movil.js?v=4"></script>
+<style>
+  @font-face { font-family:"Barlow"; src:url("fuentes/barlow/Barlow-Regular.ttf"); font-weight:400; }
+  @font-face { font-family:"ArchivoBtn"; src:url("fuentes/barlow/BarlowSemiCondensed-SemiBold.ttf"); font-weight:600; }
+  @font-face { font-family:"Hypercrack"; src:url("fuentes/Punksandskins/OTF/punksandskins.otf"); }
+  :root { --negro:#2e2a26; --claro:#fbe6d4; --rojo:#ff2a3d; --pad:max(4vw, calc((100vw - 1100px) / 2)); }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { background:var(--negro); }
+  body { color:var(--claro); font:400 16px/1.4 "Barlow","ArchivoBtn","Helvetica Neue",Arial,sans-serif; overflow-x:hidden; }
+  a { color:inherit; }
+  .barra { display:flex; justify-content:flex-start; align-items:center; padding:3vmin var(--pad) 0; font:400 12px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; }
+  .migas { opacity:.65; } .migas a { text-decoration:none; } .migas a:hover { text-decoration:underline; } .migas i { font-style:normal; margin:0 .7em; opacity:.6; } .migas [aria-current] { opacity:1; }
+
+  .cabeza { padding:7vmin var(--pad) 1vmin; }
+  .cabeza h1 { font:600 clamp(44px,8.6vw,124px)/.95 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; text-wrap:balance; }
+  .pal { display:inline-block; white-space:nowrap; margin-right:.28em; } .pal b { font-weight:inherit; display:inline-block; font-variation-settings:"wdth" 68, "wght" var(--w); }
+  .cabeza p { max-width:38em; margin-top:3vmin; font:400 clamp(16px,1.3vw,19px)/1.45 "Barlow",sans-serif; text-wrap:pretty; }
+  .cabeza .cat { display:flex; gap:.9em; align-items:baseline; margin-top:2.6vmin; font:400 12px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; opacity:.85; }
+  .cabeza .cat b { font:400 15px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:none; letter-spacing:.01em; }
+
+  .cabeza p { text-align:left; }
+  .hero { margin:3vmin 0 0; } .hero img { display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; }
+  .sec { padding:clamp(36px,8vmin,90px) var(--pad) 0; }
+  .sec > h2 { font:600 clamp(28px,4.4vw,56px)/1 "ArchivoBtn",sans-serif; text-transform:uppercase; margin:0 0 .45em; }
+  .sec > p, .sub > p { max-width:38em; margin:0 0 3vmin; font:400 clamp(16px,1.3vw,19px)/1.45 "Barlow",sans-serif; text-align:left; }
+  .cap { display:block; margin-top:.7em; font:600 11px/1.25 "ArchivoBtn",sans-serif; letter-spacing:.1em; text-transform:uppercase; opacity:.85; text-align:left; }
+  .pill { appearance:none; border:0; cursor:pointer; background:var(--negro); color:var(--claro); outline:2px solid var(--claro); outline-offset:-2px; border-radius:999px; padding:.85em 1.5em; font:600 13px/1 "ArchivoBtn",sans-serif; text-transform:uppercase; letter-spacing:.12em; }
+  .pill.on, .pill.cl { background:var(--claro); color:var(--negro); outline:0; } .pill:focus-visible { outline:3px solid var(--claro); outline-offset:3px; }
+  .fila { display:flex; gap:10px; flex-wrap:wrap; margin-top:2.4vmin; }
+  /* la marca */
+  .marca { display:grid; grid-template-columns:1fr; gap:clamp(20px,4vmin,40px); align-items:start; }
+  @media (min-width:900px) { .marca { grid-template-columns:1.1fr 1fr; } }
+  .panel { display:grid; place-items:center; background:#e7e7e7; border-radius:6px; aspect-ratio:1005/1134; max-height:70vh; width:100%; transition:background .3s; overflow:hidden; } .panel img { width:100%; height:100%; object-fit:contain; display:block; }
+  .paleta { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; list-style:none; margin-top:2.4vmin; }
+  .paleta li { border-radius:6px; padding:44px 12px 12px; font:600 12px/1.25 "ArchivoBtn",sans-serif; letter-spacing:.08em; text-transform:uppercase; color:#2e2a26; }
+  .paleta small { display:block; font:400 12px/1.3 "Barlow",sans-serif; letter-spacing:.02em; text-transform:none; opacity:.8; margin-top:.2em; }
+  .tipo { margin-top:3vmin; font:400 15px/1.4 "Barlow",sans-serif; } .tipo b { font:600 12px/1 "ArchivoBtn",sans-serif; letter-spacing:.1em; text-transform:uppercase; display:block; margin-bottom:.5em; opacity:.85; }
+  /* submarcas */
+  .sub { margin-top:clamp(28px,6vmin,56px); display:grid; grid-template-columns:1fr; gap:clamp(14px,3vmin,28px); }
+  .sub .lg { background:#fff; border-radius:6px; display:grid; place-items:center; padding:4vmin; } .sub .lg img { width:min(100%,340px); height:auto; display:block; }
+  .sub h3 { font:600 clamp(22px,2.6vw,34px)/1.05 "ArchivoBtn",sans-serif; text-transform:uppercase; margin:0 0 .4em; }
+  @media (min-width:900px) { .sub { grid-template-columns:.8fr 1.2fr; align-items:center; } }
+  .tira { display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; padding:clamp(14px,3vmin,24px) var(--pad) 4px; scrollbar-width:none; }
+  .tira::-webkit-scrollbar { display:none; }
+  .tira button { flex:0 0 min(80vw,520px); scroll-snap-align:center; padding:0; border:0; background:none; cursor:zoom-in; color:inherit; text-align:left; }
+  .tira img { display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; border-radius:8px; }
+  /* la caja */
+  .caja { display:grid; justify-items:center; }
+  .escena { --s:min(58vw,300px); --d:calc(var(--s) * .344); position:relative; width:100%; height:calc(var(--s) * 1.5); perspective:1400px; cursor:grab; touch-action:pan-y; user-select:none; -webkit-user-select:none; }
+  .escena:active { cursor:grabbing; }
+  .cubo { position:absolute; left:50%; top:50%; width:0; height:0; transform-style:preserve-3d; }
+  .cubo > div { position:absolute; overflow:hidden; backface-visibility:hidden; -webkit-backface-visibility:hidden; }
+  .cubo img { display:block; width:100%; height:100%; pointer-events:none; -webkit-user-drag:none; }
+  .fr, .bk { width:var(--s); height:var(--s); left:calc(var(--s) / -2); top:calc(var(--s) / -2); }
+  .fr { transform:translateZ(calc(var(--d) / 2)); } .bk { transform:rotateY(180deg) translateZ(calc(var(--d) / 2)); }
+  .tp, .bt { width:var(--s); height:var(--d); left:calc(var(--s) / -2); top:calc(var(--d) / -2); }
+  .tp { transform:rotateX(90deg) translateZ(calc(var(--s) / 2)); } .bt { transform:rotateX(-90deg) translateZ(calc(var(--s) / 2)); }
+  .lt, .rt { width:var(--d); height:var(--s); left:calc(var(--d) / -2); top:calc(var(--s) / -2); }
+  .lt { transform:rotateY(-90deg) translateZ(calc(var(--s) / 2)); } .rt { transform:rotateY(90deg) translateZ(calc(var(--s) / 2)); }
+  .lt img, .rt img { position:absolute; left:0; top:0; width:var(--s); height:var(--d); transform-origin:0 0; transform:translateX(var(--d)) rotate(90deg); }
+  .sombra { position:absolute; left:50%; bottom:6%; width:50%; height:5%; translate:-50% 0; background:radial-gradient(ellipse at center, rgba(0,0,0,.5), transparent 70%); filter:blur(10px); pointer-events:none; }
+  .pista { font:400 clamp(18px,1.7vw,24px)/1.1 "Hypercrack",cursive; text-transform:uppercase; color:var(--rojo); rotate:-1deg; text-align:center; margin-top:1.4vmin; }
+  .kit { list-style:none; margin:0 0 3vmin; display:grid; gap:.4em; font:400 clamp(16px,1.3vw,19px)/1.4 "Barlow",sans-serif; } .kit li::before { content:"· "; }
+  .mos { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:3vmin; }
+  .mos button { padding:0; border:0; background:none; cursor:zoom-in; } .mos img { display:block; width:100%; height:auto; border-radius:6px; } .mos .ancho { grid-column:1 / -1; }
+  @media (min-width:900px) { .mos { grid-template-columns:repeat(4,minmax(0,1fr)); } .mos .ancho { grid-column:span 2; } }
+  .cierre { display:flex; justify-content:center; padding:6vmin 7vw 12vmin; }
+</style>
+</head>
+<body>
+<div class="barra"><nav class="migas" aria-label="Dónde estás"><a href="trabajos.html#todo">Trabajos</a><i>/</i><a href="trabajos.html#identidad">Identidad</a><i>/</i><span aria-current="page">Roof n' Co.</span></nav></div>
+
+<header class="cabeza">
+  <h1 id="titulo" aria-label="Roof n' Co."></h1>
+  <p>Servicio de adopciones responsables de perros rescatados. No se queda en encontrarle un hogar a cada perro: también educa y acompaña a quien adopta, con un kit completo que viaja con el perro.</p>
+</header>
+<div class="hero"><img src="img/roof/cartelera.webp" alt="Cartelera en la calle con el logo de Roof n' Co. y la frase Dog adoption fur life" width="1800" height="1200"></div>
+
+<section class="sec">
+  <h2>La marca</h2>
+  <p>Un perro dibujado a pincel, con una mano que le hace de techo: el hogar que lo cobija. Azul y naranja, con un toque de lima, y una frase que juega con el idioma: «Ready fur adopt?».</p>
+  <div class="marca">
+    <div><div class="panel" id="panel"><img id="logo" src="img/roof/logo.webp" alt="Logo de Roof n' Co.: un perro sentado bajo una mano" width="1005" height="1134"></div>
+      <div class="fila" role="group" aria-label="Versiones del logo"><button type="button" class="pill on" data-v="logo" data-bg="#e7e7e7">Color</button><button type="button" class="pill" data-v="pos" data-bg="#fff">Positivo</button><button type="button" class="pill" data-v="neg" data-bg="#000">Negativo</button><button type="button" class="pill" data-v="gris" data-bg="#e7e7e7">Grises</button></div></div>
+    <div><ul class="paleta"><li style="background:#4a4aff;color:#fff">Azul<small>RGB 74 · 74 · 255</small></li><li style="background:#ff994d">Naranja<small>RGB 255 · 153 · 77</small></li><li style="background:#e7e7e7">Gris<small>RGB 231 · 231 · 231</small></li><li style="background:#d4f83d">Lima<small>RGB 212 · 248 · 61</small></li></ul>
+      <div class="tipo"><b>Tipografía</b>Baille Simpson, una letra manuscrita que acompaña al trazo del logo.</div></div>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>Dos submarcas</h2>
+  <p>De la marca madre salen dos más, cada una con su propio color pero con el mismo perro dibujado.</p>
+  <div class="sub"><div class="lg"><img src="img/roof/coach.webp" alt="Logo de Roof n' Coach" width="900" height="864" loading="lazy"></div><div><h3>Roof n' Coach</h3><p>Talleres de socialización y bienestar canino para quienes adoptan. Verde, rosa y un perro parado sobre una pila de libros.</p></div></div>
+</section>
+<div class="tira" id="tiraCoach"></div>
+<section class="sec" style="padding-top:clamp(20px,4vmin,40px)">
+  <div class="sub"><div class="lg"><img src="img/roof/kit.webp" alt="Logo de Roof n' Kit" width="900" height="843" loading="lazy"></div><div><h3>Roof n' Kit</h3><p>El kit de adopción: todo lo que acompaña al perro y a su nueva familia, en naranja, azul y bordó.</p></div></div>
+</section>
+<div class="tira" id="tiraKit"></div>
+
+<section class="sec">
+  <h2>El packaging</h2>
+  <p>La caja del Roof n' Kit en su edición navideña: en el frente, la casa donde viven los perros; en el dorso, lo que trae el kit. Arrastrala para darla vuelta.</p>
+  <div class="caja">
+    <div class="escena" id="escena" aria-label="Caja del kit, en 3D"><div class="cubo" id="cubo">
+      <div class="fr"><img id="frente" src="img/roof/f1.webp" alt="Frente de la caja: Merry Christmas" width="1200" height="1200"></div>
+      <div class="bk"><img src="img/roof/dorso.webp" alt="Dorso de la caja: qué trae el kit" width="1200" height="1200"></div>
+      <div class="tp"><img src="img/roof/l1.webp" alt="" width="1200" height="413"></div><div class="bt"><img src="img/roof/l1.webp" alt="" width="1200" height="413"></div>
+      <div class="lt"><img src="img/roof/l2.webp" alt="" width="1200" height="413"></div><div class="rt"><img src="img/roof/l3.webp" alt="" width="1200" height="413"></div>
+    </div><div class="sombra"></div></div>
+    <div class="fila" style="justify-content:center"><button type="button" class="pill" id="gira">↻ Dar vuelta</button><button type="button" class="pill cl" id="color">Otro color</button></div>
+    <p class="pista" id="pista">Arrastrala para girarla</p>
+  </div>
+  <p style="margin-top:4vmin"><b style="font:600 12px/1 'ArchivoBtn',sans-serif;letter-spacing:.1em;text-transform:uppercase">El kit incluye</b></p>
+  <ul class="kit"><li>Manual de educación para adoptantes</li><li>Contrato de adopción</li><li>Collar y chapa identificatoria</li><li>Historial médico del perro</li><li>Cupón de descuento para el chip</li></ul>
+  <div class="mos" id="mos"></div>
+</section>
+
+<section class="cierre"><a class="bt claro" href="trabajos.html"><span class="fl fl-izq">←</span> Volver a trabajos</a></section>
+
+<script>
+const CURVA = [150, 350, 600, 900, 600, 350, 150];
+const peso = t => { const x = t * (CURVA.length - 1), i = Math.min(CURVA.length - 2, Math.floor(x)); return Math.round(CURVA[i] + (CURVA[i + 1] - CURVA[i]) * (x - i)); };
+document.getElementById('titulo').innerHTML = "Roof n' Co.".split(' ').map(p => { const l = [...p]; return `<span class="pal">${l.map((c, k) => `<b style="--w:${l.length < 3 ? 500 : peso(k / (l.length - 1))}">${c}</b>`).join('')}</span>`; }).join(' ');
+const Z = (L, k) => window.MovilZoom && MovilZoom(L, k);
+// logo: versiones
+document.querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('[data-v]').forEach(x => x.classList.toggle('on', x === b)); document.getElementById('logo').src = `img/roof/${b.dataset.v}.webp`; document.getElementById('panel').style.background = b.dataset.bg; }));
+// tiras de mockups
+function tira(id, items) {
+  const h = document.getElementById(id), L = items.map(([src, w, hh]) => ({ src, width:w, height:hh }));
+  h.innerHTML = items.map(([src, w, hh, t], i) => `<button type="button" data-i="${i}"><img src="${src}" alt="${t}" width="${w}" height="${hh}" loading="lazy"><span class="cap">${t}</span></button>`).join('');
+  h.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) Z(L, +b.dataset.i); });
+}
+tira('tiraCoach', [['img/roof/id.webp',1500,1125,'Credencial del taller'],['img/roof/pulseras.webp',1500,1125,'Pulseras'],['img/roof/brochure.webp',1500,844,'Folleto'],['img/roof/columna.webp',1500,1071,'En la calle'],['img/roof/trofeo.webp',1500,1125,'Trofeo']]);
+tira('tiraKit', [['img/roof/hex1.webp',1500,1001,'Hexágonos de consejos'],['img/roof/hex2.webp',1500,1001,'Hexágonos, en blanco y azul'],['img/roof/cinta.webp',1500,1125,'Cinta del kit']]);
+// el resto del set
+{ const M = [['img/roof/cajas.webp',1800,1350,'Las cajas del kit','ancho'],['img/roof/st1.webp',1200,1200,'Sticker verde',''],['img/roof/st2.webp',1200,1200,'Sticker bordó',''],['img/roof/env1.webp',1200,1200,'Papel de envoltorio verde',''],['img/roof/env2.webp',1200,1200,'Papel de envoltorio violeta','']], L = M.map(([src, w, h]) => ({ src, width:w, height:h }));
+  const h = document.getElementById('mos'); h.innerHTML = M.map(([src, w, hh, t, c], i) => `<button type="button" class="${c}" data-i="${i}"><img src="${src}" alt="${t}" width="${w}" height="${hh}" loading="lazy"></button>`).join('');
+  h.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) Z(L, +b.dataset.i); }); }
+// la caja en 3D: se arrastra, o se da vuelta con el botón
+{ const cubo = document.getElementById('cubo'), esc = document.getElementById('escena'); let ry = -28, rx = -16, auto = true, arr = false, x0 = 0, y0 = 0, ry0 = 0, rx0 = 0, anim = null;
+  const pone = () => { cubo.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`; }; pone();
+  esc.addEventListener('pointerdown', e => { arr = true; auto = false; x0 = e.clientX; y0 = e.clientY; ry0 = ry; rx0 = rx; esc.setPointerCapture(e.pointerId); document.getElementById('pista').style.opacity = .0; });
+  esc.addEventListener('pointermove', e => { if (!arr) return; ry = ry0 + (e.clientX - x0) * .6; rx = Math.max(-50, Math.min(30, rx0 - (e.clientY - y0) * .4)); pone(); });
+  const fin = () => { arr = false; }; esc.addEventListener('pointerup', fin); esc.addEventListener('pointercancel', fin);
+  const hacia = (a, b) => { const t0 = performance.now(), A = ry, B = rx; cancelAnimationFrame(anim); const p = ts => { const k = Math.min(1, (ts - t0) / 800), e = k * k * (3 - 2 * k); ry = A + (a - A) * e; rx = B + (b - B) * e; pone(); if (k < 1) anim = requestAnimationFrame(p); }; anim = requestAnimationFrame(p); };
+  document.getElementById('gira').addEventListener('click', () => { auto = false; const lado = Math.round(ry / 180) % 2 === 0 ? 1 : 0; hacia(Math.round(ry / 180) * 180 + 180, -16); });
+  const F = ['f1', 'f2', 'f3', 'f4']; let k = 0; document.getElementById('color').addEventListener('click', () => { k = (k + 1) % F.length; document.getElementById('frente').src = `img/roof/${F[k]}.webp`; });
+  const re = matchMedia('(prefers-reduced-motion: reduce)').matches; const vuelta = () => { if (!auto) return; ry += .25; pone(); requestAnimationFrame(vuelta); }; new IntersectionObserver(es => { if (es[0].isIntersecting && auto && !re) requestAnimationFrame(vuelta); }).observe(esc); }
+</script>
+</body>
+</html>
