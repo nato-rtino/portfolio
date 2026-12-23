@@ -255,6 +255,7 @@ const CATEGORIAS = [['editorial','Editorial'],['packaging','Packaging'],['identi
 const MAPA = { '3d':'packaging', 'audiovisual':'editorial' };
 const catsDe = o => [...new Set(o[3].map(c => MAPA[c] || c))];
 const NIVELES = { p:'Protagonistas', s:'Segunda línea', a:'Archivo' };
+const GRANDES = ['escena-feliz.html','historias-pares.html','sharenting.html','revista-riot.html','fotolibro-peluchicidio.html','revista-gm2.html','infografia-minamata.html','tapa-cd-megadeth.html','fotomontaje-bosque.html','adolescencia-afiches.html'];
 const OBRAS = [
   ['p','Adopción y otros puntos de vista','Sistema de piezas sobre la mirada de la persona adoptada. Illustrator y Photoshop.',['editorial','fotomontaje'],'escena-feliz.html','img/banner-adopcion.jpg'],
   ['p','Tesis: Bioferia','Librito interactivo «Historias pares & dispares»: se hojea y se anota. InDesign y Photoshop.',['campaña','editorial'],'historias-pares.html','img/bio/p-01.jpg'],
@@ -321,7 +322,7 @@ function mostrar(id, inicial) {
   if (estantes.length > 1 || (!listas.length && estantes.length)) est = '<section class="estante" aria-label="Estantería de trabajos"><div class="lbl">Deslizá la estantería · tocá una tapa</div><div class="pila">' + estantes.map((o, k) => figura(o, k)).join('') + `</div><div class="info"><button type="button" class="ea" aria-label="Trabajo anterior">←</button><a class="ei" href="#"><small></small><strong></strong></a><button type="button" class="es" aria-label="Trabajo siguiente">→</button></div></section>`;
   if (est) html = `<div class="bloque">${html}${est}</div>`;
   if (est) html += `<h3 class="sub-r">${id === 'todo' ? 'Todos los trabajos' : 'Trabajos de ' + nombre.toLowerCase()}</h3>`;
-  html += '<div class="rejilla">' + listas.map(o => { const k = i++, cn = CATEGORIAS.find(c => c[0] === catsDe(o)[0]); return `<a class="card${k % 6 === 0 ? ' grande' : ''}${k % 3 === 1 ? ' crema' : ''}" href="${o[4]}" style="--i:${k}"><span class="im"><img src="${o[5]}" alt="" loading="lazy"><span class="idx">${String(k + 1).padStart(2, '0')}</span></span><span class="tx"><span class="chips">${CN(o).map(c => `<span class="chip">${c}</span>`).join('')}</span><span class="t" aria-label="${o[1]}">${gradiente(o[1])}</span><span class="ds">${o[2]}</span><span class="ver">Ver obra →</span></span></a>`; }).join('') + '</div>';
+  html += '<div class="rejilla">' + listas.map(o => { const k = i++, cn = CATEGORIAS.find(c => c[0] === catsDe(o)[0]); return `<a class="card${GRANDES.includes(o[4]) ? ' grande' : ''}${k % 3 === 1 ? ' crema' : ''}" href="${o[4]}" style="--i:${k}"><span class="im"><img src="${o[5]}" alt="" loading="lazy"><span class="idx">${String(k + 1).padStart(2, '0')}</span></span><span class="tx"><span class="chips">${CN(o).map(c => `<span class="chip">${c}</span>`).join('')}</span><span class="t" aria-label="${o[1]}">${gradiente(o[1])}</span><span class="ds">${o[2]}</span><span class="ver">Ver obra →</span></span></a>`; }).join('') + '</div>';
   if (pronto.length) html += `<p class="pronto">Próximamente: ${pronto.map(o => o[1]).join(' · ')}</p>`;
   lista.innerHTML = html;
   estante(lista, estantes);
