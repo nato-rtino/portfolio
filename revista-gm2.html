@@ -47,8 +47,8 @@
   .capitulos button.on { opacity:1; border-bottom-color:var(--claro); } .capitulos button:hover { opacity:1; } .capitulos button:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
   .capitulos i { font-style:normal; opacity:.4; margin:0 clamp(8px,1.2vw,16px); }
   .fila-libro { display:flex; align-items:center; justify-content:center; gap:clamp(8px,2vw,28px); width:100%; }
-  .flecha { flex:none; width:clamp(42px,4vw,56px); aspect-ratio:1; border:0; border-radius:50%; background:var(--claro); color:var(--negro); cursor:pointer; display:grid; place-items:center; box-shadow:0 4px 0 #b89b84; transition:translate .15s, box-shadow .15s, opacity .3s; }
-  .flecha:active { translate:0 3px; box-shadow:0 1px 0 #b89b84; } .flecha:focus-visible { outline:2px solid var(--claro); outline-offset:4px; }
+  .flecha { flex:none; width:clamp(42px,4vw,56px); aspect-ratio:1; border:0; border-radius:50%; background:var(--claro); color:var(--negro); cursor:pointer; display:grid; place-items:center; box-shadow:none; transition:translate .15s, box-shadow .15s, opacity .3s; }
+  .flecha:active { translate:0 3px; box-shadow:none; } .flecha:focus-visible { outline:2px solid var(--claro); outline-offset:4px; }
   .flecha svg { width:46%; height:46%; } .flecha:disabled { opacity:.25; cursor:default; box-shadow:none; }
   .pista { font:400 clamp(18px,1.7vw,24px)/1.2 "Hypercrack",cursive; text-transform:uppercase; color:var(--rojo); rotate:-1deg; text-align:center; }
   .cierre { display:flex; justify-content:center; padding:4vmin 7vw 12vmin; }

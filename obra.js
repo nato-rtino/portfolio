@@ -14,14 +14,14 @@
   .sig-obra:hover .caja img, .sig-obra:focus-visible .caja img { transform:scale(1.05); }
   .sig-obra .caja::after { content:""; position:absolute; inset:0; background:linear-gradient(transparent 35%, rgba(20,18,16,.78)); }
   .sig-obra b { position:absolute; left:16px; right:70px; bottom:14px; z-index:1; font:600 clamp(24px,5.4vw,46px)/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; text-wrap:balance; }
-  .sig-obra i { position:absolute; right:14px; bottom:12px; z-index:1; width:46px; height:46px; border-radius:50%; background:#fbe6d4; color:#2e2a26; display:grid; place-items:center; font:700 22px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; font-style:normal; box-shadow:0 4px 0 #b89b84; }
-  .sig-obra:active i { translate:0 3px; box-shadow:0 1px 0 #b89b84; }
+  .sig-obra i { position:absolute; right:14px; bottom:12px; z-index:1; width:46px; height:46px; border-radius:50%; background:#fbe6d4; color:#2e2a26; display:grid; place-items:center; font:700 22px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; font-style:normal; box-shadow:none; }
+  .sig-obra:active i { translate:0 3px; box-shadow:none; }
   .dock { display:none; }
   @media (max-width:700px) {
     body { padding-bottom:84px; }
     .dock { display:flex; position:fixed; z-index:40; left:10px; right:10px; bottom:calc(10px + env(safe-area-inset-bottom)); height:58px; align-items:center; gap:10px; padding:7px; border-radius:999px; background:rgba(46,42,38,.88); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); border:1px solid rgba(251,230,212,.22); box-shadow:0 10px 30px rgba(0,0,0,.4); color:#fbe6d4; }
-    .dock a { flex:none; width:44px; height:44px; border-radius:50%; background:#fbe6d4; color:#2e2a26; display:grid; place-items:center; text-decoration:none; font:700 20px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; box-shadow:0 3px 0 #b89b84; -webkit-tap-highlight-color:transparent; }
-    .dock a:active { translate:0 2px; box-shadow:0 1px 0 #b89b84; }
+    .dock a { flex:none; width:44px; height:44px; border-radius:50%; background:#fbe6d4; color:#2e2a26; display:grid; place-items:center; text-decoration:none; font:700 20px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; box-shadow:none; -webkit-tap-highlight-color:transparent; }
+    .dock a:active { translate:0 2px; box-shadow:none; }
     .dock .mid { flex:1 1 0; min-width:0; width:0 !important; text-decoration:none; color:inherit; display:block; width:auto; height:auto; background:none; box-shadow:none; text-align:center; font:600 12px/1.15 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; letter-spacing:.1em; text-transform:uppercase; }
     .dock .mid span { display:block; width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .dock .mid em { display:block !important; position:relative; width:calc(100% - 12px) !important; height:3px !important; margin:7px 6px 0; border-radius:2px; background:rgba(251,230,212,.22); overflow:hidden; font-style:normal; }
@@ -33,15 +33,6 @@
   }
   @supports (animation-timeline: view()) { @media (max-width:700px) { .hero-obra::before { animation:heroz linear both; animation-timeline:view(); animation-range:exit 0% exit 100%; } @keyframes heroz { to { transform:scale(1.2) translateY(8%); opacity:.2; } } } }
 
-  /* siguiente trabajo: mazo de cards apiladas (referencia: cards con bordes asomando) */
-  .sig-obra .mazo { position:relative; display:block; padding-top:26px; }
-  .sig-obra .atras { position:absolute; left:0; right:0; top:0; bottom:0; border-radius:26px; background-size:cover; background-position:center; border:2px solid #fbe6d4; transition:transform .5s cubic-bezier(.2,.7,.2,1); }
-  .sig-obra .atras.a2 { transform:translateY(-26px) scale(.86); background-color:#24357f; }
-  .sig-obra .atras.a1 { transform:translateY(-13px) scale(.93); background-color:#fbe6d4; }
-  .sig-obra:hover .atras.a1, .sig-obra:focus-visible .atras.a1 { transform:translateY(-19px) scale(.93); } .sig-obra:hover .atras.a2, .sig-obra:focus-visible .atras.a2 { transform:translateY(-36px) scale(.86); }
-  .sig-obra .caja { border-radius:26px; border:2px solid #fbe6d4; box-shadow:0 14px 26px rgba(0,0,0,.5); }
-  .sig-obra .cuenta { display:flex; gap:12px; align-items:center; margin-bottom:1.6vh; } .sig-obra .cuenta small { margin:0; }
-  .sig-obra .rayas { display:flex; gap:5px; flex:1; max-width:220px; } .sig-obra .rayas i { position:static; width:auto; height:3px; flex:1; border-radius:0; background:rgba(251,230,212,.25); box-shadow:none; display:block; } .sig-obra .rayas i.on { background:#fbe6d4; }
   /* rayitas de progreso (referencia: indicador de pasos) */
   .dock .mid em { display:flex !important; gap:4px; background:none !important; height:3px !important; overflow:visible !important; }
   .dock .mid em::after { display:none !important; }
@@ -55,7 +46,7 @@
   .hoja-ent .sombra { position:absolute; inset:0; background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(0,0,0,0) 40%); opacity:0; animation:hojaSombra 1.05s ease .2s both; }
   @keyframes hojaAbre { 0% { transform:rotateY(0); } 100% { transform:rotateY(-112deg); } }
   @keyframes hojaSombra { 0% { opacity:0; } 35% { opacity:1; } 100% { opacity:0; } }
-  @media (prefers-reduced-motion:reduce) { .hoja-ent { display:none; } .sig-obra .atras { transition:none; } }
+  @media (prefers-reduced-motion:reduce) { .hoja-ent { display:none; } }
   `;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   const alIniciar = () => {
@@ -72,8 +63,7 @@
     if (cab && !cab.querySelector('.hero-obra')) { cab.classList.add('con-hero'); const h = document.createElement('div'); h.className = 'hero-obra'; h.style.setProperty('--hero', `url("${esta[2]}")`); h.setAttribute('aria-hidden', 'true'); cab.prepend(h); }
     // siguiente trabajo
     const cierre = document.querySelector('.cierre');
-    const s2 = OBRAS[(k + 2) % OBRAS.length], s3 = OBRAS[(k + 3) % OBRAS.length];
-    const a = document.createElement('a'); a.className = 'sig-obra'; a.href = sig[1]; a.innerHTML = `<span class="cuenta"><small>Siguiente trabajo · ${String((k + 1) % OBRAS.length + 1).padStart(2, '0')} / ${String(OBRAS.length).padStart(2, '0')}</small><span class="rayas" aria-hidden="true">${Array.from({ length:7 }, (_, j) => `<i${j <= Math.round(((k + 1) % OBRAS.length) / (OBRAS.length - 1) * 6) ? ' class="on"' : ''}></i>`).join('')}</span></span><span class="mazo"><span class="atras a2" style="background-image:url(${s3[2]})"></span><span class="atras a1" style="background-image:url(${s2[2]})"></span><span class="caja"><img src="${sig[2]}" alt="" loading="lazy"><b>${sig[0]}</b><i aria-hidden="true">→</i></span></span>`;
+    const a = document.createElement('a'); a.className = 'sig-obra'; a.href = sig[1]; a.innerHTML = `<small>Siguiente trabajo</small><span class="caja"><img src="${sig[2]}" alt="" loading="lazy"><b>${sig[0]}</b><i aria-hidden="true">→</i></span>`;
     if (cierre) cierre.parentNode.insertBefore(a, cierre); else document.body.appendChild(a);
     // barra inferior
     const d = document.createElement('nav'); d.className = 'dock'; d.setAttribute('aria-label', 'Moverse entre trabajos');

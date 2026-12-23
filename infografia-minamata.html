@@ -37,8 +37,8 @@
   .cap p { max-width:34em; font:400 clamp(15px,1.2vw,18px)/1.4 "Barlow",sans-serif; text-wrap:pretty; }
   .cap > div { transition:opacity .35s; }
   .mando { display:flex; gap:10px; align-items:center; pointer-events:auto; }
-  .mando button { appearance:none; border:0; cursor:pointer; width:46px; height:46px; border-radius:50%; background:var(--claro); color:var(--negro); font:700 20px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; box-shadow:0 4px 0 #b89b84; display:grid; place-items:center; transition:translate .15s, box-shadow .15s, opacity .3s; }
-  .mando button:active { translate:0 3px; box-shadow:0 1px 0 #b89b84; } .mando button:disabled { opacity:.25; box-shadow:none; cursor:default; }
+  .mando button { appearance:none; border:0; cursor:pointer; width:46px; height:46px; border-radius:50%; background:var(--claro); color:var(--negro); font:700 20px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; box-shadow:none; display:grid; place-items:center; transition:translate .15s, box-shadow .15s, opacity .3s; }
+  .mando button:active { translate:0 3px; box-shadow:none; } .mando button:disabled { opacity:.25; box-shadow:none; cursor:default; }
   .mando button:focus-visible { outline:2px solid var(--claro); outline-offset:3px; }
   .mando .txt { width:auto; height:auto; border-radius:999px; padding:.8em 1.3em; font:600 13px/1 "ArchivoBtn",sans-serif; letter-spacing:.12em; text-transform:uppercase; }
   .mini { position:absolute; top:3vh; right:3vw; width:clamp(64px,7vw,104px); aspect-ratio:1/1.414; background:#fff url("img/mina/infografia.jpg") center/100% 100%; border:2px solid rgba(251,230,212,.6); border-radius:3px; box-shadow:0 8px 24px rgba(0,0,0,.5); cursor:pointer; }

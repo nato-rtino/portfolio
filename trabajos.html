@@ -121,8 +121,8 @@
   .card .im { border-radius:16px; }
   .card .chips { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:.8em; }
   .card .chip { padding:.5em .85em; border:1.5px solid currentColor; border-radius:999px; font:600 11px/1 "ArchivoBtn",sans-serif; letter-spacing:.1em; text-transform:uppercase; opacity:.8; }
-  .card .ver { display:inline-block; margin-top:16px; padding:.85em 1.3em; border-radius:999px; background:#fbe6d4; color:#2e2a26; font:600 12px/1 "ArchivoBtn",sans-serif; letter-spacing:.12em; text-transform:uppercase; box-shadow:0 3px 0 #b89b84; transition:translate .15s, box-shadow .15s; }
-  .card.crema .ver { background:#2e2a26; color:#fbe6d4; box-shadow:0 3px 0 #000; }
+  .card .ver { display:inline-block; margin-top:16px; padding:.85em 1.3em; border-radius:999px; background:#fbe6d4; color:#2e2a26; font:600 12px/1 "ArchivoBtn",sans-serif; letter-spacing:.12em; text-transform:uppercase; box-shadow:none; transition:translate .15s, box-shadow .15s; }
+  .card.crema .ver { background:#2e2a26; color:#fbe6d4; box-shadow:none; }
   .card:hover .ver { translate:3px 0; }
   .card .cat { display:none; }
 
@@ -202,8 +202,8 @@
     .t-naipes .n:nth-child(1) { rotate:-14deg; } .t-naipes .n:nth-child(3) { rotate:14deg; }
     .t-naipes .cara { background:none; box-shadow:none; overflow:visible; }
     .estante .info { display:grid; grid-template-columns:auto 1fr auto; gap:12px; align-items:center; padding:0 var(--pad); }
-    .estante .info button { appearance:none; border:0; width:48px; height:48px; border-radius:50%; background:#fbe6d4; color:#2e2a26; font:700 20px/1 "ArchivoBtn","Helvetica Neue",sans-serif; box-shadow:0 3px 0 #b89b84; cursor:pointer; }
-    .estante .info button:active { translate:0 2px; box-shadow:0 1px 0 #b89b84; }
+    .estante .info button { appearance:none; border:0; width:48px; height:48px; border-radius:50%; background:#fbe6d4; color:#2e2a26; font:700 20px/1 "ArchivoBtn","Helvetica Neue",sans-serif; box-shadow:none; cursor:pointer; }
+    .estante .info button:active { translate:0 2px; box-shadow:none; }
     .estante .info button:disabled { opacity:.25; box-shadow:none; }
     .estante .info a { text-align:center; text-decoration:none; color:inherit; min-width:0; }
     .estante .info small { display:block; white-space:normal; font:600 11px/1 "ArchivoBtn",sans-serif; letter-spacing:.14em; opacity:.7; }
