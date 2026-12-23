@@ -27,6 +27,8 @@
   html { overscroll-behavior-y:none; }
   body { background:var(--papel); color:var(--tinta); }
   main { height:1388vh; }
+  /* celular en vertical: mismo recorrido, con menos scroll */
+  @media (max-aspect-ratio: 4/5) { main { height:880vh; } }
   .hoja { position:sticky; top:0; height:100vh; overflow:hidden; }
   /* pantalla de título: la cinta roja a pantalla completa, en 9 tiras que se pegan al cargar y se despegan al scrollear */
   .titulo { position:absolute; inset:0; z-index:19; overflow:hidden; pointer-events:none; background:var(--negro); }
