@@ -114,12 +114,13 @@
   #frente { pointer-events:none; }
   #palabra { position:absolute; inset:0; font-family:"carrotflower",sans-serif; line-height:1; }
   #palabra span { position:absolute; left:0; top:0; white-space:pre; will-change:transform; }
-  a.volver.bt.bt { position:fixed; top:18px; left:22px; z-index:10; }
+  .migas { position:fixed; top:18px; left:22px; z-index:10; font:400 12px/1 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; color:#24357f; mix-blend-mode:normal; }
+  .migas a { color:inherit; text-decoration:none; } .migas a:hover, .migas a:focus-visible { text-decoration:underline; outline:none; } .migas i { font-style:normal; margin:0 .7em; opacity:.6; }
   #pista { position:absolute; bottom:3vh; width:100%; text-align:center; font:14px "Helvetica Neue",Arial,sans-serif; color:#24357f; }
 </style>
 </head>
 <body>
-<a class="volver bt chico" href="trabajos.html"><span class="fl fl-izq">←</span> Trabajos</a>
+<nav class="migas" aria-label="Dónde estás"><a href="trabajos.html#todo">Trabajos</a><i>/</i><a href="trabajos.html#editorial">Editorial</a><i>/</i><span aria-current="page">Adopción</span></nav>
 <main>
   <div id="escena" role="img" aria-label="La palabra feliz, festiva, que se transforma en la pregunta ¿feliz?">
     <canvas></canvas>

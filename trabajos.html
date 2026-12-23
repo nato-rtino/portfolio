@@ -187,7 +187,7 @@ function mostrar(id, inicial) {
   const ORDEN = { p:0, s:1, a:2 };
   const todas = OBRAS.filter(o => id === 'todo' || catsDe(o).includes(id));
   const listas = todas.filter(o => o[4]).sort((x, y) => ORDEN[x[0]] - ORDEN[y[0]]), pronto = todas.filter(o => !o[4]);
-  let i = 0, html = `<nav class="migas" aria-label="Dónde estás"><a href="#" data-go="todo">Trabajos</a><i>/</i>${id === 'todo' ? '<span aria-current="page">Todo</span>' : `<a href="#todo" data-go="todo">Todo</a><i>/</i><span aria-current="page">${nombre}</span>`}</nav><h2 class="cat" aria-label="${nombre}">${gradiente(nombre)}</h2>`;
+  let i = 0, html = `<nav class="migas" aria-label="Dónde estás">${id === 'todo' ? '<span aria-current="page">Trabajos</span>' : `<a href="#" data-go="todo">Trabajos</a><i>/</i><span aria-current="page">${nombre}</span>`}</nav><h2 class="cat" aria-label="${nombre}">${gradiente(nombre)}</h2>`;
   html += '<div class="rejilla">' + listas.map(o => `<a class="card" href="${o[4]}" style="--i:${i++}"><span class="im"><img src="${o[5]}" alt="" loading="lazy"></span><span class="tx"><span class="t" aria-label="${o[1]}">${gradiente(o[1])}</span><span class="ds">${o[2]}</span></span></a>`).join('') + '</div>';
   if (pronto.length) html += `<p class="pronto">Próximamente: ${pronto.map(o => o[1]).join(' · ')}</p>`;
   lista.innerHTML = html;
