@@ -24,12 +24,15 @@
   .ml-lb span { position:absolute; left:0; right:0; bottom:2vh; text-align:center; font:400 12px/1 "Helvetica Neue",Arial,sans-serif; letter-spacing:.1em; text-transform:uppercase; color:#fbe6d4; opacity:.6; pointer-events:none; }
   `;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
-  let lb;
-  const ampliar = (src, apaisado) => {
-    if (!lb) { lb = document.createElement('div'); lb.className = 'ml-lb'; lb.setAttribute('role', 'dialog'); lb.innerHTML = '<img alt=""><span>Tocá para cerrar</span>'; document.body.appendChild(lb); lb.addEventListener('click', () => lb.classList.remove('on')); addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('on'); }); }
-    const im = lb.querySelector('img'); im.src = src;
-    const gira = apaisado && innerHeight > innerWidth;
-    im.className = gira ? 'gira' : 'recto'; lb.classList.add('on');
+  // zoom con pellizco, doble toque y deslizar entre imágenes: PhotoSwipe (vendor/pswp)
+  const base = (document.currentScript && document.currentScript.src) ? new URL('.', document.currentScript.src).href : new URL('.', location.href).href;
+  const medida = src => new Promise(r => { const i = new Image(); i.onload = () => r({ src, width:i.naturalWidth, height:i.naturalHeight }); i.onerror = () => r({ src, width:1600, height:1200 }); i.src = src; });
+  let psw;
+  const ampliarGaleria = async (lista, k) => {
+    if (!psw) { const [m] = await Promise.all([import(base + 'vendor/pswp/photoswipe.esm.min.js')]); psw = m.default; if (!document.getElementById('pswp-css')) { const l = document.createElement('link'); l.id = 'pswp-css'; l.rel = 'stylesheet'; l.href = base + 'vendor/pswp/photoswipe.css'; document.head.appendChild(l); } }
+    const items = await Promise.all(lista.map(medida));
+    const g = new psw({ dataSource:items, index:k, bgOpacity:.96, wheelToZoom:true, maxWidthToAnimate:0, showHideAnimationType:'fade', initialZoomLevel:'fit', secondaryZoomLevel:2.5, maxZoomLevel:5, closeTitle:'Cerrar', zoomTitle:'Zoom', arrowPrevTitle:'Anterior', arrowNextTitle:'Siguiente', counter:true });
+    g.init();
   };
   const cssM = `
   .mm { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; padding:0 4vw; }
@@ -40,7 +43,7 @@
   const st2 = document.createElement('style'); st2.textContent = cssM; document.head.appendChild(st2);
   window.MovilMosaico = (host, items, op = {}) => {
     host.innerHTML = `<div class="mm" style="${op.cols ? `grid-template-columns:repeat(${op.cols},minmax(0,1fr));` : ''}${op.aspecto ? `--asp:${op.aspecto}` : ''}">${items.map((it, i) => `<button type="button" data-i="${i}" aria-label="Ampliar: ${it.cap || i + 1}"><img src="${it.src}" alt="${it.cap || ''}" loading="lazy"><span>${it.cap || ''}</span></button>`).join('')}</div>`;
-    host.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (!b) return; const it = items[+b.dataset.i]; ampliar(it.grande || it.src, it.v === 'h'); });
+    host.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (!b) return; const it = items[+b.dataset.i]; ampliarGaleria(items.map(x => x.grande || x.src), +b.dataset.i); });
   };
   window.MovilLibro = (host, items, op = {}) => {
     host.classList.add('ml');
@@ -50,7 +53,7 @@
     const marca = () => { const c = pista.scrollLeft + pista.clientWidth / 2; let m = 0, d = 1e9; hijos.forEach((h, i) => { const q = Math.abs(h.offsetLeft + h.offsetWidth / 2 - c); if (q < d) { d = q; m = i; } }); k = m; cuenta.textContent = `${k + 1} / ${items.length}`; prog.style.width = ((k + 1) / items.length * 100) + '%'; };
     const ir = i => { const h = hijos[i]; pista.scrollTo({ left: h.offsetLeft - (pista.clientWidth - h.offsetWidth) / 2, behavior: 'smooth' }); };
     pista.addEventListener('scroll', marca, { passive:true }); marca();
-    pista.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (!b) return; tocado = true; const it = items[+b.dataset.i]; ampliar(it.grande || it.src, it.v === 'h' || it.v === 'm'); });
+    pista.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (!b) return; tocado = true; const it = items[+b.dataset.i]; ampliarGaleria(items.map(x => x.grande || x.src), +b.dataset.i); });
     ['touchstart', 'pointerdown', 'wheel'].forEach(ev => pista.addEventListener(ev, () => { tocado = true; }, { passive:true }));
     if (op.auto !== false && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold:.6 }).observe(host);

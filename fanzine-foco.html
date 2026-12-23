@@ -112,7 +112,7 @@ let idx = 0, ocupado = false, modo = 'libro', u = 0, giro = 0, PH = 400, PW = 28
 
 function medir() {
   const vw = innerWidth, vh = innerHeight, H = escena.offsetHeight;
-  PH = Math.min(.36 * vh, .335 * vw / PROP / 1, H / 2.3); PW = PH * PROP;
+  PH = Math.min(.36 * vh, (vw < 700 ? .232 : .335) * vw / PROP / 1, H / 2.3); PW = PH * PROP;
   K = Math.max(1, Math.min(1.95, .8 * vh / PH, .92 * vw / (2 * PW)));
   escena.style.setProperty('--ph', PH + 'px'); escena.style.setProperty('--pw', PW + 'px');
   pintar();
