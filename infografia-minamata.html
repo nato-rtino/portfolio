@@ -146,7 +146,7 @@ addEventListener('keydown', e => { if (e.key === 'ArrowRight' && !libre) { e.pre
 addEventListener('resize', () => { medir(); if (!libre) { cam = camDe(Math.max(0, k)); aplicar(); } });
 medir(); cam = camDe(0); aplicar(); ir(0); porScroll();
 </script>
-<script defer src="movil.js?v=6"></script>
+<script defer src="movil.js?v=7"></script>
 <script>
 { const t = document.getElementById('miTira'), d = [...document.querySelectorAll('#miDots i')], L = [1,2,3].map(n => ({ src:`img/mina/mock/m${n}.webp`, width:1448, height:1086 }));
   t.addEventListener('scroll', () => { const k = Math.round(t.scrollLeft / Math.max(1, t.scrollWidth - t.clientWidth) * (d.length - 1)); d.forEach((x, j) => x.classList.toggle('on', j === k)); }, { passive:true });

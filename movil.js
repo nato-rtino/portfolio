@@ -39,7 +39,7 @@
   .mm button { display:block; width:100%; padding:0; border:0; background:rgba(251,230,212,.07); border-radius:4px; cursor:zoom-in; aspect-ratio:var(--asp,4/3); overflow:hidden; color:inherit; position:relative; }
   .mm img { width:100%; height:100%; object-fit:contain; display:block; }
   .mm span { position:absolute; left:0; right:0; bottom:0; padding:14px 6px 5px; background:linear-gradient(transparent, rgba(0,0,0,.55)); color:#fbe6d4; font:600 9.5px/1.15 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; letter-spacing:.1em; text-transform:uppercase; text-align:left; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  @media (min-width:768px){ .mm { grid-template-columns:repeat(var(--dc,4),minmax(0,1fr)) !important; padding:0 3vw; gap:14px; } .mm button:last-child:nth-child(4n+1) { grid-column:2 / span 2; } }
+  @media (min-width:768px){ .mm { grid-template-columns:repeat(var(--dc,4),minmax(0,1fr)) !important; box-sizing:border-box; width:min(98vw,2200px); margin-left:calc(50% - min(49vw,1100px)); padding:0 1vw; gap:clamp(12px,1.2vw,22px); } .mm button:last-child:nth-child(4n+1) { grid-column:2 / span 2; } }
   `;
   const st2 = document.createElement('style'); st2.textContent = cssM; document.head.appendChild(st2);
   window.MovilZoom = (lista, k) => ampliarGaleria(lista, k || 0);
