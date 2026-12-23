@@ -62,6 +62,10 @@
   .tiras button[aria-current="true"] { border-color:var(--claro); opacity:1; }
   .solo-movil { display:none; }
   @media (max-width:700px) { .nav { display:none; } .visor { margin-top:3vh; } .solo-movil { display:block; margin-top:3vh; } .solo-compu { display:none; } .libro { padding:7vmin 0 2vmin; } .libro h2, .libro > p { padding:0 var(--pad); } .visor { aspect-ratio:5/2; width:100%; } .video { margin-top:3vmin; } }
+  .mocks-pl { margin-top:5vmin; } .mocks-pl h3 { padding:0 var(--pad); font:600 14px/1.2 "ArchivoBtn",sans-serif; letter-spacing:.12em; text-transform:uppercase; opacity:.85; margin-bottom:1.4vmin; }
+  .mp-tira { display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; padding:0 var(--pad); scrollbar-width:none; } .mp-tira::-webkit-scrollbar { display:none; }
+  .mp-tira img { flex:0 0 min(86vw,720px); width:min(86vw,720px); height:auto; scroll-snap-align:center; background:linear-gradient(160deg,#3a3530,#26231f); border-radius:10px; padding:4vw; box-sizing:border-box; object-fit:contain; aspect-ratio:3/2; }
+  .mp-dots { display:flex; gap:8px; justify-content:center; margin-top:12px; } .mp-dots i { width:22px; height:3px; background:#fbe6d4; opacity:.3; } .mp-dots i.on { opacity:1; }
   .vwrap { position:relative; }
   .pista-movil, .ch { display:none; }
   @media (max-width:700px) {
@@ -97,6 +101,11 @@
   <p class="pista-movil">Deslizá hacia la izquierda<br>para pasar de página</p>
   <div class="nav"><button type="button" class="bt chico" id="ant"><span class="fl fl-izq">←</span> Anterior</button><span id="cuenta"></span><button type="button" class="bt chico" id="ampliar">Ver en grande</button><button type="button" class="bt chico" id="sig">Siguiente <span class="fl">→</span></button></div>
   <div class="tiras" id="tiras" hidden></div>
+  <div class="mocks-pl" aria-label="El fotolibro en mockups">
+    <h3>Así se ve en la mesa</h3>
+    <div class="mp-tira" id="mpTira"><img src="img/fotolibro/mock/m1.webp" alt="Fotolibro Peluchicidio cerrado, apoyado en una mesa" loading="lazy"><img src="img/fotolibro/mock/m2.webp" alt="Fotolibro abierto: la placa Case Closed y las polaroids de los peluches" loading="lazy"><img src="img/fotolibro/mock/m3.webp" alt="Fotolibro con una hoja que se dobla, páginas Procedimiento y Técnica" loading="lazy"></div>
+    <div class="mp-dots" id="mpDots"><i class="on"></i><i></i><i></i></div>
+  </div>
   <div class="solo-movil" id="mpel"></div>
 </section>
 <div class="lb" id="lb" role="dialog" aria-label="Página ampliada"><img alt=""></div>
@@ -187,6 +196,8 @@ addEventListener('DOMContentLoaded', () => { const it = [{ src:'img/fotolibro/pg
   new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold:.5 }).observe(visor);
   visor.addEventListener('touchstart', () => { tocado = true; }, { passive:true });
   setInterval(() => { if (!movil.matches || tocado || !visible || ocupado) return; pasar(1); }, 3200); }
+
+{ const t = document.getElementById('mpTira'), d = [...document.querySelectorAll('#mpDots i')]; t.addEventListener('scroll', () => { const k = Math.round(t.scrollLeft / (t.scrollWidth - t.clientWidth) * (d.length - 1)); d.forEach((x, j) => x.classList.toggle('on', j === k)); }, { passive:true }); }
 </script>
 <script src="obra.js?v=4"></script>
 </body>
