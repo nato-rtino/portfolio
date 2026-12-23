@@ -49,6 +49,13 @@
   @media (max-width:900px) { .pista { display:none; } }
   @media (prefers-reduced-motion:reduce) { .pista span { animation:none; } }
   .puntos { display:flex; gap:6px; margin-top:12px; } .puntos i { width:22px; height:3px; background:rgba(251,230,212,.3); transition:background .3s; } .puntos i.on { background:var(--claro); }
+  .mocks-mi { padding:clamp(28px,6vmin,64px) 0 0; } .mocks-mi h2 { padding:0 var(--pad); font:600 clamp(24px,3.4vw,44px)/1 "ArchivoBtn",sans-serif; text-transform:uppercase; margin-bottom:.5em; }
+  .mocks-mi > p { padding:0 var(--pad); max-width:calc(38em + var(--pad) * 2); margin-bottom:2.4vmin; font:400 clamp(16px,1.3vw,19px)/1.45 "Barlow",sans-serif; text-align:left; }
+  .mi-tira { display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; padding:0 var(--pad); scrollbar-width:none; } .mi-tira::-webkit-scrollbar { display:none; }
+  .mi-tira button { flex:0 0 min(86vw,720px); scroll-snap-align:center; padding:0; border:0; background:none; cursor:zoom-in; color:inherit; text-align:left; }
+  .mi-tira img { display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; border-radius:10px; }
+  .mi-tira span { display:block; margin-top:.6em; font:600 11px/1.25 "ArchivoBtn",sans-serif; letter-spacing:.1em; text-transform:uppercase; opacity:.85; }
+  .mi-dots { display:flex; gap:8px; justify-content:center; margin-top:12px; } .mi-dots i { width:22px; height:3px; background:#fbe6d4; opacity:.3; } .mi-dots i.on { opacity:1; }
   .cierre { display:flex; justify-content:center; padding:8vmin 7vw 12vmin; }
   @media (max-width:700px) { .cap { padding-bottom:3vh; } .cap p { font-size:14px; } .mando button { width:42px; height:42px; } }
   @media (prefers-reduced-motion:reduce) { .mundo, .mini i { transition:none; } }
@@ -76,6 +83,8 @@
     </div>
   </div>
 </section>
+
+<section class="mocks-mi" aria-label="La infografía en mockups"><h2>Así se ve en el lugar</h2><p>La infografía A2 impresa y colgada: en un museo, en una exposición y en un congreso.</p><div class="mi-tira" id="miTira"><button type="button" data-i="0"><img src="img/mina/mock/m1.webp" alt="Infografía de Minamata en el museo" width="1448" height="1086" loading="lazy"><span>En el museo</span></button><button type="button" data-i="1"><img src="img/mina/mock/m2.webp" alt="Infografía de Minamata en una exposición industrial" width="1448" height="1086" loading="lazy"><span>En una exposición industrial</span></button><button type="button" data-i="2"><img src="img/mina/mock/m3.webp" alt="Infografía de Minamata en un congreso" width="1448" height="1086" loading="lazy"><span>En un congreso</span></button></div><div class="mi-dots" id="miDots"><i class="on"></i><i></i><i></i></div></section>
 
 <section class="cierre"><a class="bt claro" href="trabajos.html"><span class="fl fl-izq">←</span> Volver a trabajos</a></section>
 
@@ -136,6 +145,12 @@ fijo.addEventListener('dblclick', e => { if (libre) { cam = camDe(0); aplicar();
 addEventListener('keydown', e => { if (e.key === 'ArrowRight' && !libre) { e.preventDefault(); saltar(k + 1); } else if (e.key === 'ArrowLeft' && !libre) { e.preventDefault(); saltar(k - 1); } });
 addEventListener('resize', () => { medir(); if (!libre) { cam = camDe(Math.max(0, k)); aplicar(); } });
 medir(); cam = camDe(0); aplicar(); ir(0); porScroll();
+</script>
+<script defer src="movil.js?v=4"></script>
+<script>
+{ const t = document.getElementById('miTira'), d = [...document.querySelectorAll('#miDots i')], L = [1,2,3].map(n => ({ src:`img/mina/mock/m${n}.webp`, width:1448, height:1086 }));
+  t.addEventListener('scroll', () => { const k = Math.round(t.scrollLeft / Math.max(1, t.scrollWidth - t.clientWidth) * (d.length - 1)); d.forEach((x, j) => x.classList.toggle('on', j === k)); }, { passive:true });
+  t.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b && window.MovilZoom) MovilZoom(L, +b.dataset.i); }); }
 </script>
 <script src="obra.js?v=4"></script>
 </body>
