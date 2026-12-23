@@ -9,7 +9,7 @@
   ];
   const base = (document.currentScript && document.currentScript.src) ? new URL('.', document.currentScript.src).href : '';
   const css = `
-  .pn { --grano:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .32  0 0 0 0 .24  0 0 0 0 .17  0 0 0 .18 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");           --mancha:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='.008 .012' numOctaves='3' seed='5' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .36  0 0 0 0 .25  0 0 0 .10 0'/></filter><rect width='100%' height='100%' filter='url(%23m)'/></svg>");           --luz:linear-gradient(102deg, rgba(255,255,255,.42) 0%, rgba(255,255,255,0) 26%, rgba(0,0,0,0) 62%, rgba(60,30,10,.10) 100%); position:relative; padding:clamp(46px,8vmin,90px) 4vw clamp(20px,3vmin,32px); overflow:hidden; background:#2e2a26; color:#fbe6d4; font:16px/1.4 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; }
+  .pn { --grano:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .32  0 0 0 0 .24  0 0 0 0 .17  0 0 0 .18 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");           --mancha:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='.008 .012' numOctaves='3' seed='5' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .36  0 0 0 0 .25  0 0 0 .10 0'/></filter><rect width='100%' height='100%' filter='url(%23m)'/></svg>");           --luz:linear-gradient(102deg, rgba(255,255,255,.42) 0%, rgba(255,255,255,0) 26%, rgba(0,0,0,0) 62%, rgba(60,30,10,.10) 100%); position:relative; padding:clamp(46px,8vmin,90px) 4vw clamp(20px,3vmin,32px); overflow:hidden; border-top:1px solid rgba(251,230,212,.4); background:#2e2a26; color:#fbe6d4; font:16px/1.4 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; }
   .pn * { box-sizing:border-box; }
   .pn .vol { position:relative; width:min(92vw,860px); margin:0 auto; rotate:-1deg; filter:drop-shadow(0 14px 16px rgba(0,0,0,.5)) drop-shadow(0 2px 2px rgba(0,0,0,.35)); }
   .pn .hoja { position:relative; background-color:#fbe6d4; background-image:var(--luz), var(--grano), var(--mancha); color:#2e2a26; padding:clamp(22px,3.4vw,40px) clamp(20px,4vw,52px) clamp(20px,3vw,34px); }
@@ -33,6 +33,10 @@
   .pn .cel:nth-child(4n+1) .tira { --r:.35deg; } .pn .cel:nth-child(4n+2) .tira { --r:-.3deg; } .pn .cel:nth-child(4n+3) .tira { --r:.15deg; } .pn .cel:nth-child(4n) .tira { --r:-.45deg; }
   .pn .tira::after { content:""; position:absolute; inset:0; pointer-events:none; background:url("${base}img/papel/arrugado.jpg") var(--px,0%) var(--py,0%)/600% auto; filter:brightness(.6) contrast(4) brightness(1.55); mix-blend-mode:multiply; opacity:.5; }
   .pn .cel:nth-child(2n) .tira { --px:30%; --py:60%; } .pn .cel:nth-child(3n) .tira { --px:70%; --py:20%; }
+  .pn .tira { filter:brightness(.8) saturate(.9); transition:transform .25s cubic-bezier(.3,1.5,.5,1), opacity .5s .35s, filter .25s; }
+  .pn .tira:not(.pronto):hover, .pn .tira:not(.pronto):focus-visible { filter:brightness(1.08) saturate(1.05); }
+  .pn .tira:not(.pronto):hover::after, .pn .tira:not(.pronto):focus-visible::after { opacity:.18; }
+  .pn .tira::after { transition:opacity .25s; }
   .pn .tira:hover, .pn .tira:focus-visible { transform:translateY(4px) rotate(2.5deg); outline:none; }
   .pn .tira b { font:700 clamp(11px,1.2vw,15px)/1 "ArchivoBtn",sans-serif; text-transform:uppercase; letter-spacing:.1em; writing-mode:vertical-rl; rotate:180deg; white-space:nowrap; }
   .pn .tira small { font:700 clamp(10px,1vw,12px)/1 "ArchivoBtn",sans-serif; color:#ff2a3d; letter-spacing:.1em; }
@@ -76,8 +80,8 @@
     const d = DATOS[+t.dataset.i]; cel.classList.add('ida'); const g = f.querySelector('#pnGuia'); if (g) g.remove();
     const el = document.createElement('div'); el.className = 'dato';
     el.innerHTML = `<span class="q">${d.q}</span><a class="pil" href="${d.h}" target="_blank" rel="noopener">${d.v}</a>` + (d.t === 'mail' ? `<button type="button" class="pil suave" data-c="${d.v}">Copiar</button>` : '');
-    setTimeout(() => ficha.appendChild(el), 450);
+    setTimeout(() => { ficha.appendChild(el); if (!f.querySelector('#pnRe')) { const r = document.createElement('button'); r.type = 'button'; r.id = 'pnRe'; r.className = 'pil suave'; r.textContent = '↺ Pegar los papelitos de nuevo'; ficha.appendChild(r); } else ficha.appendChild(f.querySelector('#pnRe')); }, 450);
   });
-  ficha.addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.c); b.textContent = '¡Copiado!'; setTimeout(() => { b.textContent = 'Copiar'; }, 1600); });
+  ficha.addEventListener('click', e => { if (e.target.closest('#pnRe')) { f.querySelectorAll('.cel.ida').forEach(c => c.classList.remove('ida')); ficha.innerHTML = '<span class="q" id="pnGuia">Tocá un papelito para ver el dato</span>'; return; } const b = e.target.closest('[data-c]'); if (!b) return; if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.c); b.textContent = '¡Copiado!'; setTimeout(() => { b.textContent = 'Copiar'; }, 1600); });
   f.querySelector('#pnArriba').addEventListener('click', () => scrollTo({ top:0, behavior:'smooth' }));
 })();
