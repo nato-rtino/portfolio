@@ -191,7 +191,7 @@
   .jauria h2 { position:absolute; left:0; right:0; top:13vh; margin:0; font:inherit; font-size:clamp(52px,5.4vw,104px); line-height:.86; text-align:center; z-index:2; pointer-events:none; }
   .jauria h2 span { display:block; position:relative; font:400 1.12em/1 "Hypercrack",cursive; color:var(--rojo); margin-top:-.3em; margin-left:.12em; rotate:-7deg; }
   @media (max-aspect-ratio: 4/5) {
-    .acto.jauria { --an:88vw; --cw:27vw; }
+    .acto.jauria { --an:88vw; --al:calc(88vw * .8); --cw:27vw; }
     .jauria h2 { top:17vh; font-size:54px; }
     .jauria h2 span { margin-left:0; }
   }
@@ -786,18 +786,18 @@ let p0 = 1;
 function medirSala() {
   // la cámara está en el centro de un cuarto cuadrado: la pared del fondo mide justo lo mismo que en la vista fija
   const w = innerWidth, h = innerHeight; p0 = (w / h < .8 ? .88 : .62) * w / 2;
-  giro.style.setProperty('--p', p0 + 'px'); giro.style.setProperty('--R', p0 + 'px'); giro.style.setProperty('--hh', (.4 * h) + 'px');
+  giro.style.setProperty('--p', p0 + 'px'); giro.style.setProperty('--R', p0 + 'px'); giro.style.setProperty('--hh', (w / h < .8 ? .88 * w * .8 / 2 : .4 * h) + 'px');   // en vertical la pared mide lo mismo que el dibujo (1000 × 800): sin estirarse
 }
 medirSala(); addEventListener('resize', medirSala);
 // las aristas del cuarto: del rectángulo del fondo a las esquinas de la pantalla
 function aristas() {
-  const an = innerWidth / innerHeight < .8 ? 88 : 62, x0 = 50 - an / 2, x1 = 50 + an / 2;
-  jauria.querySelector('.aristas').innerHTML = [[0, 0, x0, 10], [100, 0, x1, 10], [0, 100, x0, 90], [100, 100, x1, 90],
-    [x0, 10, x1, 10], [x0, 90, x1, 90], [x0, 10, x0, 90], [x1, 10, x1, 90]].map(([a, b, c, d]) => `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}"/>`).join('')
+  const vert = innerWidth / innerHeight < .8, an = vert ? 88 : 62, x0 = 50 - an / 2, x1 = 50 + an / 2, mit = vert ? (.88 * innerWidth * .8 / 2) / innerHeight * 100 : 40, y0 = 50 - mit, y1 = 50 + mit;
+  jauria.querySelector('.aristas').innerHTML = [[0, 0, x0, y0], [100, 0, x1, y0], [0, 100, x0, y1], [100, 100, x1, y1],
+    [x0, y0, x1, y0], [x0, y1, x1, y1], [x0, y0, x0, y1], [x1, y0, x1, y1]].map(([a, b, c, d]) => `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}"/>`).join('')
     + (() => {   // piso: líneas que huyen al fondo y travesaños cada vez más juntos, como la tabla de corte
       let h = ''; const N = 16, M = 9;
-      for (let i = 1; i < N; i++) h += `<line class="${i % 4 ? 'fina' : 'gruesa'}" x1="${x0 + (x1 - x0) * i / N}" y1="90" x2="${100 * i / N}" y2="100"/>`;
-      for (let j = 1; j < M; j++) { const f = Math.pow(j / M, 1.7), y = 90 + 10 * f, xi = x0 * (1 - f), xd = x1 + (100 - x1) * f; h += `<line class="${j % 3 ? 'fina' : 'gruesa'}" x1="${xi}" y1="${y}" x2="${xd}" y2="${y}"/>`; }
+      for (let i = 1; i < N; i++) h += `<line class="${i % 4 ? 'fina' : 'gruesa'}" x1="${x0 + (x1 - x0) * i / N}" y1="${y1}" x2="${100 * i / N}" y2="100"/>`;
+      for (let j = 1; j < M; j++) { const f = Math.pow(j / M, 1.7), y = y1 + (100 - y1) * f, xi = x0 * (1 - f), xd = x1 + (100 - x1) * f; h += `<line class="${j % 3 ? 'fina' : 'gruesa'}" x1="${xi}" y1="${y}" x2="${xd}" y2="${y}"/>`; }
       return h;
     })();
 }
