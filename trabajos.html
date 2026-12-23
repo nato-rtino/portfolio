@@ -84,19 +84,27 @@
   .fila:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
   .comp { position:relative; height:88%; aspect-ratio:3183/3000; }
   .fila .comp img { position:absolute; width:33.4%; height:50.1%; object-fit:fill; display:block; }
-  .rejilla { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(18px,2.6vw,36px) clamp(16px,2.4vw,32px); padding:0 var(--pad); }
+  /* mobile first: 1 columna; tablet 2; escritorio 4 (las tarjetas "grande" ocupan el doble) */
+  .rejilla { display:grid; grid-template-columns:minmax(0,1fr); grid-auto-flow:dense; gap:22px 18px; padding:0 var(--pad); }
+  @media (min-width:768px) { .rejilla { grid-template-columns:repeat(2,minmax(0,1fr)); } .card.grande { grid-column:span 2; } }
+  @media (min-width:1200px) { .rejilla { grid-template-columns:repeat(4,minmax(0,1fr)); gap:30px 24px; } }
+  .card { padding:10px 10px 14px; border:1px solid rgba(251,230,212,.18); border-radius:6px; }
+  .card.crema { background:#fbe6d4; color:#2e2a26; border-color:#fbe6d4; }
+  .card .im { position:relative; border-radius:3px; }
+  .card .idx { position:absolute; left:8px; top:8px; padding:.35em .6em; border-radius:999px; background:rgba(46,42,38,.85); color:#fbe6d4; font:600 11px/1 "BarlowSC",sans-serif; letter-spacing:.12em; }
+  .card.crema .idx { background:#2e2a26; }
+  .card .cat { display:block; margin-bottom:.5em; font:400 11px/1 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.14em; opacity:.65; }
   .card { display:flex; flex-direction:column; text-decoration:none; color:inherit; animation:entra .5s both; animation-delay:calc(var(--i) * 40ms); }
   .card .im { display:block; aspect-ratio:5/2; overflow:hidden; background:#38332e; }
   .card .im img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .55s cubic-bezier(.2,.7,.2,1); }
   .card:hover .im img, .card:focus-visible .im img { transform:scale(1.045); }
   .card .tx { display:block; padding:12px 2px 4px; }
-  .card .t { display:block; font:600 clamp(20px,2.3vw,32px)/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; text-wrap:balance; transition:color .2s; }
+  .card .t { display:block; font:600 clamp(22px,2.1vw,30px)/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; text-wrap:balance; transition:color .2s; }
   .card .t .pal { display:inline-block; white-space:nowrap; margin-right:.28em; } .card .t b { font-weight:inherit; display:inline-block; font-variation-settings:"wdth" 68, "wght" var(--w); }
   .card:hover .t, .card:focus-visible .t { text-decoration:underline; text-underline-offset:.15em; }
   .card:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
   .card .ds { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; margin-top:.55em; font:400 14px/1.4 "Helvetica Neue",Arial,sans-serif; opacity:.78; text-wrap:pretty; max-width:46em; }
   .pronto { padding:6vmin var(--pad) 0; font:400 clamp(17px,1.8vw,24px)/1.25 "Hypercrack",cursive; text-transform:uppercase; opacity:.85; }
-  @media (max-width:760px) { .rejilla { grid-template-columns:1fr; } }
   .nivel { font:700 11px/1 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.05em; opacity:.6; margin:3vmin 0 1vmin; }
   footer { padding:6vmin 4vw 8vmin; font:400 17px/1.2 "Hypercrack",cursive; text-transform:uppercase; opacity:.8; text-align:center; }
   @media (max-width:640px) {
@@ -188,7 +196,7 @@ function mostrar(id, inicial) {
   const todas = OBRAS.filter(o => id === 'todo' || catsDe(o).includes(id));
   const listas = todas.filter(o => o[4]).sort((x, y) => ORDEN[x[0]] - ORDEN[y[0]]), pronto = todas.filter(o => !o[4]);
   let i = 0, html = `<nav class="migas" aria-label="Dónde estás">${id === 'todo' ? '<span aria-current="page">Trabajos</span>' : `<a href="#" data-go="todo">Trabajos</a><i>/</i><span aria-current="page">${nombre}</span>`}</nav><h2 class="cat" aria-label="${nombre}">${gradiente(nombre)}</h2>`;
-  html += '<div class="rejilla">' + listas.map(o => `<a class="card" href="${o[4]}" style="--i:${i++}"><span class="im"><img src="${o[5]}" alt="" loading="lazy"></span><span class="tx"><span class="t" aria-label="${o[1]}">${gradiente(o[1])}</span><span class="ds">${o[2]}</span></span></a>`).join('') + '</div>';
+  html += '<div class="rejilla">' + listas.map(o => { const k = i++, cn = CATEGORIAS.find(c => c[0] === catsDe(o)[0]); return `<a class="card${k % 6 === 0 ? ' grande' : ''}${k % 3 === 1 ? ' crema' : ''}" href="${o[4]}" style="--i:${k}"><span class="im"><img src="${o[5]}" alt="" loading="lazy"><span class="idx">${String(k + 1).padStart(2, '0')}</span></span><span class="tx"><span class="cat">${cn ? cn[1] : ''}</span><span class="t" aria-label="${o[1]}">${gradiente(o[1])}</span><span class="ds">${o[2]}</span></span></a>`; }).join('') + '</div>';
   if (pronto.length) html += `<p class="pronto">Próximamente: ${pronto.map(o => o[1]).join(' · ')}</p>`;
   lista.innerHTML = html;
   lista.querySelectorAll('.migas a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); mostrar('todo'); }));
