@@ -80,8 +80,9 @@
   <h1 id="titulo" aria-label="Papelería Foco"></h1>
   <p>Papelería institucional de Foco, una agencia de diseño ficticia: carpeta, sobre, tarjeta personal y hoja membretada, con la misma luz desenfocada de la marca.</p>
 </header>
-<section class="sec"><h2>La carpeta</h2><p>La hoja impresa se pliega en carpeta. Tocala para plegarla o desplegarla, y dala vuelta para ver la contratapa.</p></section>
+<section class="sec"><h2>La carpeta</h2><p>Dos versiones: la hoja impresa se pliega en carpeta. Tocala para plegarla o desplegarla, y dala vuelta para ver la contratapa.</p></section>
 <section class="mesa" aria-label="Carpeta Foco, se pliega">
+  <div class="acc" id="sel" style="margin:0 0 2vmin" role="group" aria-label="Elegir carpeta"><button class="pill cl" type="button" data-c="1" aria-pressed="true">Carpeta 1</button><button class="pill" type="button" data-c="2" aria-pressed="false">Carpeta 2</button></div>
   <div class="escena ab" id="escena" role="button" tabindex="0" aria-label="Carpeta Foco, se pliega">
     <div class="cen"><div class="gi"><div class="pa"><div class="fr"><img src="img/foco/carpeta-r.webp" alt="" width="1000" height="1414"></div><div class="bk" style="background:#0c0a2f"><img style="visibility:hidden" src="img/foco/carpeta-r.webp" alt="" width="1000" height="1414"></div></div>
       <div class="hj"><div class="fr"><img src="img/foco/carpeta-l.webp" alt="" width="1000" height="1414"></div><div class="bk"><img src="img/foco/carpeta-l.webp" alt="" width="1000" height="1414"></div></div></div></div>
@@ -109,7 +110,7 @@ const CURVA = [150, 350, 600, 900, 600, 350, 150];
 const peso = t => { const x = t * (CURVA.length - 1), i = Math.min(CURVA.length - 2, Math.floor(x)); return Math.round(CURVA[i] + (CURVA[i + 1] - CURVA[i]) * (x - i)); };
 document.getElementById('titulo').innerHTML = 'Papelería Foco'.split(' ').map(p => { const l = [...p]; return `<span class="pal">${l.map((c, k) => `<b style="--w:${l.length < 3 ? 500 : peso(k / (l.length - 1))}">${c}</b>`).join('')}</span>`; }).join(' ');
 
-const LIS = [['img/foco/carpeta.webp',2000,1432],['img/foco/papel.webp',1200,1697],['img/foco/sobre-f.webp',1400,716],['img/foco/sobre-d.webp',1400,716],['img/foco/tarj-f.webp',1003,649],['img/foco/tarj-d.webp',1003,649]].map(([src,width,height]) => ({src,width,height}));
+let LIS = [['img/foco/carpeta.webp',2000,1432],['img/foco/papel.webp',1200,1697],['img/foco/sobre-f.webp',1400,716],['img/foco/sobre-d.webp',1400,716],['img/foco/tarj-f.webp',1003,649],['img/foco/tarj-d.webp',1003,649]].map(([src,width,height]) => ({src,width,height}));
 const zoom = k => window.MovilZoom && MovilZoom(LIS, k);
 document.querySelectorAll('[data-zoom]').forEach(b => b.addEventListener('click', () => zoom(+b.dataset.zoom)));
 document.querySelectorAll('.tarj').forEach(t => t.addEventListener('click', () => t.classList.toggle('v')));
@@ -126,6 +127,12 @@ const esp = ms => new Promise(r => setTimeout(r, ms));
 async function alternar() { if (vu()) { esc.classList.remove('vu'); pint(); await esp(700); } esc.classList.toggle('ab'); pint(); }
 async function girar() { if (ab()) { esc.classList.remove('ab'); pint(); await esp(900); } esc.classList.toggle('vu'); pint(); }
 esc.addEventListener('click', alternar); bt.addEventListener('click', alternar); bv.addEventListener('click', girar);
+const CARP = { 1:{ r:'img/foco/carpeta-r.webp', l:'img/foco/carpeta-l.webp', f:'img/foco/carpeta.webp', t:'Somos la luz que acompaña' }, 2:{ r:'img/foco/carpeta2-r.webp', l:'img/foco/carpeta2-l.webp', f:'img/foco/carpeta2.webp', t:'El foco está en vos' } };
+let car = 1;
+function ponerCarpeta(n) { car = n; const c = CARP[n], im = esc.querySelectorAll('img');
+  im[0].src = c.r; im[1].src = c.r; im[2].src = c.l; im[3].src = c.l; LIS[0].src = c.f; T.lc = 'Plegada · tapa<small>' + c.t + '</small>';
+  document.querySelectorAll('#sel .pill').forEach(b => { const on = +b.dataset.c === n; b.classList.toggle('cl', on); b.setAttribute('aria-pressed', String(on)); }); pint(); }
+document.querySelectorAll('#sel .pill').forEach(b => b.addEventListener('click', () => ponerCarpeta(+b.dataset.c)));
 esc.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); alternar(); } }); pint();
 
 </script>
