@@ -114,6 +114,39 @@
     .tira small { font-size:14px; }
     .fila .cab { grid-template-columns:1fr; } .fila .meta { text-align:left; margin-top:6px; } .fila .vis { height:62vw; }
   }
+
+  /* ---- cards con chips (referencia: tarjetas de bordes gruesos y redondeados) ---- */
+  .card { padding:12px 12px 16px; border:2px solid rgba(251,230,212,.4); border-radius:26px; }
+  .card.crema { border-color:#2e2a26; }
+  .card .im { border-radius:16px; }
+  .card .chips { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:.8em; }
+  .card .chip { padding:.5em .85em; border:1.5px solid currentColor; border-radius:999px; font:600 11px/1 "ArchivoBtn",sans-serif; letter-spacing:.1em; text-transform:uppercase; opacity:.8; }
+  .card .ver { display:inline-block; margin-top:16px; padding:.85em 1.3em; border-radius:999px; background:#fbe6d4; color:#2e2a26; font:600 12px/1 "ArchivoBtn",sans-serif; letter-spacing:.12em; text-transform:uppercase; box-shadow:0 3px 0 #b89b84; transition:translate .15s, box-shadow .15s; }
+  .card.crema .ver { background:#2e2a26; color:#fbe6d4; box-shadow:0 3px 0 #000; }
+  .card:hover .ver { translate:3px 0; }
+  .card .cat { display:none; }
+
+  /* ---- estantería de tapas (solo celular; referencia: libros con lomo que giran al deslizar) ---- */
+  .estante { display:none; }
+  @media (max-width:767px) {
+    .estante { display:block; margin:0 0 30px; }
+    .estante .pila { display:flex; gap:0; overflow-x:auto; scroll-snap-type:x mandatory; padding:26px calc((100vw - 64vw) / 2) 34px; perspective:900px; scrollbar-width:none; overscroll-behavior-x:contain; touch-action:pan-x pan-y; }
+    .estante .pila::-webkit-scrollbar { display:none; }
+    .tapa { position:relative; flex:none; width:64vw; margin:0 -3vw; scroll-snap-align:center; display:flex; text-decoration:none; color:inherit; transform-style:preserve-3d; will-change:transform; transition:transform .12s linear; }
+    .tapa .lomo { flex:none; width:12px; border-radius:4px 0 0 4px; background:repeating-linear-gradient(90deg,#1c1816 0 2px,#2e2a26 2px 5px); }
+    .tapa .cara { position:relative; flex:1; aspect-ratio:3/4; border-radius:0 10px 10px 0; overflow:hidden; background:#38332e; box-shadow:0 16px 28px rgba(0,0,0,.5); }
+    .tapa .cara img { width:100%; height:100%; object-fit:cover; display:block; }
+    .tapa .cara b { position:absolute; left:10px; top:10px; padding:.4em .65em; border-radius:999px; background:rgba(46,42,38,.88); color:#fbe6d4; font:600 11px/1 "ArchivoBtn",sans-serif; letter-spacing:.12em; }
+    .estante .info { display:grid; grid-template-columns:auto 1fr auto; gap:12px; align-items:center; padding:0 var(--pad); }
+    .estante .info button { appearance:none; border:0; width:48px; height:48px; border-radius:50%; background:#fbe6d4; color:#2e2a26; font:700 20px/1 "ArchivoBtn","Helvetica Neue",sans-serif; box-shadow:0 3px 0 #b89b84; cursor:pointer; }
+    .estante .info button:active { translate:0 2px; box-shadow:0 1px 0 #b89b84; }
+    .estante .info button:disabled { opacity:.25; box-shadow:none; }
+    .estante .info a { text-align:center; text-decoration:none; color:inherit; min-width:0; }
+    .estante .info small { display:block; font:600 11px/1 "ArchivoBtn",sans-serif; letter-spacing:.14em; opacity:.7; }
+    .estante .info strong { display:block; margin-top:.45em; font:600 18px/1.05 "ArchivoBtn",sans-serif; text-transform:uppercase; text-wrap:balance; }
+    .estante .lbl { padding:0 var(--pad) 12px; font:600 11px/1 "ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; opacity:.7; }
+  }
+  @media (prefers-reduced-motion:reduce) { .tapa { transition:none; } }
   @media (prefers-reduced-motion: reduce) { .volante, .fila { animation:none; } .tira.va { animation:none; opacity:0; } .tira.vuelve { animation:none; } }
 </style>
 </head>
@@ -196,14 +229,34 @@ function mostrar(id, inicial) {
   const todas = OBRAS.filter(o => id === 'todo' || catsDe(o).includes(id));
   const listas = todas.filter(o => o[4]).sort((x, y) => ORDEN[x[0]] - ORDEN[y[0]]), pronto = todas.filter(o => !o[4]);
   let i = 0, html = `<nav class="migas" aria-label="Dónde estás">${id === 'todo' ? '<span aria-current="page">Trabajos</span>' : `<a href="#" data-go="todo">Trabajos</a><i>/</i><span aria-current="page">${nombre}</span>`}</nav><h2 class="cat" aria-label="${nombre}">${gradiente(nombre)}</h2>`;
-  html += '<div class="rejilla">' + listas.map(o => { const k = i++, cn = CATEGORIAS.find(c => c[0] === catsDe(o)[0]); return `<a class="card${k % 6 === 0 ? ' grande' : ''}${k % 3 === 1 ? ' crema' : ''}" href="${o[4]}" style="--i:${k}"><span class="im"><img src="${o[5]}" alt="" loading="lazy"><span class="idx">${String(k + 1).padStart(2, '0')}</span></span><span class="tx"><span class="cat">${cn ? cn[1] : ''}</span><span class="t" aria-label="${o[1]}">${gradiente(o[1])}</span><span class="ds">${o[2]}</span></span></a>`; }).join('') + '</div>';
+  const CN = o => catsDe(o).map(c => (CATEGORIAS.find(x => x[0] === c) || [0, c])[1]);
+  if (listas.length > 1) html += '<section class="estante" aria-label="Estantería de trabajos"><div class="lbl">Deslizá la estantería · tocá una tapa</div><div class="pila">' + listas.map((o, k) => `<a class="tapa" href="${o[4]}" aria-label="${o[1]}"><span class="lomo"></span><span class="cara"><img src="${o[5]}" alt="" loading="${k < 4 ? 'eager' : 'lazy'}"><b>${String(k + 1).padStart(2, '0')}</b></span></a>`).join('') + `</div><div class="info"><button type="button" class="ea" aria-label="Trabajo anterior">←</button><a class="ei" href="#"><small></small><strong></strong></a><button type="button" class="es" aria-label="Trabajo siguiente">→</button></div></section>`;
+  html += '<div class="rejilla">' + listas.map(o => { const k = i++, cn = CATEGORIAS.find(c => c[0] === catsDe(o)[0]); return `<a class="card${k % 6 === 0 ? ' grande' : ''}${k % 3 === 1 ? ' crema' : ''}" href="${o[4]}" style="--i:${k}"><span class="im"><img src="${o[5]}" alt="" loading="lazy"><span class="idx">${String(k + 1).padStart(2, '0')}</span></span><span class="tx"><span class="chips">${CN(o).map(c => `<span class="chip">${c}</span>`).join('')}</span><span class="t" aria-label="${o[1]}">${gradiente(o[1])}</span><span class="ds">${o[2]}</span><span class="ver">Ver obra →</span></span></a>`; }).join('') + '</div>';
   if (pronto.length) html += `<p class="pronto">Próximamente: ${pronto.map(o => o[1]).join(' · ')}</p>`;
   lista.innerHTML = html;
+  estante(lista, listas);
   lista.querySelectorAll('.migas a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); mostrar('todo'); }));
   history.replaceState(null, '', id === 'todo' ? location.pathname : '#' + encodeURIComponent(id));
   if (!inicial && lista.getBoundingClientRect().top > innerHeight * .55) lista.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 // la fila activa se abre y muestra su imagen; las demás quedan atenuadas (mouse, foco o, en pantallas táctiles, la fila que pasa por el medio)
+
+// estantería: las tapas giran según su distancia al centro
+function estante(cont, listas) {
+  const e = cont.querySelector('.estante'); if (!e) return;
+  const pila = e.querySelector('.pila'), tapas = [...pila.children], ei = e.querySelector('.ei'), ea = e.querySelector('.ea'), es = e.querySelector('.es');
+  let act = -1, raf = 0;
+  const pasos = () => { const c = pila.scrollLeft + pila.clientWidth / 2; let mejor = 0, md = 1e9;
+    tapas.forEach((t, i) => { const tc = t.offsetLeft + t.offsetWidth / 2, d = (tc - c) / t.offsetWidth, ad = Math.min(1.6, Math.abs(d));
+      t.style.transform = `rotateY(${(-d * 38).toFixed(1)}deg) scale(${(1 - ad * .1).toFixed(3)}) translateZ(${(-ad * 40).toFixed(0)}px)`; t.style.zIndex = 10 - Math.round(ad * 4);
+      if (Math.abs(d) < md) { md = Math.abs(d); mejor = i; } });
+    if (mejor !== act) { act = mejor; const o = listas[mejor]; ei.href = o[4]; ei.querySelector('small').textContent = String(mejor + 1).padStart(2, '0') + ' / ' + String(listas.length).padStart(2, '0'); ei.querySelector('strong').textContent = o[1]; ea.disabled = mejor === 0; es.disabled = mejor === listas.length - 1; } };
+  pila.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(pasos); }, { passive:true });
+  const ir = i => { const t = tapas[Math.max(0, Math.min(tapas.length - 1, i))]; pila.scrollTo({ left:t.offsetLeft + t.offsetWidth / 2 - pila.clientWidth / 2, behavior:'smooth' }); };
+  ea.addEventListener('click', () => ir(act - 1)); es.addEventListener('click', () => ir(act + 1));
+  tapas.forEach((t, i) => t.addEventListener('click', ev => { if (i !== act) { ev.preventDefault(); ir(i); } }));
+  pasos();
+}
 function activar(cont) {
   const filas = [...cont.querySelectorAll('.fila')]; if (!filas.length) return;
   const abrir = f => { filas.forEach(x => x.classList.toggle('on', x === f)); cont.classList.toggle('hay', !!f); };
