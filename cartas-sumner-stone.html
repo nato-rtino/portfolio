@@ -45,6 +45,18 @@
   .vbtn { appearance:none; border:0; cursor:pointer; width:46px; height:46px; border-radius:50%; background:var(--claro); color:var(--negro); font:700 20px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; box-shadow:none; display:grid; place-items:center; position:absolute; top:50%; translate:0 -50%; } .vbtn:active { translate:0 calc(-50% + 3px); box-shadow:none; } .vbtn:disabled { opacity:.25; box-shadow:none; }
   .vbtn.ant { left:max(8px,1.2vw); } .vbtn.sig { right:max(8px,1.2vw); } .vbtn.cer { top:max(14px,2.4vh); right:max(14px,1.6vw); translate:0 0; width:40px; height:40px; font-size:17px; }
   .cierre { display:flex; justify-content:center; padding:6vmin 7vw 12vmin; }
+  .mazo-mv { display:none; }
+  @media (max-width:760px) {
+    .baraja, .repartir { display:none !important; } .mazo-mv { display:block; margin-top:3vh; }
+    .mz-pila { position:relative; width:min(100%,460px); margin:0 auto; aspect-ratio:16/9; touch-action:pan-y; }
+    .mz-c { position:absolute; inset:0; border-radius:8px; overflow:hidden; background:#e9e1d6; box-shadow:0 12px 30px rgba(0,0,0,.5); border:2px solid #fbe6d4; transition:transform .45s cubic-bezier(.3,.7,.2,1), opacity .35s; cursor:grab; user-select:none; -webkit-user-select:none; }
+    .mz-c img { width:100%; height:100%; object-fit:cover; display:block; pointer-events:none; }
+    .mz-c.arr { transition:none; cursor:grabbing; }
+    .mz-info { display:flex; align-items:center; gap:12px; margin-top:calc(14px + 4vh); }
+    .mz-tx { flex:1 1 0; min-width:0; } .mz-tx b { display:block; font:600 18px/1.15 "ArchivoBtn",sans-serif; } .mz-tx span { display:inline-block; margin-top:.5em; padding:.45em .8em; border-radius:999px; background:#fbe6d4; color:#2e2a26; font:600 11px/1 "ArchivoBtn",sans-serif; letter-spacing:.1em; text-transform:uppercase; }
+    .mz-f { flex:none; width:44px; height:44px; border:0; border-radius:50%; background:#fbe6d4; color:#2e2a26; font:700 18px/1 "ArchivoBtn",sans-serif; cursor:pointer; box-shadow:none; }
+    .mz-pista { margin-top:1.6vh; font:600 12px/1.3 "ArchivoBtn",sans-serif; letter-spacing:.1em; text-transform:uppercase; opacity:.7; }
+  }
   @media (max-width:760px) { .baraja { grid-template-columns:1fr; } }
   [hidden] { display:none !important; }
 </style>
@@ -61,6 +73,7 @@
 <section class="mesa">
   <div class="filtros" id="filtros" role="group" aria-label="Palos"></div>
   <div class="baraja" id="baraja"><button type="button" class="naipe" data-c="Jerarquía" data-i="0"><img src="img/sumner/j1.jpg" alt="Naipe: Sumner · Stone · Family" loading="lazy"><span class="et"><span>Sumner · Stone · Family</span><span>Jerarquía</span></span></button><button type="button" class="naipe" data-c="Jerarquía" data-i="1"><img src="img/sumner/j2.jpg" alt="Naipe: Stone Type: su historia" loading="lazy"><span class="et"><span>Stone Type: su historia</span><span>Jerarquía</span></span></button><button type="button" class="naipe" data-c="Jerarquía" data-i="2"><img src="img/sumner/j3.jpg" alt="Naipe: ITC Stone · New York 1987" loading="lazy"><span class="et"><span>ITC Stone · New York 1987</span><span>Jerarquía</span></span></button><button type="button" class="naipe" data-c="Morfología" data-i="3"><img src="img/sumner/m1.jpg" alt="Naipe: 18 variables" loading="lazy"><span class="et"><span>18 variables</span><span>Morfología</span></span></button><button type="button" class="naipe" data-c="Morfología" data-i="4"><img src="img/sumner/m2.jpg" alt="Naipe: Detalles de las letras" loading="lazy"><span class="et"><span>Detalles de las letras</span><span>Morfología</span></span></button><button type="button" class="naipe" data-c="Imagen vectorial" data-i="5"><img src="img/sumner/v1.jpg" alt="Naipe: Sumner tipógrafo" loading="lazy"><span class="et"><span>Sumner tipógrafo</span><span>Imagen vectorial</span></span></button><button type="button" class="naipe" data-c="Imagen vectorial" data-i="6"><img src="img/sumner/v2.jpg" alt="Naipe: Adobe · 7" loading="lazy"><span class="et"><span>Adobe · 7</span><span>Imagen vectorial</span></span></button><button type="button" class="naipe" data-c="Imagen fotográfica" data-i="7"><img src="img/sumner/f1.jpg" alt="Naipe: Sumner dibujando" loading="lazy"><span class="et"><span>Sumner dibujando</span><span>Imagen fotográfica</span></span></button><button type="button" class="naipe" data-c="Imagen fotográfica" data-i="8"><img src="img/sumner/f2.jpg" alt="Naipe: Soy Sumner" loading="lazy"><span class="et"><span>Soy Sumner</span><span>Imagen fotográfica</span></span></button><button type="button" class="naipe" data-c="Imagen fotográfica" data-i="9"><img src="img/sumner/f3.jpg" alt="Naipe: Maestro tipógrafo" loading="lazy"><span class="et"><span>Maestro tipógrafo</span><span>Imagen fotográfica</span></span></button><button type="button" class="naipe" data-c="Libre" data-i="10"><img src="img/sumner/l1.jpg" alt="Naipe: Stone Type" loading="lazy"><span class="et"><span>Stone Type</span><span>Libre</span></span></button><button type="button" class="naipe" data-c="Cifras" data-i="11"><img src="img/sumner/c1.jpg" alt="Naipe: 2014 · 1987" loading="lazy"><span class="et"><span>2014 · 1987</span><span>Cifras</span></span></button></div>
+  <div class="mazo-mv" id="mazoMv" hidden><div class="mz-pila" id="mzPila" aria-label="Mazo de naipes"></div><div class="mz-info"><button type="button" class="mz-f" id="mzA" aria-label="Naipe anterior">←</button><div class="mz-tx"><b id="mzT"></b><span id="mzC"></span></div><button type="button" class="mz-f" id="mzS" aria-label="Naipe siguiente">→</button></div><p class="mz-pista">Deslizá la carta hacia un costado para pasar a la siguiente</p></div>
   <div class="repartir"><button type="button" class="bt" id="repartir" hidden>Barajar y repartir</button></div>
 </section>
 
@@ -86,7 +99,7 @@ const nap = [...document.querySelectorAll('.naipe')], fil = document.getElementB
 const GRUPO = { 'Jerarquía':'Jerarquía y morfología', 'Morfología':'Jerarquía y morfología', 'Imagen vectorial':'Imagen', 'Imagen fotográfica':'Imagen', 'Libre':'Libre y cifras', 'Cifras':'Libre y cifras' }, gr = c => GRUPO[c] || c;
 const PALOS = ['Todos', ...new Set(CARDS.map(c => gr(c.c)))]; let palo = 'Todos';
 PALOS.forEach(p => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = p + `<span class="n">${p === 'Todos' ? CARDS.length : CARDS.filter(c => gr(c.c) === p).length}</span>`; b.addEventListener('click', () => { palo = p; filtrar(); }); fil.appendChild(b); });
-function filtrar() { [...fil.children].forEach((b, i) => b.classList.toggle('on', PALOS[i] === palo)); nap.forEach(n => n.classList.toggle('oculto', palo !== 'Todos' && gr(n.dataset.c) !== palo)); }
+function filtrar() { [...fil.children].forEach((b, i) => b.classList.toggle('on', PALOS[i] === palo)); nap.forEach(n => n.classList.toggle('oculto', palo !== 'Todos' && gr(n.dataset.c) !== palo)); if (typeof armarMazo === 'function' && document.getElementById('mzPila')) armarMazo(); }
 function repartir() { nap.forEach((n, i) => { n.classList.add('fuera'); n.style.setProperty('--dx', (i % 2 ? -1 : 1) * 40 + 'px'); n.style.setProperty('--dy', '-120px'); n.style.setProperty('--r', ((i * 37) % 13 - 6) + 'deg'); }); void document.body.offsetWidth; nap.forEach((n, i) => setTimeout(() => n.classList.remove('fuera'), 120 + i * 110)); }
 document.getElementById('repartir').addEventListener('click', () => { palo = 'Todos'; filtrar(); repartir(); });
 filtrar();
@@ -100,6 +113,34 @@ const cerrar = () => { vis.classList.remove('on'); document.body.style.overflow 
 document.getElementById('vc').addEventListener('click', cerrar); va.addEventListener('click', () => ver(cur - 1)); vs.addEventListener('click', () => ver(cur + 1)); vis.addEventListener('click', e => { if (e.target === vis) cerrar(); });
 addEventListener('keydown', e => { if (!vis.classList.contains('on')) return; if (e.key === 'Escape') cerrar(); else if (e.key === 'ArrowRight') ver(cur + 1); else if (e.key === 'ArrowLeft') ver(cur - 1); });
 let tx = null; vis.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive:true }); vis.addEventListener('touchend', e => { if (tx == null) return; const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 50) ver(cur + (d < 0 ? 1 : -1)); tx = null; });
+
+// mobile: la baraja es un mazo que se pasa con el dedo
+var mzPos = 0, mzLista = [];
+function armarMazo() {
+  const pila = document.getElementById('mzPila'); if (!pila) return;
+  mzLista = CARDS.map((c, i) => i).filter(i => palo === 'Todos' || gr(CARDS[i].c) === palo); mzPos = 0;
+  pila.innerHTML = mzLista.map(i => `<div class="mz-c" data-i="${i}"><img src="img/sumner/${CARDS[i].k}.jpg" alt="Naipe: ${CARDS[i].t}" loading="lazy"></div>`).join('');
+  pintarMazo();
+}
+function pintarMazo() {
+  const pila = document.getElementById('mzPila'), cs = [...pila.children], n = cs.length; if (!n) return;
+  cs.forEach((c, j) => { const d = (j - mzPos + n) % n; c.style.zIndex = n - d; c.style.opacity = d > 2 ? 0 : 1; c.style.pointerEvents = d === 0 ? 'auto' : 'none';
+    c.style.transform = `translate(${d * 9}px, ${d * 7}px) rotate(${[0, 2.2, -2.6][Math.min(d, 2)]}deg) scale(${1 - Math.min(d, 2) * .05})`; });
+  const c = CARDS[mzLista[mzPos]]; document.getElementById('mzT').textContent = c.t; document.getElementById('mzC').textContent = `${gr(c.c)} · ${mzPos + 1} / ${n}`;
+}
+(() => {
+  const pila = document.getElementById('mzPila'); if (!pila) return; document.getElementById('mazoMv').hidden = false;
+  const paso = dir => { const n = mzLista.length; if (!n) return; mzPos = (mzPos + dir + n) % n; pintarMazo(); };
+  document.getElementById('mzS').addEventListener('click', () => paso(1)); document.getElementById('mzA').addEventListener('click', () => paso(-1));
+  let a = null;
+  pila.addEventListener('pointerdown', e => { const c = e.target.closest('.mz-c'); if (!c || c !== pila.children[mzPos]) return; a = { c, x:e.clientX, y:e.clientY, dx:0, mov:false }; c.classList.add('arr'); c.setPointerCapture(e.pointerId); });
+  pila.addEventListener('pointermove', e => { if (!a) return; a.dx = e.clientX - a.x; const dy = e.clientY - a.y; if (Math.abs(a.dx) > 6) a.mov = true; a.c.style.transform = `translate(${a.dx}px, ${dy * .3}px) rotate(${a.dx / 18}deg)`; });
+  const fin = e => { if (!a) return; const { c, dx, mov } = a; a = null; c.classList.remove('arr');
+    if (Math.abs(dx) > 70) { c.style.transform = `translate(${dx * 4}px, 0) rotate(${dx / 6}deg)`; c.style.opacity = 0; setTimeout(() => { paso(1); }, 260); }
+    else { pintarMazo(); if (!mov) { lista = mzLista.slice(); vis.classList.add('on'); document.body.style.overflow = 'hidden'; ver(mzPos); } } };
+  pila.addEventListener('pointerup', fin); pila.addEventListener('pointercancel', fin);
+  armarMazo();
+})();
 </script>
 <script src="obra.js?v=4"></script>
 </body>

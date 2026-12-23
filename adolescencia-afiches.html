@@ -32,13 +32,21 @@
   .carta:not(.vuelta):hover .giro { transform:rotateY(-7deg) translateY(-6px); }
   .cara { position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; border-radius:3px; overflow:hidden; box-shadow:0 18px 40px rgba(0,0,0,.45); }
   .cara.frente img { width:100%; height:100%; display:block; }
-  .cara.dorso { transform:rotateY(180deg); background:#f3f1ec; color:#2e2a26; padding:6cqw 6cqw 0; display:flex; flex-direction:column; gap:3cqw; }
-  .cara.dorso .rec { height:56%; flex:none; display:flex; align-items:center; justify-content:center; background:#16161c; border-radius:2px; overflow:hidden; cursor:zoom-in; touch-action:none; }
+  .cara.dorso { transform:rotateY(180deg); background:#f3f1ec; color:#2e2a26; padding:6cqw 6cqw 15cqw; display:flex; flex-direction:column; gap:3cqw; }
+  .cara.dorso .rec { height:50%; flex:none; display:flex; align-items:center; justify-content:center; background:#16161c; border-radius:2px; overflow:hidden; cursor:zoom-in; touch-action:none; }
   .cara.dorso .rec img { max-width:100%; max-height:100%; display:block; transition:transform .25s ease-out; will-change:transform; pointer-events:none; }
   .rec.zoom { cursor:zoom-out; } .rec.zoom img { transform:scale(2.6); transition:transform .25s ease-out; }
   .cara.dorso small { font:600 3.4cqw/1 "ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; color:#b0182a; }
   .cara.dorso h3 { font:600 7.6cqw/1 "ArchivoBtn","Helvetica Neue",sans-serif; font-variation-settings:"wdth" 68; text-transform:uppercase; margin-top:-1cqw; }
   .cara.dorso p { font:400 4.2cqw/1.32 "Barlow",sans-serif; text-wrap:pretty; }
+  .cara.frente::after, .cara.dorso::after, .cara.dorso .rec::after { position:absolute; z-index:4; padding:.75em 1.1em; border-radius:999px; background:#2e2a26; color:#fbe6d4; font:600 12px/1 "ArchivoBtn",sans-serif; letter-spacing:.1em; text-transform:uppercase; pointer-events:none; white-space:nowrap; }
+  .cara.frente::after { content:"↻  Dar vuelta"; right:12px; bottom:12px; animation:late 2.4s ease-in-out infinite; }
+  .cara.dorso::after { content:"↻  Volver"; right:12px; bottom:12px; }
+  .cara.dorso .rec { position:relative; }
+  .cara.dorso .rec::after { content:"+  Acercar"; right:8px; bottom:8px; background:#fbe6d4; color:#2e2a26; }
+  .rec.zoom::after { content:"−  Alejar" !important; }
+  @keyframes late { 0%,100% { scale:1; } 50% { scale:1.08; } }
+  @media (prefers-reduced-motion:reduce) { .cara.frente::after { animation:none; } }
   .pista { font:400 clamp(18px,1.7vw,24px)/1.1 "Hypercrack",cursive; text-transform:uppercase; color:var(--rojo); rotate:-1deg; text-align:center; padding:3vmin 4vw 0; line-height:1.3; text-wrap:balance; }
   .concepto { padding:12vmin var(--pad) 6vmin; max-width:calc(var(--pad) * 2 + 900px); }
   .concepto blockquote { font:600 clamp(40px,7vw,104px)/.95 "ArchivoBtn","Helvetica Neue",sans-serif; text-transform:uppercase; text-wrap:balance; }
@@ -94,7 +102,7 @@
       </div>
     </button>
 </section>
-<div class="pista">Tocá un afiche para darlo vuelta · del otro lado, acercá los recursos con el mouse</div>
+<div class="pista">Tocá un afiche para darlo vuelta · del otro lado, tocá la imagen para acercarla</div>
 
 <section class="concepto">
   <blockquote>Heredar es <em>transferir.</em></blockquote>
