@@ -8,21 +8,21 @@
   const esta = OBRAS[k], sig = OBRAS[(k + 1) % OBRAS.length], ant = OBRAS[(k - 1 + OBRAS.length) % OBRAS.length];
   const css = `
   .sig-obra { display:block; position:relative; margin:0 auto; max-width:1100px; text-decoration:none; color:#fbe6d4; padding:8vmin 4vw 2vmin; }
-  .sig-obra small { display:block; font:400 12px/1 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.14em; opacity:.7; margin-bottom:1.4vh; }
+  .sig-obra small { display:block; font:400 12px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.14em; opacity:.7; margin-bottom:1.4vh; }
   .sig-obra .caja { position:relative; display:block; aspect-ratio:5/2; border-radius:8px; overflow:hidden; background:#38332e; }
   .sig-obra .caja img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .6s cubic-bezier(.2,.7,.2,1); }
   .sig-obra:hover .caja img, .sig-obra:focus-visible .caja img { transform:scale(1.05); }
   .sig-obra .caja::after { content:""; position:absolute; inset:0; background:linear-gradient(transparent 35%, rgba(20,18,16,.78)); }
   .sig-obra b { position:absolute; left:16px; right:70px; bottom:14px; z-index:1; font:600 clamp(24px,5.4vw,46px)/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; text-wrap:balance; }
-  .sig-obra i { position:absolute; right:14px; bottom:12px; z-index:1; width:46px; height:46px; border-radius:50%; background:#fbe6d4; color:#2e2a26; display:grid; place-items:center; font:700 22px/1 "Helvetica Neue",Arial,sans-serif; font-style:normal; box-shadow:0 4px 0 #b89b84; }
+  .sig-obra i { position:absolute; right:14px; bottom:12px; z-index:1; width:46px; height:46px; border-radius:50%; background:#fbe6d4; color:#2e2a26; display:grid; place-items:center; font:700 22px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; font-style:normal; box-shadow:0 4px 0 #b89b84; }
   .sig-obra:active i { translate:0 3px; box-shadow:0 1px 0 #b89b84; }
   .dock { display:none; }
   @media (max-width:700px) {
     body { padding-bottom:84px; }
     .dock { display:flex; position:fixed; z-index:40; left:10px; right:10px; bottom:calc(10px + env(safe-area-inset-bottom)); height:58px; align-items:center; gap:10px; padding:7px; border-radius:999px; background:rgba(46,42,38,.88); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); border:1px solid rgba(251,230,212,.22); box-shadow:0 10px 30px rgba(0,0,0,.4); color:#fbe6d4; }
-    .dock a { flex:none; width:44px; height:44px; border-radius:50%; background:#fbe6d4; color:#2e2a26; display:grid; place-items:center; text-decoration:none; font:700 20px/1 "Helvetica Neue",Arial,sans-serif; box-shadow:0 3px 0 #b89b84; -webkit-tap-highlight-color:transparent; }
+    .dock a { flex:none; width:44px; height:44px; border-radius:50%; background:#fbe6d4; color:#2e2a26; display:grid; place-items:center; text-decoration:none; font:700 20px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; box-shadow:0 3px 0 #b89b84; -webkit-tap-highlight-color:transparent; }
     .dock a:active { translate:0 2px; box-shadow:0 1px 0 #b89b84; }
-    .dock .mid { flex:1; min-width:0; text-decoration:none; color:inherit; display:block; width:auto; height:auto; background:none; box-shadow:none; text-align:center; font:600 12px/1.15 "BarlowSC","Helvetica Neue",Arial,sans-serif; letter-spacing:.1em; text-transform:uppercase; }
+    .dock .mid { flex:1; min-width:0; text-decoration:none; color:inherit; display:block; width:auto; height:auto; background:none; box-shadow:none; text-align:center; font:600 12px/1.15 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; letter-spacing:.1em; text-transform:uppercase; }
     .dock .mid span { display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .dock .mid em { display:block !important; position:relative; width:calc(100% - 12px) !important; height:3px !important; margin:7px 6px 0; border-radius:2px; background:rgba(251,230,212,.22); overflow:hidden; font-style:normal; }
     .dock .mid em::after { content:""; position:absolute; inset:0; background:#fbe6d4; transform-origin:left; transform:scaleX(var(--p,0)); }

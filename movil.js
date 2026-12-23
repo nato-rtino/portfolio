@@ -11,9 +11,9 @@
   .ml-s button { display:block; width:100%; padding:0; border:0; background:none; cursor:zoom-in; color:inherit; }
   .ml-s img, .ml-s .ml-img { display:block; width:100%; height:auto; border-radius:4px; box-shadow:0 12px 30px rgba(0,0,0,.4); background-color:#e9e6dc; }
   .ml-s .ml-img { aspect-ratio:5/4; background-repeat:no-repeat; }
-  .ml-s figcaption { margin-top:1.2vh; font:600 12px/1.25 "BarlowSC","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.12em; opacity:.85; }
+  .ml-s figcaption { margin-top:1.2vh; font:600 12px/1.25 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.12em; opacity:.85; }
   .ml-s figcaption small { display:block; margin-top:.4em; font:400 13px/1.3 "Barlow",sans-serif; letter-spacing:.02em; text-transform:none; opacity:.75; }
-  .ml-cuenta { margin-top:2.4vh; text-align:center; font:600 12px/1 "BarlowSC","Helvetica Neue",Arial,sans-serif; letter-spacing:.14em; text-transform:uppercase; opacity:.8; }
+  .ml-cuenta { margin-top:2.4vh; text-align:center; font:600 12px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; letter-spacing:.14em; text-transform:uppercase; opacity:.8; }
   .ml-barra { margin:1.4vh auto 0; width:40vw; height:3px; background:currentColor; opacity:.18; position:relative; }
   .ml-barra i { position:absolute; left:0; top:0; bottom:0; background:currentColor; width:0; transition:width .4s; }
   .ml-lb { position:fixed; inset:0; z-index:80; background:rgba(20,18,16,.97); display:none; overflow:hidden; cursor:zoom-out; }
@@ -21,7 +21,7 @@
   .ml-lb img { position:absolute; left:50%; top:50%; max-width:none; object-fit:contain; transform:translate(-50%,-50%); }
   .ml-lb img.gira { width:100vh; width:100dvh; height:100vw; transform:translate(-50%,-50%) rotate(90deg); }
   .ml-lb img.recto { width:100vw; height:100vh; height:100dvh; }
-  .ml-lb span { position:absolute; left:0; right:0; bottom:2vh; text-align:center; font:400 12px/1 "Helvetica Neue",Arial,sans-serif; letter-spacing:.1em; text-transform:uppercase; color:#fbe6d4; opacity:.6; pointer-events:none; }
+  .ml-lb span { position:absolute; left:0; right:0; bottom:2vh; text-align:center; font:400 12px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; letter-spacing:.1em; text-transform:uppercase; color:#fbe6d4; opacity:.6; pointer-events:none; }
   `;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   // zoom con pellizco, doble toque y deslizar entre imágenes: PhotoSwipe (vendor/pswp)
@@ -38,7 +38,7 @@
   .mm { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; padding:0 4vw; }
   .mm button { display:block; width:100%; padding:0; border:0; background:rgba(251,230,212,.07); border-radius:4px; cursor:zoom-in; aspect-ratio:var(--asp,4/3); overflow:hidden; color:inherit; position:relative; }
   .mm img { width:100%; height:100%; object-fit:contain; display:block; }
-  .mm span { position:absolute; left:0; right:0; bottom:0; padding:14px 6px 5px; background:linear-gradient(transparent, rgba(0,0,0,.55)); color:#fbe6d4; font:600 9.5px/1.15 "BarlowSC","Helvetica Neue",Arial,sans-serif; letter-spacing:.1em; text-transform:uppercase; text-align:left; }
+  .mm span { position:absolute; left:0; right:0; bottom:0; padding:14px 6px 5px; background:linear-gradient(transparent, rgba(0,0,0,.55)); color:#fbe6d4; font:600 9.5px/1.15 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; letter-spacing:.1em; text-transform:uppercase; text-align:left; }
   `;
   const st2 = document.createElement('style'); st2.textContent = cssM; document.head.appendChild(st2);
   window.MovilZoom = (lista, k) => ampliarGaleria(lista, k || 0);

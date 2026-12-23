@@ -7,21 +7,21 @@
 <link rel="stylesheet" href="botones.css"><script defer src="botones.js"></script>
 <style>
   @font-face { font-family:"Barlow"; src:url("fuentes/barlow/Barlow-Regular.ttf"); font-weight:400; }
-  @font-face { font-family:"BarlowSC"; src:url("fuentes/barlow/BarlowSemiCondensed-SemiBold.ttf"); font-weight:600; }
+  @font-face { font-family:"ArchivoBtn"; src:url("fuentes/barlow/BarlowSemiCondensed-SemiBold.ttf"); font-weight:600; }
   @font-face { font-family:"Hypercrack"; src:url("fuentes/Punksandskins/OTF/punksandskins.otf"); }
   :root { --negro:#2e2a26; --claro:#fbe6d4; --rojo:#ff2a3d; --pad:max(4vw, calc((100vw - 1100px) / 2)); }
   * { margin:0; padding:0; box-sizing:border-box; }
   html, body { background:var(--negro); }
-  body { color:var(--claro); font:400 16px/1.4 "Barlow","Helvetica Neue",Arial,sans-serif; overflow-x:hidden; }
+  body { color:var(--claro); font:400 16px/1.4 "Barlow","ArchivoBtn","Helvetica Neue",Arial,sans-serif; overflow-x:hidden; }
   a { color:inherit; }
-  .barra { display:flex; justify-content:flex-start; align-items:center; padding:3vmin var(--pad) 0; font:400 12px/1 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; }
+  .barra { display:flex; justify-content:flex-start; align-items:center; padding:3vmin var(--pad) 0; font:400 12px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; }
   .migas { opacity:.65; } .migas a { text-decoration:none; } .migas a:hover { text-decoration:underline; } .migas i { font-style:normal; margin:0 .7em; opacity:.6; } .migas [aria-current] { opacity:1; }
 
   .cabeza { padding:7vmin var(--pad) 1vmin; }
   .cabeza h1 { font:600 clamp(44px,8.6vw,124px)/.95 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; text-wrap:balance; }
   .pal { display:inline-block; white-space:nowrap; margin-right:.28em; } .pal b { font-weight:inherit; display:inline-block; font-variation-settings:"wdth" 68, "wght" var(--w); }
   .cabeza p { max-width:38em; margin-top:3vmin; font:400 clamp(16px,1.3vw,19px)/1.45 "Barlow",sans-serif; text-wrap:pretty; }
-  .cabeza .cat { display:flex; gap:.9em; align-items:baseline; margin-top:2.6vmin; font:400 12px/1 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; opacity:.85; }
+  .cabeza .cat { display:flex; gap:.9em; align-items:baseline; margin-top:2.6vmin; font:400 12px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; opacity:.85; }
   .cabeza .cat b { font:400 15px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:none; letter-spacing:.01em; }
 
   /* el escenario: la hoja de 8 paneles se pliega en un librito, se hojea, se despliega y se da vuelta para ver el póster */
@@ -48,10 +48,10 @@
   .p .b { transform:rotateY(180deg); }
   .sombra-suelo { position:absolute; left:50%; bottom:2%; width:60%; height:4%; translate:-50% 0; background:radial-gradient(ellipse at center, rgba(0,0,0,.5), transparent 70%); filter:blur(10px); pointer-events:none; }
 
-  .leyenda { text-align:center; font:600 18px/1.2 "BarlowSC",sans-serif; text-transform:uppercase; letter-spacing:.14em; min-height:2.5em; }
+  .leyenda { text-align:center; font:600 18px/1.2 "ArchivoBtn",sans-serif; text-transform:uppercase; letter-spacing:.14em; min-height:2.5em; }
   .leyenda small { display:block; margin-top:.5em; font:400 16px/1 "Barlow",sans-serif; letter-spacing:.04em; text-transform:none; opacity:.7; }
   .modos { display:flex; border:2px solid var(--claro); border-radius:999px; overflow:hidden; }
-  .modos button { appearance:none; border:0; background:none; color:var(--claro); padding:.7em 1.5em; font:600 14px/1 "BarlowSC",sans-serif; text-transform:uppercase; letter-spacing:.12em; cursor:pointer; }
+  .modos button { appearance:none; border:0; background:none; color:var(--claro); padding:.7em 1.5em; font:600 14px/1 "ArchivoBtn",sans-serif; text-transform:uppercase; letter-spacing:.12em; cursor:pointer; }
   .modos button.on { background:var(--claro); color:var(--negro); } .modos button:focus-visible { outline:2px solid currentColor; outline-offset:-4px; }
   .acciones { display:flex; gap:14px; flex-wrap:wrap; justify-content:center; min-height:52px; }
   .acciones .bt.bt { --fondo:#fbe6d4; --tinta:#2e2a26; --sombra:#000; }

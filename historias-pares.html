@@ -8,21 +8,21 @@
 <style>
   @font-face { font-family:"Barlow"; src:url("fuentes/barlow/Barlow-Regular.ttf"); font-weight:400; }
   @font-face { font-family:"Barlow"; src:url("fuentes/barlow/Barlow-Bold.ttf"); font-weight:700; }
-  @font-face { font-family:"BarlowSC"; src:url("fuentes/barlow/BarlowSemiCondensed-SemiBold.ttf"); font-weight:600; }
+  @font-face { font-family:"ArchivoBtn"; src:url("fuentes/barlow/BarlowSemiCondensed-SemiBold.ttf"); font-weight:600; }
   @font-face { font-family:"Hypercrack"; src:url("fuentes/Punksandskins/OTF/punksandskins.otf"); }
   :root { --negro:#2e2a26; --claro:#fbe6d4; --rojo:#ff2a3d; --azul:#24357f; --pad:max(4vw, calc((100vw - 1100px) / 2)); }
   * { margin:0; padding:0; box-sizing:border-box; }
   html, body { background:var(--negro); }
-  body { color:var(--claro); font:400 16px/1.4 "Barlow","Helvetica Neue",Arial,sans-serif; overflow-x:hidden; }
+  body { color:var(--claro); font:400 16px/1.4 "Barlow","ArchivoBtn","Helvetica Neue",Arial,sans-serif; overflow-x:hidden; }
   a { color:inherit; }
-  .barra { display:flex; justify-content:flex-start; align-items:center; padding:3vmin var(--pad) 0; font:400 12px/1 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; }
+  .barra { display:flex; justify-content:flex-start; align-items:center; padding:3vmin var(--pad) 0; font:400 12px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; }
   .migas { opacity:.65; } .migas a { text-decoration:none; } .migas a:hover { text-decoration:underline; } .migas i { font-style:normal; margin:0 .7em; opacity:.6; } .migas [aria-current] { opacity:1; }
 
   .cabeza { padding:8vmin var(--pad) 3vmin; }
   .cabeza h1 { font:600 clamp(44px,8.6vw,124px)/.95 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; text-wrap:balance; }
   .pal { display:inline-block; white-space:nowrap; margin-right:.28em; } .pal b { font-weight:inherit; display:inline-block; font-variation-settings:"wdth" 68, "wght" var(--w); }
   .cabeza p { max-width:36em; margin-top:3vmin; font:400 clamp(16px,1.3vw,19px)/1.45 "Barlow",sans-serif; }
-  .programas { display:flex; gap:.9em; align-items:baseline; margin-top:2.6vmin; font:400 12px/1 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; opacity:.85; }
+  .programas { display:flex; gap:.9em; align-items:baseline; margin-top:2.6vmin; font:400 12px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; opacity:.85; }
   .programas b { font:400 15px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:none; letter-spacing:.01em; }
   .cabeza .mano { display:block; margin-top:3.4vmin; font:400 clamp(20px,2vw,28px)/1 "Hypercrack",cursive; text-transform:uppercase; color:var(--rojo); rotate:-1.5deg; }
 
@@ -49,14 +49,14 @@
   .escritorio { display:flex; align-items:center; justify-content:center; gap:clamp(12px,1.6vw,26px); }
   .columna { display:flex; flex-direction:column; gap:2.4vh; align-items:center; }
   .herramientas { display:flex; flex-direction:column; gap:6px; }
-  .tool { width:54px; padding:7px 0 5px; border:1px solid rgba(251,230,212,.28); border-radius:12px; background:none; color:var(--claro); cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:3px; font:400 9px/1 "Helvetica Neue",Arial,sans-serif; letter-spacing:.08em; text-transform:uppercase; }
+  .tool { width:54px; padding:7px 0 5px; border:1px solid rgba(251,230,212,.28); border-radius:12px; background:none; color:var(--claro); cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:3px; font:400 9px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; letter-spacing:.08em; text-transform:uppercase; }
   .tool svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
   .tool:hover { border-color:var(--claro); }
   .tool.on { background:var(--claro); color:var(--negro); border-color:var(--claro); }
   .tool:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
   .nav { display:flex; align-items:center; justify-content:center; gap:18px; max-width:94vw; }
   
-  .leyenda { text-align:center; font:600 18px/1.2 "BarlowSC",sans-serif; text-transform:uppercase; letter-spacing:.14em; min-height:2.4em; }
+  .leyenda { text-align:center; font:600 18px/1.2 "ArchivoBtn",sans-serif; text-transform:uppercase; letter-spacing:.14em; min-height:2.4em; }
   
   .leyenda small { display:block; margin-top:.5em; font:400 16px/1 "Barlow",sans-serif; letter-spacing:.04em; text-transform:none; opacity:.7; }
   .segs { display:none; }
@@ -74,7 +74,7 @@
   .libro.goma .peg img { cursor:not-allowed; }
   .stickers { display:flex; flex-direction:column; align-items:center; gap:6px; width:54px; }
   .stickers.vacia { display:none; }
-  .stickers > span { font:400 9px/1.2 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.08em; opacity:.75; text-align:center; }
+  .stickers > span { font:400 9px/1.2 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.08em; opacity:.75; text-align:center; }
   .stickers button { width:48px; height:48px; border:0; background:rgba(251,230,212,.08); border-radius:50%; cursor:pointer; display:grid; place-items:center; transition:transform .15s; }
   .stickers button:hover { transform:scale(1.18) rotate(-6deg); background:rgba(251,230,212,.16); } .stickers button:focus-visible { outline:2px solid currentColor; }
   .stickers img { max-width:36px; max-height:36px; pointer-events:none; }
@@ -115,7 +115,7 @@
     .columna, .nav, .aviso { display:none; }
     .libro { --H:64vw; touch-action:pan-y; } #trazos { pointer-events:none; } .peg img { pointer-events:none; }
     .leyenda { font-size:14px; min-height:3.4em; } .leyenda small { font-size:13px; }
-    .plano h2 { font:600 15px/1 "BarlowSC",sans-serif; letter-spacing:.14em; text-transform:uppercase; padding:0 4vw 2vh; opacity:.85; }
+    .plano h2 { font:600 15px/1 "ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; padding:0 4vw 2vh; opacity:.85; }
     .plano { padding:3vh 0 8vh; }
   }
   .cierre { display:flex; justify-content:center; padding:6vmin 7vw 12vmin; }

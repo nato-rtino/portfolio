@@ -15,7 +15,7 @@
   .titulo h1 { grid-column:1; font:400 clamp(28px,4.2vw,66px)/.9 "Blockpaper",sans-serif; text-transform:uppercase; }
   .titulo h2 { grid-column:1; grid-row:2; align-self:start; margin:-.12em 0 0 7vw; position:relative; z-index:1; font:400 clamp(16px,2.1vw,32px)/1.05 "Hypercrack",cursive; text-transform:uppercase; color:#ff2a3d; rotate:-1.6deg; transform-origin:left; }
   .titulo p { grid-column:2; grid-row:2; max-width:15em; padding-top:.7em; border-top:2px solid #2e2a26; margin-bottom:.4em; font:400 clamp(15px,1.5vw,21px)/1.25 "Hypercrack",cursive; text-transform:uppercase; }
-  .titulo .num { position:absolute; top:12vh; right:9vw; font:400 clamp(15px,1.5vw,21px)/1 "Hypercrack",cursive; text-transform:uppercase; color:#ff2a3d; rotate:3deg; }
+  .titulo .num { position:absolute; top:12vh; right:9vw; font:700 clamp(15px,1.5vw,21px)/1 "ArchivoBtn",sans-serif; text-transform:uppercase; color:#ff2a3d; rotate:3deg; }
   .titulo > * { opacity:0; transform:translateY(22px); transition:opacity .6s, transform .6s; }
   .titulo > .num { transform:rotate(3deg) translateY(22px); }
   .titulo.ve > * { opacity:1; transform:none; } .titulo.ve > .num { transform:rotate(3deg); } .titulo.ve h2 { transition-delay:.25s; } .titulo.ve p, .titulo.ve .num { transition-delay:.5s; }
@@ -66,13 +66,13 @@
   .cert .gran { font:400 clamp(26px,3.8vw,56px)/1 "Blockpaper",sans-serif; text-transform:uppercase; margin:.35em 0 .3em; }
   .cert .reg { height:0; border-top:1px solid #2e2a26; border-bottom:1px solid #2e2a26; padding-top:3px; width:min(360px,60%); margin:0 auto; }
   .datos { display:grid; grid-template-columns:1.45fr .85fr 1.25fr 1.15fr; gap:0 2vw; margin-bottom:clamp(22px,3vw,40px); }
-  .datos div { border-bottom:1.5px dotted #2e2a26; padding-bottom:.3em; font:400 clamp(11px,.9vw,13px)/1 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.08em; }
+  .datos div { border-bottom:1.5px dotted #2e2a26; padding-bottom:.3em; font:400 clamp(11px,.9vw,13px)/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.08em; }
   .datos b { display:block; margin-top:.5em; font:400 clamp(17px,1.7vw,24px)/1.05 "Hypercrack",cursive; letter-spacing:0; color:#24357f; }
   .clausulas { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(22px,3vw,44px) clamp(28px,4vw,64px); }
   .clau { position:relative; } .clau.ancha { grid-column:1 / -1; }
-  .clau h3 { font:900 clamp(15px,1.45vw,21px)/1.1 "ArchivoV","Helvetica Neue",Arial,sans-serif; letter-spacing:0; text-transform:uppercase; color:#2e2a26; margin-bottom:.9em; }
+  .clau h3 { font:900 clamp(15px,1.45vw,21px)/1.1 "ArchivoV","ArchivoBtn","Helvetica Neue",Arial,sans-serif; letter-spacing:0; text-transform:uppercase; color:#2e2a26; margin-bottom:.9em; }
   .clau h3 span { color:#ff2a3d; margin-right:.4em; }
-  .clau p, .clau li { font:400 clamp(13px,1.05vw,15px)/1.55 "Helvetica Neue",Arial,sans-serif; margin-bottom:1em; }
+  .clau p, .clau li { font:400 clamp(13px,1.05vw,15px)/1.55 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; margin-bottom:1em; }
   .cert mark { color:inherit; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M1 7.2 C40 5.6 90 8.4 140 6.4 S190 5.8 199 6.6' fill='none' stroke='%2324357f' stroke-width='1.3' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M4 10 C50 8.8 100 10.8 150 9.4 S186 9 195 9.8' fill='none' stroke='%2324357f' stroke-width='1' stroke-linecap='round' opacity='.85' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 100%/100% .55em no-repeat; padding:0 .08em .12em; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
   .cert p, .cert li, .cert h3 { text-wrap:pretty; }
   .clau ol { list-style:none; counter-reset:o; }
@@ -82,7 +82,7 @@
   .leyes { container-type:inline-size; }
   .leyes i { display:block; white-space:nowrap; font:400 min(21px,2.05cqw)/1.1 "Hypercrack",cursive; font-style:normal; text-transform:uppercase; color:#2e2a26; margin-bottom:.4em; min-height:2.2em; }
   .firma { display:flex; justify-content:space-between; align-items:flex-end; margin-top:clamp(10px,2vw,30px); gap:4vw; }
-  .firma .linea { flex:0 1 300px; border-top:1.5px solid #2e2a26; padding-top:.5em; font:400 clamp(11px,.9vw,13px)/1 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.08em; position:relative; }
+  .firma .linea { flex:0 1 300px; border-top:1.5px solid #2e2a26; padding-top:.5em; font:400 clamp(11px,.9vw,13px)/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.08em; position:relative; }
   .firma .linea em { position:absolute; left:8%; bottom:.35em; font:400 clamp(30px,3.6vw,52px)/1 "Hypercrack",cursive; font-style:normal; text-transform:none; color:#24357f; rotate:-4deg; display:flex; }
   .firma .linea em b { font-weight:400; display:block; clip-path:inset(-20% 100% -20% 0); }
   .firma.escribe .linea em b { animation:traza .38s cubic-bezier(.45,.1,.6,1) forwards; animation-delay:calc(var(--i) * .3s + .2s); }
@@ -114,9 +114,9 @@
   #frente { pointer-events:none; }
   #palabra { position:absolute; inset:0; font-family:"carrotflower",sans-serif; line-height:1; }
   #palabra span { position:absolute; left:0; top:0; white-space:pre; will-change:transform; }
-  .migas { position:absolute; top:18px; left:22px; z-index:10; font:400 12px/1 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; color:#24357f; mix-blend-mode:normal; }
+  .migas { position:absolute; top:18px; left:22px; z-index:10; font:400 12px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; color:#24357f; mix-blend-mode:normal; }
   .migas a { color:inherit; text-decoration:none; } .migas a:hover, .migas a:focus-visible { text-decoration:underline; outline:none; } .migas i { font-style:normal; margin:0 .7em; opacity:.6; }
-  #pista { position:absolute; bottom:3vh; width:100%; text-align:center; font:14px "Helvetica Neue",Arial,sans-serif; color:#24357f; }
+  #pista { position:absolute; bottom:3vh; width:100%; text-align:center; font:14px "ArchivoBtn","Helvetica Neue",Arial,sans-serif; color:#24357f; }
 </style>
 <style>
   /* celular: el carrusel y el certificado se pasan con el dedo (scroll horizontal con imán) */
@@ -134,13 +134,13 @@
   @media (max-width:700px) {
     .carrusel { display:none; }
     .movil { display:block; background:#2e2a26; color:#fbe6d4; padding:7vh 0 6vh; }
-    .movil h2 { font:400 15px/1 "Hypercrack",cursive; text-transform:uppercase; padding:0 9vw 2vh; opacity:.8; }
+    .movil h2 { font:700 15px/1 "ArchivoBtn",sans-serif; text-transform:uppercase; padding:0 9vw 2vh; opacity:.8; }
     .pistas { display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; padding:0 8vw; scrollbar-width:none; overscroll-behavior-x:contain; }
     .pistas::-webkit-scrollbar { display:none; }
     .slide { flex:0 0 84vw; scroll-snap-align:center; }
     .slide button { display:block; width:100%; padding:0; border:0; background:none; cursor:zoom-in; }
     .slide img { display:block; width:100%; aspect-ratio:1061/1500; height:auto; border-radius:6px; box-shadow:0 14px 34px rgba(0,0,0,.45); }
-    .slide p { margin-top:1.4vh; font:400 13px/1.3 "Hypercrack",cursive; text-transform:uppercase; opacity:.85; }
+    .slide p { margin-top:1.4vh; font:700 13px/1.3 "ArchivoBtn",sans-serif; text-transform:uppercase; opacity:.85; }
     .slide small { color:#fbe6d4; opacity:.6; margin-right:.5em; }
     .movil .pager { display:flex; margin-top:3vh; }
     .hojas { display:flex; align-items:flex-start; transition:height .35s; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; overscroll-behavior-x:contain; }

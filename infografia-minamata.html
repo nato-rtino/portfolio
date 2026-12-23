@@ -7,22 +7,22 @@
 <link rel="stylesheet" href="botones.css"><script defer src="botones.js"></script>
 <style>
   @font-face { font-family:"Barlow"; src:url("fuentes/barlow/Barlow-Regular.ttf"); font-weight:400; }
-  @font-face { font-family:"BarlowSC"; src:url("fuentes/barlow/BarlowSemiCondensed-SemiBold.ttf"); font-weight:600; }
+  @font-face { font-family:"ArchivoBtn"; src:url("fuentes/barlow/BarlowSemiCondensed-SemiBold.ttf"); font-weight:600; }
   @font-face { font-family:"Hypercrack"; src:url("fuentes/Punksandskins/OTF/punksandskins.otf"); }
   :root { --negro:#2e2a26; --claro:#fbe6d4; --rojo:#ff2a3d; --pad:max(4vw, calc((100vw - 1100px) / 2)); }
   * { margin:0; padding:0; box-sizing:border-box; }
   html, body { background:var(--negro); }
-  body { color:var(--claro); font:400 16px/1.4 "Barlow","Helvetica Neue",Arial,sans-serif; overflow-x:hidden; }
+  body { color:var(--claro); font:400 16px/1.4 "Barlow","ArchivoBtn","Helvetica Neue",Arial,sans-serif; overflow-x:hidden; }
   a { color:inherit; }
-  .barra { display:flex; justify-content:flex-start; align-items:center; padding:3vmin var(--pad) 0; font:400 12px/1 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; }
+  .barra { display:flex; justify-content:flex-start; align-items:center; padding:3vmin var(--pad) 0; font:400 12px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; }
   .migas { opacity:.65; } .migas a { text-decoration:none; } .migas a:hover { text-decoration:underline; } .migas i { font-style:normal; margin:0 .7em; opacity:.6; } .migas [aria-current] { opacity:1; }
   .cabeza { padding:7vmin var(--pad) 3vmin; }
   .cabeza h1 { font:600 clamp(44px,8.6vw,124px)/.95 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; text-wrap:balance; }
   .pal { display:inline-block; white-space:nowrap; margin-right:.28em; } .pal b { font-weight:inherit; display:inline-block; font-variation-settings:"wdth" 68, "wght" var(--w); }
-  .cabeza .cat { display:flex; gap:.9em; align-items:baseline; margin-top:2.6vmin; font:400 12px/1 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; opacity:.85; }
+  .cabeza .cat { display:flex; gap:.9em; align-items:baseline; margin-top:2.6vmin; font:400 12px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; opacity:.85; }
   .cabeza .cat b { font:400 15px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:none; letter-spacing:.01em; }
   .cabeza p { max-width:38em; margin-top:3vmin; font:400 clamp(16px,1.3vw,19px)/1.45 "Barlow",sans-serif; text-wrap:pretty; }
-  .cabeza .cat { display:flex; gap:.9em; align-items:baseline; margin-top:2.6vmin; font:400 12px/1 "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; opacity:.85; }
+  .cabeza .cat { display:flex; gap:.9em; align-items:baseline; margin-top:2.6vmin; font:400 12px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; opacity:.85; }
   .cabeza .cat b { font:400 15px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:none; letter-spacing:.01em; }
 
   .recorrido { position:relative; height:calc(100vh + 8 * 70vh); }
@@ -32,15 +32,15 @@
   .mundo > img { display:block; width:100%; height:100%; box-shadow:0 30px 80px rgba(0,0,0,.6); user-select:none; -webkit-user-drag:none; }
   .fijo.libre .mundo { transition:none; cursor:grab; } .fijo.libre.arr .mundo { cursor:grabbing; } .fijo.libre { touch-action:none; }
   .cap { position:absolute; left:0; right:0; bottom:0; padding:7vh var(--pad) 4.5vh; background:linear-gradient(0deg, rgba(36,31,28,.96) 45%, rgba(36,31,28,0)); pointer-events:none; display:flex; align-items:flex-end; justify-content:space-between; gap:24px; flex-wrap:wrap; }
-  .cap .n { font:400 clamp(20px,2vw,28px)/1 "Hypercrack",cursive; color:var(--rojo); text-transform:uppercase; }
+  .cap .n { font:700 clamp(20px,2vw,28px)/1 "ArchivoBtn",sans-serif; color:var(--rojo); text-transform:uppercase; }
   .cap h2 { font:600 clamp(26px,3.6vw,52px)/.95 "ArchivoBtn","Helvetica Neue",sans-serif; text-transform:uppercase; margin:.15em 0 .3em; }
   .cap p { max-width:34em; font:400 clamp(15px,1.2vw,18px)/1.4 "Barlow",sans-serif; text-wrap:pretty; }
   .cap > div { transition:opacity .35s; }
   .mando { display:flex; gap:10px; align-items:center; pointer-events:auto; }
-  .mando button { appearance:none; border:0; cursor:pointer; width:46px; height:46px; border-radius:50%; background:var(--claro); color:var(--negro); font:700 20px/1 "Helvetica Neue",Arial,sans-serif; box-shadow:0 4px 0 #b89b84; display:grid; place-items:center; transition:translate .15s, box-shadow .15s, opacity .3s; }
+  .mando button { appearance:none; border:0; cursor:pointer; width:46px; height:46px; border-radius:50%; background:var(--claro); color:var(--negro); font:700 20px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; box-shadow:0 4px 0 #b89b84; display:grid; place-items:center; transition:translate .15s, box-shadow .15s, opacity .3s; }
   .mando button:active { translate:0 3px; box-shadow:0 1px 0 #b89b84; } .mando button:disabled { opacity:.25; box-shadow:none; cursor:default; }
   .mando button:focus-visible { outline:2px solid var(--claro); outline-offset:3px; }
-  .mando .txt { width:auto; height:auto; border-radius:999px; padding:.8em 1.3em; font:600 13px/1 "BarlowSC",sans-serif; letter-spacing:.12em; text-transform:uppercase; }
+  .mando .txt { width:auto; height:auto; border-radius:999px; padding:.8em 1.3em; font:600 13px/1 "ArchivoBtn",sans-serif; letter-spacing:.12em; text-transform:uppercase; }
   .mini { position:absolute; top:3vh; right:3vw; width:clamp(64px,7vw,104px); aspect-ratio:1/1.414; background:#fff url("img/mina/infografia.jpg") center/100% 100%; border:2px solid rgba(251,230,212,.6); border-radius:3px; box-shadow:0 8px 24px rgba(0,0,0,.5); cursor:pointer; }
   .mini i { position:absolute; border:2px solid var(--claro); background:rgba(251,230,212,.16); transition:all 1.25s cubic-bezier(.55,.05,.2,1); }
   .fijo.libre .mini i { transition:none; }

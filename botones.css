@@ -11,7 +11,7 @@
   transition:box-shadow .2s, translate .2s cubic-bezier(.3,1.5,.5,1); }
 .bt.bt .tx { padding:.5em 1.35em; border-radius:999px; }
 .bt.bt .tx b { font-weight:inherit; display:inline-block; font-variation-settings:"wdth" var(--a), "wght" var(--w); }
-.bt.bt .fl { width:2.3em; border-radius:999px; font:700 1.15em/1 "Helvetica Neue",Arial,sans-serif; text-transform:none; transition-delay:0s; }
+.bt.bt .fl { width:2.3em; border-radius:999px; font:700 1.15em/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:none; transition-delay:0s; }
 .bt.bt .fl.fl-izq { order:-1; }
 .bt.bt .fl { display:none; }   /* un solo botón: sin la ficha de la flecha */
 .bt.bt:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
