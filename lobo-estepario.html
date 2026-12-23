@@ -62,6 +62,11 @@
     .ctl #play { grid-column:1 / -1; justify-self:center; }
     .ctl .tl { grid-column:1 / -1; justify-content:center; } .tl input { width:min(52vw,260px); }
   }
+  .cielo { padding:6vmin var(--pad) 2vmin; }
+  .cielo h2 { font:600 clamp(28px,4.4vw,56px)/1 "ArchivoBtn",sans-serif; text-transform:uppercase; margin-bottom:.5em; }
+  .cielo-v { position:relative; display:block; width:100%; max-width:960px; aspect-ratio:4/3; padding:0; border:0; background:#3f6fae; border-radius:6px; overflow:hidden; cursor:pointer; }
+  .cielo-v img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .7s; } .cielo-v img.on { opacity:1; }
+  .cielo-p { position:absolute; right:12px; bottom:12px; z-index:3; padding:.75em 1.1em; border-radius:999px; background:#2e2a26; color:#fbe6d4; font:600 12px/1 "ArchivoBtn",sans-serif; letter-spacing:.1em; text-transform:uppercase; }
   @media (prefers-reduced-motion: reduce) { .escena { cursor:default; } }
 </style>
 </head>
@@ -87,6 +92,15 @@
     <label class="tl">Plano <input type="range" id="barra" min="0" max="1000" value="0" aria-label="De la hoja plana al libro armado"> Libro</label>
   </div>
   <div class="pista" id="pista"></div>
+</section>
+
+<section class="cielo" aria-label="El libro colgado de una cuerda, tapa y contratapa">
+  <h2>Tapa y contratapa</h2>
+  <button type="button" class="cielo-v" id="cielo" aria-label="Ver la otra cara del libro">
+    <img class="on" src="img/lobo/mockup-frente.webp" alt="El libro El lobo estepario colgado de una cuerda naranja contra el cielo, visto de frente" loading="lazy">
+    <img src="img/lobo/mockup-dorso.webp" alt="El mismo libro visto por la contratapa" loading="lazy">
+    <span class="cielo-p" id="cieloP">↻  Ver contratapa</span>
+  </button>
 </section>
 
 <section class="cierre"><a class="bt claro" href="trabajos.html"><span class="fl fl-izq">←</span> Volver a trabajos</a></section>
@@ -220,6 +234,8 @@ addEventListener('resize', () => { medir(); dibujar(); });
 medir(); dibujar();
 // se pliega sola la primera vez que aparece
 new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { ob.disconnect(); setTimeout(() => { if (t === 0) ir(0, 1, 7000); }, 900); } }, { threshold: .6 }).observe(escena);
+
+document.getElementById('cielo').addEventListener('click', e => { const b = e.currentTarget, im = [...b.querySelectorAll('img')], k = im[0].classList.contains('on') ? 1 : 0; im.forEach((m, j) => m.classList.toggle('on', j === k)); document.getElementById('cieloP').textContent = k ? '↻  Ver tapa' : '↻  Ver contratapa'; });
 </script>
 <script src="obra.js?v=4"></script>
 </body>
