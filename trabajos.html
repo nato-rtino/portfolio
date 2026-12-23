@@ -54,7 +54,7 @@
   @keyframes arranca { 0% { transform:none; opacity:1; } 35% { transform:rotate(-14deg) translateY(10px); opacity:1; } 100% { transform:translate(-90px,120vh) rotate(-70deg); opacity:1; } }
 
   /* lo que se arranca */
-  .lista { --pad:max(4vw, calc((100% - 1100px) / 2)); max-width:none; margin:0; padding:2vmin 0 10vmin; min-height:30vh; }
+  .lista { --pad:max(4vw, calc((100% - 1280px) / 2)); max-width:none; margin:0; padding:2vmin 0 10vmin; min-height:30vh; }
   .lista > .nivel { padding-inline:var(--pad); }
   .migas { padding:0 var(--pad); margin-bottom:1.4vmin; font:400 12px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; opacity:.65; }
   .migas a, .migas span { text-decoration:none; } .migas a:hover, .migas a:focus-visible { text-decoration:underline; outline:none; } .migas i { font-style:normal; margin:0 .7em; opacity:.6; }
@@ -121,7 +121,7 @@
   .card .im { border-radius:16px; }
   .card .chips { display:flex; flex-wrap:wrap; gap:4px 0; margin-bottom:.8em; }
   .card .chip { font:600 11px/1.2 "ArchivoBtn",sans-serif; letter-spacing:.1em; text-transform:uppercase; opacity:.75; } .card .chip + .chip::before { content:"·"; margin:0 .55em; }
-  .card .ver { display:inline-block; margin-top:16px; padding:.85em 1.3em; border-radius:999px; background:#fbe6d4; color:#2e2a26; font:600 12px/1 "ArchivoBtn",sans-serif; letter-spacing:.12em; text-transform:uppercase; box-shadow:none; transition:translate .15s, box-shadow .15s; }
+  .card .tx { flex:1; display:flex; flex-direction:column; } .card .ver { display:inline-block; align-self:flex-start; margin-top:auto; } .card .ds { margin-bottom:16px; } .card .ver { margin-top:auto; padding:.85em 1.3em; border-radius:999px; background:#fbe6d4; color:#2e2a26; font:600 12px/1 "ArchivoBtn",sans-serif; letter-spacing:.12em; text-transform:uppercase; box-shadow:none; transition:translate .15s, box-shadow .15s; }
   .card.crema .ver { background:#2e2a26; color:#fbe6d4; box-shadow:none; }
   .card:hover .ver { translate:3px 0; }
   .card .cat { display:none; }

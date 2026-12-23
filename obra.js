@@ -17,6 +17,11 @@
   .sig-obra i { position:absolute; right:14px; bottom:12px; z-index:1; width:46px; height:46px; border-radius:50%; background:#fbe6d4; color:#2e2a26; display:grid; place-items:center; font:700 22px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; font-style:normal; box-shadow:none; }
   .sig-obra:active i { translate:0 3px; box-shadow:none; }
   .dock { display:none; }
+  .hero-obra { position:absolute; inset:0; z-index:-1; pointer-events:none; overflow:hidden; }
+  .hero-obra::before { content:""; position:absolute; inset:-6% 0 0; background:var(--hero) center/cover; opacity:.36; transform:scale(1.04); }
+  .hero-obra::after { content:""; position:absolute; inset:0; background:linear-gradient(rgba(46,42,38,.1), rgba(46,42,38,.6) 50%, #2e2a26 92%); }
+
+  .cabeza.con-hero { position:relative; isolation:isolate; min-height:52vh; display:flex; flex-direction:column; justify-content:flex-end; padding-top:16vh; }
   @media (max-width:700px) {
     body { padding-bottom:84px; }
     .dock { display:flex; position:fixed; z-index:40; left:10px; right:10px; bottom:calc(10px + env(safe-area-inset-bottom)); height:58px; align-items:center; gap:10px; padding:7px; border-radius:999px; background:rgba(46,42,38,.88); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); border:1px solid rgba(251,230,212,.22); box-shadow:0 10px 30px rgba(0,0,0,.4); color:#fbe6d4; }
@@ -26,10 +31,7 @@
     .dock .mid span { display:block; width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .dock .mid em { display:block !important; position:relative; width:calc(100% - 12px) !important; height:3px !important; margin:7px 6px 0; border-radius:2px; background:rgba(251,230,212,.22); overflow:hidden; font-style:normal; }
     .dock .mid em::after { content:""; position:absolute; inset:0; background:#fbe6d4; transform-origin:left; transform:scaleX(var(--p,0)); }
-    .hero-obra { position:absolute; inset:0; z-index:-1; pointer-events:none; overflow:hidden; }
-    .hero-obra::before { content:""; position:absolute; inset:-6% 0 0; background:var(--hero) center/cover; opacity:.36; transform:scale(1.04); }
-    .hero-obra::after { content:""; position:absolute; inset:0; background:linear-gradient(rgba(46,42,38,.1), rgba(46,42,38,.6) 50%, #2e2a26 92%); }
-    .cabeza.con-hero { position:relative; isolation:isolate; min-height:58svh; display:flex; flex-direction:column; justify-content:flex-end; padding-top:22vh; }
+    .cabeza.con-hero { min-height:58svh; padding-top:22vh; }
   }
   @supports (animation-timeline: view()) { @media (max-width:700px) { .hero-obra::before { animation:heroz linear both; animation-timeline:view(); animation-range:exit 0% exit 100%; } @keyframes heroz { to { transform:scale(1.2) translateY(8%); opacity:.2; } } } }
 
