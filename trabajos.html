@@ -207,6 +207,27 @@
     .estante .info strong { display:block; margin-top:.45em; font:600 18px/1.05 "ArchivoBtn",sans-serif; text-transform:uppercase; text-wrap:balance; }
     .estante .lbl { padding:0 var(--pad) 0; font:600 11px/1 "ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; opacity:.7; }
   }
+  .bloque { display:contents; } .sub-r { display:none; }
+  @media (max-width:767px) {
+    /* una sola sección: título, estantería y flechas juntos, separados de los papelitos y de las cards */
+    .escena { padding-bottom:0; }
+    .volante { width:min(80vw,620px); }
+    .papel { min-height:0; padding:5% 6% 6%; }
+    .papel .pista { font-size:14px; margin-top:2%; }
+    .celda { height:82px; }
+    .tira { padding:0; }
+    .tira small { display:none; }
+    .tira b { font-size:9.5px; letter-spacing:.06em; }
+    .bloque { display:block; margin:3.2vmin 4vw 0; padding:14px 0 16px; border:1.5px solid rgba(251,230,212,.28); border-radius:18px; background:rgba(251,230,212,.04); }
+    .bloque .migas { margin-bottom:.8vmin; padding:0 16px; }
+    .bloque .cat { padding:0 16px; margin-bottom:1.2vmin; font-size:34px; }
+    .bloque .estante { margin:0; }
+    .bloque .estante .lbl { padding:0 16px 2px; }
+    .bloque .estante .pila { padding-top:6px; padding-bottom:30px; }
+    .bloque .estante .tapa { --H:52vw; }
+    .bloque .estante .info { padding:0 12px; }
+    .sub-r { display:block; margin:34px 4vw 14px; padding-top:22px; border-top:1px solid rgba(251,230,212,.3); font:600 12px/1 "ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; opacity:.75; }
+  }
   @media (prefers-reduced-motion:reduce) { .tapa { transition:none; } }
   @media (prefers-reduced-motion: reduce) { .volante, .fila { animation:none; } .tira.va { animation:none; opacity:0; } .tira.vuelve { animation:none; } }
 </style>
@@ -294,10 +315,12 @@ function mostrar(id, inicial) {
   const ORDEN = { p:0, s:1, a:2 };
   const todas = OBRAS.filter(o => id === 'todo' || catsDe(o).includes(id));
   const listas = todas.filter(o => o[4]).sort((x, y) => ORDEN[x[0]] - ORDEN[y[0]]), pronto = todas.filter(o => !o[4]);
-  let i = 0, html = `<nav class="migas" aria-label="Dónde estás">${id === 'todo' ? '<span aria-current="page">Trabajos</span>' : `<a href="#" data-go="todo">Trabajos</a><i>/</i><span aria-current="page">${nombre}</span>`}</nav><h2 class="cat" aria-label="${nombre}">${gradiente(nombre)}</h2>`;
+  let i = 0, est = '', html = `<nav class="migas" aria-label="Dónde estás">${id === 'todo' ? '<span aria-current="page">Trabajos</span>' : `<a href="#" data-go="todo">Trabajos</a><i>/</i><span aria-current="page">${nombre}</span>`}</nav><h2 class="cat" aria-label="${nombre}">${gradiente(nombre)}</h2>`;
   const CN = o => catsDe(o).map(c => (CATEGORIAS.find(x => x[0] === c) || [0, c])[1]);
   const estantes = id !== 'todo' && listas.length < 2 ? listas.concat(pronto) : listas;
-  if (estantes.length > 1 || (!listas.length && estantes.length)) html += '<section class="estante" aria-label="Estantería de trabajos"><div class="lbl">Deslizá la estantería · tocá una tapa</div><div class="pila">' + estantes.map((o, k) => figura(o, k)).join('') + `</div><div class="info"><button type="button" class="ea" aria-label="Trabajo anterior">←</button><a class="ei" href="#"><small></small><strong></strong></a><button type="button" class="es" aria-label="Trabajo siguiente">→</button></div></section>`;
+  if (estantes.length > 1 || (!listas.length && estantes.length)) est = '<section class="estante" aria-label="Estantería de trabajos"><div class="lbl">Deslizá la estantería · tocá una tapa</div><div class="pila">' + estantes.map((o, k) => figura(o, k)).join('') + `</div><div class="info"><button type="button" class="ea" aria-label="Trabajo anterior">←</button><a class="ei" href="#"><small></small><strong></strong></a><button type="button" class="es" aria-label="Trabajo siguiente">→</button></div></section>`;
+  if (est) html = `<div class="bloque">${html}${est}</div>`;
+  if (est) html += `<h3 class="sub-r">${id === 'todo' ? 'Todos los trabajos' : 'Trabajos de ' + nombre.toLowerCase()}</h3>`;
   html += '<div class="rejilla">' + listas.map(o => { const k = i++, cn = CATEGORIAS.find(c => c[0] === catsDe(o)[0]); return `<a class="card${k % 6 === 0 ? ' grande' : ''}${k % 3 === 1 ? ' crema' : ''}" href="${o[4]}" style="--i:${k}"><span class="im"><img src="${o[5]}" alt="" loading="lazy"><span class="idx">${String(k + 1).padStart(2, '0')}</span></span><span class="tx"><span class="chips">${CN(o).map(c => `<span class="chip">${c}</span>`).join('')}</span><span class="t" aria-label="${o[1]}">${gradiente(o[1])}</span><span class="ds">${o[2]}</span><span class="ver">Ver obra →</span></span></a>`; }).join('') + '</div>';
   if (pronto.length) html += `<p class="pronto">Próximamente: ${pronto.map(o => o[1]).join(' · ')}</p>`;
   lista.innerHTML = html;
