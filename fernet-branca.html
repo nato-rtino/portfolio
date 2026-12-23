@@ -124,5 +124,6 @@ Object.keys(DECKS).forEach(k => {
 document.addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (!b || !window.MovilZoom) return; MovilZoom(LISTAS[b.dataset.l].map(([src, width, height]) => ({ src, width, height })), +b.dataset.i); });
 </script>
 <script src="obra.js?v=10"></script>
+<script defer src="footer.js?v=2"></script>
 </body>
 </html>

@@ -245,5 +245,6 @@ new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { ob.disconnect
 document.getElementById('cielo').addEventListener('click', e => { const b = e.currentTarget, im = [...b.querySelectorAll('img')], k = im[0].classList.contains('on') ? 1 : 0; im.forEach((m, j) => m.classList.toggle('on', j === k)); document.getElementById('cieloP').textContent = k ? '↻  Ver tapa' : '↻  Ver contratapa'; });
 </script>
 <script src="obra.js?v=10"></script>
+<script defer src="footer.js?v=2"></script>
 </body>
 </html>
