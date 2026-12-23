@@ -217,6 +217,6 @@ document.fonts.load('800 100px BarlowCond').then(ajustarTapa);
 document.fonts.load('100px modula-tall').then(ajustarStop);
 addEventListener('DOMContentLoaded', () => { const pl = document.querySelector('.plano'); const it = [...pl.querySelectorAll('figure')].map(f => { const im = f.querySelector('img'); return { src:im.getAttribute('src'), cap:f.querySelector('figcaption').textContent, v:im.style.maxWidth ? 'v' : 'h' }; }); pl.innerHTML = '<h2>Todos los diseños · tocá uno para verlo grande</h2><div id="mos"></div>'; MovilMosaico(document.getElementById('mos'), it); });
 </script>
-<script src="obra.js?v=5"></script>
+<script src="obra.js?v=6"></script>
 </body>
 </html>
