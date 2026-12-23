@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pósters tipográficos: De frente al mar · Natalia Ortino</title>
-<link rel="stylesheet" href="botones.css"><script defer src="botones.js"></script>
+<link rel="stylesheet" href="botones.css?v=4"><script defer src="botones.js?v=4"></script>
 <style>
   @font-face { font-family:"Barlow"; src:url("fuentes/barlow/Barlow-Regular.ttf"); font-weight:400; }
   @font-face { font-family:"ArchivoBtn"; src:url("fuentes/barlow/BarlowSemiCondensed-SemiBold.ttf"); font-weight:600; }
@@ -135,6 +135,6 @@ const zc = () => { zm.classList.remove('on'); document.body.style.overflow = '';
 zm.addEventListener('click', e => { if (e.target === zm) zc(); }); zp.addEventListener('click', e => { e.stopPropagation(); ver(zk - 1); }); zn.addEventListener('click', e => { e.stopPropagation(); ver(zk + 1); });
 addEventListener('keydown', e => { if (!zm.classList.contains('on')) return; if (e.key === 'Escape') zc(); else if (e.key === 'ArrowRight') ver(zk + 1); else if (e.key === 'ArrowLeft') ver(zk - 1); });
 </script>
-<script src="obra.js"></script>
+<script src="obra.js?v=4"></script>
 </body>
 </html>

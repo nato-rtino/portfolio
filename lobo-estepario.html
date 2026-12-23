@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>El lobo estepario · Cubierta con solapas · Natalia Ortino</title>
-<link rel="stylesheet" href="botones.css"><script defer src="botones.js"></script>
+<link rel="stylesheet" href="botones.css?v=4"><script defer src="botones.js?v=4"></script>
 <style>
   @font-face { font-family:"Barlow"; src:url("fuentes/barlow/Barlow-Regular.ttf"); font-weight:400; }
   @font-face { font-family:"ArchivoBtn"; src:url("fuentes/barlow/BarlowSemiCondensed-SemiBold.ttf"); font-weight:600; }
@@ -213,6 +213,6 @@ medir(); dibujar();
 // se pliega sola la primera vez que aparece
 new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { ob.disconnect(); setTimeout(() => { if (t === 0) ir(0, 1, 7000); }, 900); } }, { threshold: .6 }).observe(escena);
 </script>
-<script src="obra.js"></script>
+<script src="obra.js?v=4"></script>
 </body>
 </html>

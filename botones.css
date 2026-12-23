@@ -37,3 +37,6 @@ html, body { overflow-x:clip !important; max-width:100%; }
   ::view-transition-old(root) { animation:.25s ease both vt-fuera; } ::view-transition-new(root) { animation:.35s ease both vt-entra; }
   @keyframes vt-fuera { to { opacity:0; } } @keyframes vt-entra { from { opacity:0; translate:0 14px; } }
   @media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation:none !important; } }
+
+/* sin segunda capa: ningún botón lleva sombra dura debajo */
+button, .bt, .bt .tx, .dock a, .sig-obra i, .card .ver, .tapa b, .pager button, .fl2 { box-shadow:none !important; }

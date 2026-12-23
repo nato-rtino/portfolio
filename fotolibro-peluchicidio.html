@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Peluchicidio · Fotolibro · Natalia Ortino</title>
-<link rel="stylesheet" href="botones.css"><script defer src="botones.js"></script><script defer src="movil.js"></script>
+<link rel="stylesheet" href="botones.css?v=4"><script defer src="botones.js?v=4"></script><script defer src="movil.js?v=4"></script>
 <style>
   @font-face { font-family:"Barlow"; src:url("fuentes/barlow/Barlow-Regular.ttf"); font-weight:400; }
   @font-face { font-family:"ArchivoBtn"; src:url("fuentes/barlow/BarlowSemiCondensed-SemiBold.ttf"); font-weight:600; }
@@ -176,6 +176,6 @@ addEventListener('DOMContentLoaded', () => { const it = [{ src:'img/fotolibro/pg
   visor.addEventListener('touchstart', () => { tocado = true; }, { passive:true });
   setInterval(() => { if (!movil.matches || tocado || !visible || ocupado) return; pasar(1); }, 3200); }
 </script>
-<script src="obra.js"></script>
+<script src="obra.js?v=4"></script>
 </body>
 </html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sharenting · Campaña de concientización · Natalia Ortino</title>
-<link rel="stylesheet" href="botones.css"><script defer src="botones.js"></script><link rel="stylesheet" href="vendor/swiper/swiper-bundle.min.css"><script defer src="vendor/swiper/swiper-bundle.min.js"></script><script defer src="movil.js"></script>
+<link rel="stylesheet" href="botones.css?v=4"><script defer src="botones.js?v=4"></script><link rel="stylesheet" href="vendor/swiper/swiper-bundle.min.css"><script defer src="vendor/swiper/swiper-bundle.min.js"></script><script defer src="movil.js?v=4"></script>
 <style>
   @font-face { font-family:"Barlow"; src:url("fuentes/barlow/Barlow-Regular.ttf"); font-weight:400; }
   @font-face { font-family:"ArchivoBtn"; src:url("fuentes/barlow/BarlowSemiCondensed-SemiBold.ttf"); font-weight:600; }
@@ -143,6 +143,6 @@ const lb = document.getElementById('lb');
 document.querySelectorAll('.img').forEach(b => b.addEventListener('click', () => { lb.querySelector('img').src = b.querySelector('img').src; lb.querySelector('img').alt = b.querySelector('img').alt; lb.classList.add('on'); }));
 lb.addEventListener('click', () => lb.classList.remove('on')); addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('on'); });
 </script>
-<script src="obra.js"></script>
+<script src="obra.js?v=4"></script>
 </body>
 </html>
