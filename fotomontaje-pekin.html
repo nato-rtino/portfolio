@@ -74,11 +74,11 @@
   .pasos-fm .num { font:700 clamp(20px,2vw,28px)/1 "ArchivoBtn",sans-serif; color:var(--rojo); text-transform:uppercase; }
   .pasos-fm h2 { font:600 clamp(34px,5.2vw,72px)/.95 "ArchivoBtn","Helvetica Neue",sans-serif; text-transform:uppercase; margin:.15em 0 .35em; text-wrap:balance; }
   .pasos-fm .lead { max-width:38em; font:400 clamp(17px,1.35vw,20px)/1.45 "Barlow",sans-serif; text-wrap:pretty; }
-  .vista { position:relative; margin:5vmin auto 0; max-width:1000px; aspect-ratio:1984/1403; border-radius:4px; overflow:hidden; background:#1d1a17; box-shadow:0 18px 50px rgba(0,0,0,.4); }
+  .vista { position:relative; margin:5vmin auto 0; max-width:560px; aspect-ratio:4/5; border-radius:4px; overflow:hidden; background:#1d1a17; box-shadow:0 18px 50px rgba(0,0,0,.4); }
   .vista img { position:absolute; inset:0; width:100%; height:100%; display:block; opacity:0; transition:opacity .6s; } .vista img.on { opacity:1; }
   .vista .rot { position:absolute; left:14px; bottom:14px; padding:.55em .9em; border-radius:999px; background:rgba(46,42,38,.85); font:600 13px/1 "ArchivoBtn",sans-serif; letter-spacing:.1em; text-transform:uppercase; }
   .vista .rot b { color:var(--rojo); margin-right:.6em; }
-  .puntos { display:flex; align-items:center; gap:10px; justify-content:center; margin:2.6vmin auto 0; max-width:1000px; flex-wrap:wrap; }
+  .puntos { display:flex; align-items:center; gap:10px; justify-content:center; margin:2.6vmin auto 0; max-width:560px; flex-wrap:wrap; }
   .puntos button.p { appearance:none; border:0; cursor:pointer; width:34px; height:34px; border-radius:50%; background:rgba(251,230,212,.12); color:var(--claro); font:600 12px/1 "ArchivoBtn",sans-serif; } .puntos button.p.on { background:var(--claro); color:var(--negro); }
   .puntos .bt { margin:0 6px; }
   [hidden] { display:none !important; }
@@ -98,6 +98,15 @@
   <div class="nota">Pasá el cursor para ampliar · 1080 × 1350 px</div>
 </section>
 
+<section class="pasos-fm" id="piezas">
+  <div class="num">Paso a paso</div>
+  <h2>Cómo se construye el fotomontaje</h2>
+  <p class="lead">Del cielo al resultado final en ocho pasos, con lo más importante del armado. Se reproduce solo; con los botones podés ir al paso anterior o al siguiente.</p>
+  <div class="vista" id="vista" aria-live="polite"><img src="img/fm/pekin-pasos/p1.webp" alt="El cielo" loading="lazy"><img src="img/fm/pekin-pasos/p2.webp" alt="Los fuegos artificiales" loading="lazy"><img src="img/fm/pekin-pasos/p3.webp" alt="La canasta de vapor" loading="lazy"><img src="img/fm/pekin-pasos/p4.webp" alt="El dragón" loading="lazy"><img src="img/fm/pekin-pasos/p5.webp" alt="El título" loading="lazy"><img src="img/fm/pekin-pasos/p6.webp" alt="El paisaje" loading="lazy"><img src="img/fm/pekin-pasos/p7.webp" alt="Personajes y humo" loading="lazy"><img src="img/fm/pekin-pasos/p8.webp" alt="El resultado" loading="lazy"><div class="rot" id="rot"></div></div>
+  <p class="lead" id="texto-paso" style="margin:2.4vmin auto 0;max-width:560px;min-height:4.5em"></p>
+  <div class="puntos"><button type="button" class="bt claro chico" id="pa">← Anterior</button><span id="pt"></span><button type="button" class="bt chico" id="ps">Siguiente →</button></div>
+</section>
+
 <section class="cierre"><a class="bt claro" href="trabajos.html"><span class="fl fl-izq">←</span> Volver a trabajos</a></section>
 
 <script>
@@ -115,6 +124,16 @@ document.querySelectorAll('.lupa-caja').forEach(box => {
   box.addEventListener('pointerleave', () => box.classList.remove('on')); box.addEventListener('pointerup', e => { if (e.pointerType === 'touch') box.classList.remove('on'); });
 });
 
+
+(() => {
+  const TX = [["El cielo", "La base: un cielo de noche, con estrellas."], ["Los fuegos artificiales", "Dos fuegos artificiales dorados celebran la noche de Año Nuevo."], ["La canasta de vapor", "Una canasta de bambú para cocinar al vapor, abierta: la tapa se despega y flota, y entran los palitos chinos."], ["El dragón", "Un dragón rojo, símbolo del Año Nuevo chino, se enrolla alrededor de la tapa."], ["El título", "PEKÍN en letras doradas con textura martillada."], ["El paisaje", "Dentro de la canasta aparece la ciudad: montañas, cascadas, la Gran Muralla, templos y faroles rojos."], ["Personajes y humo", "Un panda, un hombre con máscara, una bailarina con abanico y humo blanco que sale de la canasta."], ["El resultado", "Con los ajustes de color y luz, las capas quedan como una sola imagen."]], ims = [...document.querySelectorAll('#vista img')], rot = document.getElementById('rot'), pt = document.getElementById('pt');
+  let k = 0, tm = null, auto = true;
+  const bs = [...pt.children];
+  function ir(i) { k = (i + TX.length) % TX.length; ims.forEach((m, j) => m.classList.toggle('on', j === k)); bs.forEach((b, j) => b.classList.toggle('on', j === k)); rot.innerHTML = `<b>${k + 1}/${TX.length}</b>${TX[k][0]}`; document.getElementById('texto-paso').textContent = TX[k][1]; }
+  document.getElementById('pa').addEventListener('click', () => { auto = false; ir(k - 1); }); document.getElementById('ps').addEventListener('click', () => { auto = false; ir(k + 1); });
+  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && auto && !tm) tm = setInterval(() => { if (!auto) { clearInterval(tm); return; } if (k >= TX.length - 1) { clearInterval(tm); auto = false; return; } ir(k + 1); }, 2800); })).observe(document.getElementById('vista'));
+  ir(0);
+})();
 </script>
 <script src="obra.js?v=4"></script>
 </body>
