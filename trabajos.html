@@ -144,15 +144,8 @@
     .t-libro .cara, .t-manual .cara, .t-revista .cara { border-radius:0 8px 8px 0; }
     .t-manual .cara { background-size:188.7% 100%; background-position:4.3% center; }
     /* fanzine: hoja fotocopiada, engrapada y pegada con cinta */
-    .t-fanzine { rotate:-2deg; } .t-fanzine:nth-child(even) { rotate:1.6deg; }
-    .t-fanzine .cara { clip-path:polygon(0 2%,3% 0,9% 1.2%,16% 0,24% 1%,33% 0,42% 1.4%,52% 0,61% 1%,70% 0,80% 1.2%,90% 0,100% 1%,99% 12%,100% 24%,99% 38%,100% 52%,99% 66%,100% 80%,99% 92%,100% 100%,0 99%,1% 86%,0 70%,1% 54%,0 38%,1% 22%,0 10%); box-shadow:none; }
-    .t-fanzine .f { filter:drop-shadow(0 12px 14px rgba(0,0,0,.5)); }
-    .t-fanzine .dentro { position:absolute; top:0; bottom:0; right:0; width:84%; background:#eee; overflow:hidden; clip-path:polygon(0 1%,100% 0,99% 20%,100% 45%,99% 70%,100% 100%,0 99%); } .t-fanzine .dentro img { width:100%; height:100%; object-fit:cover; display:block; }
-    .t-fanzine .f > .cara { position:absolute; left:0; top:0; bottom:0; width:84%; flex:none; transform-origin:0 50%; transform:perspective(640px) rotateY(-38deg); }
-    .t-fanzine .grapa { position:absolute; left:6px; width:16px; height:5px; border-radius:1px; background:linear-gradient(#e7e7e7,#8d8d8d); z-index:3; box-shadow:0 1px 2px rgba(0,0,0,.5); }
-    .t-fanzine .grapa.g1 { top:22%; } .t-fanzine .grapa.g2 { top:72%; }
     .tapa .cinta { position:absolute; width:34%; height:auto; z-index:4; pointer-events:none; }
-    .t-fanzine .cinta, .t-afiche .cinta { left:33%; top:-3.5%; rotate:-4deg; }
+    .t-afiche .cinta { left:33%; top:-3.5%; rotate:-4deg; }
     /* afiche: plano, con cinta, sin lomo */
     .t-afiche { rotate:-1.2deg; } .t-afiche:nth-child(3n) { rotate:1.4deg; }
     .t-afiche .cara { box-shadow:0 10px 20px rgba(0,0,0,.5); }
@@ -161,20 +154,32 @@
     .t-folleto .cara { border-radius:2px; z-index:1; }
     .t-folleto .cara::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(0,0,0,0) 9%); pointer-events:none; }
     /* tríptico semicerrado: la tapa al frente y los otros dos paneles abiertos en zigzag */
-    .t-triptico .f { perspective:460px; transform-style:preserve-3d; }
-    .t-triptico .tri, .t-triptico .tri .p2, .t-triptico .tri .p1 { transform-style:preserve-3d; }
-    .t-triptico .tri { position:relative; display:block; width:36%; height:100%; margin-left:auto; margin-right:2%; }
-    .t-triptico .p { display:block; width:100%; height:100%; background:var(--ext) 0 0/300% 100% no-repeat; backface-visibility:hidden; box-shadow:0 12px 20px rgba(0,0,0,.5); }
-    .t-triptico .p3 { background-position:100% 0; position:relative; }
-    .t-triptico .p2 { position:absolute; right:100%; top:0; background-position:50% 0; transform-origin:100% 50%; transform:rotateY(-64deg); }
-    .t-triptico .p1 { position:absolute; right:100%; top:0; background-position:0 0; transform-origin:100% 50%; transform:rotateY(124deg); }
-    .t-triptico .p2::after, .t-triptico .p1::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(0,0,0,.30),rgba(0,0,0,.02)); }
-    .t-triptico .p3 b { z-index:8; }
     /* cuaderno en blanco: obra que todavía no está */
     .t-vacio .cara { background:#e4cfae; border-radius:0 8px 8px 0; display:grid; place-items:center; }
     .t-vacio .cara::before { content:""; position:absolute; inset:10px; border:1.5px dashed rgba(46,42,38,.45); border-radius:4px; }
     .t-vacio .nota { position:relative; z-index:1; padding:0 18px; text-align:center; font:600 15px/1.1 "ArchivoBtn",sans-serif; text-transform:uppercase; color:#2e2a26; text-wrap:balance; }
     .t-vacio .nota em { display:block; margin-top:.8em; font:400 15px/1 "Hypercrack",cursive; font-style:normal; color:#2e2a26; opacity:.8; }
+    /* fanzine y tríptico: apoyados sobre una mesa, vistos desde arriba en diagonal (ángulo picado) */
+    .t-fanzine, .t-triptico { width:min(78vw, calc(var(--H) * var(--ar))); }
+    .t-fanzine .f, .t-triptico .f { aspect-ratio:var(--ar); display:block; }
+    .mesa { position:absolute; left:0; right:0; top:50%; aspect-ratio:var(--oar); transform:translateY(-50%) perspective(1000px) rotateX(52deg) rotateZ(-7deg) scale(.84); transform-style:preserve-3d; }
+    .mesa::before { content:""; position:absolute; inset:12% 6% 4%; background:rgba(0,0,0,.55); filter:blur(14px); transform:translateZ(-2px); border-radius:6px; }
+    .t-fanzine .mesa { transform:translateY(-42%) perspective(1000px) rotateX(62deg) rotateZ(-6deg) scale(.8); }
+    .t-fanzine .pg { position:absolute; top:50%; translate:0 -50%; left:16%; width:68%; aspect-ratio:var(--pa); background:#eee; overflow:hidden; transform-origin:0 50%; }
+    .t-fanzine .pg img { display:block; width:100%; height:100%; object-fit:cover; }
+    .t-fanzine .pg.cub { transform:rotateY(-42deg); box-shadow:6px 8px 16px rgba(0,0,0,.4); }
+    .t-fanzine .pg.dentro { box-shadow:0 6px 14px rgba(0,0,0,.4); }
+    .t-fanzine .pg.cub::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(0,0,0,.25),rgba(0,0,0,0) 14%); }
+    .t-fanzine .pg b { position:absolute; left:8px; top:8px; }
+    /* tríptico: la tapa plana y los otros dos paneles abiertos en zigzag */
+    .t-triptico .tri { position:absolute; top:50%; translate:0 -50%; left:62%; width:34%; aspect-ratio:1214/2546; transform-style:preserve-3d; }
+    .t-triptico .tri .p2, .t-triptico .tri .p1 { transform-style:preserve-3d; }
+    .t-triptico .p { display:block; width:100%; height:100%; background:var(--ext) 0 0/300% 100% no-repeat; backface-visibility:hidden; box-shadow:0 8px 16px rgba(0,0,0,.45); }
+    .t-triptico .p3 { background-position:100% 0; position:relative; }
+    .t-triptico .p2 { position:absolute; right:100%; top:0; background-position:50% 0; transform-origin:100% 50%; transform:rotateY(-30deg); }
+    .t-triptico .p1 { position:absolute; right:100%; top:0; background-position:0 0; transform-origin:100% 50%; transform:rotateY(58deg); }
+    .t-triptico .p2::after, .t-triptico .p1::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(0,0,0,.22),rgba(0,0,0,.02)); }
+    .t-triptico .p3 b { z-index:8; }
     /* mockup con fondo transparente */
     .t-mockup .cara { background:none; box-shadow:none; overflow:visible; } .t-mockup img { object-fit:contain; filter:drop-shadow(0 12px 14px rgba(0,0,0,.55)); }
     /* fotomontaje: ventana de un editor de imagen, con barra de pestaña, herramientas y estado */
@@ -312,8 +317,8 @@ const FORMATO = {
   'historias-pares.html': { t:'libro', img:'img/bio/p-01.jpg', ar:2000/2837, n:'Libro', lomo:'Historias pares & dispares' },
   'epic-butter.html': { t:'folleto', img:'img/eb/dip-tapa.jpg', ar:1400/1964, n:'Díptico pop-up' },
   'sharenting.html': { t:'afiche', img:'img/sh/s1.jpg', ar:1415/2000, n:'Afiches' },
-  'fanzine-santo-archivo.html': { t:'fanzine', img:'img/fanzine/p1.jpg', dentro:'img/fanzine/p2.jpg', ar:900/1290*1.18, n:'Fanzine semiabierto' },
-  'fanzine-foco.html': { t:'fanzine', img:'img/foco/p1.jpg', dentro:'img/foco/p2.jpg', ar:1240/1754*1.18, n:'Fanzine semiabierto' },
+  'fanzine-santo-archivo.html': { t:'fanzine', img:'img/fanzine/p1.jpg', dentro:'img/fanzine/p2.jpg', ar:1.5, pa:(900/1290).toFixed(4), H:'60vw', n:'Fanzine semiabierto' },
+  'fanzine-foco.html': { t:'fanzine', img:'img/foco/p1.jpg', dentro:'img/foco/p2.jpg', ar:1.5, pa:(1240/1754).toFixed(4), H:'60vw', n:'Fanzine semiabierto' },
   'revista-riot.html': { t:'revista', img:'img/riot/tapa.jpg', ar:1285/1800, n:'Revista', lomo:'Riot' },
   'senaletica-bodleian.html': { t:'manual', img:'img/bab/s01.jpg', ar:1872*.53/1053, n:'Manual de señalética', lomo:'Manual de señalética' },
   'lobo-estepario.html': { t:'mockup', img:'img/lobo/mockup-frente.webp', ar:1080/1456, n:'Libro · cubierta con solapas' },
@@ -328,7 +333,7 @@ const FORMATO = {
   'tipografia-de-frente-al-mar.html': { t:'afiche', img:'img/tipo/poster1.jpg', ar:1694/2400, n:'Póster tipográfico' },
   'cartas-sumner-stone.html': { t:'naipes', imgs:['img/sumner/f1.jpg','img/sumner/m1.jpg','img/sumner/v1.jpg'], ar:1, n:'Naipes tipográficos', H:'62vw' },
   'adolescencia-afiches.html': { t:'afiche', img:'img/adol/a1.jpg', ar:1400/1981, n:'Afiches' },
-  'triptico-grafik-co.html': { t:'triptico', img:'img/triptico/exterior.jpg', ar:1.05, n:'Tríptico semicerrado', H:'62vw' }
+  'triptico-grafik-co.html': { t:'triptico', img:'img/triptico/exterior.jpg', ar:1.5, n:'Tríptico semicerrado', H:'60vw' }
 };
 const CINTA = '<img class="cinta" src="img/papel/cinta-scotch-alfa.png" alt="">';
 function figura(o, k) {
@@ -338,9 +343,9 @@ function figura(o, k) {
   let f;
   if (F.t === 'libro' || F.t === 'revista') f = `<span class="lomo"><i>${F.lomo || ''}</i></span><span class="cara">${im}${num}</span>`;
   else if (F.t === 'manual') f = `<span class="lomo"><i>${F.lomo}</i></span><span class="cara" style="background-image:url(${F.img})">${num}</span>`;
-  else if (F.t === 'fanzine') f = `<span class="dentro"><img src="${F.dentro}" alt="" loading="lazy"></span><span class="cara">${im}${num}</span><i class="grapa g1"></i><i class="grapa g2"></i>${CINTA}`;
+  else if (F.t === 'fanzine') f = `<span class="mesa" style="--oar:1;--pa:${F.pa}"><span class="pg dentro"><img src="${F.dentro}" alt="" loading="lazy"></span><span class="pg cub">${im}${num}</span></span>`;
   else if (F.t === 'afiche') f = `<span class="cara">${im}${num}</span>${CINTA}`;
-  else if (F.t === 'triptico') f = `<span class="tri" style="--ext:url(${F.img})"><span class="p p3">${num}<span class="p p2"><span class="p p1"></span></span></span></span>`;
+  else if (F.t === 'triptico') f = `<span class="mesa" style="--oar:1.05"><span class="tri" style="--ext:url(${F.img})"><span class="p p3">${num}<span class="p p2"><span class="p p1"></span></span></span></span></span>`;
   else if (F.t === 'caja') f = `<span class="cara">${im}${num}</span><i class="lat"></i><i class="tapa-sup"></i>`;
   else if (F.t === 'cd') f = `<i class="disco"></i><span class="lomo"><i></i></span><span class="cara">${im}${num}</span>`;
   else if (F.t === 'naipes') f = `<span class="cara">${F.imgs.map(u => `<i class="n"><img src="${u}" alt="" loading="lazy"></i>`).join('')}${num}</span>`;
