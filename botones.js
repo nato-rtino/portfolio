@@ -20,6 +20,7 @@
     });
   };
   const todos = () => document.querySelectorAll('.bt').forEach(armar);
+  window.BotonesEn = root => { const t = () => root.querySelectorAll('.bt').forEach(armar); t(); new MutationObserver(t).observe(root, { childList:true, subtree:true }); };   // para contenido dentro de un Shadow DOM
   const iniciar = () => { todos(); new MutationObserver(todos).observe(document.body, { childList:true, subtree:true }); };
   document.readyState === 'loading' ? addEventListener('DOMContentLoaded', iniciar) : iniciar();
 })();

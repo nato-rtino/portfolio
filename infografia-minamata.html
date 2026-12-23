@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tratado de Minamata · Infografía A2 · Natalia Ortino</title>
-<link rel="stylesheet" href="botones.css?v=4"><script defer src="botones.js?v=5"></script>
+<link rel="stylesheet" href="botones.css?v=4"><script defer src="botones.js?v=6"></script>
 <style>
   @font-face { font-family:"Barlow"; src:url("fuentes/barlow/Barlow-Regular.ttf"); font-weight:400; }
   @font-face { font-family:"ArchivoBtn"; src:url("fuentes/barlow/BarlowSemiCondensed-SemiBold.ttf"); font-weight:600; }
@@ -152,7 +152,7 @@ medir(); cam = camDe(0); aplicar(); ir(0); porScroll();
   t.addEventListener('scroll', () => { const k = Math.round(t.scrollLeft / Math.max(1, t.scrollWidth - t.clientWidth) * (d.length - 1)); d.forEach((x, j) => x.classList.toggle('on', j === k)); }, { passive:true });
   t.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b && window.MovilZoom) MovilZoom(L, +b.dataset.i); }); }
 </script>
-<script src="obra.js?v=10"></script>
+<script src="obra.js?v=11"></script>
 <script defer src="footer.js?v=9"></script>
 </body>
 </html>

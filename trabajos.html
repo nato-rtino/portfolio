@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trabajos · Natalia Ortino</title>
-<link rel="stylesheet" href="botones.css?v=4"><script defer src="botones.js?v=5"></script>
+<link rel="stylesheet" href="botones.css?v=4"><script defer src="botones.js?v=6"></script>
 <style>
   @font-face { font-family:"Blockpaper"; src:url("fuentes/blockpaper-photocopy-street-display-font-01-2026-11-04-04-30-51-utc/OpenType-PS/Blockpaper Regular.otf"); }
   @font-face { font-family:"Hypercrack"; src:url("fuentes/Punksandskins/OTF/punksandskins.otf"); }
@@ -257,16 +257,14 @@ const MAPA = { '3d':'packaging', 'audiovisual':'editorial' };
 const catsDe = o => [...new Set(o[3].map(c => MAPA[c] || c))];
 const NIVELES = { p:'Protagonistas', s:'Segunda línea', a:'Archivo' };
 const GRANDES = ['escena-feliz.html','historias-pares.html','sharenting.html','revista-riot.html','fotolibro-peluchicidio.html','revista-gm2.html','infografia-minamata.html','tapa-cd-megadeth.html','fotomontaje-bosque.html','adolescencia-afiches.html'];
-const OBRAS = [
+const APAGADAS = ['roof-n-co.html','epic-butter.html'];   // proyectos apagados (no se borran): para prenderlos, sacar el nombre de esta lista
+const TODAS = [
   ['p','Adopción y otros puntos de vista','Sistema de piezas sobre la mirada de la persona adoptada. Illustrator y Photoshop.',['editorial','fotomontaje'],'escena-feliz.html','img/banner-adopcion.jpg'],
   ['p','Tesis: Bioferia','Librito interactivo «Historias pares & dispares»: se hojea y se anota. InDesign y Photoshop.',['campaña','editorial'],'historias-pares.html','img/bio/p-01.jpg'],
   ['p','Epic Butter · Violife','Un envase de mantequilla vegetal que sube al girar la base, el stand que lo hace arquitectura y un flyer que se abre en 3D.',['packaging','3d','editorial'],'epic-butter.html','img/eb/banner.jpg'],
   ['p','Sharenting','Cuatro afiches de concientización sobre la exposición de chicos en redes. Photoshop.',['campaña'],'sharenting.html','img/sh/banner.jpg'],
   ['p','El santo archivo','Fanzine manifiesto de impresión: una sola hoja que se pliega, se hojea y se abre en póster. Illustrator y Photoshop.',['editorial'],'fanzine-santo-archivo.html','img/fanzine/p1.jpg'],
-  ['p','Fanzine Foco','Fanzine de presentación de un estudio de diseño: una hoja A3 con ocho paneles que se pliega en un librito o se despliega entera.',['editorial'],'fanzine-foco.html','img/foco/banner.jpg'],
-  ['p','Papelería Foco','Carpeta, sobre, tarjeta y hoja membretada de una agencia de diseño ficticia. El sobre y la tarjeta se dan vuelta.',['identidad'],'papeleria-foco.html','img/foco/banner-papeleria.webp'],
-  ['p','Postales Foco','Tres postales de la agencia: retratos que pasan del desenfoque al foco.',['identidad'],'postales-foco.html','img/foco/banner-postales.webp'],
-  ['p','Díptico Foco','Díptico de presentación de la agencia: se abre para pasar de la tapa al interior.',['editorial'],'diptico-foco.html','img/foco/banner-diptico.webp'],
+  ['p','Foco','Identidad de una agencia de diseño ficticia: un fanzine que se pliega, papelería, postales y un díptico que se abre.',['editorial','identidad'],'foco.html','img/foco/banner.jpg'],
   ['p','Revista Riot','Mini revista y flyer. InDesign y Photoshop.',['editorial'],'revista-riot.html','img/riot/p3-p4.jpg'],
   ['p','Señalética: Bodleian × Babel','Sistema de señalética para la Bodleian Library, pensado desde La Biblioteca de Babel: investigación, pictogramas y soportes. Illustrator, Figma y Photoshop.',['identidad'],'senaletica-bodleian.html','img/bab/banner.jpg'],
   ['p','El lobo estepario','Cubierta con solapas para la novela de Hermann Hesse: una sola hoja que se pliega en el lomo y se vuelve libro.',['editorial','packaging'],'lobo-estepario.html','img/lobo-cubierta.jpg'],
@@ -290,6 +288,7 @@ const OBRAS = [
   ['p','Tríptico de sistema de impresión','Un tríptico para una imprenta ficticia que explica la impresión tipográfica, pensado para dos tintas: azul y menta.',['editorial'],'triptico-grafik-co.html','img/triptico/banner.jpg'],
   ['a','Otras piezas editoriales','A rescatar.',['editorial']],
 ];
+const OBRAS = TODAS.filter(o => !APAGADAS.includes(o[4]));
 // las cinco piezas de Adopción unidas, sin el fondo rosa (misma disposición que en la página del proyecto)
 const COMPOSICION = '<span class="comp" aria-hidden="true">' + [[0,0],[33.333,0],[0,50],[33.333,50],[66.667,27]].map(([x, y], i) => `<img src="img/a${i + 1}.jpg" alt="" loading="lazy" style="left:${x}%;top:${y}%">`).join('') + '</span>';
 // titulares: Archivo condensada, el peso de cada palabra sube de light a black y vuelve (150-350-600-900-600-350-150)
@@ -340,10 +339,7 @@ const FORMATO = {
   'epic-butter.html': { t:'folleto', img:'img/eb/dip-tapa.jpg', ar:1400/1964, n:'Díptico pop-up', H:'64vw', m:[0.9,4.8], dy:-1.0 },
   'sharenting.html': { t:'afiche', img:'img/sh/s1.jpg', ar:1415/2000, n:'Afiches', H:'64vw', m:[0.7,-2.7], dy:2.8 },
   'fanzine-santo-archivo.html': { t:'fanzine', img:'img/fanzine/p1.jpg', pags:[1,2,3,4].map(n => `img/fanzine/p${n}.jpg`), ar:1.2, pa:(900/1290).toFixed(4), H:'84vw', n:'Fanzine semiabierto', m:[-13.9,10.8], dy:9.5 },
-  'fanzine-foco.html': { t:'fanzine', img:'img/foco/p1.jpg', pags:[1,2,3,4].map(n => `img/foco/p${n}.jpg`), ar:1.2, pa:(1240/1754).toFixed(4), H:'84vw', n:'Fanzine semiabierto', m:[-13.9,10.8], dy:9.7 },
-  'papeleria-foco.html': { t:'folleto', img:'img/foco/carpeta-r.webp', ar:1100/1574, n:'Carpeta', H:'60vw', m:[2.6,4.7] },
-  'postales-foco.html': { t:'afiche', img:'img/foco/po1.webp', ar:1600/1128, n:'Postales', H:'48vw', m:[2.7,2.6] },
-  'diptico-foco.html': { t:'folleto', img:'img/foco/dx-r.webp', ar:1000/1414, n:'Díptico', H:'64vw', m:[2.8,4.8] },
+  'foco.html': { t:'fanzine', img:'img/foco/p1.jpg', pags:[1,2,3,4].map(n => `img/foco/p${n}.jpg`), ar:1.2, pa:(1240/1754).toFixed(4), H:'84vw', n:'Fanzine semiabierto', m:[-13.9,10.8], dy:9.7 },
   'roof-n-co.html': { t:'caja', img:'img/roof/f1.webp', ar:1, n:'Caja del kit', lat:'#0f5a4e', H:'52vw', m:[2.6,2.3] },
   'fernet-branca.html': { t:'afiche', img:'img/fer/a1.webp', ar:1100/1555, n:'Afiches', H:'60vw', m:[2.5,2.8] },
   'revista-riot.html': { t:'revista', img:'img/riot/tapa.jpg', ar:1285/1800, n:'Revista', lomo:'Riot', H:'64vw', m:[2.9,2.2] },
