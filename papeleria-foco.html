@@ -41,17 +41,35 @@
   .mas span { display:block; margin-top:.25em; font:400 14px/1.35 "Barlow",sans-serif; opacity:.75; }
   .mas a:hover b { text-decoration:underline; }
   .cierre { display:flex; justify-content:center; padding:6vmin 7vw 12vmin; }
-  .vuelta { max-width:560px; margin:0 auto; }
+  .escena { position:relative; height:calc(var(--ph) * 1.55 + 30px); perspective:2600px; margin-top:2vmin; --pw:min(44vw,44vh,400px); --ph:calc(var(--pw) / var(--pr)); --sc:1.5; }
+  @media (min-width:900px) { .escena { --sc:1.2; } }
+  .cen { position:absolute; left:50%; top:50%; width:0; height:0; transform-style:preserve-3d; transition:transform 1.1s cubic-bezier(.35,.75,.3,1); transform:translateX(calc(var(--pw) * -.5 * var(--sc))) scale(var(--sc)); }
+  .escena.ab .cen { transform:translateX(0) scale(1); }
+  .gi { position:absolute; left:0; top:0; width:0; height:0; transform-style:preserve-3d; transform-origin:calc(var(--pw) / 2) 0; transition:transform 1.1s cubic-bezier(.35,.75,.3,1); }
+  .escena.vu .gi { transform:rotateY(180deg); }
+  .pa, .hj { position:absolute; top:calc(var(--ph) / -2); width:var(--pw); height:var(--ph); }
+  .pa { left:0; transform-style:preserve-3d; }
+  .pa > div, .hj > div { position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; }
+  .pa .bk, .hj .bk { transform:rotateY(180deg); }
+  .pa img, .hj img { display:block; width:100%; height:100%; }
+  .pa .fr img, .hj .fr img { border-radius:0 3px 3px 0; } .hj .bk img { border-radius:3px 0 0 3px; } .pa .bk img { border-radius:3px 0 0 3px; }
+  .hj { transform-style:preserve-3d; transition:transform 1.1s cubic-bezier(.35,.75,.3,1); z-index:3; }
+  .sombra { position:absolute; left:50%; bottom:3%; width:60%; height:4%; translate:-50% 0; background:radial-gradient(ellipse at center, rgba(0,0,0,.5), transparent 70%); filter:blur(10px); pointer-events:none; }
+  .ley { text-align:center; font:600 18px/1.2 "ArchivoBtn",sans-serif; text-transform:uppercase; letter-spacing:.14em; margin-top:1vmin; }
+  .ley small { display:block; margin-top:.5em; font:400 16px/1 "Barlow",sans-serif; letter-spacing:.04em; text-transform:none; opacity:.7; }
+  .mesa .acc { margin-top:2.4vmin; } .mesa .pista { margin-top:2.4vmin; }
+  .escena { --pr:.6988; }
+  .hj { left:calc(var(--pw) * -1); transform-origin:right center; transform:translateZ(-2px) rotateY(-180deg); }
+  .escena.ab .hj { transform:none; }
+  .par { display:grid; gap:clamp(36px,7vmin,64px); grid-template-columns:1fr; }
+  .par figure { margin:0; max-width:560px; }
   .tarj { perspective:1600px; cursor:pointer; }
   .tarj .in { position:relative; width:100%; transform-style:preserve-3d; transition:transform .9s cubic-bezier(.3,.8,.3,1); }
   .tarj.v .in { transform:rotateY(180deg); }
   .tarj .in > div { backface-visibility:hidden; -webkit-backface-visibility:hidden; }
   .tarj img { display:block; width:100%; height:auto; border-radius:4px; }
   .tarj .d { position:absolute; inset:0; transform:rotateY(180deg); }
-  .par { display:grid; gap:clamp(36px,7vmin,64px); grid-template-columns:1fr; }
-  .par figure { margin:0; }
-  .hoja { display:grid; gap:clamp(20px,4vmin,40px); grid-template-columns:1fr; align-items:start; }
-  @media (min-width:900px) { .par { grid-template-columns:1.25fr 1fr; align-items:start; } .hoja { grid-template-columns:1fr 1fr; } .vuelta{margin:0;} }
+  @media (min-width:900px) { .par { grid-template-columns:1.25fr 1fr; align-items:start; } }
 
 </style>
 </head>
@@ -62,18 +80,28 @@
   <h1 id="titulo" aria-label="Papelería Foco"></h1>
   <p>Papelería institucional de Foco, una agencia de diseño ficticia: carpeta, sobre, tarjeta personal y hoja membretada, con la misma luz desenfocada de la marca.</p>
 </header>
-<section class="sec"><h2>La carpeta</h2><button class="zb" type="button" data-zoom="0"><img src="img/foco/carpeta.webp" alt="Carpeta institucional de Foco" width="2000" height="1432"></button><span class="cap">Carpeta · tocá para ampliar</span></section>
+<section class="sec"><h2>La carpeta</h2><p>La hoja impresa se pliega en carpeta. Tocala para plegarla o desplegarla, y dala vuelta para ver la contratapa.</p></section>
+<section class="mesa" aria-label="Carpeta Foco, se pliega">
+  <div class="escena ab" id="escena" role="button" tabindex="0" aria-label="Carpeta Foco, se pliega">
+    <div class="cen"><div class="gi"><div class="pa"><div class="fr"><img src="img/foco/carpeta-r.webp" alt="" width="1000" height="1414"></div><div class="bk" style="background:#0c0a2f"><img style="visibility:hidden" src="img/foco/carpeta-r.webp" alt="" width="1000" height="1414"></div></div>
+      <div class="hj"><div class="fr"><img src="img/foco/carpeta-l.webp" alt="" width="1000" height="1414"></div><div class="bk"><img src="img/foco/carpeta-l.webp" alt="" width="1000" height="1414"></div></div></div></div>
+    <div class="sombra"></div>
+  </div>
+  <div class="ley" id="ley" aria-live="polite"></div>
+  <div class="acc"><button class="pill cl" type="button" id="bt"></button><button class="pill" type="button" id="bv">↻ Dar vuelta</button></div>
+  <p class="pista" id="pista"></p>
+</section>
 <section class="sec"><h2>Sobre y tarjeta</h2><p>Los dos se dan vuelta: el frente es la marca, el dorso el mensaje.</p>
-<div class="par"><figure class="vuelta" id="sobre">
+<div class="par"><figure id="sobre">
   <div class="tarj" data-z="sobre"><div class="in"><div><img src="img/foco/sobre-f.webp" alt="Sobre, frente" width="1400" height="716"></div><div class="d"><img src="img/foco/sobre-d.webp" alt="Sobre, dorso" width="1400" height="716"></div></div></div>
   <span class="cap">Sobre</span>
   <div class="acc" style="justify-content:flex-start"><button class="pill" type="button" data-g="sobre">↻ Girar</button><button class="pill cl" type="button" data-a="sobre">+ Ampliar</button></div>
-</figure><figure class="vuelta" id="tarj">
+</figure><figure id="tarj">
   <div class="tarj" data-z="tarj"><div class="in"><div><img src="img/foco/tarj-f.webp" alt="Tarjeta personal, frente" width="1003" height="649"></div><div class="d"><img src="img/foco/tarj-d.webp" alt="Tarjeta personal, dorso" width="1003" height="649"></div></div></div>
   <span class="cap">Tarjeta personal</span>
   <div class="acc" style="justify-content:flex-start"><button class="pill" type="button" data-g="tarj">↻ Girar</button><button class="pill cl" type="button" data-a="tarj">+ Ampliar</button></div>
 </figure></div></section>
-<section class="sec"><h2>La hoja membretada</h2><div class="hoja"><button class="zb" type="button" data-zoom="1"><img src="img/foco/papel.webp" alt="Hoja membretada de Foco" width="1200" height="1697"></button></div><span class="cap">Hoja membretada · tocá para ampliar</span></section>
+<section class="sec"><h2>La hoja membretada</h2><div style="max-width:560px"><button class="zb" type="button" data-zoom="1"><img src="img/foco/papel.webp" alt="Hoja membretada de Foco" width="1200" height="1697"></button></div><span class="cap">Hoja membretada · tocá para ampliar</span></section>
 <section class="mas" aria-label="Más de Foco"><h2>Más de Foco</h2><ul><li><a href="fanzine-foco.html"><img src="img/foco/p1.jpg" alt="" loading="lazy"><b>Fanzine</b><span>Una hoja A3 que se pliega en librito.</span></a></li><li><a href="postales-foco.html"><img src="img/foco/po1.webp" alt="" loading="lazy"><b>Postales</b><span>Tres postales de la agencia.</span></a></li><li><a href="diptico-foco.html"><img src="img/foco/dx-r.webp" alt="" loading="lazy"><b>Díptico</b><span>Se abre: afuera la tapa, adentro lo que hacemos.</span></a></li></ul></section>
 <section class="cierre"><a class="bt claro" href="trabajos.html"><span class="fl fl-izq">←</span> Volver a trabajos</a></section>
 <script>
@@ -81,15 +109,24 @@ const CURVA = [150, 350, 600, 900, 600, 350, 150];
 const peso = t => { const x = t * (CURVA.length - 1), i = Math.min(CURVA.length - 2, Math.floor(x)); return Math.round(CURVA[i] + (CURVA[i + 1] - CURVA[i]) * (x - i)); };
 document.getElementById('titulo').innerHTML = 'Papelería Foco'.split(' ').map(p => { const l = [...p]; return `<span class="pal">${l.map((c, k) => `<b style="--w:${l.length < 3 ? 500 : peso(k / (l.length - 1))}">${c}</b>`).join('')}</span>`; }).join(' ');
 
-const IMG = { 0:['img/foco/carpeta.webp',2000,1432], 1:['img/foco/papel.webp',1200,1697] };
 const LIS = [['img/foco/carpeta.webp',2000,1432],['img/foco/papel.webp',1200,1697],['img/foco/sobre-f.webp',1400,716],['img/foco/sobre-d.webp',1400,716],['img/foco/tarj-f.webp',1003,649],['img/foco/tarj-d.webp',1003,649]].map(([src,width,height]) => ({src,width,height}));
 const zoom = k => window.MovilZoom && MovilZoom(LIS, k);
 document.querySelectorAll('[data-zoom]').forEach(b => b.addEventListener('click', () => zoom(+b.dataset.zoom)));
-const girar = id => document.querySelector(`#${id} .tarj`).classList.toggle('v');
 document.querySelectorAll('.tarj').forEach(t => t.addEventListener('click', () => t.classList.toggle('v')));
-document.querySelectorAll('[data-g]').forEach(b => b.addEventListener('click', () => girar(b.dataset.g)));
+document.querySelectorAll('[data-g]').forEach(b => b.addEventListener('click', () => document.querySelector(`#${b.dataset.g} .tarj`).classList.toggle('v')));
 document.querySelectorAll('[data-a]').forEach(b => b.addEventListener('click', () => { const v = document.querySelector(`#${b.dataset.a} .tarj`).classList.contains('v'); zoom(b.dataset.a === 'sobre' ? (v ? 3 : 2) : (v ? 5 : 4)); }));
-document.querySelectorAll('.tarj').forEach(t => { const id = t.closest('figure').id, p = t.closest('figure').querySelector('[data-g]'); new MutationObserver(() => { p.textContent = t.classList.contains('v') ? '↻ Volver' : '↻ Girar'; }).observe(t, { attributes:true, attributeFilter:['class'] }); });
+document.querySelectorAll('.tarj').forEach(t => { const p = t.closest('figure').querySelector('[data-g]'); new MutationObserver(() => { p.textContent = t.classList.contains('v') ? '↻ Volver' : '↻ Girar'; }).observe(t, { attributes:true, attributeFilter:['class'] }); });
+
+const esc = document.getElementById('escena'), bt = document.getElementById('bt'), bv = document.getElementById('bv');
+const T = { abre:'Desplegar', cierra:'Plegar', la:'Desplegada · la hoja entera<small>Contratapa a la izquierda, tapa a la derecha</small>', lc:'Plegada · tapa<small>Somos la luz que acompaña</small>', lv:'Plegada · contratapa<small>La otra cara de la carpeta</small>', pa:'Tocá para plegarla', pc:'Tocá para desplegarla' };
+const ab = () => esc.classList.contains('ab'), vu = () => esc.classList.contains('vu');
+function pint() { const a = ab(), v = vu(); bt.textContent = a ? T.cierra : T.abre; bv.textContent = v ? '↻ Volver' : '↻ Dar vuelta';
+  document.getElementById('ley').innerHTML = a ? T.la : (v ? T.lv : T.lc); document.getElementById('pista').textContent = a ? T.pa : T.pc; }
+const esp = ms => new Promise(r => setTimeout(r, ms));
+async function alternar() { if (vu()) { esc.classList.remove('vu'); pint(); await esp(700); } esc.classList.toggle('ab'); pint(); }
+async function girar() { if (ab()) { esc.classList.remove('ab'); pint(); await esp(900); } esc.classList.toggle('vu'); pint(); }
+esc.addEventListener('click', alternar); bt.addEventListener('click', alternar); bv.addEventListener('click', girar);
+esc.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); alternar(); } }); pint();
 
 </script>
 </body>

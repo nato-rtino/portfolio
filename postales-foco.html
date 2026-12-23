@@ -41,13 +41,14 @@
   .mas span { display:block; margin-top:.25em; font:400 14px/1.35 "Barlow",sans-serif; opacity:.75; }
   .mas a:hover b { text-decoration:underline; }
   .cierre { display:flex; justify-content:center; padding:6vmin 7vw 12vmin; }
-  .tira { display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; padding:clamp(14px,3vmin,28px) var(--pad) 4px; scrollbar-width:none; }
-  .tira::-webkit-scrollbar { display:none; }
-  .tira .it { flex:none; scroll-snap-align:center; }
-  .it.h { width:min(86vw,640px); } .it.v { width:min(62vw,440px); }
-  @media (min-width:900px) { .tira { overflow:visible; align-items:center; } .it { flex:var(--a) 1 0; width:auto !important; min-width:0; } }
-  .cuenta { margin-top:2vmin; padding:0 var(--pad); font:600 12px/1 "ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; opacity:.8; }
-  @media (min-width:900px) { .cuenta { display:none; } }
+  .mazo { position:relative; width:min(92vw,720px); height:min(62vh,500px); margin:2vmin auto 0; touch-action:pan-y; user-select:none; -webkit-user-select:none; }
+  .po { position:absolute; inset:0; display:grid; place-items:center; transition:transform .5s cubic-bezier(.3,.8,.3,1), opacity .4s; cursor:grab; }
+  .po img { width:100%; height:100%; object-fit:contain; border-radius:4px; filter:none; box-shadow:0 14px 26px rgba(0,0,0,.5); pointer-events:none; -webkit-user-drag:none; }
+  .po.mv { transition:none; cursor:grabbing; }
+  .ctl { display:flex; align-items:center; justify-content:center; gap:16px; margin-top:2.4vmin; }
+  .rd { appearance:none; width:52px; height:52px; border-radius:50%; border:0; background:var(--claro); color:var(--negro); font:600 22px/1 "ArchivoBtn",sans-serif; cursor:pointer; }
+  .rd:focus-visible { outline:3px solid var(--claro); outline-offset:3px; }
+  .cn { min-width:5em; text-align:center; font:600 13px/1 "ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; }
 
 </style>
 </head>
@@ -58,9 +59,9 @@
   <h1 id="titulo" aria-label="Postales Foco"></h1>
   <p>Tres postales para Foco, una agencia de diseño ficticia: imágenes que pasan del desenfoque al foco, con el logo y la frase «Ponemos el foco en tu marca».</p>
 </header>
-<section class="sec"><h2>Las tres postales</h2><p>Retratos que se desdibujan y vuelven a tomar foco, con el logo como firma. Deslizá para pasar de una a otra y tocá para ampliar.</p></section>
-<div class="tira" id="tira"><button type="button" class="it h zb" style="--a:1.418" data-zoom="0"><img src="img/foco/po1.webp" alt="Postal 1" width="1600" height="1128" loading="lazy"></button><button type="button" class="it v zb" style="--a:0.704" data-zoom="1"><img src="img/foco/po2.webp" alt="Postal 2" width="1200" height="1703" loading="lazy"></button><button type="button" class="it h zb" style="--a:1.418" data-zoom="2"><img src="img/foco/po3.webp" alt="Postal 3" width="1600" height="1128" loading="lazy"></button></div>
-<div class="cuenta" id="cuenta">1 / 3</div>
+<section class="sec"><h2>Las tres postales</h2><p>Retratos que se desdibujan y vuelven a tomar foco, con el logo como firma. Pasalas con el dedo o con las flechas, y tocá la de arriba para verla grande.</p></section>
+<div class="mazo" id="mazo" aria-label="Mazo de postales"><div class="po" data-i="0"><img src="img/foco/po1.webp" alt="Postal 1" width="1600" height="1128"></div><div class="po" data-i="1"><img src="img/foco/po2.webp" alt="Postal 2" width="1200" height="1703"></div><div class="po" data-i="2"><img src="img/foco/po3.webp" alt="Postal 3" width="1600" height="1128"></div></div>
+<div class="ctl"><button class="rd" type="button" id="ant" aria-label="Postal anterior">←</button><span class="cn" id="cn">1 / 3</span><button class="rd" type="button" id="sig" aria-label="Postal siguiente">→</button></div>
 <section class="mas" aria-label="Más de Foco"><h2>Más de Foco</h2><ul><li><a href="fanzine-foco.html"><img src="img/foco/p1.jpg" alt="" loading="lazy"><b>Fanzine</b><span>Una hoja A3 que se pliega en librito.</span></a></li><li><a href="papeleria-foco.html"><img src="img/foco/carpeta.webp" alt="" loading="lazy"><b>Papelería</b><span>Carpeta, sobre, tarjeta y hoja membretada.</span></a></li><li><a href="diptico-foco.html"><img src="img/foco/dx-r.webp" alt="" loading="lazy"><b>Díptico</b><span>Se abre: afuera la tapa, adentro lo que hacemos.</span></a></li></ul></section>
 <section class="cierre"><a class="bt claro" href="trabajos.html"><span class="fl fl-izq">←</span> Volver a trabajos</a></section>
 <script>
@@ -69,9 +70,20 @@ const peso = t => { const x = t * (CURVA.length - 1), i = Math.min(CURVA.length 
 document.getElementById('titulo').innerHTML = 'Postales Foco'.split(' ').map(p => { const l = [...p]; return `<span class="pal">${l.map((c, k) => `<b style="--w:${l.length < 3 ? 500 : peso(k / (l.length - 1))}">${c}</b>`).join('')}</span>`; }).join(' ');
 
 const LIS = [['img/foco/po1.webp', 1600, 1128], ['img/foco/po2.webp', 1200, 1703], ['img/foco/po3.webp', 1600, 1128]].map(([src,width,height]) => ({src,width,height}));
-document.querySelectorAll('[data-zoom]').forEach(b => b.addEventListener('click', () => window.MovilZoom && MovilZoom(LIS, +b.dataset.zoom)));
-const tira = document.getElementById('tira'), its = [...tira.children];
-tira.addEventListener('scroll', () => { const c = tira.scrollLeft + tira.clientWidth / 2; let m = 0, d = 1e9; its.forEach((h, i) => { const q = Math.abs(h.offsetLeft + h.offsetWidth / 2 - c); if (q < d) { d = q; m = i; } }); document.getElementById('cuenta').textContent = (m + 1) + ' / ' + its.length; }, { passive:true });
+const mazo = document.getElementById('mazo'), cs = [...mazo.children]; let orden = cs.map((_, i) => i);
+const RT = [0, 3.5, -3];
+function pintar() { orden.forEach((c, p) => { const e = cs[c]; e.style.zIndex = 9 - p; e.style.transform = p === 0 ? 'none' : `translateY(${p * 14}px) scale(${1 - p * .05}) rotate(${RT[p] || 0}deg)`; e.style.opacity = p > 2 ? 0 : 1; });
+  document.getElementById('cn').textContent = (orden[0] + 1) + ' / ' + cs.length; }
+const sig = () => { orden.push(orden.shift()); pintar(); }, ant = () => { orden.unshift(orden.pop()); pintar(); };
+document.getElementById('sig').addEventListener('click', sig); document.getElementById('ant').addEventListener('click', ant);
+let x0 = null, dx = 0, cima = null;
+mazo.addEventListener('pointerdown', e => { x0 = e.clientX; dx = 0; cima = cs[orden[0]]; cima.classList.add('mv'); mazo.setPointerCapture(e.pointerId); });
+mazo.addEventListener('pointermove', e => { if (x0 === null) return; dx = e.clientX - x0; cima.style.transform = `translateX(${dx}px) rotate(${dx / 25}deg)`; });
+const fin = () => { if (x0 === null) return; cima.classList.remove('mv'); const d = dx; x0 = null;
+  if (Math.abs(d) > 70) { cima.style.transform = `translateX(${d > 0 ? 130 : -130}%) rotate(${d / 12}deg)`; cima.style.opacity = 0; setTimeout(() => { sig(); cima.style.opacity = 1; }, 280); }
+  else if (Math.abs(d) < 6) { pintar(); window.MovilZoom && MovilZoom(LIS, orden[0]); } else pintar(); };
+mazo.addEventListener('pointerup', fin); mazo.addEventListener('pointercancel', fin);
+pintar();
 
 </script>
 </body>
