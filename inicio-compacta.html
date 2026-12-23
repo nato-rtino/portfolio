@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Natalia Ortino · Margen de error (presentación compacta)</title>
+<link rel="stylesheet" href="botones.css?v=4"><script defer src="botones.js?v=5"></script>
+<style>
+  @font-face { font-family:"ArchivoV"; src:url("fuentes/archivo.ttf"); font-weight:100 900; font-stretch:62% 125%; }
+  @font-face { font-family:"Hypercrack"; src:url("fuentes/Punksandskins/OTF/punksandskins.otf"); }
+  :root { --negro:#2e2a26; --claro:#fbe6d4; --rojo:#ff2a3d; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { background:var(--negro); }
+  body { min-height:100svh; display:grid; place-items:center; padding:clamp(10px,2.5vh,28px) 4vw; color:var(--negro); font-family:"ArchivoV","Archivo",Arial,sans-serif; overflow-x:hidden; }
+  .tarjeta { width:min(100%,460px); background:var(--claro); border-radius:34px; padding:clamp(14px,3.2vh,26px); display:grid; gap:clamp(10px,2vh,16px); }
+  .nombre { background:var(--negro); color:var(--claro); padding:clamp(18px,3.6vh,30px) clamp(14px,5vw,26px) clamp(14px,2.6vh,22px); text-align:left; }
+  .nombre .cartel { display:inline-block; background:var(--rojo); color:var(--negro); padding:.25em .5em .3em; rotate:-3deg; font-weight:900; font-stretch:100%; font-size:clamp(38px,12vw,60px); line-height:.9; text-transform:uppercase; transform-origin:0 100%; }
+  .nombre .cartel span { display:block; font-size:.8em; margin-left:.4em; }
+  .nombre p { margin-top:.9em; font-weight:400; font-size:clamp(14px,4.3vw,19px); letter-spacing:.06em; text-transform:uppercase; }
+  .frase { position:relative; padding:clamp(18px,4vh,34px) clamp(12px,4vw,20px); background-image:repeating-linear-gradient(90deg, rgba(46,42,38,.16) 0 1px, transparent 1px calc(100% / 6)); }
+  .frase::before { content:""; position:absolute; inset:6px 10px; border:1.5px solid var(--rojo); pointer-events:none; }
+  .frase p { position:relative; font-weight:900; font-stretch:100%; font-size:clamp(19px,6vw,28px); line-height:1.05; text-transform:uppercase; text-align:left; }
+  .frase .alt { display:inline-block; transition:transform .5s cubic-bezier(.3,1.6,.5,1); }
+  .frase.on .alt { transform:rotate(-4deg) translateY(2px); color:var(--rojo); }
+  .romper { position:relative; background:var(--rojo); border:0; padding:clamp(6px,1.4vh,12px) 10px; cursor:pointer; font:inherit; color:var(--negro); text-align:left; overflow:hidden; display:block; width:100%; }
+  .romper b { display:block; font-weight:900; font-stretch:100%; font-size:clamp(64px,23vw,118px); line-height:.82; text-transform:uppercase; transition:transform .55s cubic-bezier(.3,1.6,.5,1); }
+  .romper.on b:first-of-type { transform:translate(-4%,-6%) rotate(-5deg); }
+  .romper.on b:nth-of-type(2) { transform:translate(8%,8%) rotate(4deg); }
+  .romper small { position:absolute; right:10px; top:8px; font:400 clamp(16px,4.6vw,22px)/1 "Hypercrack",cursive; text-transform:uppercase; color:var(--claro); rotate:4deg; }
+  .pie { display:flex; gap:10px 14px; flex-wrap:wrap; align-items:center; }
+  .pie .completa { font:600 12px/1.2 "ArchivoV",Arial,sans-serif; letter-spacing:.08em; text-transform:uppercase; color:var(--negro); text-underline-offset:3px; }
+  @media (prefers-reduced-motion:reduce) { .romper b, .frase .alt { transition:none; } }
+</style>
+</head>
+<body>
+<main class="tarjeta">
+  <section class="nombre">
+    <div class="cartel">Nato<span>Ortino</span></div>
+    <p>Diseñadora gráfica</p>
+  </section>
+  <section class="frase" id="frase">
+    <p>El orden de las cosas no altera mis ganas de <span class="alt">alterarlas.</span></p>
+  </section>
+  <button class="romper" id="romper" type="button" aria-pressed="false" aria-label="Romper y rearmar"><b>Rom</b><b>per</b><small>tocá</small></button>
+  <div class="pie">
+    <a class="bt" style="--fondo:#2e2a26;--tinta:#fbe6d4;--sombra:#2e2a26" href="trabajos.html">Ver trabajos <span class="fl fl-der">→</span></a>
+    <a class="completa" href="inicio-4.html">Ver la presentación completa</a>
+  </div>
+</main>
+<script>
+  const r = document.getElementById('romper'), f = document.getElementById('frase');
+  r.addEventListener('click', () => { const on = r.classList.toggle('on'); f.classList.toggle('on', on); r.setAttribute('aria-pressed', on); });
+</script>
+</body>
+</html>
