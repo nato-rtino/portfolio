@@ -114,7 +114,7 @@
     .mesa { min-height:0; padding:2vh 0 3vh; gap:1.6vh; justify-content:flex-start; }
     .columna, .nav, .aviso { display:none; }
     .libro { --H:64vw; touch-action:pan-y; } #trazos { pointer-events:none; } .peg img { pointer-events:none; }
-    .leyenda { font-size:14px; min-height:3.4em; } .leyenda small { font-size:13px; }
+    .leyenda { font-size:14px; min-height:3.4em; } .leyenda small { display:none; } .leyenda { min-height:0; }
     .plano h2 { font:600 15px/1 "ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; padding:0 4vw 2vh; opacity:.85; }
     .plano { padding:3vh 0 8vh; }
   }
@@ -168,7 +168,7 @@
   <button type="button" class="ch ch-izq" id="chIzq" aria-label="Página anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><button type="button" class="ch ch-der" id="chDer" aria-label="Página siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
   </div>
   <div class="leyenda" id="leyenda" aria-live="polite"></div>
-  <p class="pista-movil">Deslizá hacia la izquierda para pasar de página</p>
+  <p class="pista-movil">Deslizá hacia la izquierda<br>para pasar de página</p>
   <div class="extra" id="extra"></div>
   <div class="nav">
     <button type="button" class="bt claro chico" id="ant" aria-label="Pliego anterior"><span class="fl fl-izq">←</span> Anterior</button>

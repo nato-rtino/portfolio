@@ -63,6 +63,14 @@
   @media (max-width:700px), (prefers-reduced-motion:reduce) { .plano { display:block; } }
   @media (max-width:700px) { .libro { --H:64vw; } .segs button { width:34px; } .plano h2 { font:600 15px/1 "ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; padding:0 4vw 2vh; opacity:.85; } .plano { padding:4vh 0 8vh; } }
 
+  .ch { display:none; }
+  @media (max-width:700px) {
+    .escenario { justify-content:flex-start; padding-top:6vh; gap:2.4vh; }
+    .escenario .ch { display:grid; place-items:center; position:absolute; top:calc(6vh + 32vw); translate:0 -50%; z-index:60; width:40px; height:56px; padding:0; border:0; background:none; cursor:pointer; color:#fbe6d4; -webkit-tap-highlight-color:transparent; }
+    .ch svg { width:26px; height:26px; fill:none; stroke:currentColor; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 1px 3px rgba(0,0,0,.7)); }
+    .ch-izq { left:0; } .ch-der { right:0; } .ch:active { opacity:.6; }
+    .cabeza .mano { margin-top:3vh; }
+  }
   .cierre { display:flex; justify-content:center; padding:10vmin 7vw 12vmin; }
 </style>
 </head>
@@ -79,6 +87,7 @@
 <section class="recorrido" id="recorrido" aria-label="Revista Riot, hojeable">
   <div class="escenario">
     <div class="libro" id="libro"><div class="base" id="base"><svg class="cubierta" id="cubierta" aria-hidden="true"><text id="noesno"><tspan font-weight="800">NO</tspan><tspan font-weight="400">ES</tspan><tspan font-weight="800">NO</tspan></text></svg></div><svg class="stop" id="stop" aria-hidden="true"><text id="stopTxt">STOP</text></svg><div class="sombra"></div></div>
+    <button class="ch ch-izq" id="chIzq" type="button" aria-label="Página anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button><button class="ch ch-der" id="chDer" type="button" aria-label="Página siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
     <div class="leyenda" id="leyenda" aria-live="polite"></div>
     <div class="segs" id="segs" role="group" aria-label="Ir a"></div>
   </div>
@@ -184,6 +193,8 @@ function ir(i) {
   const total = rec.offsetHeight - innerHeight, top = rec.getBoundingClientRect().top + scrollY;
   scrollTo({ top: top + ((i + U0) / (4 + U0)) * total + 2, behavior: 'smooth' });
 }
+document.getElementById('chIzq').addEventListener('click', () => ir(Math.max(0, ultimo - 1)));
+document.getElementById('chDer').addEventListener('click', () => ir(Math.min(4, ultimo + 1)));
 let pend = false;
 addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(() => { pend = false; pintar(); }); } }, { passive:true });
 addEventListener('resize', () => { ajustarStop(); ajustarTapa(); pintar(); });

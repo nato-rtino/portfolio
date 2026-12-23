@@ -162,13 +162,13 @@
     /* fanzine y tríptico: acordeón parado sobre la mesa, visto desde arriba; la tapa al frente y los paneles se alejan en zigzag */
     .t-fanzine, .t-triptico { width:min(80vw, calc(var(--H) * var(--ar))); }
     .t-fanzine .f, .t-triptico .f { display:block; aspect-ratio:var(--ar); perspective:760px; perspective-origin:42% 30%; }
-    .acor3d { position:absolute; inset:0; transform-style:preserve-3d; transform:rotateX(26deg) rotateY(22deg); }
+    .acor3d { position:absolute; inset:0; transform-style:preserve-3d; transform:rotateX(24deg); }
     .acor3d::before { content:""; position:absolute; left:6%; top:70%; width:92%; height:22%; background:rgba(0,0,0,.5); filter:blur(16px); transform:translateZ(-30px) rotateX(-70deg); border-radius:50%; }
     .hj { display:block; position:relative; width:var(--pw); aspect-ratio:var(--pa); background-color:#d9cdbd; background-size:var(--bs,100% 100%); background-position:var(--bp,0 0); background-repeat:no-repeat; transform-style:preserve-3d; box-shadow:0 0 0 1px rgba(0,0,0,.18); }
-    .hj.c { position:absolute; left:6%; top:26%; transform:rotateY(-28deg); transform-origin:0 50%; box-shadow:0 10px 18px rgba(0,0,0,.45); }
+    .hj.c { position:absolute; left:2%; top:14%; transform:rotateY(-28deg); transform-origin:0 50%; box-shadow:0 10px 18px rgba(0,0,0,.45); }
     .t-triptico .hj.c { top:4%; left:10%; }
-    .hj .hj { position:absolute; left:100%; top:0; width:100%; height:100%; aspect-ratio:auto; transform-origin:0 50%; transform:rotateY(60deg); }
-    .hj .hj .hj { transform:rotateY(-60deg); } .hj .hj .hj .hj { transform:rotateY(60deg); }
+    .hj .hj { position:absolute; left:100%; top:0; width:100%; height:100%; aspect-ratio:auto; transform-origin:0 50%; transform:rotateY(56deg); }
+    .hj .hj .hj { transform:rotateY(-72deg); } .hj .hj .hj .hj { transform:rotateY(56deg); }
     .hj::after { content:""; position:absolute; inset:0; background:rgba(0,0,0,var(--sh,0)); pointer-events:none; }
     .hj .hj::after { --sh:.32; } .hj .hj .hj::after { --sh:.06; } .hj .hj .hj .hj::after { --sh:.34; } .hj .hj .hj .hj .hj::after { --sh:.1; }
     .hj.c b { position:absolute; left:6px; top:6px; z-index:3; }
@@ -309,11 +309,11 @@ const FORMATO = {
   'historias-pares.html': { t:'libro', img:'img/bio/p-01.jpg', ar:2000/2837, n:'Libro', lomo:'Historias pares & dispares' },
   'epic-butter.html': { t:'folleto', img:'img/eb/dip-tapa.jpg', ar:1400/1964, n:'Díptico pop-up' },
   'sharenting.html': { t:'afiche', img:'img/sh/s1.jpg', ar:1415/2000, n:'Afiches' },
-  'fanzine-santo-archivo.html': { t:'fanzine', img:'img/fanzine/p1.jpg', pags:[1,2,3,4].map(n => `img/fanzine/p${n}.jpg`), ar:1.7, pa:(900/1290).toFixed(4), H:'66vw', n:'Fanzine semiabierto' },
-  'fanzine-foco.html': { t:'fanzine', img:'img/foco/p1.jpg', pags:[1,2,3,4].map(n => `img/foco/p${n}.jpg`), ar:1.7, pa:(1240/1754).toFixed(4), H:'66vw', n:'Fanzine semiabierto' },
+  'fanzine-santo-archivo.html': { t:'fanzine', img:'img/fanzine/p1.jpg', pags:[1,2,3,4].map(n => `img/fanzine/p${n}.jpg`), ar:1.2, pa:(900/1290).toFixed(4), H:'84vw', n:'Fanzine semiabierto' },
+  'fanzine-foco.html': { t:'fanzine', img:'img/foco/p1.jpg', pags:[1,2,3,4].map(n => `img/foco/p${n}.jpg`), ar:1.2, pa:(1240/1754).toFixed(4), H:'84vw', n:'Fanzine semiabierto' },
   'revista-riot.html': { t:'revista', img:'img/riot/tapa.jpg', ar:1285/1800, n:'Revista', lomo:'Riot' },
   'senaletica-bodleian.html': { t:'manual', img:'img/bab/s01.jpg', ar:1872*.53/1053, n:'Manual de señalética', lomo:'Manual de señalética' },
-  'lobo-estepario.html': { t:'mockup', img:'img/lobo/mockup-frente.webp', ar:1080/1456, n:'Libro · cubierta con solapas' },
+  'lobo-estepario.html': { t:'libro', img:'img/lobo/tapa-frente.jpg', ar:880/1358, n:'Libro · cubierta con solapas', lomo:'El lobo estepario' },
   'fotolibro-peluchicidio.html': { t:'libro', img:'img/fotolibro/pg/p1.jpg', ar:1.25, n:'Fotolibro horizontal', lomo:'Peluchicidio' },
   'revista-gm2.html': { t:'revista', img:'img/gm2/p00.jpg', ar:2000/2828, n:'Revista', lomo:'Segunda Guerra Mundial' },
   'egg-lab.html': { t:'folleto', img:'img/egg/fuera-der.jpg', ar:1500/4243, n:'Brochure díptico', H:'62vw' },
@@ -336,7 +336,7 @@ function figura(o, k) {
   let f;
   if (F.t === 'libro' || F.t === 'revista') f = `<span class="lomo"><i>${F.lomo || ''}</i></span><span class="cara">${im}${num}</span>`;
   else if (F.t === 'manual') f = `<span class="lomo"><i>${F.lomo}</i></span><span class="cara" style="background-image:url(${F.img})">${num}</span>`;
-  else if (F.t === 'fanzine') f = `<span class="acor3d" style="--pw:27%;--pa:${F.pa}">${nido(F.pags, null, 0, num)}</span>`;
+  else if (F.t === 'fanzine') f = `<span class="acor3d" style="--pw:36%;--pa:${F.pa}">${nido(F.pags.slice(0,3), null, 0, num)}</span>`;
   else if (F.t === 'afiche') f = `<span class="cara">${im}${num}</span>${CINTA}`;
   else if (F.t === 'triptico') f = `<span class="acor3d" style="--pw:27%;--pa:${1214/2546};--bs:300% 100%">${nido([F.img, F.img, F.img], k2 => '--bp:' + ['100%', '50%', '0%'][k2] + ' 0;', 0, num)}</span>`;
   else if (F.t === 'caja') f = `<span class="cara">${im}${num}</span><i class="lat"></i><i class="tapa-sup"></i>`;
