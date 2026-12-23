@@ -70,7 +70,7 @@
       <p class="sobre">Natalia Ortino · Diseño gráfico</p>
       <h2 class="hola">¿Ha<em>bla</em>mos?</h2>
       <div class="fila2">
-        <p class="txt"><b>Estoy empezando y tengo ganas de hacer cosas grandes.</b> Si buscás a alguien para un proyecto, una primera experiencia o una colaboración, escribime.</p>
+        <p class="txt"><b>Disponible para proyectos independientes y para formar parte de equipos creativos.</b> Si tenés una idea o una colaboración en mente, escribime.</p>
         <p class="nota"><svg viewBox="0 0 50 44" aria-hidden="true"><path d="M30 6 C 8 12, 8 32, 26 40 M12 36 L27 41 L28 25"/></svg>arrancá un papelito</p>
       </div>
     </div>
