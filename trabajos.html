@@ -261,7 +261,7 @@ const APAGADAS = ['roof-n-co.html','epic-butter.html'];   // proyectos apagados 
 const TODAS = [
   ['p','Adopción y otros puntos de vista','Sistema de piezas sobre la mirada de la persona adoptada. Illustrator y Photoshop.',['editorial','fotomontaje'],'escena-feliz.html','img/banner-adopcion.jpg'],
   ['p','Tesis: Bioferia','Librito interactivo «Historias pares & dispares»: se hojea y se anota. InDesign y Photoshop.',['campaña','editorial'],'historias-pares.html','img/bio/p-01.jpg'],
-  ['p','Epic Butter · Violife','Un envase de mantequilla vegetal que sube al girar la base, el stand que lo hace arquitectura y un flyer que se abre en 3D.',['packaging','3d','editorial'],'epic-butter.html','img/eb/banner.jpg'],
+  ['p','Epic Butter · Díptico','Díptico A4 de una mantequilla vegetal que sube al girar la base: al abrirse, el producto sale del papel en tres dimensiones. InDesign y Photoshop.',['editorial'],'epic-butter-diptico.html','img/eb/dip-tapa.jpg'],
   ['p','Sharenting','Cuatro afiches de concientización sobre la exposición de chicos en redes. Photoshop.',['campaña'],'sharenting.html','img/sh/banner.jpg'],
   ['p','El santo archivo','Fanzine manifiesto de impresión: una sola hoja que se pliega, se hojea y se abre en póster. Illustrator y Photoshop.',['editorial'],'fanzine-santo-archivo.html','img/fanzine/p1.jpg'],
   ['p','Foco','Identidad de una agencia de diseño ficticia: un fanzine que se pliega, papelería, postales y un díptico que se abre.',['editorial','identidad'],'foco.html','img/foco/banner.jpg'],
@@ -336,7 +336,7 @@ function mostrar(id, inicial) {
 const FORMATO = {
   'escena-feliz.html': { t:'folleto', img:'img/a5.jpg', ar:1061/1500, n:'Editorial plegable', H:'64vw', m:[2.5,4.6] },
   'historias-pares.html': { t:'libro', img:'img/bio/p-01.jpg', ar:2000/2837, n:'Libro', lomo:'Historias pares & dispares', H:'64vw', m:[2.4,2.7] },
-  'epic-butter.html': { t:'folleto', img:'img/eb/dip-tapa.jpg', ar:1400/1964, n:'Díptico pop-up', H:'64vw', m:[0.9,4.8], dy:-1.0 },
+  'epic-butter-diptico.html': { t:'folleto', img:'img/eb/dip-tapa.jpg', ar:1400/1964, n:'Díptico pop-up', H:'64vw', m:[0.9,4.8], dy:-1.0 },
   'sharenting.html': { t:'afiche', img:'img/sh/s1.jpg', ar:1415/2000, n:'Afiches', H:'64vw', m:[0.7,-2.7], dy:2.8 },
   'fanzine-santo-archivo.html': { t:'fanzine', img:'img/fanzine/p1.jpg', pags:[1,2,3,4].map(n => `img/fanzine/p${n}.jpg`), ar:1.2, pa:(900/1290).toFixed(4), H:'84vw', n:'Fanzine semiabierto', m:[-13.9,10.8], dy:9.5 },
   'foco.html': { t:'fanzine', img:'img/foco/p1.jpg', pags:[1,2,3,4].map(n => `img/foco/p${n}.jpg`), ar:1.2, pa:(1240/1754).toFixed(4), H:'84vw', n:'Fanzine semiabierto', m:[-13.9,10.8], dy:9.7 },
@@ -417,6 +417,6 @@ botones.forEach(b => b.addEventListener('click', () => { if (b.dataset.id !== ac
 const h = decodeURIComponent(location.hash.slice(1));
 mostrar(botones.some(b => b.dataset.id === h) ? h : 'todo', true);
 </script>
-<script defer src="footer.js?v=9"></script>
+<script defer src="footer.js?v=10"></script>
 </body>
 </html>
