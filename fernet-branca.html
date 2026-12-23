@@ -45,6 +45,18 @@
   .esc img { display:block; width:100%; height:auto; border-radius:4px; } .esc b { display:block; margin-top:.7em; font:600 12px/1.25 "ArchivoBtn",sans-serif; letter-spacing:.1em; text-transform:uppercase; } .esc i { display:block; font:400 13px/1.3 "Barlow",sans-serif; opacity:.7; font-style:normal; } .esc span { display:block; margin-top:.3em; font:400 14px/1.4 "Barlow",sans-serif; opacity:.9; }
   .nota { margin:3vmin var(--pad) 0; max-width:40em; font:400 13px/1.4 "Barlow",sans-serif; opacity:.7; text-align:left; }
   .cierre { display:flex; justify-content:center; padding:6vmin 7vw 12vmin; }
+
+  .mz { --W:min(64vw,330px); position:relative; width:var(--W); height:calc(var(--W) * 1.47); margin:0 auto; touch-action:pan-y; user-select:none; -webkit-user-select:none; }
+  .mz .po { position:absolute; left:50%; top:50%; width:var(--W); aspect-ratio:1212/1710; border-radius:18px; overflow:hidden; border:2px solid var(--claro); background:#38332e; box-shadow:0 14px 28px rgba(0,0,0,.45); transition:transform .45s cubic-bezier(.2,.8,.2,1), opacity .35s; will-change:transform; cursor:grab; }
+  .mz .po.arr { transition:none; cursor:grabbing; }
+  .mz .po img { display:block; width:100%; height:100%; object-fit:cover; border-radius:0; box-shadow:none; pointer-events:none; -webkit-user-drag:none; }
+  .ctl { display:flex; align-items:center; justify-content:center; gap:14px; margin-top:2.4vh; }
+  .rd { flex:none; appearance:none; width:44px; height:44px; border-radius:50%; border:0; background:var(--claro); color:var(--negro); font:600 20px/1 "ArchivoBtn",sans-serif; cursor:pointer; }
+  .rd:focus-visible { outline:3px solid var(--claro); outline-offset:3px; }
+  .pts { display:flex; gap:8px; align-items:center; } .pts button { width:9px; height:9px; padding:0; border:0; border-radius:50%; background:var(--claro); opacity:.3; cursor:pointer; position:relative; } .pts button::before { content:""; position:absolute; inset:-10px; }
+  .pts button[aria-current="true"] { opacity:1; width:22px; border-radius:6px; }
+  .pie { margin:2vmin auto 0; max-width:34em; text-align:center; font:600 12px/1.4 "ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; opacity:.9; }
+  .exp { margin:1.2vmin auto 0; max-width:34em; font:400 15px/1.45 "Barlow",sans-serif; text-align:left; opacity:.9; min-height:5.8em; }
 </style>
 </head>
 <body>
@@ -62,12 +74,12 @@
 </section>
 
 <section class="afi" id="a1">
-  <div class="afi-p"><button type="button" class="zb" data-l="a1" data-i="0"><img src="img/fer/a1.webp" alt="Afiche 1: Tarde o temprano, Fernet." width="1100" height="1555" loading="lazy"></button></div>
+  <div class="afi-p"><div class="mz" id="mz-a1" aria-label="Versiones del afiche, apiladas"><div class="po"><img src="img/fer/a1.webp" alt="Versión principal" width="1212" height="1710" draggable="false"></div><div class="po"><img src="img/fer/v-a1.webp" alt="Variante 1 · Cyan / Azul / Naranja" width="1212" height="1710" draggable="false"></div><div class="po"><img src="img/fer/v-a2.webp" alt="Variante 2 · Naranja / Fucsia / Bordeaux" width="1212" height="1710" draggable="false"></div><div class="po"><img src="img/fer/v-a3.webp" alt="Variante 3 · Rojo / Marrón / Amarillo" width="1212" height="1710" draggable="false"></div><div class="po"><img src="img/fer/v-a4.webp" alt="Variante 4 · Azulado / Monocromático" width="1212" height="1710" draggable="false"></div></div><div class="ctl"><button class="rd" type="button" data-d="a1" data-m="-1" aria-label="Anterior">←</button><div class="pts" id="pts-a1"><button type="button" aria-label="Versión principal"></button><button type="button" aria-label="Variante 1 · Cyan / Azul / Naranja"></button><button type="button" aria-label="Variante 2 · Naranja / Fucsia / Bordeaux"></button><button type="button" aria-label="Variante 3 · Rojo / Marrón / Amarillo"></button><button type="button" aria-label="Variante 4 · Azulado / Monocromático"></button></div><button class="rd" type="button" data-d="a1" data-m="1" aria-label="Siguiente">→</button></div><p class="pie" id="pie-a1" aria-live="polite"></p><p class="exp" id="exp-a1"></p></div>
   <div class="afi-t"><span class="eje">Afiche 1 de 3</span><h2>Tarde o temprano, Fernet.</h2><span class="tipo">Afiche estático · Eje: Argentinidad</span><p>Nadie nace tomando fernet: todos pasaron por el momento en que «él no lo sabía» y, tarde o temprano, terminó siendo un amigo. Un collage de objetos que cualquier argentino reconoce —la polaroid con el vaso en paisaje patagónico, el ticket del almacén con «Fernet x1», la servilleta con el sol de Mayo— que tensiona lo vintage (el origen, la primera vez) con lo futurista (tipografía pixelada, violeta eléctrico, grilla naranja).</p>
     </div>
 </section>
 <section class="afi" id="a2">
-  <div class="afi-p"><button type="button" class="zb" data-l="a2" data-i="0"><img src="img/fer/a2.webp" alt="Afiche 2: Tendencias van, Fernet queda." width="1100" height="1555" loading="lazy"></button></div>
+  <div class="afi-p"><div class="mz" id="mz-a2" aria-label="Versiones del afiche, apiladas"><div class="po"><img src="img/fer/a2.webp" alt="Versión principal" width="1212" height="1710" draggable="false"></div><div class="po"><img src="img/fer/v-b1.webp" alt="Variante 1 · Amarillo / Lila / Blanco / Verde" width="1212" height="1710" draggable="false"></div><div class="po"><img src="img/fer/v-b2.webp" alt="Variante 2 · Negro / Azul / Fucsia" width="1212" height="1710" draggable="false"></div><div class="po"><img src="img/fer/v-b3.webp" alt="Variante 3 · Azul / Rosa" width="1212" height="1710" draggable="false"></div><div class="po"><img src="img/fer/v-b4.webp" alt="Variante 4 · Azul violáceo / Verde neón" width="1212" height="1710" draggable="false"></div></div><div class="ctl"><button class="rd" type="button" data-d="a2" data-m="-1" aria-label="Anterior">←</button><div class="pts" id="pts-a2"><button type="button" aria-label="Versión principal"></button><button type="button" aria-label="Variante 1 · Amarillo / Lila / Blanco / Verde"></button><button type="button" aria-label="Variante 2 · Negro / Azul / Fucsia"></button><button type="button" aria-label="Variante 3 · Azul / Rosa"></button><button type="button" aria-label="Variante 4 · Azul violáceo / Verde neón"></button></div><button class="rd" type="button" data-d="a2" data-m="1" aria-label="Siguiente">→</button></div><p class="pie" id="pie-a2" aria-live="polite"></p><p class="exp" id="exp-a2"></p></div>
   <div class="afi-t"><span class="eje">Afiche 2 de 3</span><h2>Tendencias van, Fernet queda.</h2><span class="tipo">Afiche estático · Eje: la canción «Ella», de Tan Biónica</span><p>La letra nunca dice «fernet», pero cada verso podría hablar de esa botella. Está trazada con rouge, imperfecta y hecha a mano, en rojo sobre negro: el color del rock. Corderoy, papeles rotos, manchas y una tipografía torcida y gastada, como un afiche de recital pegado meses bajo la lluvia.</p>
     </div>
 </section>
@@ -85,7 +97,30 @@
 const CURVA = [150, 350, 600, 900, 600, 350, 150];
 const peso = t => { const x = t * (CURVA.length - 1), i = Math.min(CURVA.length - 2, Math.floor(x)); return Math.round(CURVA[i] + (CURVA[i + 1] - CURVA[i]) * (x - i)); };
 document.getElementById('titulo').innerHTML = 'Fernet Branca'.split(' ').map(p => { const l = [...p]; return `<span class="pal">${l.map((c, k) => `<b style="--w:${l.length < 3 ? 500 : peso(k / (l.length - 1))}">${c}</b>`).join('')}</span>`; }).join(' ');
-const LISTAS = {"a1": [["img/fer/a1.webp", 1100, 1555]], "a2": [["img/fer/a2.webp", 1100, 1555]], "a3": [["img/fer/a3.webp", 1100, 1555]]};
+
+const DECKS = {"a1": [["img/fer/a1.webp", "Versión principal", "La que abre el afiche: grilla azul y naranja, el vaso en la polaroid y el título en naranja."], ["img/fer/v-a1.webp", "Variante 1 · Cyan / Azul / Naranja", "La argentinidad más popular y directa: el cyan, el azul y el naranja del sifón en el cajón, algo cotidiano que todos reconocen."], ["img/fer/v-a2.webp", "Variante 2 · Naranja / Fucsia / Bordeaux", "La argentinidad más cálida y colectiva: el degradado del ocaso sobre una multitud reunida."], ["img/fer/v-a3.webp", "Variante 3 · Rojo / Marrón / Amarillo", "La argentinidad de lo clásico que sobrevivió a todo: Güerrin, los locales de siempre vestidos de rojo."], ["img/fer/v-a4.webp", "Variante 4 · Azulado / Monocromático", "La argentinidad desde el origen: los primeros afiches de Fernet Branca, Milano 1845, en blanco y negro."]], "a2": [["img/fer/a2.webp", "Versión principal", "La que abre el afiche: rouge sobre negro, la botella dibujada a mano y la tipografía torcida y gastada."], ["img/fer/v-b1.webp", "Variante 1 · Amarillo / Lila / Blanco / Verde", "La energía del escenario con las luces encendidas: el amarillo del spot y el lila del humo. La más psicodélica."], ["img/fer/v-b2.webp", "Variante 2 · Negro / Azul / Fucsia", "La grieta más icónica del rock argentino: o te gusta uno o el otro, hasta que cruzás al otro lado y adquirís el gusto."], ["img/fer/v-b3.webp", "Variante 3 · Azul / Rosa", "La transgresión como camino al gusto: Charly García, azul, glitter y exceso. Primero choca, después no podés vivir sin él."], ["img/fer/v-b4.webp", "Variante 4 · Azul violáceo / Verde neón", "El under porteño de los 80 y 90: la escena alternativa que no era masiva pero definió todo lo que vino después."]]};
+const LISTAS = {"a3": [["img/fer/a3.webp", 1100, 1555]]};
+Object.keys(DECKS).forEach(k => {
+  const mz = document.getElementById('mz-' + k), cds = [...mz.children], NN = cds.length, pts = [...document.querySelectorAll('#pts-' + k + ' button')], D = DECKS[k];
+  const LIS = D.map(x => ({ src: x[0], width: 1212, height: 1710 }));
+  let cima = 0;
+  const poner = (c, d) => { c.style.transform = `translate(-50%,-50%) translate(${d * 6}%, ${d * 3.5}%) scale(${1 - d * .05})`; c.style.opacity = d > 2 ? 0 : 1; c.style.zIndex = 10 - d; c.style.pointerEvents = d ? 'none' : 'auto'; };
+  const pintar = () => { cds.forEach((c, i) => poner(c, (i - cima + NN) % NN)); pts.forEach((p, i) => p.setAttribute('aria-current', String(i === cima))); document.getElementById('pie-' + k).textContent = (cima + 1) + ' / ' + NN + ' · ' + D[cima][1]; document.getElementById('exp-' + k).textContent = D[cima][2]; };
+  const sale = (dir, luego) => { const c = cds[cima]; c.style.transform = `translate(-50%,-50%) translate(${dir * 120}vw, 4%) rotate(${dir * 14}deg)`; c.style.opacity = 0; setTimeout(luego, 260); };
+  const sig = () => sale(-1, () => { const c = cds[cima]; cima = (cima + 1) % NN; c.style.transition = 'none'; pintar(); void c.offsetWidth; c.style.transition = ''; });
+  const ant = () => { const i = (cima - 1 + NN) % NN, c = cds[i]; c.style.transition = 'none'; c.style.transform = 'translate(-50%,-50%) translate(-120vw, 4%) rotate(-14deg)'; c.style.opacity = 0; void c.offsetWidth; c.style.transition = ''; cima = i; pintar(); };
+  document.querySelectorAll('[data-d="' + k + '"]').forEach(b => b.onclick = () => (+b.dataset.m > 0 ? sig() : ant()));
+  pts.forEach((p, i) => p.onclick = () => { const dif = (i - cima + NN) % NN; if (!dif) return; if (dif <= NN / 2) { let n = dif; (function paso() { sig(); if (--n) setTimeout(paso, 320); })(); } else { let n = NN - dif; (function paso() { ant(); if (--n) setTimeout(paso, 320); })(); } });
+  let x0 = 0, y0 = 0, dx = 0, arr = null, t0 = 0;
+  mz.addEventListener('pointerdown', e => { const c = cds[cima]; if (!c.contains(e.target) && e.target !== c) return; arr = c; x0 = e.clientX; y0 = e.clientY; dx = 0; t0 = Date.now(); c.classList.add('arr'); mz.setPointerCapture(e.pointerId); });
+  mz.addEventListener('pointermove', e => { if (!arr) return; dx = e.clientX - x0; const dy = (e.clientY - y0) * .25; arr.style.transform = `translate(-50%,-50%) translate(${dx}px, ${dy}px) rotate(${dx / 18}deg)`; });
+  const suelta = () => { if (!arr) return; const c = arr; arr = null; c.classList.remove('arr'); const v = Math.abs(dx) / Math.max(1, Date.now() - t0);
+    if (Math.abs(dx) < 8) { poner(c, 0); window.MovilZoom && MovilZoom(LIS, cima); }
+    else if (Math.abs(dx) > 70 || v > .5) { const dir = dx < 0 ? -1 : 1; c.style.transform = `translate(-50%,-50%) translate(${dir * 120}vw, 4%) rotate(${dir * 14}deg)`; c.style.opacity = 0; setTimeout(() => { cima = (cima + 1) % NN; c.style.transition = 'none'; pintar(); void c.offsetWidth; c.style.transition = ''; }, 260); }
+    else poner(c, 0); };
+  mz.addEventListener('pointerup', suelta); mz.addEventListener('pointercancel', suelta);
+  pintar();
+});
 document.addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (!b || !window.MovilZoom) return; MovilZoom(LISTAS[b.dataset.l].map(([src, width, height]) => ({ src, width, height })), +b.dataset.i); });
 </script>
 <script src="obra.js?v=5"></script>
