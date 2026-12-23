@@ -48,6 +48,18 @@
   .zoom { display:none; flex-direction:column; align-items:center; justify-content:center; gap:12px; overflow:hidden; } .zoom.on { display:flex; }
   .zoom img { width:auto; max-width:92vw; max-height:78vh; margin:0; } .zoom .cap { max-width:34em; text-align:left; font:400 16px/1.4 "Barlow",sans-serif; } .zoom .cap b { display:block; font:600 13px/1.2 "ArchivoBtn",sans-serif; letter-spacing:.12em; text-transform:uppercase; color:var(--rojo); margin-bottom:.3em; }
   .zoom .nav { display:flex; gap:12px; } .zoom .nav button { appearance:none; border:0; cursor:pointer; width:44px; height:44px; border-radius:50%; background:var(--claro); color:var(--negro); font:700 18px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; box-shadow:none; } .zoom .nav button:disabled { opacity:.25; box-shadow:none; }
+  .frase.gran { grid-column:1 / -1; font:700 clamp(28px,5.4vw,64px)/1.02 "ArchivoBtn",sans-serif; font-variation-settings:"wdth" 68; text-transform:uppercase; color:inherit; margin:0 0 .2em; max-width:18em; text-wrap:balance; }
+  .mas { margin-top:.6em; } .mas summary { cursor:pointer; font:600 13px/1.2 "ArchivoBtn",sans-serif; letter-spacing:.12em; text-transform:uppercase; padding:.5em 0; list-style:none; } .mas summary::-webkit-details-marker { display:none; } .mas summary::before { content:"+ "; } .mas[open] summary::before { content:"− "; } .mas p.t { margin-top:.4em; }
+  .rail { display:none; }
+  .player { margin-top:3vmin; display:grid; grid-template-columns:minmax(0,420px) minmax(0,1fr); gap:clamp(16px,3vw,40px); align-items:end; }
+  .pl-stage { position:relative; display:block; width:100%; aspect-ratio:3/4; padding:0; border:0; background:#fff; border-radius:4px; overflow:hidden; cursor:pointer; box-shadow:0 14px 40px rgba(0,0,0,.3); }
+  .pl-stage img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; opacity:0; transition:opacity .6s; } .pl-stage img.on { opacity:1; }
+  .pl-t { position:absolute; left:10px; bottom:10px; z-index:2; padding:.6em 1em; border-radius:999px; background:#2e2a26; color:#fbe6d4; font:600 12px/1 "ArchivoBtn",sans-serif; letter-spacing:.1em; text-transform:uppercase; }
+  .pl-side { display:grid; gap:12px; }
+  .pl-dots { display:flex; gap:6px; } .pl-dots button { flex:1 1 0; height:18px; border:0; background:none; cursor:pointer; position:relative; padding:0; } .pl-dots button::before { content:""; position:absolute; left:0; right:0; top:8px; height:3px; background:currentColor; opacity:.25; } .pl-dots button.on::before { opacity:1; }
+  .pl-d { font:400 16px/1.45 "Barlow",sans-serif; max-width:26em; min-height:3em; }
+  .pl-h { font:600 12px/1.3 "ArchivoBtn",sans-serif; letter-spacing:.1em; text-transform:uppercase; opacity:.7; }
+  @media (max-width:820px) { .player { grid-template-columns:1fr; } .pl-stage { max-width:420px; } }
 </style>
 </head>
 <body>
@@ -62,52 +74,52 @@
 
 <section class="poster luz" id="p1">
   <div class="fila">
+    <div class="frase gran">«Y un perro corre salpicando a todos»</div>
     <div class="pic" data-z="2.2"><img class="p" src="img/tipo/poster1.jpg" alt="Póster 1: El estallido" width="1694" height="2400"><div class="lente"></div></div>
     <div>
       <div class="num">Póster 1</div>
       <h2>El estallido</h2>
       <div class="sis">Sistema transicional + radial</div>
-      <div class="frase">«Y un perro corre salpicando a todos»</div>
-      <p class="t">Las palabras emergen desde un punto central y se expanden hacia afuera, como el agua que sale volando cuando un perro mojado se sacude.</p><p class="t">La foto del perro se parte en círculos, que son las gotas en el aire. Gris y negro, con una sola palabra en cian: «salpicando».</p>
+      <p class="t">Las palabras emergen desde un punto central y se expanden hacia afuera, como el agua que sale volando cuando un perro mojado se sacude.</p><details class="mas"><summary>Cómo funciona</summary><p class="t">La foto del perro se parte en círculos, que son las gotas en el aire. Gris y negro, con una sola palabra en cian: «salpicando».</p></details>
     </div>
   </div>
   <div class="proceso"><div class="pt">El proceso, paso a paso</div><div class="rail" data-g="1"><button type="button" class="et" data-i="0" data-g="1" data-t="Radial: la idea" data-d="La frase se acomoda sobre un arco, desde un punto." data-s="img/tipo/proc/a1.jpg"><img src="img/tipo/proc/a1.jpg" alt="Radial: la idea" loading="lazy"><span>Radial: la idea</span></button><i aria-hidden="true">→</i><button type="button" class="et" data-i="1" data-g="1" data-t="Radial: completo" data-d="La palabra «salpicando» se repite y se abre en abanico." data-s="img/tipo/proc/a2.jpg"><img src="img/tipo/proc/a2.jpg" alt="Radial: completo" loading="lazy"><span>Radial: completo</span></button><i aria-hidden="true">→</i><button type="button" class="et" data-i="2" data-g="1" data-t="Transicional: la idea" data-d="Otra mirada: la frase en zigzag, de un lado al otro." data-s="img/tipo/proc/a3.jpg"><img src="img/tipo/proc/a3.jpg" alt="Transicional: la idea" loading="lazy"><span>Transicional: la idea</span></button><i aria-hidden="true">→</i><button type="button" class="et" data-i="3" data-g="1" data-t="Transicional: completo" data-d="Cambian el tamaño y el peso: parece que el texto se mueve." data-s="img/tipo/proc/a4.jpg"><img src="img/tipo/proc/a4.jpg" alt="Transicional: completo" loading="lazy"><span>Transicional: completo</span></button><i aria-hidden="true">→</i><button type="button" class="et" data-i="4" data-g="1" data-t="Póster final" data-d="El resultado: cada etapa se junta en una sola composición." data-s="img/tipo/poster1.jpg"><img src="img/tipo/poster1.jpg" alt="Póster final" loading="lazy"><span>Póster final</span></button></div></div>
 </section>
 <section class="poster" id="p2">
   <div class="fila">
+    <div class="frase gran">«Quiero frenar el tiempo acá»</div>
     <div class="pic" data-z="2.2"><img class="p" src="img/tipo/poster2.jpg" alt="Póster 2: Suficiente" width="1694" height="2400"><div class="lente"></div></div>
     <div>
       <div class="num">Póster 2</div>
       <h2>Suficiente</h2>
       <div class="sis">Sistema random</div>
-      <div class="frase">«Quiero frenar el tiempo acá»</div>
-      <p class="t">Las letras de «frenar» se desordenan y aceleran, para que se sienta lo que cuesta detener el tiempo.</p><p class="t">Los círculos son un reloj, y el signo de admiración junto con la tilde de la Á forman sus agujas.</p>
+      <p class="t">Las letras de «frenar» se desordenan y aceleran, para que se sienta lo que cuesta detener el tiempo.</p><details class="mas"><summary>Cómo funciona</summary><p class="t">Los círculos son un reloj, y el signo de admiración junto con la tilde de la Á forman sus agujas.</p></details>
     </div>
   </div>
   <div class="proceso"><div class="pt">El proceso, paso a paso</div><div class="rail" data-g="2"><button type="button" class="et" data-i="0" data-g="2" data-t="Random: la idea" data-d="Las letras se amontonan sin orden, como si todo corriera." data-s="img/tipo/proc/b1.jpg"><img src="img/tipo/proc/b1.jpg" alt="Random: la idea" loading="lazy"><span>Random: la idea</span></button><i aria-hidden="true">→</i><button type="button" class="et" data-i="1" data-g="2" data-t="Con color y círculos" data-d="Aparecen los círculos del reloj y el rojo." data-s="img/tipo/proc/b3.jpg"><img src="img/tipo/proc/b3.jpg" alt="Con color y círculos" loading="lazy"><span>Con color y círculos</span></button><i aria-hidden="true">→</i><button type="button" class="et" data-i="2" data-g="2" data-t="Póster final" data-d="El resultado: cada etapa se junta en una sola composición." data-s="img/tipo/poster2.jpg"><img src="img/tipo/poster2.jpg" alt="Póster final" loading="lazy"><span>Póster final</span></button></div></div>
 </section>
 <section class="poster luz" id="p3">
   <div class="fila">
+    <div class="frase gran">«Se funden a lo lejos cielo y mar · el viento lleva nuestro andar»</div>
     <div class="pic" data-z="2.2"><img class="p" src="img/tipo/poster3.jpg" alt="Póster 3: La contemplación" width="1694" height="2400"><div class="lente"></div></div>
     <div>
       <div class="num">Póster 3</div>
       <h2>La contemplación</h2>
       <div class="sis">Sistema concéntrico y axial</div>
-      <div class="frase">«Se funden a lo lejos cielo y mar · el viento lleva nuestro andar»</div>
-      <p class="t">«Cielo» y «mar» se alinean en un eje y se funden, como en el horizonte. «Lejos» queda aparte, a la distancia.</p><p class="t">La frase del viento se enrosca en círculos concéntricos como una corriente, alrededor de una ola en 3D. Todo en azul, con la letra blanca como luz.</p>
+      <p class="t">«Cielo» y «mar» se alinean en un eje y se funden, como en el horizonte. «Lejos» queda aparte, a la distancia.</p><details class="mas"><summary>Cómo funciona</summary><p class="t">La frase del viento se enrosca en círculos concéntricos como una corriente, alrededor de una ola en 3D. Todo en azul, con la letra blanca como luz.</p></details>
     </div>
   </div>
   <div class="proceso"><div class="pt">El proceso, paso a paso</div><div class="rail" data-g="3"><button type="button" class="et" data-i="0" data-g="3" data-t="Axial: la idea" data-d="La frase en el eje central." data-s="img/tipo/proc/c1.jpg"><img src="img/tipo/proc/c1.jpg" alt="Axial: la idea" loading="lazy"><span>Axial: la idea</span></button><i aria-hidden="true">→</i><button type="button" class="et" data-i="1" data-g="3" data-t="Axial: completo" data-d="«Cielo» y «mar» se alinean y se tocan." data-s="img/tipo/proc/c2.jpg"><img src="img/tipo/proc/c2.jpg" alt="Axial: completo" loading="lazy"><span>Axial: completo</span></button><i aria-hidden="true">→</i><button type="button" class="et" data-i="2" data-g="3" data-t="Concéntrico: la idea" data-d="La frase del viento empieza a enroscarse." data-s="img/tipo/proc/c3.jpg"><img src="img/tipo/proc/c3.jpg" alt="Concéntrico: la idea" loading="lazy"><span>Concéntrico: la idea</span></button><i aria-hidden="true">→</i><button type="button" class="et" data-i="3" data-g="3" data-t="Concéntrico: completo" data-d="El viento se vuelve una corriente de palabras." data-s="img/tipo/proc/c4.jpg"><img src="img/tipo/proc/c4.jpg" alt="Concéntrico: completo" loading="lazy"><span>Concéntrico: completo</span></button><i aria-hidden="true">→</i><button type="button" class="et" data-i="4" data-g="3" data-t="Una prueba con el perro" data-d="Se prueba una textura de foto detrás de la tipografía." data-s="img/tipo/proc/c8.jpg"><img src="img/tipo/proc/c8.jpg" alt="Una prueba con el perro" loading="lazy"><span>Una prueba con el perro</span></button><i aria-hidden="true">→</i><button type="button" class="et" data-i="5" data-g="3" data-t="La ola en 3D: primera versión" data-d="Entra la ola y el azul del mar." data-s="img/tipo/proc/c5.jpg"><img src="img/tipo/proc/c5.jpg" alt="La ola en 3D: primera versión" loading="lazy"><span>La ola en 3D: primera versión</span></button><i aria-hidden="true">→</i><button type="button" class="et" data-i="6" data-g="3" data-t="La ola en 3D: más profunda" data-d="Se oscurece el fondo y gana volumen." data-s="img/tipo/proc/c6.jpg"><img src="img/tipo/proc/c6.jpg" alt="La ola en 3D: más profunda" loading="lazy"><span>La ola en 3D: más profunda</span></button><i aria-hidden="true">→</i><button type="button" class="et" data-i="7" data-g="3" data-t="La ola en 3D: el azul final" data-d="El azul se unifica y la ola queda más simple." data-s="img/tipo/proc/c7.jpg"><img src="img/tipo/proc/c7.jpg" alt="La ola en 3D: el azul final" loading="lazy"><span>La ola en 3D: el azul final</span></button><i aria-hidden="true">→</i><button type="button" class="et" data-i="8" data-g="3" data-t="Póster final" data-d="El resultado: cada etapa se junta en una sola composición." data-s="img/tipo/poster3.jpg"><img src="img/tipo/poster3.jpg" alt="Póster final" loading="lazy"><span>Póster final</span></button></div></div>
 </section>
 <section class="poster" id="p4">
   <div class="fila">
+    <div class="frase gran">«Se funden a lo lejos cielo y mar»</div>
     <div class="pic" data-z="2.2"><img class="p" src="img/tipo/poster4.jpg" alt="Póster 4: Remolino de paz" width="1694" height="2400"><div class="lente"></div></div>
     <div>
       <div class="num">Póster 4</div>
       <h2>Remolino de paz</h2>
       <div class="sis">Sistema axial + radial</div>
-      <div class="frase">«Se funden a lo lejos cielo y mar»</div>
-      <p class="t">«Cielo» y «mar» se tocan en el eje central, en grande, y la frase repetida gira alrededor como un remolino, como una ola que no termina.</p><p class="t">Blanco, negro y un degradado naranja de amanecer: la hora en que el cielo y el mar parecen volverse uno.</p>
+      <p class="t">«Cielo» y «mar» se tocan en el eje central, en grande, y la frase repetida gira alrededor como un remolino, como una ola que no termina.</p><details class="mas"><summary>Cómo funciona</summary><p class="t">Blanco, negro y un degradado naranja de amanecer: la hora en que el cielo y el mar parecen volverse uno.</p></details>
     </div>
   </div>
   <div class="proceso"><div class="pt">El proceso, paso a paso</div><div class="rail" data-g="4"><button type="button" class="et" data-i="0" data-g="4" data-t="El esquema" data-d="Se dibujan los dos ejes: el axial, para cielo y mar, y el radial para el remolino." data-s="img/tipo/proc/d0.jpg"><img src="img/tipo/proc/d0.jpg" alt="El esquema" loading="lazy"><span>El esquema</span></button><i aria-hidden="true">→</i><button type="button" class="et" data-i="1" data-g="4" data-t="El remolino" data-d="La frase repetida forma un cilindro, como una ola." data-s="img/tipo/proc/d1.jpg"><img src="img/tipo/proc/d1.jpg" alt="El remolino" loading="lazy"><span>El remolino</span></button><i aria-hidden="true">→</i><button type="button" class="et" data-i="2" data-g="4" data-t="Una prueba de color" data-d="Se ensaya un fondo azul verdoso." data-s="img/tipo/proc/d2.jpg"><img src="img/tipo/proc/d2.jpg" alt="Una prueba de color" loading="lazy"><span>Una prueba de color</span></button><i aria-hidden="true">→</i><button type="button" class="et" data-i="3" data-g="4" data-t="El degradado" data-d="Aparece el gris que se vuelve negro, antes de llegar al naranja." data-s="img/tipo/proc/d3.jpg"><img src="img/tipo/proc/d3.jpg" alt="El degradado" loading="lazy"><span>El degradado</span></button><i aria-hidden="true">→</i><button type="button" class="et" data-i="4" data-g="4" data-t="Póster final" data-d="El resultado: cada etapa se junta en una sola composición." data-s="img/tipo/poster4.jpg"><img src="img/tipo/poster4.jpg" alt="Póster final" loading="lazy"><span>Póster final</span></button></div></div>
@@ -134,6 +146,22 @@ document.querySelectorAll('.rail .et').forEach(b => b.addEventListener('click', 
 const zc = () => { zm.classList.remove('on'); document.body.style.overflow = ''; };
 zm.addEventListener('click', e => { if (e.target === zm) zc(); }); zp.addEventListener('click', e => { e.stopPropagation(); ver(zk - 1); }); zn.addEventListener('click', e => { e.stopPropagation(); ver(zk + 1); });
 addEventListener('keydown', e => { if (!zm.classList.contains('on')) return; if (e.key === 'Escape') zc(); else if (e.key === 'ArrowRight') ver(zk + 1); else if (e.key === 'ArrowLeft') ver(zk - 1); });
+
+// el proceso se arma solo, paso a paso
+document.querySelectorAll('.proceso').forEach(pr => {
+  const rail = pr.querySelector('.rail'), ets = [...rail.querySelectorAll('.et')]; if (!ets.length) return;
+  const pl = document.createElement('div'); pl.className = 'player';
+  pl.innerHTML = `<button type="button" class="pl-stage" aria-label="Ver el paso siguiente">${ets.map((e, i) => `<img src="${e.dataset.s}" alt="${e.dataset.t}" loading="lazy">`).join('')}<span class="pl-t"></span></button><div class="pl-side"><div class="pl-h">Tocá la imagen para avanzar</div><div class="pl-dots">${ets.map((e, i) => `<button type="button" aria-label="Paso ${i + 1}"></button>`).join('')}</div><p class="pl-d" aria-live="polite"></p></div>`;
+  rail.after(pl);
+  const imgs = [...pl.querySelectorAll('.pl-stage img')], dots = [...pl.querySelectorAll('.pl-dots button')], tt = pl.querySelector('.pl-t'), dd = pl.querySelector('.pl-d');
+  let k = 0, tm = null, auto = true;
+  const ir = i => { k = (i + ets.length) % ets.length; imgs.forEach((m, j) => m.classList.toggle('on', j === k)); dots.forEach((d, j) => d.classList.toggle('on', j === k)); tt.textContent = `${k + 1}/${ets.length} · ${ets[k].dataset.t}`; dd.textContent = ets[k].dataset.d; };
+  const parar = () => { auto = false; clearInterval(tm); tm = null; };
+  pl.querySelector('.pl-stage').addEventListener('click', () => { parar(); ir(k + 1); });
+  dots.forEach((d, j) => d.addEventListener('click', () => { parar(); ir(j); }));
+  new IntersectionObserver(es => { if (es[0].isIntersecting && auto && !tm) tm = setInterval(() => ir(k + 1), 2200); else if (!es[0].isIntersecting && tm) { clearInterval(tm); tm = null; } }, { threshold:.5 }).observe(pl);
+  ir(0);
+});
 </script>
 <script src="obra.js?v=4"></script>
 </body>
