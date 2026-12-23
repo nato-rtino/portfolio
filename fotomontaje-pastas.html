@@ -99,6 +99,8 @@
   .comp h3 { margin-top:7vmin; font:600 clamp(22px,2.4vw,32px)/1 "ArchivoBtn",sans-serif; text-transform:uppercase; }
   .chips { list-style:none; display:flex; flex-wrap:wrap; gap:10px; margin-top:2.4vmin; } .chips li { padding:.55em 1em; border:2px solid var(--claro); border-radius:999px; font:600 13px/1 "ArchivoBtn",sans-serif; letter-spacing:.08em; text-transform:uppercase; }
   .comp .nota { max-width:44em; text-transform:none; letter-spacing:.02em; font:400 14px/1.4 "Barlow",sans-serif; }
+  .vista { aspect-ratio:877/1240 !important; max-width:520px; }
+  .cred { padding:0 var(--pad) 6vmin; } .cred .nota { max-width:44em; text-transform:none; letter-spacing:.02em; font:400 14px/1.4 "Barlow",sans-serif; }
 </style>
 </head>
 <body>
@@ -115,26 +117,16 @@
   <div class="nota">Pasá el cursor para ampliar · Afiche A3 vertical</div>
 </section>
 
-<section class="elem" id="elementos">
-  <div class="num">Los materiales</div>
-  <h2>Nueve elementos, uno por uno</h2>
-  <p class="lead">El afiche se compone de nueve elementos pedidos por separado a una IA y después integrados en Photoshop. Tocá cualquiera para verlo grande.</p>
-  <div class="tira" id="eTira"><button type="button" class="el" data-i="0"><img src="img/fm/pastas/e1.webp" alt="Uvas en patrón" width="666" height="364" loading="lazy"><span>1 · Uvas en patrón</span></button><button type="button" class="el" data-i="1"><img src="img/fm/pastas/e2.webp" alt="Uvas con hojas" width="664" height="364" loading="lazy"><span>2 · Uvas con hojas</span></button><button type="button" class="el" data-i="2"><img src="img/fm/pastas/e3.webp" alt="Mantel de trattoria" width="546" height="364" loading="lazy"><span>3 · Mantel de trattoria</span></button><button type="button" class="el" data-i="3"><img src="img/fm/pastas/e4.webp" alt="Racimo de uvas" width="340" height="604" loading="lazy"><span>4 · Racimo de uvas</span></button><button type="button" class="el" data-i="4"><img src="img/fm/pastas/e5.webp" alt="Fettuccine como melena" width="404" height="604" loading="lazy"><span>5 · Fettuccine como melena</span></button><button type="button" class="el" data-i="5"><img src="img/fm/pastas/e6.webp" alt="Fettuccine flotando" width="338" height="602" loading="lazy"><span>6 · Fettuccine flotando</span></button><button type="button" class="el" data-i="6"><img src="img/fm/pastas/e7.webp" alt="Caja del producto" width="336" height="600" loading="lazy"><span>7 · Caja del producto</span></button><button type="button" class="el" data-i="7"><img src="img/fm/pastas/e8.webp" alt="Albahaca fresca" width="340" height="604" loading="lazy"><span>8 · Albahaca fresca</span></button><button type="button" class="el" data-i="8"><img src="img/fm/pastas/e9.webp" alt="Ingredientes italianos" width="330" height="604" loading="lazy"><span>9 · Ingredientes italianos</span></button></div>
-  <p class="nota">El logo de Greenomic Delikatessen es un recurso de la marca: no fue generado con IA.</p>
+<section class="pasos-fm" id="piezas">
+  <div class="num">Paso a paso</div>
+  <h2>Cómo se construye el fotomontaje</h2>
+  <p class="lead">Del fondo al resultado final en siete pasos, con lo más importante del armado. Se reproduce solo; con los botones podés ir al paso anterior o al siguiente.</p>
+  <div class="vista" id="vista" aria-live="polite"><img src="img/fm/pastas-pasos/p1.webp" alt="El fondo" loading="lazy"><img src="img/fm/pastas-pasos/p2.webp" alt="La melena de fideos" loading="lazy"><img src="img/fm/pastas-pasos/p3.webp" alt="Queso y albahaca" loading="lazy"><img src="img/fm/pastas-pasos/p4.webp" alt="Las uvas" loading="lazy"><img src="img/fm/pastas-pasos/p5.webp" alt="La caja" loading="lazy"><img src="img/fm/pastas-pasos/p6.webp" alt="Los fideos que se desbordan" loading="lazy"><img src="img/fm/pastas-pasos/p7.webp" alt="El resultado" loading="lazy"><div class="rot" id="rot"></div></div></div>
+  <p class="lead" id="texto-paso" style="margin:2.4vmin auto 0;max-width:560px;min-height:4.5em"></p>
+  <div class="puntos"><button type="button" class="bt claro chico" id="pa">← Anterior</button><span id="pt"></span><button type="button" class="bt chico" id="ps">Siguiente →</button></div>
 </section>
 
-<section class="comp" id="composicion">
-  <div class="num">La composición</div>
-  <h2>Tres decisiones</h2>
-  <ol class="deci">
-    <li><b>Liberar la metáfora del packaging.</b> En la caja original, la pasta funciona como pelo detrás de una ventana. En el afiche los fettuccine se desbordan y se extienden como mechones ondulantes por toda la pieza.</li>
-    <li><b>La caja al centro, todo alrededor.</b> El producto es el protagonista; las uvas, el parmesano y la albahaca lo envuelven, y las curvas de la pasta guían la mirada hacia él.</li>
-    <li><b>Un borgoña que unifica.</b> El fondo, los fideos y las uvas son variaciones del color del vino. El dorado del queso y el verde de las hojas son los únicos acentos.</li>
-  </ol>
-  <h3>Retoques en Photoshop</h3>
-  <ul class="chips"><li>Remoción de fondo</li><li>Selective Color</li><li>Hue / Saturation</li><li>Levels y Curves</li><li>Iluminación dirigida</li><li>Camera Raw</li><li>Desenfoque de campo</li><li>Upscale a A3</li></ul>
-  <p class="nota">El packaging de la caja pertenece al diseño original de Nikita Konkin (Golden A' Design Award 2017). El afiche parte de ese concepto y lo extiende.</p>
-</section>
+<section class="cred"><p class="nota cred">El packaging de la caja pertenece al diseño original de Nikita Konkin (Golden A' Design Award 2017). El afiche parte de ese concepto y lo extiende.</p></section>
 
 <section class="cierre"><a class="bt claro" href="trabajos.html"><span class="fl fl-izq">←</span> Volver a trabajos</a></section>
 
@@ -154,10 +146,17 @@ document.querySelectorAll('.lupa-caja').forEach(box => {
 });
 
 
-const EL = [["img/fm/pastas/e1.webp", 666, 364], ["img/fm/pastas/e2.webp", 664, 364], ["img/fm/pastas/e3.webp", 546, 364], ["img/fm/pastas/e4.webp", 340, 604], ["img/fm/pastas/e5.webp", 404, 604], ["img/fm/pastas/e6.webp", 338, 602], ["img/fm/pastas/e7.webp", 336, 600], ["img/fm/pastas/e8.webp", 340, 604], ["img/fm/pastas/e9.webp", 330, 604]];
-document.getElementById('eTira').addEventListener('click', e => { const b = e.target.closest('.el'); if (!b || !window.MovilZoom) return; MovilZoom(EL.map(([src, width, height]) => ({ src, width, height })), +b.dataset.i); });
+
+(() => {
+  const TX = [["El fondo", "Un mantel de trattoria, con luces cálidas desenfocadas, teñido de borgoña."], ["La melena de fideos", "Los fettuccine al vino, armados como un peinado, forman el eje central de la composición."], ["Queso y albahaca", "Trozos de parmesano y hojas de albahaca rodean la escena y suman el universo italiano."], ["Las uvas", "Un racimo y uvas sueltas refuerzan la conexión con el vino."], ["La caja", "La caja del producto va al centro, con su sombra, el logo y los ojos retocados."], ["Los fideos que se desbordan", "Mechones de fettuccine salen de la caja y se extienden por el afiche."], ["El resultado", "El afiche terminado: A3 vertical, todo en variaciones de borgoña."]], ims = [...document.querySelectorAll('#vista img')], rot = document.getElementById('rot'), pt = document.getElementById('pt');
+  let k = 0, tm = null, auto = true;
+  const bs = [...pt.children];
+  function ir(i) { k = (i + TX.length) % TX.length; ims.forEach((m, j) => m.classList.toggle('on', j === k)); bs.forEach((b, j) => b.classList.toggle('on', j === k)); rot.innerHTML = `<b>${k + 1}/${TX.length}</b>${TX[k][0]}`; document.getElementById('texto-paso').textContent = TX[k][1]; }
+  document.getElementById('pa').addEventListener('click', () => { auto = false; ir(k - 1); }); document.getElementById('ps').addEventListener('click', () => { auto = false; ir(k + 1); });
+  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && auto && !tm) tm = setInterval(() => { if (!auto) { clearInterval(tm); return; } if (k >= TX.length - 1) { clearInterval(tm); auto = false; return; } ir(k + 1); }, 2800); })).observe(document.getElementById('vista'));
+  ir(0);
+})();
 </script>
-<script src="movil.js?v=4"></script>
 <script src="obra.js?v=6"></script>
 </body>
 </html>
