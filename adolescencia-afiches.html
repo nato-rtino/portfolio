@@ -123,6 +123,20 @@
   .obj-w { width:min(32vw, calc(82vh * var(--r))) !important; left:57vw !important; top:9vh !important; }
   .obj-w .obj { border-radius:0 !important; box-shadow:none !important; filter:drop-shadow(0 24px 26px rgba(46,42,38,.35)); rotate:3deg; }
   @media (max-width:767px) { .obj-w { left:auto !important; right:6vw; width:min(60vw, calc(40svh * var(--r))) !important; top:calc(96px + var(--n) * .8 * var(--fsm) + 3vh) !important; } }
+
+  /* ---- Adolescencia: texto bajo el titular; la frase va primero y el saco con la remera pasa por el medio ---- */
+  @media (min-width:768px) {
+    .intro .et { bottom:auto; top:calc(clamp(70px,13vh,140px) + 22.4vw + 4vh); max-width:27em; }
+    .obj-w.vuelo { position:fixed; transform-origin:0 0; z-index:20; }
+  }
+  .concepto { max-width:none !important; }
+  .concepto .centro { display:none; }
+  @media (min-width:1000px) {
+    .concepto { padding-left:3.7vw !important; padding-right:3.7vw !important; }
+    .concepto .cols { grid-template-columns:minmax(0,35fr) minmax(0,30fr) minmax(0,35fr) !important; gap:0 2vw !important; align-items:start; }
+    .concepto .centro { display:block; min-height:64vh; }
+    .concepto .c1 { transform:translateX(calc((1 - var(--sep,1)) * 14vw)); } .concepto .c2 { transform:translateX(calc((1 - var(--sep,1)) * -14vw)); }
+  }
 </style>
 </head>
 <body>
@@ -131,12 +145,7 @@
   <nav class="migas" aria-label="Dónde estás"><a href="trabajos.html#todo">Trabajos</a><i>/</i><a href="trabajos.html#campa%C3%B1a">Campaña</a><i>/</i><span aria-current="page">Adolescencia</span></nav>
   <h2 class="gig" aria-label="Adolescencia">Adoles-<br>cencia</h2>
   <div class="obj-w" aria-hidden="true"><img class="obj" src="img/adol/frag/saco.webp" alt="" width="655" height="1028"></div>
-  <p class="et"><b>Campaña</b></p>
-</section>
-<section class="fic-n">
-  <p class="fl">De qué va</p>
-  <p class="decl">Tres afiches A3 para la miniserie <i>Adolescence</i> (Netflix, 2025). El patriarcado como un sistema que produce, empaqueta y distribuye mandatos de generación en generación, fotografiado como si fuera mercadería. Tocá cada afiche: se da vuelta y muestra con qué está hecho.</p>
-  <p class="pg"><span>Programas</span>Photoshop</p>
+  <p class="et"><b>Campaña · Photoshop</b>Tres afiches A3 para la miniserie <i>Adolescence</i> (Netflix, 2025). El patriarcado como un sistema que produce, empaqueta y distribuye mandatos de generación en generación, fotografiado como si fuera mercadería. Tocá cada afiche: se da vuelta y muestra con qué está hecho.</p>
 </section>
 
 <div class="barra"><nav class="migas" aria-label="Dónde estás"><a href="trabajos.html#todo">Trabajos</a><i>/</i><a href="trabajos.html#campa%C3%B1a">Campaña</a><i>/</i><span aria-current="page">Adolescencia</span></nav></div>
@@ -146,6 +155,15 @@
   <p>Tres afiches A3 para la miniserie <i>Adolescence</i> (Netflix, 2025). El patriarcado como un sistema que produce, empaqueta y distribuye mandatos de generación en generación, fotografiado como si fuera mercadería. Tocá cada afiche: se da vuelta y muestra con qué está hecho.</p>
   <div class="cat">Programas <b>Photoshop</b></div>
 </header>
+
+<section class="concepto">
+  <blockquote aria-label="Heredar es transferir."><span aria-hidden="true">Heredar es </span><span class="gv" data-grad="transferir." aria-hidden="true">transferir.</span></blockquote>
+  <div class="cols">
+    <div class="c1"><h2>El concepto</h2><p>Un pacto que nadie firmó pero todos heredan. Jamie no inventa su misoginia: la recibe, la consume, la ejecuta. Es el producto final de una cadena que empezó mucho antes que él.</p></div>
+    <div class="centro" aria-hidden="true"></div>
+    <div class="c2"><h2>La decisión estética</h2><p>Fotografía de producto, monocromática y fría: la misma con la que se vende una caja de galletitas, aplicada a objetos cargados de mandato. Reconocés el objeto, pero algo está mal, y ese malestar es el mensaje. El único color es la sangre: no como golpe de efecto sino como evidencia de lo que este sistema produce.</p></div>
+  </div>
+</section>
 
 <section class="triptico" aria-label="Los tres afiches">
     <button type="button" class="carta" aria-pressed="false" aria-label="Afiche 1: la percha con la remera de niño y el saco, «El rol ya te está esperando». Tocá para ver los recursos y la idea">
@@ -169,13 +187,6 @@
 </section>
 <div class="pista">Tocá un afiche para darlo vuelta · del otro lado, tocá la imagen para acercarla</div>
 
-<section class="concepto">
-  <blockquote aria-label="Heredar es transferir."><span aria-hidden="true">Heredar es </span><span class="gv" data-grad="transferir." aria-hidden="true">transferir.</span></blockquote>
-  <div class="cols">
-    <div><h2>El concepto</h2><p>Un pacto que nadie firmó pero todos heredan. Jamie no inventa su misoginia: la recibe, la consume, la ejecuta. Es el producto final de una cadena que empezó mucho antes que él.</p></div>
-    <div><h2>La decisión estética</h2><p>Fotografía de producto, monocromática y fría: la misma con la que se vende una caja de galletitas, aplicada a objetos cargados de mandato. Reconocés el objeto, pero algo está mal, y ese malestar es el mensaje. El único color es la sangre: no como golpe de efecto sino como evidencia de lo que este sistema produce.</p></div>
-  </div>
-</section>
 
 <section class="calle" aria-label="Los afiches en la calle">
   <h2>En la calle</h2>
@@ -206,14 +217,6 @@ document.querySelectorAll('.rec').forEach(r => {
 });
 </script>
 <script>
-  (() => { // el objeto sube suavemente al scrollear (solo escritorio)
-    const o = document.querySelector('.obj-w'), mq = matchMedia('(min-width:768px)'), rm = matchMedia('(prefers-reduced-motion:reduce)');
-    if (!o) return;
-    const act = () => { o.style.transform = (mq.matches && !rm.matches) ? `translateY(${(-scrollY * .18).toFixed(1)}px)` : ''; };
-    addEventListener('scroll', () => requestAnimationFrame(act), { passive:true }); addEventListener('resize', act); act();
-  })();
-</script>
-<script>
   (() => { // títulos de sección: modelo Lobo
     const CURVA = [150, 350, 600, 900, 600, 350, 150];
     const peso = t => { const x = t * (CURVA.length - 1), i = Math.min(CURVA.length - 2, Math.floor(x)); return Math.round(CURVA[i] + (CURVA[i + 1] - CURVA[i]) * (x - i)); };
@@ -232,6 +235,29 @@ document.querySelectorAll('.rec').forEach(r => {
 <script>
   (() => { const CURVA = [150, 350, 600, 900, 600, 350, 150]; const peso = t => { const x = t * (CURVA.length - 1), i = Math.min(CURVA.length - 2, Math.floor(x)); return Math.round(CURVA[i] + (CURVA[i + 1] - CURVA[i]) * (x - i)); };
     document.querySelectorAll('[data-grad]').forEach(e => { const l = [...e.dataset.grad.toUpperCase()]; e.innerHTML = `<span class="pal">${l.map((c, k) => `<b style="--w:${peso(k / (l.length - 1))}">${c}</b>`).join('')}</span>`; }); })();
+</script>
+<script>
+  (() => { // el saco con la remera baja hasta el medio de las dos columnas y las abre; se va antes de los afiches
+    const o = document.querySelector('.obj-w'), co = document.querySelector('.concepto'), ce = co && co.querySelector('.centro'), nx = co && co.nextElementSibling;
+    if (!o || !co) return;
+    const mq = matchMedia('(min-width:1000px)'), rm = matchMedia('(prefers-reduced-motion:reduce)');
+    const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = t => t * t * (3 - 2 * t); let raf = 0;
+    const act = () => {
+      const s = scrollY, vw = innerWidth, vh = innerHeight;
+      co.style.setProperty('--sep', 1);
+      if (!mq.matches || rm.matches) { o.classList.remove('vuelo'); o.style.transform = ''; o.style.opacity = ''; o.style.visibility = ''; return; }
+      o.classList.add('vuelo');
+      const bw = o.offsetWidth, bh = o.offsetHeight, baseL = vw * .57, baseT = vh * .09, cr = ce.getBoundingClientRect();
+      const t1 = ease(cl(s / Math.max(1, cr.top + s - vh * .55)));
+      co.style.setProperty('--sep', ease(cl((t1 - .6) / .4)).toFixed(3));
+      const sc = 1 - .36 * t1, cx = cr.left + cr.width / 2, cy = Math.max(cr.top + cr.height * .4, vh * .5);
+      o.style.transform = `translate(${((cx - bw * sc / 2) - baseL) * t1}px, ${((cy - bh * sc / 2) - baseT) * t1}px) scale(${sc})`;
+      o.style.opacity = (nx ? cl((nx.offsetTop - s - vh * .5) / (vh * .25)) : 1).toFixed(3);
+      o.style.visibility = o.style.opacity === '0.000' ? 'hidden' : 'visible';
+    };
+    const pedir = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(act); };
+    addEventListener('scroll', pedir, { passive:true }); addEventListener('resize', pedir); setTimeout(act, 100); act();
+  })();
 </script>
 <script src="obra.js?v=14"></script>
 <script defer src="footer.js?v=12"></script>
