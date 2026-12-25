@@ -84,7 +84,7 @@
   .intro .gig .l1 { font-size:24vw; } .intro .gig .l2 { font-size:18.2vw; margin-top:.06em; }
   .intro .obj { position:absolute; z-index:3; right:15vw; top:clamp(60px,10vh,120px); width:min(30vw, 42vh * .648 + 6vw); max-width:430px; aspect-ratio:880/1358; rotate:5deg; box-shadow:0 30px 50px rgba(46,42,38,.32), 0 4px 10px rgba(46,42,38,.25); will-change:transform; }
   .intro .obj img { display:block; width:100%; height:100%; object-fit:cover; }
-  .intro .et { position:absolute; left:var(--pad); bottom:9vh; z-index:4; max-width:30em; font:400 clamp(16px,1.3vw,19px)/1.45 "Barlow",sans-serif; }
+  .intro .et { position:absolute; left:3vw; bottom:9vh; z-index:4; max-width:30em; font:400 clamp(16px,1.3vw,19px)/1.45 "Barlow",sans-serif; }
   .intro .et b { display:block; font:600 12px/1 "ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; margin-bottom:.8em; opacity:.75; }
   .intro .mano { position:absolute; z-index:5; right:5vw; bottom:7vh; font:400 clamp(22px,2.4vw,34px)/1 "Hypercrack",cursive; text-transform:uppercase; color:var(--rojo); rotate:-5deg; }
   .intro .gig span { animation:entra .9s cubic-bezier(.2,.8,.2,1) both; } .intro .gig .l2 { animation-delay:.12s; }
@@ -173,6 +173,12 @@
   .stage .dos figcaption { position:absolute; left:var(--pad); bottom:2.4vw; font:600 12px/1 "ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; color:#fff; text-shadow:0 1px 8px rgba(0,0,0,.45); }
   .stage .dos figure + figure figcaption { left:2vw; }
   @media (max-width:767px) { .stage .dos { grid-template-columns:1fr; } .stage .gigw { font-size:19.5vw; } .stage .dos figcaption { left:4vw !important; bottom:4vw; } }
+
+  /* ---- tercera vuelta ---- */
+  .stage .mesa .escena .gigw { position:absolute; left:50%; top:50%; translate:-50% -50%; margin:0; padding:0; z-index:0; font:800 min(22vw,330px)/.78 "BC","Barlow Condensed",sans-serif; text-transform:uppercase; white-space:nowrap; color:var(--naranja); opacity:.15; filter:url(#pica2); pointer-events:none; }
+  .stage .mesa .escena .cam, .stage .mesa .escena .gesto { z-index:2; }
+  .stage .cielo h2 .gr { font-size:1em; line-height:.84; }
+  @media (max-width:767px) { .intro .et { left:3vw; right:4vw; } }
   :root, .intro, .ficha, .stage { --naranja:#1f3dff; --rojo:#1f3dff; }
 </style>
 </head>
@@ -219,8 +225,9 @@
 </section>
 <div class="stage">
 <section class="mesa" aria-label="La cubierta se pliega y se convierte en libro">
-  <span class="gigw" aria-hidden="true" data-grad="se pliega">Se pliega</span>
+  
   <div class="escena" id="escena">
+    <span class="gigw" aria-hidden="true">Se pliega</span>
     <div class="suelo" id="suelo"></div>
     <div class="gesto" id="gesto" aria-hidden="true"><svg viewBox="0 0 90 40"><path d="M4 28 C 30 4, 58 4, 84 20 M70 8 L85 20 L68 30"/></svg><span>Arrastralo para darlo vuelta</span></div>
     <div class="cam" id="cam"><div class="libro" id="libro"></div></div>
@@ -236,7 +243,7 @@
 </section>
 
 <section class="cielo" aria-label="Tapa y contratapa">
-  <h2>Tapa y contratapa</h2>
+  <h2><span class="gr" data-grad="Tapa y contratapa">Tapa y contratapa</span></h2>
   <div class="dos">
     <figure><img src="img/lobo/mockup-frente.webp" alt="El libro El lobo estepario colgado de una cuerda naranja contra el cielo, visto de frente" loading="lazy"><figcaption>Tapa</figcaption></figure>
     <figure><img src="img/lobo/mockup-dorso.webp" alt="El mismo libro colgado de la cuerda de noche, bajo la luna, visto por la contratapa" loading="lazy"><figcaption>Contratapa</figcaption></figure>
