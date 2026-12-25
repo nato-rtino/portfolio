@@ -199,6 +199,9 @@
   @media (max-width:640px) { .duo { grid-template-columns:1fr !important; } }
   .aviso, .sec.luz .aviso { border:0 !important; background:none !important; padding:0 !important; opacity:.75; }
   .linea { border-left:0 !important; margin-left:0 !important; }
+  .proc-i h3 { display:block !important; }
+  .proc-i h3::before { display:block; margin-bottom:.9em; }
+  .proc-i h3 .gv { display:inline-block; font-family:"ArchivoBtn","Helvetica Neue",sans-serif; font-weight:600; color:#8fa9ff; font-size:1.02em; line-height:.86; letter-spacing:0; }
 </style>
 </head>
 <body>
@@ -348,8 +351,9 @@ const CAPS = [['Introducción', 1], ['Identidad', 7], ['Pictogramas', 13], ['Cat
 const TIT = { 1:'Portada', 2:'Índice', 4:'El concepto', 5:'Análisis comparativo', 8:'Colores', 10:'Tipografía', 11:'Brulia', 14:'Cuatro ejes', 17:'Sistema de grilla', 18:'Positivo y negativo', 19:'Categorías', 20:'Reglas de idioma', 21:'Tamaños', 25:'Sistema completo · positivo', 26:'Sistema completo · negativo', 40:'Listado de señales', 61:'Prohibido', 63:'El punto de partida', 64:'Historia', 65:'Complejo de edificios', 66:'Datos', 68:'Borges', 71:'La estructura matemática', 73:'Identidad en 7 dimensiones', 74:'Vectores aplicados', 44:'En contexto · mockup con IA', 45:'En contexto · mockup con IA', 48:'En contexto · mockup con IA', 51:'En contexto · mockup con IA', 54:'En contexto · mockup con IA', 59:'En contexto · mockup con IA' };
 const lam = (n, cap) => `<button type="button" class="lam" data-l="${n}"><img src="${img(n)}" alt="Lámina ${n} del manual" loading="lazy"><span class="n">Lámina ${n} / 75</span>${cap ? `<span class="cp">${cap}</span>` : ''}</button>`;
 const put = (id, arr) => { document.getElementById(id).innerHTML = arr.map(a => Array.isArray(a) ? lam(a[0], a[1]) : lam(a, TIT[a] || '')).join(''); };
+const tit2 = t => { const [a, ...r] = t.split(' '); return `<span aria-hidden="true">${a}</span><br><span class="gv" aria-hidden="true">${r.join(' ').toUpperCase().split(' ').map(p => { const l = [...p]; return `<span class="pal">${l.map((c, k) => `<b style="--w:${l.length < 3 ? 500 : peso(k / (l.length - 1))}">${c}</b>`).join('')}</span>`; }).join(' ')}</span>`; };
 const MOCK = [['Direccional de muro', 44], ['Tótem de pie', 48], ['Señal colgante', 51], ['Tótem patrimonio', 54], ['Orientación exterior', 59]];
-document.getElementById('mocks').innerHTML = MOCK.map(([t, n], i) => `<div class="proc-i"><h3>${t}</h3><div class="duo"><figure><img src="img/bab/i${i + 1}.jpg" alt="${t}: la idea" loading="lazy"><figcaption>La idea</figcaption></figure><button type="button" class="lam mk" data-l="${n}" data-m="${i}"><img src="img/bab/m${i + 1}.jpg" alt="${t}, en contexto" loading="lazy"><span class="cp">Así queda en el edificio</span></button></div></div>`).join('');
+document.getElementById('mocks').innerHTML = MOCK.map(([t, n], i) => `<div class="proc-i"><h3 aria-label="${t}">${tit2(t)}</h3><div class="duo"><figure><img src="img/bab/i${i + 1}.jpg" alt="${t}: la idea" loading="lazy"><figcaption>La idea</figcaption></figure><button type="button" class="lam mk" data-l="${n}" data-m="${i}"><img src="img/bab/m${i + 1}.jpg" alt="${t}, en contexto" loading="lazy"><span class="cp">Así queda en el edificio</span></button></div></div>`).join('');
 const MOCKIMG = [[970, 650], [948, 762], [938, 706], [844, 818], [816, 628]].map(([w, h], i) => ({ src:`img/bab/m${i + 1}.jpg`, width:w, height:h }));
 
 // armado del pictograma
