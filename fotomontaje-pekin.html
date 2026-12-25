@@ -118,13 +118,17 @@
   .panda-w .hojas { transform-origin:96% 60%; animation:brisa 3.1s ease-in-out infinite alternate, aleteo .7s ease-in-out infinite alternate; }
   .panda-w .mig { position:absolute; left:51%; top:42%; width:1.3%; aspect-ratio:1.8; border-radius:0 100% 0 100%; background:linear-gradient(135deg,#a9d84a,#6fae2a); opacity:0; animation:migaja 4.8s ease-in infinite; }
   .panda-w .m2 { left:49%; animation-delay:.35s; width:1%; } .panda-w .m3 { left:52.5%; animation-delay:.8s; width:1.1%; } .panda-w .m4 { left:50%; animation-delay:1.3s; width:.9%; }
+  .panda-w .hoj { position:absolute; aspect-ratio:2.6; border-radius:0 100% 0 100%; background:linear-gradient(135deg,#a9d84a,#5f9e22); opacity:0; animation:flota-h var(--d) linear var(--e) infinite; z-index:-1; }
+  @keyframes flota-h { 0% { opacity:0; transform:translate(0,0) rotate(0); } 10% { opacity:.95; } 30% { transform:translate(calc(var(--dx) * .4),8vw) rotate(90deg); } 55% { transform:translate(calc(var(--dx) * -.3),17vw) rotate(190deg); } 80% { opacity:.9; transform:translate(calc(var(--dx) * .5),27vw) rotate(300deg); } 100% { opacity:0; transform:translate(0,34vw) rotate(380deg); } }
+  @media (max-width:767px) { #fuegos { height:64% !important; } }
+  #fuegos { position:absolute; inset:0; width:100%; height:100%; z-index:1; pointer-events:none; }
   @keyframes aparece { from { opacity:0; transform:translateY(5vh) scale(.94); } to { opacity:1; transform:none; } }
   @keyframes respira { 0%,100% { scale:1 1; } 50% { scale:1.004 1.012; } }
   @keyframes mastica { 0%,50%,100% { transform:none; } 6% { transform:translateY(.9%) rotate(.5deg); } 12% { transform:translateY(-.2%) rotate(-.2deg); } 18% { transform:translateY(.9%) rotate(.5deg); } 24% { transform:translateY(-.2%); } 30% { transform:translateY(.8%) rotate(.4deg); } 36% { transform:translateY(-.1%); } 42% { transform:translateY(.6%) rotate(.3deg); } 46% { transform:none; } }
   @keyframes brisa { from { rotate:-3.5deg; } to { rotate:3deg; } }
   @keyframes aleteo { from { translate:0 0; } to { translate:-.3% .4%; } }
   @keyframes migaja { 0%,6% { opacity:0; transform:translate(0,0) rotate(0); } 10% { opacity:1; } 45% { opacity:1; transform:translate(-1vw,5vw) rotate(160deg); } 60% { opacity:0; transform:translate(-2vw,9vw) rotate(260deg); } 100% { opacity:0; } }
-  @media (prefers-reduced-motion:reduce) { .panda-w, .panda-w * { animation:none !important; } .panda-w .mig { display:none; } }
+  @media (prefers-reduced-motion:reduce) { .panda-w, .panda-w * { animation:none !important; } .panda-w .mig, .panda-w .hoj, #fuegos { display:none; } }
   @media (prefers-reduced-motion:reduce) { .intro .gig, .obj-w .obj { animation:none; } }
 
   /* ---- títulos de sección en el modelo Lobo: BC en mayúsculas + última palabra con pesos mezclados ---- */
@@ -154,7 +158,8 @@
 <section class="intro" aria-label="Pekín" style="--ac:#bc3724;--ac2:#e97867;--n:1;--fsd:17.00vw;--fsm:24.00vw;--r:1.1013">
   <nav class="migas" aria-label="Dónde estás"><a href="trabajos.html#todo">Trabajos</a><i>/</i><a href="trabajos.html#fotomontaje">Fotomontaje</a><i>/</i><span aria-current="page">Pekín</span></nav>
   <h2 class="gig" aria-label="Pekín">Pekín</h2>
-  <div class="obj-w" aria-hidden="true"><div class="panda-w"><div class="cuerpo"><img class="panda" src="img/pekin/frag/panda.webp" alt="" width="1316" height="1195"><img class="hojas" src="img/pekin/frag/hojas.webp" alt="" width="213" height="766" style="left:21.96%;top:31.63%;width:16.19%"></div><i class="mig m1"></i><i class="mig m2"></i><i class="mig m3"></i><i class="mig m4"></i></div></div>
+  <canvas id="fuegos" aria-hidden="true"></canvas>
+  <div class="obj-w" aria-hidden="true"><div class="panda-w"><div class="cuerpo"><img class="panda" src="img/pekin/frag/panda.webp" alt="" width="1316" height="1195"><img class="hojas" src="img/pekin/frag/hojas.webp" alt="" width="213" height="766" style="left:21.96%;top:31.63%;width:16.19%"></div><i class="hoj" style="left:70%;top:-1%;width:2.2%;--d:9.3s;--e:-7.6s;--dx:-3.1vw"></i><i class="hoj" style="left:-14%;top:22%;width:1.9%;--d:9.5s;--e:-4.0s;--dx:-2.3vw"></i><i class="hoj" style="left:82%;top:-7%;width:2.9%;--d:9.7s;--e:-2.2s;--dx:-3.7vw"></i><i class="hoj" style="left:82%;top:-7%;width:3.2%;--d:9.3s;--e:-8.0s;--dx:3.3vw"></i><i class="hoj" style="left:100%;top:-3%;width:2.5%;--d:12.4s;--e:-8.5s;--dx:-3.7vw"></i><i class="hoj" style="left:50%;top:2%;width:2.2%;--d:12.3s;--e:-0.8s;--dx:-3.9vw"></i><i class="hoj" style="left:92%;top:24%;width:2.3%;--d:10.9s;--e:-6.4s;--dx:3.1vw"></i><i class="hoj" style="left:12%;top:1%;width:2.7%;--d:10.5s;--e:-6.0s;--dx:4.6vw"></i><i class="hoj" style="left:36%;top:18%;width:2.1%;--d:14.9s;--e:-1.8s;--dx:2.5vw"></i><i class="mig m1"></i><i class="mig m2"></i><i class="mig m3"></i><i class="mig m4"></i></div></div>
   <p class="et"><b>Fotomontaje · Photoshop</b>Fotomontaje de Año Nuevo chino: una canasta de vapor que se abre como paisaje, con un dragón rojo que se enrolla en la tapa, fuegos artificiales, un panda, una bailarina con abanico y un Pekín de oro. Pasá el mouse, o el dedo, para mirar los detalles de cerca.</p>
 </section>
 
@@ -234,5 +239,32 @@ document.querySelectorAll('.lupa-caja').forEach(box => {
 </script>
 <script src="obra.js?v=14"></script>
 <script defer src="footer.js?v=12"></script>
+<script>
+(() => { // fuegos artificiales de Año Nuevo, detrás del panda
+  const cv = document.getElementById('fuegos'), rm = matchMedia('(prefers-reduced-motion:reduce)');
+  if (!cv || rm.matches) return;
+  const cx = cv.getContext('2d'), intro = cv.parentElement; let W, H, dpr, vivo = true;
+  const COL = ['#e2402a', '#f2b632', '#ff8a3d', '#d62f45', '#f6cf5a'];
+  const medir = () => { dpr = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  medir(); addEventListener('resize', medir);
+  let ps = [], cohetes = [];
+  const estalla = (x, y) => { const col = COL[Math.random() * COL.length | 0], col2 = COL[Math.random() * COL.length | 0], n = 46 + (Math.random() * 20 | 0), v0 = Math.min(W, H) * (.00105 + Math.random() * .0005);
+    for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2 + Math.random() * .1, v = v0 * (.6 + Math.random() * .5); ps.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, vida: 1, c: i % 3 ? col : col2, g: .0000045 * Math.min(W, H) }); } };
+  const lanza = () => { const mobile = W < 768; const x = W * (mobile ? .15 + Math.random() * .7 : .42 + Math.random() * .5), y = H * (.12 + Math.random() * .38);
+    cohetes.push({ x: x + (Math.random() - .5) * 30, y: H, ty: y, tx: x }); };
+  let t0 = performance.now(), prox = 300;
+  const paso = n => { const dt = Math.min(40, n - t0); t0 = n;
+    if (vivo) { prox -= dt; if (prox <= 0) { lanza(); if (Math.random() < .4) setTimeout(lanza, 250); prox = 1300 + Math.random() * 1400; } }
+    cx.clearRect(0, 0, W, H);
+    for (const c of cohetes) { c.y += (c.ty - c.y) * .06 * dt / 16 + -2; c.x += (c.tx - c.x) * .05; cx.fillStyle = '#f2b632'; cx.globalAlpha = .8; cx.fillRect(c.x - 1, c.y, 2, 9); if (c.y - c.ty < 10) { c.hecho = 1; estalla(c.x, c.y); } }
+    cohetes = cohetes.filter(c => !c.hecho);
+    for (const p of ps) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += p.g * dt; const fr = Math.pow(.9965, dt); p.vx *= fr; p.vy *= fr; p.vida -= dt / 1500;
+      if (p.vida > 0) { cx.globalAlpha = Math.max(0, p.vida); cx.fillStyle = p.c; cx.beginPath(); cx.arc(p.x, p.y, 2.2 * (.4 + p.vida * .7), 0, 6.3); cx.fill(); cx.strokeStyle = p.c; cx.lineWidth = 1.2; cx.beginPath(); cx.moveTo(p.x, p.y); cx.lineTo(p.x - p.vx * 38, p.y - p.vy * 38); cx.stroke(); } }
+    ps = ps.filter(p => p.vida > 0); cx.globalAlpha = 1;
+    requestAnimationFrame(paso); };
+  new IntersectionObserver(es => { vivo = es[0].isIntersecting; }, { threshold: 0 }).observe(intro);
+  setTimeout(lanza, 500); requestAnimationFrame(paso);
+})();
+</script>
 </body>
 </html>
