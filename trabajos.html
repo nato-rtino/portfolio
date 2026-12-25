@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trabajos · Natalia Ortino</title>
-<link rel="stylesheet" href="botones.css?v=4"><script defer src="botones.js?v=6"></script>
+<link rel="stylesheet" href="botones.css?v=5"><script defer src="botones.js?v=6"></script>
 <style>
   @font-face { font-family:"Blockpaper"; src:url("fuentes/blockpaper-photocopy-street-display-font-01-2026-11-04-04-30-51-utc/OpenType-PS/Blockpaper Regular.otf"); }
   @font-face { font-family:"Hypercrack"; src:url("fuentes/Punksandskins/OTF/punksandskins.otf"); }
-  :root { --negro:#2e2a26; --claro:#fbe6d4; --rojo:#ff2a3d; }
+  :root { --negro:#2e2a26; --claro:#f4efe6; --rojo:#ff2a3d; }
   * { margin:0; padding:0; box-sizing:border-box; }
   html, body { background:var(--negro); }
   body { color:var(--claro); font:16px/1.4 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; min-height:100vh; overflow-x:hidden; }
@@ -64,8 +64,8 @@
   .lista .cat { padding:0 var(--pad); margin-bottom:4vmin; font:600 clamp(40px,6.4vw,92px)/.95 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; color:var(--claro); }
   .cat .pal, .fila .t .pal { display:inline-block; white-space:nowrap; margin-right:.28em; } .cat b { font-weight:inherit; display:inline-block; font-variation-settings:"wdth" 68, "wght" var(--w); }
   .vacia { font:400 clamp(18px,2.4vw,30px)/1.1 "Hypercrack",cursive; text-transform:uppercase; opacity:.8; padding:3vmin 0; }
-  .fila { display:block; position:relative; border-top:1px solid rgba(251,230,212,.3); text-decoration:none; color:inherit; cursor:pointer; animation:entra .5s both; animation-delay:calc(var(--i) * 45ms); outline:none; }
-  .fila:last-child { border-bottom:1px solid rgba(251,230,212,.3); }
+  .fila { display:block; position:relative; border-top:1px solid rgba(244,239,230,.3); text-decoration:none; color:inherit; cursor:pointer; animation:entra .5s both; animation-delay:calc(var(--i) * 45ms); outline:none; }
+  .fila:last-child { border-bottom:1px solid rgba(244,239,230,.3); }
   @keyframes entra { from { opacity:0; translate:0 14px; } }
   .fila .cab { display:grid; grid-template-columns:1fr auto; gap:0 20px; align-items:center; padding:18px var(--pad); opacity:1; transition:opacity .35s; }
   .lista.hay .fila .cab { opacity:.38; }
@@ -90,10 +90,10 @@
   .rejilla { display:grid; grid-template-columns:minmax(0,1fr); grid-auto-flow:dense; gap:22px 18px; padding:0 var(--pad); }
   @media (min-width:768px) { .rejilla { grid-template-columns:repeat(2,minmax(0,1fr)); } .card.grande { grid-column:span 2; } }
   @media (min-width:1200px) { .rejilla { grid-template-columns:repeat(4,minmax(0,1fr)); gap:30px 24px; } }
-  .card { padding:10px 10px 14px; border:1px solid rgba(251,230,212,.18); border-radius:6px; }
-  .card.crema { background:#fbe6d4; color:#2e2a26; border-color:#fbe6d4; }
+  .card { padding:10px 10px 14px; border:1px solid rgba(244,239,230,.18); border-radius:6px; }
+  .card.crema { background:#f4efe6; color:#2e2a26; border-color:#f4efe6; }
   .card .im { position:relative; border-radius:3px; }
-  .card .idx { position:absolute; left:8px; top:8px; padding:.35em .6em; border-radius:999px; background:rgba(46,42,38,.85); color:#fbe6d4; font:600 11px/1 "ArchivoBtn",sans-serif; letter-spacing:.12em; }
+  .card .idx { position:absolute; left:8px; top:8px; padding:.35em .6em; border-radius:999px; background:rgba(46,42,38,.85); color:#f4efe6; font:600 11px/1 "ArchivoBtn",sans-serif; letter-spacing:.12em; }
   .card.crema .idx { background:#2e2a26; }
   .card .cat { display:block; margin-bottom:.5em; font:400 11px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.14em; opacity:.65; }
   .card { display:flex; flex-direction:column; text-decoration:none; color:inherit; animation:entra .5s both; animation-delay:calc(var(--i) * 40ms); }
@@ -118,13 +118,13 @@
   }
 
   /* ---- cards con chips (referencia: tarjetas de bordes gruesos y redondeados) ---- */
-  .card { padding:12px 12px 16px; border:2px solid rgba(251,230,212,.4); border-radius:26px; }
+  .card { padding:12px 12px 16px; border:2px solid rgba(244,239,230,.4); border-radius:26px; }
   .card.crema { border-color:#2e2a26; }
   .card .im { border-radius:16px; }
   .card .chips { display:flex; flex-wrap:wrap; gap:4px 0; margin-bottom:.8em; }
   .card .chip { font:600 11px/1.2 "ArchivoBtn",sans-serif; letter-spacing:.1em; text-transform:uppercase; opacity:.75; } .card .chip + .chip::before { content:"·"; margin:0 .55em; }
-  .card .tx { flex:1; display:flex; flex-direction:column; } .card .ver { display:inline-block; align-self:flex-start; margin-top:auto; } .card .ds { margin-bottom:16px; } .card .ver { margin-top:auto; padding:.85em 1.3em; border-radius:999px; background:#fbe6d4; color:#2e2a26; font:600 12px/1 "ArchivoBtn",sans-serif; letter-spacing:.12em; text-transform:uppercase; box-shadow:none; transition:translate .15s, box-shadow .15s; }
-  .card.crema .ver { background:#2e2a26; color:#fbe6d4; box-shadow:none; }
+  .card .tx { flex:1; display:flex; flex-direction:column; } .card .ver { display:inline-block; align-self:flex-start; margin-top:auto; } .card .ds { margin-bottom:16px; } .card .ver { margin-top:auto; padding:.85em 1.3em; border-radius:999px; background:#f4efe6; color:#2e2a26; font:600 12px/1 "ArchivoBtn",sans-serif; letter-spacing:.12em; text-transform:uppercase; box-shadow:none; transition:translate .15s, box-shadow .15s; }
+  .card.crema .ver { background:#2e2a26; color:#f4efe6; box-shadow:none; }
   .card:hover .ver { translate:3px 0; }
   .card .cat { display:none; }
 
@@ -140,7 +140,7 @@
     .tapa .f { position:relative; display:flex; width:100%; aspect-ratio:var(--ar); }
     .tapa img { display:block; width:100%; height:100%; object-fit:cover; }
     .tapa .cara { position:relative; flex:1; min-width:0; overflow:hidden; background:#38332e; box-shadow:0 14px 24px rgba(0,0,0,.55); }
-    .tapa .cara b { position:absolute; left:8px; top:8px; padding:.4em .65em; border-radius:999px; background:#fbe6d4; color:#2e2a26; font:600 11px/1 "ArchivoBtn",sans-serif; letter-spacing:.12em; z-index:6; }
+    .tapa .cara b { position:absolute; left:8px; top:8px; padding:.4em .65em; border-radius:999px; background:#f4efe6; color:#2e2a26; font:600 11px/1 "ArchivoBtn",sans-serif; letter-spacing:.12em; z-index:6; }
     /* libro y revista: lomo claro con el título vertical, para que se note contra el fondo */
     .tapa .lomo { flex:none; width:20px; background:linear-gradient(90deg,#d9bfa6,#f4dcc6 40%,#d9bfa6); border-radius:3px 0 0 3px; display:grid; place-items:center; overflow:hidden; box-shadow:inset -2px 0 3px rgba(0,0,0,.25); }
     .tapa .lomo i { writing-mode:vertical-rl; rotate:180deg; font:700 9px/1 "ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; color:#2e2a26; white-space:nowrap; }
@@ -202,7 +202,7 @@
     .t-naipes .n:nth-child(1) { rotate:-14deg; } .t-naipes .n:nth-child(3) { rotate:14deg; }
     .t-naipes .cara { background:none; box-shadow:none; overflow:visible; }
     .estante .info { display:grid; grid-template-columns:auto 1fr auto; gap:12px; align-items:center; padding:0 var(--pad); }
-    .estante .info button { appearance:none; border:0; width:48px; height:48px; border-radius:50%; background:#fbe6d4; color:#2e2a26; font:700 20px/1 "ArchivoBtn","Helvetica Neue",sans-serif; box-shadow:none; cursor:pointer; }
+    .estante .info button { appearance:none; border:0; width:48px; height:48px; border-radius:50%; background:#f4efe6; color:#2e2a26; font:700 20px/1 "ArchivoBtn","Helvetica Neue",sans-serif; box-shadow:none; cursor:pointer; }
     .estante .info button:active { translate:0 2px; box-shadow:none; }
     .estante .info button:disabled { opacity:.25; box-shadow:none; }
     .estante .info a { text-align:center; text-decoration:none; color:inherit; min-width:0; }
@@ -211,7 +211,7 @@
     .estante .lbl { padding:0 var(--pad) 0; font:600 11px/1 "ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; opacity:.7; }
   }
   .bloque { display:contents; }
-  .sub-r { display:block; margin:34px var(--pad) 14px; padding-top:22px; border-top:1px solid rgba(251,230,212,.3); font:600 12px/1 "ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; opacity:.75; }
+  .sub-r { display:block; margin:34px var(--pad) 14px; padding-top:22px; border-top:1px solid rgba(244,239,230,.3); font:600 12px/1 "ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; opacity:.75; }
   @media (max-width:767px) {
     /* una sola sección: título, estantería y flechas juntos, separados de los papelitos y de las cards */
     .escena { padding-bottom:0; }
@@ -230,7 +230,7 @@
     .bloque .estante .pila { padding-top:6px; padding-bottom:30px; }
     .bloque .estante .tapa { --H:52vw; }
     .bloque .estante .info { padding:0 4vw; }
-    .sub-r { display:block; margin:34px 4vw 14px; padding-top:22px; border-top:1px solid rgba(251,230,212,.3); font:600 12px/1 "ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; opacity:.75; }
+    .sub-r { display:block; margin:34px 4vw 14px; padding-top:22px; border-top:1px solid rgba(244,239,230,.3); font:600 12px/1 "ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; opacity:.75; }
   }
   @media (prefers-reduced-motion:reduce) { .tapa { transition:none; } }
   @media (prefers-reduced-motion: reduce) { .volante, .fila { animation:none; } .tira.va { animation:none; opacity:0; } .tira.vuelve { animation:none; } }

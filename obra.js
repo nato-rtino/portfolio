@@ -9,7 +9,7 @@
   if (k < 0) return;
   const esta = OBRAS[k], sig = OBRAS[(k + 1) % OBRAS.length], ant = OBRAS[(k - 1 + OBRAS.length) % OBRAS.length];
   const css = `
-  .sig-obra { display:flex; justify-content:space-between; gap:20px; margin:clamp(34px,7vmin,70px) var(--pad,4vw) 0; padding:16px 0 0; border-top:1px solid rgba(251,230,212,.22); color:#fbe6d4; }
+  .sig-obra { display:flex; justify-content:space-between; gap:20px; margin:clamp(34px,7vmin,70px) var(--pad,4vw) 0; padding:16px 0 0; border-top:1px solid rgba(244,239,230,.22); color:#f4efe6; }
   .sig-obra a { display:block; min-width:0; max-width:48%; text-decoration:none; color:inherit; opacity:.72; transition:opacity .2s; }
   .sig-obra a:hover, .sig-obra a:focus-visible { opacity:1; }
   .sig-obra a:last-child { text-align:right; margin-left:auto; }
@@ -24,13 +24,13 @@
   .cabeza.con-hero { position:relative; isolation:isolate; min-height:52vh; display:flex; flex-direction:column; justify-content:flex-end; padding-top:16vh; }
   @media (max-width:700px) {
     body { padding-bottom:84px; }
-    .dock { display:flex; position:fixed; z-index:40; left:10px; right:10px; bottom:calc(10px + env(safe-area-inset-bottom)); height:58px; align-items:center; gap:10px; padding:7px; border-radius:999px; background:rgba(46,42,38,.88); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); border:1px solid rgba(251,230,212,.22); box-shadow:0 10px 30px rgba(0,0,0,.4); color:#fbe6d4; }
-    .dock a { flex:none; width:44px; height:44px; border-radius:50%; background:#fbe6d4; color:#2e2a26; display:grid; place-items:center; text-decoration:none; font:700 20px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; box-shadow:none; -webkit-tap-highlight-color:transparent; }
+    .dock { display:flex; position:fixed; z-index:40; left:10px; right:10px; bottom:calc(10px + env(safe-area-inset-bottom)); height:58px; align-items:center; gap:10px; padding:7px; border-radius:999px; background:rgba(46,42,38,.88); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); border:1px solid rgba(244,239,230,.22); box-shadow:0 10px 30px rgba(0,0,0,.4); color:#f4efe6; }
+    .dock a { flex:none; width:44px; height:44px; border-radius:50%; background:#f4efe6; color:#2e2a26; display:grid; place-items:center; text-decoration:none; font:700 20px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; box-shadow:none; -webkit-tap-highlight-color:transparent; }
     .dock a:active { translate:0 2px; box-shadow:none; }
     .dock .mid { flex:1 1 0; min-width:0; width:0 !important; text-decoration:none; color:inherit; display:block; width:auto; height:auto; background:none; box-shadow:none; text-align:center; font:600 12px/1.15 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; letter-spacing:.1em; text-transform:uppercase; }
     .dock .mid span { display:block; width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-    .dock .mid em { display:block !important; position:relative; width:calc(100% - 12px) !important; height:3px !important; margin:7px 6px 0; border-radius:2px; background:rgba(251,230,212,.22); overflow:hidden; font-style:normal; }
-    .dock .mid em::after { content:""; position:absolute; inset:0; background:#fbe6d4; transform-origin:left; transform:scaleX(var(--p,0)); }
+    .dock .mid em { display:block !important; position:relative; width:calc(100% - 12px) !important; height:3px !important; margin:7px 6px 0; border-radius:2px; background:rgba(244,239,230,.22); overflow:hidden; font-style:normal; }
+    .dock .mid em::after { content:""; position:absolute; inset:0; background:#f4efe6; transform-origin:left; transform:scaleX(var(--p,0)); }
     .cabeza.con-hero { min-height:58svh; padding-top:22vh; }
   }
   @supports (animation-timeline: view()) { @media (max-width:700px) { .hero-obra::before { animation:heroz linear both; animation-timeline:view(); animation-range:exit 0% exit 100%; } @keyframes heroz { to { transform:scale(1.2) translateY(8%); opacity:.2; } } } }
@@ -38,10 +38,10 @@
   /* rayitas de progreso (referencia: indicador de pasos) */
   .dock .mid em { display:flex !important; gap:4px; background:none !important; height:3px !important; overflow:visible !important; }
   .dock .mid em::after { display:none !important; }
-  .dock .mid em i { flex:1; height:3px; background:rgba(251,230,212,.25); transition:flex-grow .35s, background .3s; } .dock .mid em i.on { background:#fbe6d4; } .dock .mid em i.ahora { flex-grow:2.6; }
+  .dock .mid em i { flex:1; height:3px; background:rgba(244,239,230,.25); transition:flex-grow .35s, background .3s; } .dock .mid em i.on { background:#f4efe6; } .dock .mid em i.ahora { flex-grow:2.6; }
   /* hoja que se pliega al entrar */
   .hoja-ent { position:fixed; inset:0; z-index:9999; pointer-events:none; perspective:1800px; overflow:hidden; }
-  .hoja-ent .h { position:absolute; inset:0; background:#fbe6d4; color:#2e2a26; transform-origin:0 50%; display:flex; flex-direction:column; justify-content:flex-end; padding:9vh 6vw; animation:hojaAbre 1.05s cubic-bezier(.65,0,.25,1) .2s both; box-shadow:12px 0 40px rgba(0,0,0,.35); }
+  .hoja-ent .h { position:absolute; inset:0; background:#f4efe6; color:#2e2a26; transform-origin:0 50%; display:flex; flex-direction:column; justify-content:flex-end; padding:9vh 6vw; animation:hojaAbre 1.05s cubic-bezier(.65,0,.25,1) .2s both; box-shadow:12px 0 40px rgba(0,0,0,.35); }
   .hoja-ent .h small { font:600 12px/1 "ArchivoBtn","Helvetica Neue",sans-serif; letter-spacing:.16em; text-transform:uppercase; opacity:.7; }
   .hoja-ent .h b { margin-top:.5em; font:600 clamp(34px,9vw,110px)/.95 "ArchivoBtn","Helvetica Neue",sans-serif; text-transform:uppercase; text-wrap:balance; max-width:14em; }
   .hoja-ent .h::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(0,0,0,.18),rgba(0,0,0,0) 30%,rgba(0,0,0,.12) 100%); }

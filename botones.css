@@ -2,7 +2,7 @@
    La tipografía variable (Archivo) mezcla letras livianas y pesadas dentro de la misma palabra (estático, sin efecto al pasar el mouse). La caja no se deforma:
    botones.js le reserva el ancho de la versión más ancha. */
 @font-face { font-family:"ArchivoBtn"; src:url("fuentes/archivo.ttf"); font-weight:100 900; font-stretch:62% 125%; }
-.bt.bt { --fondo:#2e2a26; --tinta:#fbe6d4;
+.bt.bt { --fondo:#2e2a26; --tinta:#f4efe6;
   display:inline-flex; align-items:stretch; gap:6px; margin:0; padding:0; border:0; background:none; cursor:pointer; color:var(--tinta);
   font:600 18px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; font-stretch:100%; text-transform:uppercase; letter-spacing:.03em; text-decoration:none; white-space:nowrap;
   transition:translate .2s cubic-bezier(.3,1.5,.5,1); -webkit-tap-highlight-color:transparent; }
@@ -18,8 +18,8 @@
 
 .bt.bt .fl { transition:box-shadow .2s, translate .25s cubic-bezier(.3,1.6,.5,1); }
 .bt.bt.chico { font-size:15px; }
-.bt.bt.claro { --fondo:#fbe6d4; --tinta:#2e2a26; }          /* para fondos oscuros */
-.bt.bt.oscuro { --fondo:#2e2a26; --tinta:#fbe6d4; }
+.bt.bt.claro { --fondo:#f4efe6; --tinta:#2e2a26; }          /* para fondos oscuros */
+.bt.bt.oscuro { --fondo:#2e2a26; --tinta:#f4efe6; }
 @media (prefers-reduced-motion: reduce) { .bt.bt, .bt.bt * { transition:none !important; } }
 
 /* celular: nunca debe sobrar scroll de costado; botones más chicos; líneas de datos que se acomodan */

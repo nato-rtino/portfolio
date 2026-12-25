@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>El lobo estepario · Cubierta con solapas · Natalia Ortino</title>
-<link rel="stylesheet" href="botones.css?v=4"><script defer src="botones.js?v=6"></script>
+<link rel="stylesheet" href="botones.css?v=5"><script defer src="botones.js?v=6"></script>
 <style>
   @font-face { font-family:"Barlow"; src:url("fuentes/barlow/Barlow-Regular.ttf"); font-weight:400; }
   @font-face { font-family:"ArchivoBtn"; src:url("fuentes/barlow/BarlowSemiCondensed-SemiBold.ttf"); font-weight:600; }
@@ -394,7 +394,7 @@ new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { ob.disconnect
 document.getElementById('cielo').addEventListener('click', e => { const b = e.currentTarget, im = [...b.querySelectorAll('img')], k = im[0].classList.contains('on') ? 1 : 0; im.forEach((m, j) => m.classList.toggle('on', j === k)); document.getElementById('cieloP').textContent = k ? '↻  Ver tapa' : '↻  Ver contratapa'; });
 </script>
 
-<script src="obra.js?v=13"></script>
+<script src="obra.js?v=14"></script>
 <script defer src="footer.js?v=12"></script>
 <script>
   document.querySelectorAll('[data-grad]').forEach(e => { e.setAttribute('aria-label', e.dataset.grad); e.innerHTML = e.dataset.grad.toUpperCase().split(' ').map(p => { const l = [...p]; return `<span class="pal">${l.map((c, k) => `<b style="--w:${l.length < 3 ? 500 : peso(k / (l.length - 1))}">${c}</b>`).join('')}</span>`; }).join(' '); });

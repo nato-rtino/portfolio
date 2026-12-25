@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Roof n' Co. · Marca de adopción de perros · Natalia Ortino</title>
-<link rel="stylesheet" href="botones.css?v=4"><script defer src="botones.js?v=6"></script><script defer src="movil.js?v=8"></script>
+<link rel="stylesheet" href="botones.css?v=5"><script defer src="botones.js?v=6"></script><script defer src="movil.js?v=8"></script>
 <style>
   @font-face { font-family:"Barlow"; src:url("fuentes/barlow/Barlow-Regular.ttf"); font-weight:400; }
   @font-face { font-family:"ArchivoBtn"; src:url("fuentes/barlow/BarlowSemiCondensed-SemiBold.ttf"); font-weight:600; }
@@ -170,7 +170,7 @@ addEventListener('load', () => { if (window.MovilGesto) { const g = MovilGesto(d
   const F = ['f1', 'f2', 'f3', 'f4']; let k = 0; document.getElementById('color').addEventListener('click', () => { k = (k + 1) % F.length; document.getElementById('frente').src = `img/roof/${F[k]}.webp`; });
   const re = matchMedia('(prefers-reduced-motion: reduce)').matches; const vuelta = () => { if (!auto) return; ry += .25; pone(); requestAnimationFrame(vuelta); }; new IntersectionObserver(es => { if (es[0].isIntersecting && auto && !re) requestAnimationFrame(vuelta); }).observe(esc); }
 </script>
-<script src="obra.js?v=13"></script>
+<script src="obra.js?v=14"></script>
 <script defer src="footer.js?v=12"></script>
 </body>
 </html>

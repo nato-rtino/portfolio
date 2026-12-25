@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Adolescencia · Serie de afiches · Natalia Ortino</title>
-<link rel="stylesheet" href="botones.css?v=4"><script defer src="botones.js?v=6"></script>
+<link rel="stylesheet" href="botones.css?v=5"><script defer src="botones.js?v=6"></script>
 <style>
   @font-face { font-family:"Barlow"; src:url("fuentes/barlow/Barlow-Regular.ttf"); font-weight:400; }
   @font-face { font-family:"ArchivoBtn"; src:url("fuentes/barlow/BarlowSemiCondensed-SemiBold.ttf"); font-weight:600; }
   @font-face { font-family:"Hypercrack"; src:url("fuentes/Punksandskins/OTF/punksandskins.otf"); }
-  :root { --negro:#2e2a26; --claro:#fbe6d4; --rojo:#ff2a3d; --pad:max(4vw, calc((100vw - 1100px) / 2)); }
+  :root { --negro:#2e2a26; --claro:#f4efe6; --rojo:#ff2a3d; --pad:max(4vw, calc((100vw - 1100px) / 2)); }
   * { margin:0; padding:0; box-sizing:border-box; }
   html, body { background:var(--negro); }
   body { color:var(--claro); font:400 16px/1.4 "Barlow","ArchivoBtn","Helvetica Neue",Arial,sans-serif; overflow-x:hidden; }
@@ -39,11 +39,11 @@
   .cara.dorso small { font:600 3.4cqw/1 "ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; color:#b0182a; }
   .cara.dorso h3 { font:600 7.6cqw/1 "ArchivoBtn","Helvetica Neue",sans-serif; font-variation-settings:"wdth" 68; text-transform:uppercase; margin-top:-1cqw; }
   .cara.dorso p { font:400 4.2cqw/1.32 "Barlow",sans-serif; text-wrap:pretty; }
-  .cara.frente::after, .cara.dorso::after, .cara.dorso .rec::after { position:absolute; z-index:4; padding:.75em 1.1em; border-radius:999px; background:#2e2a26; color:#fbe6d4; font:600 12px/1 "ArchivoBtn",sans-serif; letter-spacing:.1em; text-transform:uppercase; pointer-events:none; white-space:nowrap; }
+  .cara.frente::after, .cara.dorso::after, .cara.dorso .rec::after { position:absolute; z-index:4; padding:.75em 1.1em; border-radius:999px; background:#2e2a26; color:#f4efe6; font:600 12px/1 "ArchivoBtn",sans-serif; letter-spacing:.1em; text-transform:uppercase; pointer-events:none; white-space:nowrap; }
   .cara.frente::after { content:"↻  Dar vuelta"; right:12px; bottom:12px; animation:late 2.4s ease-in-out infinite; }
   .cara.dorso::after { content:"↻  Volver"; right:12px; bottom:12px; }
   .cara.dorso .rec { position:relative; }
-  .cara.dorso .rec::after { content:"+  Acercar"; right:8px; bottom:8px; background:#fbe6d4; color:#2e2a26; }
+  .cara.dorso .rec::after { content:"+  Acercar"; right:8px; bottom:8px; background:#f4efe6; color:#2e2a26; }
   .rec.zoom::after { content:"−  Alejar" !important; }
   @keyframes late { 0%,100% { scale:1; } 50% { scale:1.08; } }
   @media (prefers-reduced-motion:reduce) { .cara.frente::after { animation:none; } }
@@ -64,7 +64,7 @@
   .calle .gr img { object-position:center 58%; }
   .idas { padding:8vmin var(--pad) 3vmin; }
   .idas ol { list-style:none; display:grid; grid-template-columns:repeat(3,1fr); gap:3.4vmin 3vmin; counter-reset:n; }
-  .idas li { counter-increment:n; border-top:1px solid rgba(251,230,212,.35); padding-top:1.4vmin; }
+  .idas li { counter-increment:n; border-top:1px solid rgba(244,239,230,.35); padding-top:1.4vmin; }
   .idas li::before { content:counter(n, decimal-leading-zero); display:block; font:700 clamp(22px,2.2vw,32px)/1 "ArchivoBtn",sans-serif; color:var(--rojo); margin-bottom:.4em; }
   .idas b { display:block; font:600 15px/1.2 "ArchivoBtn",sans-serif; letter-spacing:.1em; text-transform:uppercase; margin-bottom:.4em; }
   .idas li.fin b { color:var(--rojo); }
@@ -89,7 +89,7 @@
   .fic-n .fl { grid-column:1; font:600 12px/1 "ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; opacity:.7; padding-top:.7em; }
   .fic-n .decl { grid-column:2; font:500 clamp(19px,2.3vw,38px)/1.3 "Barlow",sans-serif; text-wrap:pretty; max-width:30em; }
   .fic-n .pg { grid-column:3; font:800 clamp(30px,3.4vw,60px)/.9 "BC",sans-serif; text-transform:uppercase; color:var(--ac2); }
-  .fic-n .pg span { display:block; font:600 12px/1 "ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; color:#fbe6d4; opacity:.7; margin-bottom:1em; }
+  .fic-n .pg span { display:block; font:600 12px/1 "ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; color:#f4efe6; opacity:.7; margin-bottom:1em; }
   @media (max-width:900px) { .fic-n { grid-template-columns:1fr; gap:3vh; } .fic-n .fl, .fic-n .decl, .fic-n .pg { grid-column:1; } }
   @media (max-width:767px) {
     .intro .gig { top:96px; font-size:var(--fsm); }
@@ -97,11 +97,17 @@
     .intro .et { bottom:13vh; right:4vw; max-width:none; }
   }
   @media (prefers-reduced-motion:reduce) { .intro .gig, .obj-w .obj { animation:none; } }
+
+  /* ---- títulos de sección en el modelo Lobo: BC en mayúsculas + última palabra con pesos mezclados ---- */
+  .pal { display:inline-block; white-space:nowrap; margin-right:.28em; } .pal b { font-weight:inherit; display:inline-block; font-variation-settings:"wdth" 68, "wght" var(--w); }
+  h2.tt { font:800 clamp(34px,5.2vw,86px)/.9 "BC",sans-serif !important; text-transform:uppercase !important; letter-spacing:-.005em !important; text-wrap:balance; text-align:left !important; max-width:16em; margin-left:0 !important; }
+  h2.tt .gv { display:inline-block; font-family:"ArchivoBtn","Helvetica Neue",sans-serif; font-weight:600; color:var(--tc,var(--ac2)); font-size:1.02em; line-height:.86; letter-spacing:0; }
+  .fic-n .decl { font-size:clamp(18px,1.55vw,25px) !important; line-height:1.4 !important; max-width:34em; }
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pica2"><feTurbulence type="fractalNoise" baseFrequency=".32" numOctaves="2" seed="6" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  22 0 0 0 -15.4" result="h"/><feComposite in="SourceGraphic" in2="h" operator="out" result="p"/><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="p" in2="w" scale="5"/></filter></svg>
-<section class="intro" aria-label="Adolescencia" style="--ac:#2e2a26;--ac2:#fbe6d4;--n:1;--fsd:9.00vw;--fsm:15.00vw;--r:2.5000">
+<section class="intro" aria-label="Adolescencia" style="--ac:#2e2a26;--ac2:#f4efe6;--n:1;--fsd:9.00vw;--fsm:15.00vw;--r:2.5000">
   <nav class="migas" aria-label="Dónde estás"><a href="trabajos.html#todo">Trabajos</a><i>/</i><a href="trabajos.html#campa%C3%B1a">Campaña</a><i>/</i><span aria-current="page">Adolescencia</span></nav>
   <h2 class="gig" aria-label="Adolescencia">Adolescencia</h2>
   <div class="obj-w" aria-hidden="true"><img class="obj" src="img/adol/banner.jpg" alt="" width="2750" height="1100"></div>
@@ -187,7 +193,23 @@ document.querySelectorAll('.rec').forEach(r => {
     addEventListener('scroll', () => requestAnimationFrame(act), { passive:true }); addEventListener('resize', act); act();
   })();
 </script>
-<script src="obra.js?v=13"></script>
+<script>
+  (() => { // títulos de sección: modelo Lobo
+    const CURVA = [150, 350, 600, 900, 600, 350, 150];
+    const peso = t => { const x = t * (CURVA.length - 1), i = Math.min(CURVA.length - 2, Math.floor(x)); return Math.round(CURVA[i] + (CURVA[i + 1] - CURVA[i]) * (x - i)); };
+    const luz = el => { for (let e = el; e; e = e.parentElement) { const c = getComputedStyle(e).backgroundColor.match(/[\d.]+/g); if (c && (c[3] === undefined || +c[3] > .5)) return (.299 * c[0] + .587 * c[1] + .114 * c[2]) > 150; } return false; };
+    document.querySelectorAll('h2').forEach(h => {
+      if (h.classList.contains('gig') || h.closest('.intro,.fic-n,.dock,.lb,.visor') || h.children.length || h.dataset.tt) return;
+      const t = h.textContent.trim(), ps = t.split(/\s+/);
+      if (!t || ps.length > 8 || /[·:]/.test(t) || t.length > 48) return;
+      h.dataset.tt = 1; h.classList.add('tt'); h.setAttribute('aria-label', t);
+      const ult = ps.pop(), l = [...ult.toUpperCase()];
+      h.innerHTML = (ps.length ? ps.join(' ') + ' ' : '') + `<span class="gv" aria-hidden="true"><span class="pal">${l.map((c, k) => `<b style="--w:${l.length < 3 ? 500 : peso(k / (l.length - 1))}">${c}</b>`).join('')}</span></span>`;
+      if (luz(h)) h.style.setProperty('--tc', getComputedStyle(h.closest('.intro,body')).getPropertyValue('--ac') || '');
+    });
+  })();
+</script>
+<script src="obra.js?v=14"></script>
 <script defer src="footer.js?v=12"></script>
 </body>
 </html>
