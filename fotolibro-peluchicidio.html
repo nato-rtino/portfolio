@@ -144,6 +144,17 @@
     animation:brillo 6s ease-in-out 1.6s infinite; mix-blend-mode:soft-light; }
   @keyframes brillo { 0% { background-position:130% 0; } 38%,100% { background-position:-30% 0; } }
   @media (prefers-reduced-motion:reduce) { .obj-w, .obj-w::after, .obj-w .obj { animation:none !important; } }
+
+  /* ---- más movimiento: la bolsa cuelga de un hilo y se balancea, y cada tanto salta el flash de la cámara de la escena ---- */
+  .obj-w { animation:pendulo 5.5s ease-in-out infinite !important; transform-origin:50% -35vh; rotate:none; }
+  @keyframes pendulo { 0%,100% { rotate:7deg; } 50% { rotate:-4deg; } }
+  .obj-w::before { content:""; position:absolute; left:50%; bottom:calc(100% - 7vh); width:10px; height:42vh; margin-left:-5px; pointer-events:none;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 100' preserveAspectRatio='none'%3E%3Cpath d='M5 0 C3 18 7 34 5 52 S3 84 5 100' fill='none' stroke='%232e2a26' stroke-width='1.6' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+  .intro::before { content:""; position:absolute; inset:0; z-index:8; pointer-events:none; opacity:0;
+    background:radial-gradient(circle at 76% 45%, #fff 0%, rgba(255,255,255,.88) 30%, rgba(255,255,255,0) 78%); animation:flashcam 7s linear 2.4s infinite; }
+  @keyframes flashcam { 0% { opacity:0; } 1.2% { opacity:.95; } 3.5% { opacity:0; } 5.5% { opacity:.65; } 12% { opacity:0; } 100% { opacity:0; } }
+  @media (prefers-reduced-motion:reduce) { .intro::before, .obj-w::before { animation:none !important; opacity:0; } .obj-w::before { opacity:1; } }
+  @media (max-width:767px) { .obj-w::before { height:9vh; } .obj-w { transform-origin:50% -9vh !important; } }
 </style>
 </head>
 <body>
