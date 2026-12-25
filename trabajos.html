@@ -133,7 +133,7 @@
   @media (min-width:768px) { .estante { --u:clamp(4.5px, .55vw, 8.5px); } }
   @media all {
     .estante { display:block; margin:0 0 30px; }
-    .estante .pila { display:flex; align-items:center; gap:0; overflow-x:auto; scroll-snap-type:x mandatory; padding:14px calc(50vw - 30 * var(--u)) 40px; perspective:900px; scrollbar-width:none; overscroll-behavior-x:contain; touch-action:pan-x pan-y;  }
+    .estante .pila { display:flex; align-items:center; gap:0; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; padding:14px calc(50vw - 30 * var(--u)) 40px; perspective:900px; scrollbar-width:none; overscroll-behavior-x:contain; touch-action:pan-x pan-y;  }
     .estante .pila::-webkit-scrollbar { display:none; }
     .tapa { --H:calc(60 * var(--u)); position:relative; flex:none; width:min(calc(66 * var(--u)), calc(var(--H) * var(--ar))); margin:0 var(--mr,0) 0 var(--ml,0); translate:0 var(--dy,0); scroll-snap-align:center; display:block; text-decoration:none; color:inherit; transform-style:preserve-3d; will-change:transform; transition:transform .12s linear; }
     .tapa .f { position:relative; display:flex; width:100%; aspect-ratio:var(--ar); }
