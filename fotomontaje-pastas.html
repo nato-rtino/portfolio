@@ -126,6 +126,13 @@
     .obj-w { left:6vw; top:calc(96px + var(--n) * .8 * var(--fsm) + 4vh); width:min(88vw, calc(34svh * var(--r))); }
     .intro .et { bottom:13vh; right:4vw; max-width:none; }
   }
+  .fideos-w { position:relative; width:100%; aspect-ratio:729/1047; filter:drop-shadow(0 22px 24px rgba(46,42,38,.22)); animation:cae-f 1.4s cubic-bezier(.2,.8,.2,1) .2s both; }
+  .fideos-w .fid0 { width:100%; height:auto; display:block; }
+  .fideos-w .tira { position:absolute; left:0; width:100%; background-repeat:no-repeat; background-size:100% auto; will-change:transform; animation:ondea var(--du) ease-in-out var(--de) infinite alternate; }
+  @keyframes cae-f { from { opacity:0; transform:translateY(-8vh); } to { opacity:1; transform:none; } }
+  @keyframes ondea { from { transform:translateX(calc(var(--a) * -1)); } to { transform:translateX(var(--a)); } }
+  @media (min-width:768px) { .obj-w { left:63vw !important; width:min(30vw, calc(70vh * var(--r))) !important; } }
+  @media (prefers-reduced-motion:reduce) { .fideos-w, .fideos-w .tira { animation:none !important; } }
   @media (prefers-reduced-motion:reduce) { .intro .gig, .obj-w .obj { animation:none; } }
 
   /* ---- títulos de sección en el modelo Lobo: BC en mayúsculas + última palabra con pesos mezclados ---- */
@@ -152,10 +159,10 @@
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pica2"><feTurbulence type="fractalNoise" baseFrequency=".32" numOctaves="2" seed="6" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  22 0 0 0 -15.4" result="h"/><feComposite in="SourceGraphic" in2="h" operator="out" result="p"/><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="p" in2="w" scale="5"/></filter></svg>
-<section class="intro" aria-label="Good Hair Day Pasta" style="--ac:#bc245d;--ac2:#e96798;--n:2;--fsd:12.00vw;--fsm:20.00vw;--r:0.7070">
+<section class="intro" aria-label="Good Hair Day Pasta" style="--ac:#bc245d;--ac2:#e96798;--n:2;--fsd:12.00vw;--fsm:20.00vw;--r:0.6963">
   <nav class="migas" aria-label="Dónde estás"><a href="trabajos.html#todo">Trabajos</a><i>/</i><a href="trabajos.html#fotomontaje">Fotomontaje</a><i>/</i><span aria-current="page">Good Hair Day Pasta</span></nav>
   <h2 class="gig" aria-label="Good Hair Day Pasta">Good Hair<br>Day Pasta</h2>
-  <div class="obj-w" aria-hidden="true"><img class="obj" src="img/fm/banner-pastas.webp" alt="" width="900" height="1273"></div>
+  <div class="obj-w" aria-hidden="true"><div class="fideos-w" data-src="img/pasta/frag/fideos.webp"><img class="fid0" src="img/pasta/frag/fideos.webp" alt="" width="729" height="1047"></div></div>
   <p class="et"><b>Fotomontaje · Photoshop</b>Afiche publicitario A3 para los fettuccine al vino de Greenomic Delikatessen: la caja en el centro y los fideos que se desbordan como mechones de pelo, rodeados de uvas, parmesano y albahaca, todo en borgoña. Pasá el mouse, o el dedo, para mirar los detalles de cerca.</p>
 </section>
 
@@ -239,5 +246,17 @@ document.querySelectorAll('.lupa-caja').forEach(box => {
 <script src="obra.js?v=14"></script>
 <script defer src="movil.js?v=8"></script>
 <script defer src="footer.js?v=12"></script>
+<script>
+(() => { // los fideos se mecen como pelo al viento: la imagen se corta en tiras que ondulan con fase distinta
+  const w = document.querySelector('.fideos-w'); if (!w || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const N = 44, img = w.querySelector('.fid0'); const arma = () => {
+    w.querySelectorAll('.tira').forEach(t => t.remove());
+    for (let i = 0; i < N; i++) { const t = document.createElement('div'); t.className = 'tira'; const y = i / N, k = Math.pow(y, 1.25);
+      t.style.cssText = `top:${(y * 100).toFixed(3)}%;height:${(100 / N + .35).toFixed(3)}%;background-image:url(${w.dataset.src});background-position:0 ${(y * 100 / (1 - 1 / N)).toFixed(3)}%;--a:${(.2 + k * 2.3).toFixed(2)}%;--du:${(2.6 + y * .4).toFixed(2)}s;--de:${(-y * 2.1).toFixed(2)}s`;
+      w.appendChild(t); }
+    img.style.visibility = 'hidden'; };
+  const prueba = new Image(); prueba.onload = arma; prueba.src = w.dataset.src;
+})();
+</script>
 </body>
 </html>
