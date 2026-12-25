@@ -156,7 +156,7 @@
   .intro { min-height:88vh !important; }
   @media (max-width:767px) { .obj-w { left:auto !important; right:auto !important; top:auto !important; width:44vw !important; height:46svh; margin:4vh 8vw 0 auto !important; } }
   .obj-w::after { content:""; position:absolute; inset:0; background:radial-gradient(ellipse at 50% 40%, #fff 0%, #fff 45%, rgba(255,255,255,.7) 100%); opacity:0; pointer-events:none; animation:destello 10.5s infinite; }
-  @keyframes destello { 0%,61.8% { opacity:0; } 62.6% { opacity:1; } 64% { opacity:.85; } 65% { opacity:1; } 70% { opacity:0; } 100% { opacity:0; } }
+  @keyframes destello { 0%,61.8% { opacity:0; } 62.6% { opacity:1; } 64.5% { opacity:1; } 66% { opacity:.8; } 72% { opacity:.4; } 80% { opacity:0; } 100% { opacity:0; } }
   .obj-w { animation:sacude 10.5s infinite; }
   @keyframes sacude { 0%,61.8% { transform:none; } 62.6% { transform:translate(-5px,3px); } 63.4% { transform:translate(5px,-4px); } 64.2% { transform:translate(-4px,-3px); } 65% { transform:translate(3px,4px); } 66% { transform:translate(-2px,1px); } 67%,100% { transform:none; } }
   @media (prefers-reduced-motion:reduce) { .obj-w, .obj-w::after { animation:none; } }
