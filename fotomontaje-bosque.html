@@ -112,6 +112,21 @@
     .obj-w { left:6vw; top:calc(96px + var(--n) * .8 * var(--fsm) + 4vh); width:min(88vw, calc(34svh * var(--r))); }
     .intro .et { bottom:13vh; right:4vw; max-width:none; }
   }
+  .rama-w { position:relative; width:100%; aspect-ratio:1752/897; isolation:isolate; filter:drop-shadow(0 20px 22px rgba(46,42,38,.25)); animation:brota 1.2s cubic-bezier(.2,.8,.2,1) .2s both; }
+  .rama-w img { position:absolute; left:0; top:0; width:100%; height:auto; display:block; }
+  .rama-w .llama { -webkit-mask-image:radial-gradient(ellipse 8% 20% at 11% 76%, #000 35%, transparent 100%); mask-image:radial-gradient(ellipse 8% 20% at 11% 76%, #000 35%, transparent 100%); transform-origin:11% 86%; mix-blend-mode:lighten; animation:arde .9s steps(1) infinite, arde2 .37s ease-in-out infinite alternate; }
+  .rama-w .humo { -webkit-mask-image:radial-gradient(ellipse 13% 34% at 16% 38%, #000 25%, transparent 100%); mask-image:radial-gradient(ellipse 13% 34% at 16% 38%, #000 25%, transparent 100%); transform-origin:12% 72%; opacity:.55; animation:sube 5s ease-in-out infinite; }
+  .rama-w .brillo { position:absolute; left:0; top:48%; width:26%; height:48%; background:radial-gradient(ellipse 50% 50% at 40% 70%, rgba(255,150,40,.4), rgba(255,120,20,0) 100%); mix-blend-mode:screen; animation:parpadea .45s ease-in-out infinite alternate; pointer-events:none; }
+  .rama-w .asc { position:absolute; left:10%; top:76%; width:.7%; aspect-ratio:1; border-radius:50%; background:radial-gradient(circle,#ffd27a,#ff7a1a 60%,rgba(255,90,0,0) 72%); opacity:0; animation:chispa var(--d,3s) ease-out var(--e,0s) infinite; }
+  .rama-w .a1 { --d:2.6s; --e:.2s; --x:3vw; --y:-9vw; } .rama-w .a2 { --d:3.4s; --e:1.1s; --x:-1.5vw; --y:-11vw; left:11.5%; } .rama-w .a3 { --d:2.9s; --e:2s; --x:4.5vw; --y:-7vw; left:8.5%; width:.5%; }
+  .rama-w .a4 { --d:3.8s; --e:.7s; --x:-3vw; --y:-8vw; left:12%; width:.5%; } .rama-w .a5 { --d:3.1s; --e:2.6s; --x:2vw; --y:-12vw; left:9.5%; } .rama-w .a6 { --d:2.7s; --e:1.6s; --x:-.5vw; --y:-6vw; left:10.5%; width:.45%; }
+  @keyframes brota { from { opacity:0; transform:translateX(8vw) rotate(4deg); } to { opacity:1; transform:none; } }
+  @keyframes arde { 0%,100% { transform:scale(1,1) skewX(0); } 20% { transform:scale(1.04,1.1) skewX(-3deg); } 40% { transform:scale(.97,.94) skewX(2.5deg); } 60% { transform:scale(1.05,1.14) skewX(-2deg); } 80% { transform:scale(.98,1.02) skewX(3.5deg); } }
+  @keyframes arde2 { from { opacity:.75; } to { opacity:1; } }
+  @keyframes parpadea { from { opacity:.35; transform:scale(.95); } to { opacity:1; transform:scale(1.08); } }
+  @keyframes sube { 0% { transform:translate(0,0) scale(1,1); opacity:.2; } 40% { opacity:.6; } 100% { transform:translate(2%,-9%) scale(1.06,1.12); opacity:0; } }
+  @keyframes chispa { 0% { opacity:0; transform:translate(0,0); } 10% { opacity:1; } 100% { opacity:0; transform:translate(var(--x),var(--y)); } }
+  @media (prefers-reduced-motion:reduce) { .rama-w, .rama-w * { animation:none !important; } .rama-w .asc, .rama-w .brillo { display:none; } }
   @media (prefers-reduced-motion:reduce) { .intro .gig, .obj-w .obj { animation:none; } }
 
   /* ---- títulos de sección en el modelo Lobo: BC en mayúsculas + última palabra con pesos mezclados ---- */
@@ -138,10 +153,10 @@
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pica2"><feTurbulence type="fractalNoise" baseFrequency=".32" numOctaves="2" seed="6" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  22 0 0 0 -15.4" result="h"/><feComposite in="SourceGraphic" in2="h" operator="out" result="p"/><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="p" in2="w" scale="5"/></filter></svg>
-<section class="intro" aria-label="Arde el bosque" style="--ac:#7a8452;--ac2:#b3bd8a;--n:2;--fsd:15.43vw;--fsm:24.00vw;--r:1.4142">
+<section class="intro" aria-label="Arde el bosque" style="--ac:#7a8452;--ac2:#b3bd8a;--n:2;--fsd:15.43vw;--fsm:24.00vw;--r:1.9532">
   <nav class="migas" aria-label="Dónde estás"><a href="trabajos.html#todo">Trabajos</a><i>/</i><a href="trabajos.html#fotomontaje">Fotomontaje</a><i>/</i><span aria-current="page">Arde el bosque</span></nav>
   <h2 class="gig" aria-label="Arde el bosque">Arde el<br>bosque</h2>
-  <div class="obj-w" aria-hidden="true"><img class="obj" src="img/fm/chica-llamas.jpg" alt="" width="4961" height="3508"></div>
+  <div class="obj-w" aria-hidden="true"><div class="rama-w"><img class="rama" src="img/fm/frag/rama.webp" alt="" width="1752" height="897"><img class="llama" src="img/fm/frag/rama.webp" alt="" width="1752" height="897"><img class="humo" src="img/fm/frag/rama.webp" alt="" width="1752" height="897"><i class="brillo"></i><i class="asc a1"></i><i class="asc a2"></i><i class="asc a3"></i><i class="asc a4"></i><i class="asc a5"></i><i class="asc a6"></i></div></div>
   <p class="et"><b>Fotomontaje · Photoshop</b>Una doble exposición: el retrato de una chica se funde con el paisaje, y el fuego avanza por el bosque hasta prenderle la casa y el diario a otra chica que lee sin darse cuenta. Pasá el mouse, o el dedo, para mirar los detalles de cerca.</p>
 </section>
 
