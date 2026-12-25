@@ -94,6 +94,18 @@
   .obj-w .obj { box-shadow:none; border-radius:0; rotate:0deg; transform-origin:50% 100%; filter:drop-shadow(0 18px 20px rgba(46,42,38,.22)); animation:llegan 1s cubic-bezier(.2,.8,.2,1) .2s both, camina 1.3s ease-in-out 1.2s infinite alternate; }
   @keyframes llegan { from { opacity:0; transform:translateX(12vw) } to { opacity:1; transform:none } }
   @keyframes camina { from { transform:translateY(0) rotate(-1.2deg) } to { transform:translateY(-2.4%) rotate(1.2deg) } }
+  .lab .centro { display:none; } .lab .izq .num { margin-top:0; } .lab .izq .mas { margin-top:5vmin; }
+  .lab { align-items:start; }
+  @media (max-width:999px) { .lab { grid-template-columns:1fr; } .lab .izq { order:1; } .lab .vent { order:2; } }
+  @media (min-width:1000px) {
+    .lab { grid-template-columns:minmax(0,35fr) minmax(0,30fr) minmax(0,35fr); gap:0 2vw; margin-top:0; }
+    .lab .centro { display:block; min-height:clamp(150px,15vw,300px); }
+    #local { padding-left:3.7vw; padding-right:3.7vw; }
+    .lab .izq { transform:translateX(calc((1 - var(--sep,1)) * 14vw)); will-change:transform; }
+    .lab .vent { transform:translateX(calc((1 - var(--sep,1)) * -14vw)); will-change:transform; }
+    .lab .izq .mas { align-items:flex-start; }
+    .obj-w.vuelo { position:fixed !important; transform-origin:0 0; z-index:20; margin:0 !important; }
+  }
   @media (prefers-reduced-motion:reduce) { .intro .gig, .obj-w .obj { animation:none; } }
 
   /* ---- títulos de sección en el modelo Lobo: BC en mayúsculas + última palabra con pesos mezclados ---- */
@@ -136,15 +148,18 @@
 </header>
 
 <section class="sec" id="local">
-  <div class="num">01 · La idea</div>
-  <h2>De la cocina al box</h2>
-  <p class="lead">The Egg Lab existe de verdad: brunch de calidad en la calle Rosselló 255, en Barcelona, con ingredientes frescos, locales y de producción responsable. La premisa fue preguntarse qué pasaría si todo el local se inspirara en el universo CrossFit: nombres, descripciones y piezas gráficas con fuerza, energía y actitud, pero con la calidez del brunch.</p>
   <div class="lab" id="lab">
+    <div class="izq">
+      <div class="num">01 · La idea</div>
+      <h2>De la cocina al box</h2>
+      <p class="lead">The Egg Lab existe de verdad: brunch de calidad en la calle Rosselló 255, en Barcelona, con ingredientes frescos, locales y de producción responsable. La premisa fue preguntarse qué pasaría si todo el local se inspirara en el universo CrossFit: nombres, descripciones y piezas gráficas con fuerza, energía y actitud, pero con la calidez del brunch.</p>
+      <div class="mas"><img class="huevo" id="huevo" src="img/egg/huevo.png" alt="El huevo, mascota de The Egg Lab, levantando una pesa y sosteniendo un café"><div class="rot" id="rot">Local original</div></div>
+    </div>
+    <div class="centro" aria-hidden="true"></div>
     <div class="vent">
       <div class="par" id="p1"><img class="o" src="img/egg/o-ext.jpg" alt="Fachada original del local de The Egg Lab, en Barcelona"><img class="n" src="img/egg/n-ext.jpg" alt="Fachada rediseñada, con el logo y los huevos de la marca"><i class="scan"></i></div>
       <div class="par" id="p2"><img class="o" src="img/egg/o-int.jpg" alt="Interior original del local"><img class="n" src="img/egg/n-int.jpg" alt="Interior rediseñado, estilo box de CrossFit"><i class="scan"></i></div>
     </div>
-    <div class="mas"><img class="huevo" id="huevo" src="img/egg/huevo.png" alt="El huevo, mascota de The Egg Lab, levantando una pesa y sosteniendo un café"><div class="rot" id="rot">Local original</div></div>
   </div>
   <div class="ctl ctl-lab" hidden><label class="tl">Original <input type="range" id="trans" min="0" max="1000" value="0" aria-label="Del local original al rediseñado"> Rediseñado</label><button type="button" class="bt chico" id="ir-trans">Transformar</button></div>
 </section>
@@ -232,16 +247,37 @@ const lb = document.getElementById('lb'); document.getElementById('grande').addE
   lab.querySelectorAll('.par').forEach(p => p.addEventListener('click', () => anima(t > .5 ? 0 : 1)));
   tr.addEventListener('input', () => { cancelAnimationFrame(raf); pon(tr.value / 1000, true); });
   tr.addEventListener('change', () => pon(t, false));
-  let hecho = false; new IntersectionObserver(es => { if (es[0].isIntersecting && !hecho) { hecho = true; setTimeout(() => anima(1), 700); } }, { threshold: .5 }).observe(lab);
+  let hecho = false; new IntersectionObserver(es => { if (es[0].isIntersecting && !hecho) { hecho = true; setTimeout(() => anima(1), 700); } }, { threshold: .35 }).observe(lab.querySelector('.vent'));
   pon(0, false);
 })();
 </script>
 <script>
-  (() => { // el objeto sube suavemente al scrollear (solo escritorio)
-    const o = document.querySelector('.obj-w'), mq = matchMedia('(min-width:768px)'), rm = matchMedia('(prefers-reduced-motion:reduce)');
+  (() => { // el objeto sube suavemente al scrollear (768–999) y, en pantalla ancha, vuela hasta la columna del medio
+    const o = document.querySelector('.obj-w'), nx = document.getElementById('local'), ce = nx && nx.querySelector('.centro'), me = document.getElementById('menu');
+    const mq = matchMedia('(min-width:768px)'), wide = matchMedia('(min-width:1000px)'), rm = matchMedia('(prefers-reduced-motion:reduce)');
     if (!o) return;
-    const act = () => { o.style.transform = (mq.matches && !rm.matches) ? `translateY(${(-scrollY * .18).toFixed(1)}px)` : ''; };
-    addEventListener('scroll', () => requestAnimationFrame(act), { passive:true }); addEventListener('resize', act); act();
+    const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = t => t * t * (3 - 2 * t);
+    let base = null, raf = 0;
+    const medir = () => { o.classList.remove('vuelo'); o.style.cssText = ''; base = { l:o.offsetLeft, t:o.offsetTop, w:o.offsetWidth, h:o.offsetHeight }; };
+    const act = () => {
+      if (!(wide.matches && !rm.matches && ce && me)) {
+        if (o.classList.contains('vuelo')) { o.classList.remove('vuelo'); o.style.cssText = ''; nx && nx.style.removeProperty('--sep'); }
+        o.style.transform = (mq.matches && !rm.matches) ? `translateY(${(-scrollY * .18).toFixed(1)}px)` : ''; return;
+      }
+      if (!o.classList.contains('vuelo')) { if (!base) medir(); o.classList.add('vuelo'); o.style.left = base.l + 'px'; o.style.top = base.t + 'px'; o.style.width = base.w + 'px'; o.style.height = base.h + 'px'; }
+      const s = scrollY, vh = innerHeight, cr = ce.getBoundingClientRect(), mT = me.offsetTop;
+      const t1 = ease(cl(s / Math.max(1, cr.top + s - vh * .6)));
+      nx.style.setProperty('--sep', ease(cl((t1 - .6) / .4)).toFixed(3));
+      const sc = 1 + (Math.min(1, cr.width * .92 / base.w) - 1) * t1;
+      const cx = cr.left + cr.width / 2, cy = Math.max(cr.top + cr.height / 2, vh * .4);
+      const tx = (cx - base.w * sc / 2) - base.l, ty = (cy - base.h * sc / 2) - base.t;
+      o.style.transform = `translate(${tx * t1}px, ${ty * t1}px) scale(${sc})`;
+      o.style.opacity = cl((mT - s - vh * .44) / (vh * .2)).toFixed(3);
+      o.style.visibility = o.style.opacity === '0.000' ? 'hidden' : 'visible';
+    };
+    const pedir = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(act); };
+    addEventListener('scroll', pedir, { passive:true }); addEventListener('resize', () => { base = null; o.classList.remove('vuelo'); o.style.cssText = ''; pedir(); }); wide.addEventListener('change', () => { base = null; pedir(); });
+    act();
   })();
 </script>
 <script>
