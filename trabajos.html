@@ -234,21 +234,20 @@
   }
   @media (prefers-reduced-motion:reduce) { .tapa { transition:none; } }
   @media (prefers-reduced-motion: reduce) { .volante, .fila { animation:none; } .tira.va { animation:none; opacity:0; } .tira.vuelve { animation:none; } }
+
+  /* arranca directo con la estantería: título "Trabajos" y filtros como texto, al estilo de las migas */
+  .lista { padding-top:clamp(28px,6vh,70px); }
+  .filtros { display:flex; flex-wrap:wrap; gap:.7em 1.8em; padding:0 var(--pad); margin:-1vmin 0 3.4vmin; font:400 12px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; }
+  .filtros a { color:inherit; text-decoration:none; opacity:.65; padding:.5em 0; } .filtros a small { font-size:inherit; opacity:.6; margin-left:.3em; }
+  .filtros a:hover, .filtros a:focus-visible { opacity:1; text-decoration:underline; outline:none; text-underline-offset:.4em; }
+  .filtros a.on { opacity:1; text-decoration:underline; text-decoration-thickness:1.5px; text-underline-offset:.4em; }
+  @media (max-width:820px) { .bloque .filtros { padding:0 4vw; margin:0 0 1.8vmin; } }
 </style>
 </head>
 <body>
 <div class="barra"><a class="vuelve" href="inicio-4.html">← Presentación</a><span>Natalia Ortino</span></div>
 
-<section class="escena">
-  <div class="volante">
-    <div class="papel">
-      <div class="fibra"></div><div class="hoja"></div>
-      <img src="img/trabajos/trabajos-cinta.png" alt="Trabajos">
-      <p class="pista">Arrancá una tira<br>para filtrar los trabajos.</p>
-    </div>
-    <div class="tiras" id="tiras" role="group" aria-label="Tipos de trabajo"></div>
-  </div>
-</section>
+
 
 <section class="lista" id="lista" aria-live="polite"></section>
 <footer>Se van sumando más.</footer>
@@ -298,28 +297,18 @@ const COMPOSICION = '<span class="comp" aria-hidden="true">' + [[0,0],[33.333,0]
 const CURVA = [150, 350, 600, 900, 600, 350, 150];
 const peso = t => { const x = t * (CURVA.length - 1), i = Math.min(CURVA.length - 2, Math.floor(x)); return Math.round(CURVA[i] + (CURVA[i + 1] - CURVA[i]) * (x - i)); };
 const gradiente = txt => txt.split(' ').map(p => { const l = [...p]; return `<span class="pal">${l.map((c, k) => `<b style="--w:${l.length < 3 ? 500 : peso(k / (l.length - 1))}">${c}</b>`).join('')}</span>`; }).join(' ');
-const tiras = document.getElementById('tiras'), lista = document.getElementById('lista');
-const botones = CATEGORIAS.map(([id, nombre]) => {
-  const n = OBRAS.filter(o => o[4] && catsDe(o).includes(id)).length, b = document.createElement('button');
-  b.type = 'button'; b.className = 'tira'; b.dataset.id = id; b.innerHTML = `<small>${n}</small><b>${nombre}</b>`;
-  b.setAttribute('aria-label', `${nombre}: ${n} trabajos`);
-  const celda = document.createElement('div'); celda.className = 'celda'; celda.appendChild(b); tiras.appendChild(celda); return b;
-});
-// dos tiras que "alguien ya arrancó": quedan solo los restos, en el medio
-for (let k = 0; k < 2; k++) { const h = document.createElement('div'); h.className = 'celda hueco'; h.setAttribute('aria-hidden', 'true'); tiras.insertBefore(h, tiras.children[1 + k]); }
+const lista = document.getElementById('lista');
+const IDS = CATEGORIAS.map(c => c[0]);
 let actual = null;
 function mostrar(id, inicial) {
-  const previa = botones.find(b => b.classList.contains('va'));
-  if (previa && previa.dataset.id !== id) { previa.classList.remove('va','fin'); previa.classList.add('vuelve'); setTimeout(() => previa.classList.remove('vuelve'), 600); }
   actual = id;
-  const b = botones.find(x => x.dataset.id === id);
-  if (b) { b.classList.remove('vuelve'); b.classList.add('va'); b.addEventListener('animationend', () => { if (b.classList.contains('va')) b.classList.add('fin'); }, { once:true }); b.parentNode.classList.add('rota'); }
-  botones.forEach(x => { if (x !== b) x.parentNode.classList.remove('rota'); });
   const nombre = id === 'todo' ? 'Todo' : CATEGORIAS.find(c => c[0] === id)[1];
   const ORDEN = { p:0, s:1, a:2 };
   const todas = OBRAS.filter(o => id === 'todo' || catsDe(o).includes(id));
   const listas = todas.filter(o => o[4]).sort((x, y) => ORDEN[x[0]] - ORDEN[y[0]]), pronto = todas.filter(o => !o[4]);
-  let i = 0, est = '', html = `<nav class="migas" aria-label="Dónde estás">${id === 'todo' ? '<span aria-current="page">Trabajos</span>' : `<a href="#" data-go="todo">Trabajos</a><i>/</i><span aria-current="page">${nombre}</span>`}</nav><h2 class="cat" aria-label="${nombre}">${gradiente(nombre)}</h2>`;
+  const cuenta = c => OBRAS.filter(o => o[4] && catsDe(o).includes(c)).length;
+  const filtros = '<nav class="filtros" aria-label="Filtrar por tipo de trabajo">' + [['todo','Todo']].concat(CATEGORIAS).map(([k, n]) => `<a href="#${encodeURIComponent(k)}" data-go="${k}"${k === id ? ' class="on" aria-current="true"' : ''}>${n}${k === 'todo' ? '' : ` <small>${cuenta(k)}</small>`}</a>`).join('') + '</nav>';
+  let i = 0, est = '', html = `${id === 'todo' ? '' : `<nav class="migas" aria-label="Dónde estás"><a href="#" data-go="todo">Trabajos</a><i>/</i><span aria-current="page">${nombre}</span></nav>`}<h2 class="cat" aria-label="${id === 'todo' ? 'Trabajos' : nombre}">${gradiente(id === 'todo' ? 'Trabajos' : nombre)}</h2>${filtros}`;
   const CN = o => catsDe(o).map(c => (CATEGORIAS.find(x => x[0] === c) || [0, c])[1]);
   const estantes = id !== 'todo' && listas.length < 2 ? listas.concat(pronto) : listas;
   if (estantes.length > 1 || (!listas.length && estantes.length)) est = '<section class="estante" aria-label="Estantería de trabajos"><div class="lbl">Deslizá la estantería · tocá una tapa</div><div class="pila">' + estantes.map((o, k) => figura(o, k)).join('') + `</div><div class="info"><button type="button" class="ea" aria-label="Trabajo anterior">←</button><a class="ei" href="#"><small></small><strong></strong></a><button type="button" class="es" aria-label="Trabajo siguiente">→</button></div></section>`;
@@ -329,7 +318,7 @@ function mostrar(id, inicial) {
   if (pronto.length) html += `<p class="pronto">Próximamente: ${pronto.map(o => o[1]).join(' · ')}</p>`;
   lista.innerHTML = html;
   estante(lista, estantes);
-  lista.querySelectorAll('.migas a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); mostrar('todo'); }));
+  lista.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); mostrar(a.dataset.go); }));
   history.replaceState(null, '', id === 'todo' ? location.pathname : '#' + encodeURIComponent(id));
   if (!inicial && lista.getBoundingClientRect().top > innerHeight * .55) lista.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -418,13 +407,11 @@ function activar(cont) {
   }
 }
 function pegar() {
-  botones.forEach(b => { b.parentNode.classList.remove('rota'); if (b.classList.contains('va')) { b.classList.remove('va','fin'); b.classList.add('vuelve'); setTimeout(() => b.classList.remove('vuelve'), 600); } });
   actual = null; history.replaceState(null, '', location.pathname);
   lista.innerHTML = '';
 }
-botones.forEach(b => b.addEventListener('click', () => { if (b.dataset.id !== actual || !b.classList.contains('va')) mostrar(b.dataset.id); }));
 const h = decodeURIComponent(location.hash.slice(1));
-mostrar(botones.some(b => b.dataset.id === h) ? h : 'todo', true);
+mostrar(IDS.includes(h) ? h : 'todo', true);
 </script>
 <script defer src="footer.js?v=12"></script>
 </body>
