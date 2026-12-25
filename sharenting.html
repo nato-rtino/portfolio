@@ -129,7 +129,7 @@
   .que .der blockquote { color:var(--ac); margin-top:5vh; font:600 clamp(24px,6vw,34px)/1.05 "ArchivoBtn",sans-serif; max-width:11em; rotate:-1.5deg; grid-column:auto; }
   @media (min-width:1000px) {
     .que { grid-template-columns:minmax(0,35fr) minmax(0,30fr) minmax(0,35fr); gap:0 2vw; min-height:100vh; align-items:start; align-content:start; padding-left:3.7vw; padding-right:3.7vw; }
-    .que .centro { display:block; }
+    .que .centro { display:block; min-height:clamp(150px,15vw,300px); }
     .que .tit { grid-column:1 / -1; font-size:clamp(56px,8vw,150px); margin-bottom:.5em; }
     .que .ec { font-size:clamp(22px,2.3vw,42px); }
     .que .defi { font-size:clamp(20px,1.7vw,30px); }
@@ -253,10 +253,12 @@ lb.addEventListener('click', () => lb.classList.remove('on')); addEventListener(
       w.classList.add('vuelo');
       const s = scrollY, vw = innerWidth, vh = innerHeight, nT = nx.offsetTop, pT = px.offsetTop, ancho = vw >= 1000;
       const bw = w.offsetWidth, bh = w.offsetHeight, baseL = vw * .48, baseT = vh * .24;
-      nx.style.setProperty('--sep', ancho ? ease(cl((s - (nT - vh * .85)) / (vh * .45))).toFixed(3) : 1);
-      const t1 = ease(cl(s / Math.max(1, nT - (ancho ? vh * .45 : vh * .2))));
+      const ce = nx.querySelector('.centro'), cr = ce.getBoundingClientRect();
+      const t1 = ease(cl(s / Math.max(1, ancho ? cr.top + s - vh * .6 : nT - vh * .2)));
+      // las columnas se abren recién cuando el celular llega a su fila
+      nx.style.setProperty('--sep', ancho ? ease(cl((t1 - .6) / .4)).toFixed(3) : 1);
       const sc = ancho ? 1 - .54 * t1 : 1 - .35 * t1;
-      const cx = ancho ? vw * .5 : vw * .74, cy = ancho ? vh * .5 : baseT + bh * .5 - vh * .1;
+      const cx = ancho ? cr.left + cr.width / 2 : vw * .74, cy = ancho ? cr.top + cr.height / 2 : baseT + bh * .5 - vh * .1;
       const tx = (cx - bw * sc / 2) - baseL, ty = (cy - bh * sc / 2) - baseT;
       w.style.transform = `translate(${tx * t1}px, ${ty * t1}px) scale(${sc})`;
       const lim = ancho ? pT : nT;
