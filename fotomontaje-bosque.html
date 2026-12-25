@@ -163,6 +163,19 @@
     .obj-w { position:relative !important; left:auto !important; top:auto !important; margin:4vh 0 0 6vw; width:min(88vw, calc(34svh * var(--r))) !important; }
     .intro .et { position:static; margin:4vh 3.7vw 8vh; max-width:none; }
   }
+  /* Armá la escena: mismo criterio que Countdown to Extinction */
+  .arma-sec { padding:9vmin var(--pad) 2vmin; }
+  .arma-sec h2 { font:600 clamp(32px,5vw,68px)/.95 "ArchivoBtn","Helvetica Neue",sans-serif; text-transform:uppercase; text-wrap:balance; }
+  .arma-sec > p { max-width:38em; margin-top:2vmin; font:400 clamp(16px,1.3vw,19px)/1.45 "Barlow",sans-serif; text-wrap:pretty; }
+  .arma { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:5vmin; align-items:center; margin-top:5vmin; }
+  .lienzo { position:relative; width:min(100%, calc(80vh * var(--arn))); aspect-ratio:var(--arn); background:#000; box-shadow:0 24px 60px rgba(0,0,0,.5); overflow:hidden; }
+  .lienzo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .arma .ctl input[type=range] { width:100%; accent-color:#f4efe6; height:28px; cursor:pointer; }
+  .arma .pasos { display:flex; flex-wrap:wrap; gap:8px; margin-top:2vmin; }
+  .arma .pasos button { border:1px solid rgba(244,239,230,.35); background:none; color:inherit; border-radius:999px; padding:.45em .9em; font:400 12px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; letter-spacing:.08em; text-transform:uppercase; cursor:pointer; }
+  .arma .pasos button[aria-current="true"] { background:#f4efe6; border-color:#f4efe6; color:#2e2a26; }
+  .arma .ctl .paso { margin-top:3vmin; min-height:4.4em; font:400 clamp(16px,1.3vw,19px)/1.45 "Barlow",sans-serif; max-width:26em; text-wrap:pretty; }
+  @media (max-width:820px) { .arma { grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
@@ -187,13 +200,17 @@
   <div class="nota nota-lupa"><span class="cue"><svg viewBox="0 0 50 44" aria-hidden="true"><path d="M34 40 C 10 34, 8 14, 26 5 M12 9 L27 4 L28 20"/></svg><span class="mc">Pasá el cursor para ampliar</span><span class="tc">Pasá el dedo para ampliar</span></span><span class="med">4961 × 3508 px</span></div>
 </section>
 
-<section class="pasos-fm" id="piezas">
-  <div class="num">Paso a paso</div>
-  <h2>Cómo se construye la escena</h2>
-  <p class="lead">Del bosque a la doble exposición en nueve pasos. Se reproduce solo; con los botones podés ir al paso anterior o al siguiente.</p>
-  <div class="vista" id="vista" aria-live="polite"><img src="img/fm/pasos-ll/p1.jpg" alt="El bosque" loading="lazy"><img src="img/fm/pasos-ll/p2.jpg" alt="El humo" loading="lazy"><img src="img/fm/pasos-ll/p3.jpg" alt="La casa" loading="lazy"><img src="img/fm/pasos-ll/p4.jpg" alt="El fuego" loading="lazy"><img src="img/fm/pasos-ll/p5.jpg" alt="La chica del diario" loading="lazy"><img src="img/fm/pasos-ll/p6.jpg" alt="El tronco y la silla" loading="lazy"><img src="img/fm/pasos-ll/p7.jpg" alt="La ardilla" loading="lazy"><img src="img/fm/pasos-ll/p8.jpg" alt="El retrato" loading="lazy"><img src="img/fm/pasos-ll/p9.jpg" alt="Niebla, luz y color" loading="lazy"><div class="rot" id="rot"></div></div>
-  <p class="lead" id="texto-paso" style="margin:2.4vmin auto 0;max-width:1000px;min-height:3em"></p>
-  <div class="puntos"><button type="button" class="bt claro chico" id="pa">← Anterior</button><span id="pt"></span><button type="button" class="bt chico" id="ps">Siguiente →</button></div>
+<section class="arma-sec" id="piezas">
+  <h2>Armá la escena</h2>
+  <p>El fotomontaje se arma con muchas capas. Deslizá para ir sumándolas, desde el bosque hasta la imagen terminada.</p>
+  <div class="arma" style="--arn:1.4141">
+    <div class="lienzo" id="lienzo"></div>
+    <div class="ctl">
+      <input type="range" id="rango" min="0" max="8" step="0.01" value="0" aria-label="Capas del fotomontaje">
+      <div class="pasos" id="pasos"></div>
+      <p class="paso" id="paso" aria-live="polite"></p>
+    </div>
+  </div>
 </section>
 
 <section class="cierre"><a class="bt claro" href="trabajos.html"><span class="fl fl-izq">←</span> Volver a trabajos</a></section>
@@ -213,15 +230,7 @@ document.querySelectorAll('.lupa-caja').forEach(box => {
   box.addEventListener('pointerleave', () => box.classList.remove('on')); box.addEventListener('pointerup', e => { if (e.pointerType === 'touch') box.classList.remove('on'); });
 });
 
-(() => {
-  const TX = [["El bosque", "La base: una foto de un bosque ya en llamas, con humo y rayos de luz."], ["El humo", "Dos nubes de humo, una blanca y una negra, suman profundidad y oscurecen el cielo."], ["La casa", "Una casa en llamas, recortada de su foto, entra a la derecha del bosque."], ["El fuego", "Dos fuegos más, sacados de otra foto, para que el incendio rodee a la escena."], ["La chica del diario", "Una chica sentada leyendo, recortada de una foto de calle, se apoya sobre una roca cubierta de musgo."], ["El tronco y la silla", "Un tronco quemado que enmarca la escena y una silla donde el diario ya se prendió fuego."], ["La ardilla", "Un animal tranquilo en medio del desastre: la única que parece no enterarse."], ["El retrato", "Entra la segunda chica, mucho más grande, que se funde con el paisaje como doble exposición."], ["Niebla, luz y color", "Se suma la niebla blanca, el fuego de fondo y los ajustes de color. La escena queda como una sola imagen de doble exposición."]], ims = [...document.querySelectorAll('#vista img')], rot = document.getElementById('rot'), pt = document.getElementById('pt');
-  let k = 0, tm = null, auto = true;
-  const bs = [...pt.children];
-  function ir(i) { k = (i + TX.length) % TX.length; ims.forEach((m, j) => m.classList.toggle('on', j === k)); bs.forEach((b, j) => b.classList.toggle('on', j === k)); rot.innerHTML = `<b>${k + 1}/${TX.length}</b>${TX[k][0]}`; document.getElementById('texto-paso').textContent = TX[k][1]; }
-  document.getElementById('pa').addEventListener('click', () => { auto = false; ir(k - 1); }); document.getElementById('ps').addEventListener('click', () => { auto = false; ir(k + 1); });
-  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && auto && !tm) tm = setInterval(() => { if (!auto) { clearInterval(tm); return; } if (k >= TX.length - 1) { clearInterval(tm); auto = false; return; } ir(k + 1); }, 2800); })).observe(document.getElementById('vista'));
-  ir(0);
-})();
+
 </script>
 <script>
   (() => { // el objeto sube suavemente al scrollear (solo escritorio)
@@ -246,6 +255,23 @@ document.querySelectorAll('.lupa-caja').forEach(box => {
       if (luz(h)) h.style.setProperty('--tc', getComputedStyle(h.closest('.intro,body')).getPropertyValue('--ac') || '');
     });
   })();
+</script>
+<script>
+(() => { // Armá la escena: se desliza para sumar capas (mismo recurso que Countdown to Extinction)
+  const CAPAS = [["El bosque", "La base: una foto de un bosque ya en llamas, con humo y rayos de luz."], ["El humo", "Dos nubes de humo, una blanca y una negra, suman profundidad y oscurecen el cielo."], ["La casa", "Una casa en llamas, recortada de su foto, entra a la derecha del bosque."], ["El fuego", "Dos fuegos más, sacados de otra foto, para que el incendio rodee a la escena."], ["La chica del diario", "Una chica sentada leyendo, recortada de una foto de calle, se apoya sobre una roca cubierta de musgo."], ["El tronco y la silla", "Un tronco quemado que enmarca la escena y una silla donde el diario ya se prendió fuego."], ["La ardilla", "Un animal tranquilo en medio del desastre: la única que parece no enterarse."], ["El retrato", "Entra la segunda chica, mucho más grande, que se funde con el paisaje como doble exposición."], ["Niebla, luz y color", "Se suma la niebla blanca, el fuego de fondo y los ajustes de color. La escena queda como una sola imagen de doble exposición."]], SRC = ["img/fm/pasos-ll/p1.jpg", "img/fm/pasos-ll/p2.jpg", "img/fm/pasos-ll/p3.jpg", "img/fm/pasos-ll/p4.jpg", "img/fm/pasos-ll/p5.jpg", "img/fm/pasos-ll/p6.jpg", "img/fm/pasos-ll/p7.jpg", "img/fm/pasos-ll/p8.jpg", "img/fm/pasos-ll/p9.jpg"];
+  const lienzo = document.getElementById('lienzo'), rango = document.getElementById('rango'), pasosEl = document.getElementById('pasos'), paso = document.getElementById('paso');
+  lienzo.innerHTML = CAPAS.map((c, i) => `<img src="${SRC[i]}" alt="Paso ${i + 1}: ${c[0].toLowerCase()}" ${i > 1 ? 'loading="lazy"' : ''}>`).join('');
+  const imgs = [...lienzo.children], N = CAPAS.length - 1; rango.max = N;
+  pasosEl.innerHTML = CAPAS.map((c, i) => `<button type="button" data-i="${i}">${i + 1}. ${c[0]}</button>`).join('');
+  let anim = 0;
+  function ver(v) { imgs.forEach((im, i) => { im.style.opacity = i === 0 ? 1 : Math.max(0, Math.min(1, v - (i - 1))); });
+    const k = Math.round(v); pasosEl.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-current', String(i === k))); paso.textContent = CAPAS[k][1]; }
+  rango.addEventListener('input', () => { cancelAnimationFrame(anim); ver(+rango.value); });
+  function ir(a, b, dur) { cancelAnimationFrame(anim); const t0 = performance.now(); const f = ts => { const x = Math.min(1, (ts - t0) / dur), e = x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; const v = a + (b - a) * e; rango.value = v; ver(v); if (x < 1) anim = requestAnimationFrame(f); }; anim = requestAnimationFrame(f); }
+  pasosEl.addEventListener('click', e => { const b = e.target.closest('button'); if (b) ir(+rango.value, +b.dataset.i, 900); });
+  ver(0);
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); setTimeout(() => { if (+rango.value === 0) ir(0, N, 1400 * N); }, 700); } }, { threshold: .6 }).observe(lienzo);
+})();
 </script>
 <script src="obra.js?v=14"></script>
 <script defer src="footer.js?v=12"></script>
