@@ -83,7 +83,7 @@
   .intro { position:relative; min-height:100svh; background:#f4efe6; color:#2e2a26; overflow:hidden; }
   .intro .migas { position:absolute; left:3.7vw; top:3vmin; z-index:5; font:400 12px/1 "ArchivoBtn",sans-serif; text-transform:uppercase; letter-spacing:.1em; opacity:.8; }
   .intro .migas a { text-decoration:none; } .intro .migas i { font-style:normal; margin:0 .7em; opacity:.5; }
-  .intro .gig { position:absolute; left:3vw; top:clamp(70px,13vh,140px); z-index:1; font:800 19.5vw/.8 "BC",sans-serif; text-transform:uppercase; color:var(--ac); filter:url(#pica2); letter-spacing:-.005em; white-space:nowrap; animation:entra .9s cubic-bezier(.2,.8,.2,1) both; }
+  .intro .gig { position:absolute; left:3vw; top:clamp(70px,13vh,140px); z-index:1; font:800 14vw/.8 "BC",sans-serif; text-transform:uppercase; color:var(--ac); filter:url(#pica2); letter-spacing:-.005em; white-space:nowrap; animation:entra .9s cubic-bezier(.2,.8,.2,1) both; }
   @keyframes entra { from { translate:-14vw 0; opacity:0; } }
   .intro .et { position:absolute; left:3.7vw; bottom:7vh; z-index:4; max-width:30em; font:400 clamp(16px,1.3vw,19px)/1.45 "Barlow",sans-serif; }
   .intro .et b { display:block; font:600 12px/1 "ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; margin-bottom:.8em; opacity:.75; }
@@ -100,8 +100,8 @@
   @keyframes late { 0%,100% { scale:1; } 12% { scale:1.28; } 24% { scale:1; } 36% { scale:1.18; } 48% { scale:1; } }
   @media (min-width:768px) { .cel-w.vuelo { position:fixed; transform-origin:0 0; z-index:20; } }
   @media (max-width:767px) {
-    .intro .gig { top:96px; }
-    .cel-w { left:6vw; top:30vh; width:88vw; }
+    .intro .gig { top:96px; font-size:25vw; }
+    .cel-w { left:6vw; top:36vh; width:88vw; }
     .intro .et { bottom:13vh; right:4vw; max-width:none; left:3.7vw; }
   }
   @media (prefers-reduced-motion:reduce) { .intro .gig, .cel-w .celimg, .cel-w .pill, .cel-w .pill svg, .cel-w .hz i { animation:none; } }
@@ -145,7 +145,7 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pica2"><feTurbulence type="fractalNoise" baseFrequency=".32" numOctaves="2" seed="6" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  22 0 0 0 -15.4" result="h"/><feComposite in="SourceGraphic" in2="h" operator="out" result="p"/><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="p" in2="w" scale="5"/></filter></svg>
 <section class="intro" aria-label="Sharenting">
   <nav class="migas" aria-label="Dónde estás"><a href="trabajos.html#todo">Trabajos</a><i>/</i><a href="trabajos.html#campa%C3%B1a">Campaña</a><i>/</i><span aria-current="page">Sharenting</span></nav>
-  <h2 class="gig" aria-label="Sharenting">Sharenting</h2>
+  <h2 class="gig" aria-label="Sharenting">Sha-<br>renting</h2>
   <div class="cel-w" aria-hidden="true">
     <img class="celimg" src="img/sh/frag/celular.webp" alt="" width="1500" height="782">
     <div class="hz" id="hz"></div>
@@ -163,7 +163,7 @@
 </header>
 
 <section class="que">
-  <h2 class="tit" aria-label="Qué es el sharenting">Qué es el <span class="gv" data-grad="sha-" aria-hidden="true">sha-</span><br><span class="gv" data-grad="renting" aria-hidden="true">renting</span></h2>
+  <h2 class="tit">Qué es el<br><span class="gv" data-grad="sharenting">sharenting</span></h2>
   <div class="izq">
     <p class="ec">Share <em>+</em> parenting</p>
     <p class="defi">Publicar fotos de hijos menores en redes, casi siempre sin pedirles permiso.</p>
