@@ -91,6 +91,9 @@
     .obj-w { left:6vw; top:calc(96px + var(--n) * .8 * var(--fsm) + 4vh); width:min(88vw, calc(34svh * var(--r))); }
     .intro .et { bottom:13vh; right:4vw; max-width:none; }
   }
+  .obj-w .obj { box-shadow:none; border-radius:0; rotate:0deg; transform-origin:50% 100%; filter:drop-shadow(0 18px 20px rgba(46,42,38,.22)); animation:llegan 1s cubic-bezier(.2,.8,.2,1) .2s both, camina 1.3s ease-in-out 1.2s infinite alternate; }
+  @keyframes llegan { from { opacity:0; transform:translateX(12vw) } to { opacity:1; transform:none } }
+  @keyframes camina { from { transform:translateY(0) rotate(-1.2deg) } to { transform:translateY(-2.4%) rotate(1.2deg) } }
   @media (prefers-reduced-motion:reduce) { .intro .gig, .obj-w .obj { animation:none; } }
 
   /* ---- títulos de sección en el modelo Lobo: BC en mayúsculas + última palabra con pesos mezclados ---- */
@@ -117,10 +120,10 @@
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pica2"><feTurbulence type="fractalNoise" baseFrequency=".32" numOctaves="2" seed="6" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  22 0 0 0 -15.4" result="h"/><feComposite in="SourceGraphic" in2="h" operator="out" result="p"/><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="p" in2="w" scale="5"/></filter></svg>
-<section class="intro" aria-label="The Egg Lab" style="--ac:#8bc21f;--ac2:#b6e05a;--n:2;--fsd:15.43vw;--fsm:24.00vw;--r:2.5000">
+<section class="intro" aria-label="The Egg Lab" style="--ac:#8bc21f;--ac2:#b6e05a;--n:2;--fsd:15.43vw;--fsm:24.00vw;--r:1.4706">
   <nav class="migas" aria-label="Dónde estás"><a href="trabajos.html#todo">Trabajos</a><i>/</i><a href="trabajos.html#editorial">Editorial</a><i>/</i><span aria-current="page">The Egg Lab</span></nav>
   <h2 class="gig" aria-label="The Egg Lab">The<br>Egg Lab</h2>
-  <div class="obj-w" aria-hidden="true"><img class="obj" src="img/egg/banner.jpg" alt="" width="2750" height="1100"></div>
+  <div class="obj-w" aria-hidden="true"><img class="obj" src="img/egg/baguette.webp" alt="" width="1400" height="952"></div>
   <p class="et"><b>Editorial · InDesign · Photoshop</b>Cuando el brunch y el CrossFit se cruzan. Rediseñé la carta de un restaurante real de Barcelona como si fuera un box: cada plato es una rutina, cada bebida un recovery y cada visita una experiencia «RX». Un menú y un insert para una marca que come «con ganas, con actitud y con huevos».</p>
 </section>
 
