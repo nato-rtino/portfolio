@@ -226,9 +226,9 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-l]')
     vec2 c=vec2(.5), q=(v-c); q.y/=asp*0.0+1.; q.x*=1.; 
     float ca=cos(rot), sa=sin(rot); q=vec2(ca*q.x+sa*q.y/asp*asp, -sa*q.x+ca*q.y);
     float irr = 1.+k*.5*(fbm(q*2.4+4.)-.5);
-    float s = mix(1., .4, k)*irr;
+    float s = mix(1., .4, k)*(1.+(irr-1.)*.4);
     vec2 w = (vec2(fbm(q*1.6+1.7), fbm(q*1.6+9.2))-.5)*.1*k;
-    vec2 u = c + q/s + w;
+    vec2 u = c + vec2(q.x/(s*mix(1.,1.5,k)), q.y/s) + w;
     float e=.004;
     float h0=H(q), hx=H(q+vec2(e,0.)), hy=H(q+vec2(0.,e));
     vec2 g=vec2(hx-h0,hy-h0)/e;
@@ -241,7 +241,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-l]')
     vec3 col = t.rgb*sh*mix(1.,.9,k);
     col += t.a*pow(max(li,0.),6.)*.08*cr;
     vec2 pa=(v-c)*vec2(1.,asp);
-    float Rr = mix(1.2, .245, smoothstep(0.,.9,k)) * (1.+.2*k*(fbm(pa*3.4+2.)-.5));
+    float Rr = mix(1.2, .245, smoothstep(0.,.9,k)) * (1.+.15*k*(fbm(pa*3.4+2.)-.5));
     float d = length(pa)/Rr;
     float m = 1. - smoothstep(.93, 1., d);
     float round_ = mix(1., 1. - .42*pow(clamp(d,0.,1.),2.4), smoothstep(.15,.9,k));
