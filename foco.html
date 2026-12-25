@@ -50,7 +50,31 @@
     .obj-w { left:6vw; top:calc(96px + var(--n) * .8 * var(--fsm) + 4vh); width:min(88vw, calc(34svh * var(--r))); }
     .intro .et { bottom:13vh; right:4vw; max-width:none; }
   }
-  @media (prefers-reduced-motion:reduce) { .intro .gig, .obj-w .obj { animation:none; } }
+
+  .obj-w .znf { display:block; width:100%; height:auto; overflow:visible; }
+  .znf * { fill:none; stroke:#2e2a26; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; }
+  .znf .znln { stroke-dasharray:1 1; stroke-dashoffset:1; }
+  .znf .znsh { animation:z-dib 12s cubic-bezier(.5,.1,.3,1) .2s infinite backwards; }
+  .znf .znfo { stroke-width:1.6; stroke-dasharray:5 5; stroke-dashoffset:0; opacity:0; transform-box:fill-box; animation:z-fo 12s ease-out .2s infinite backwards; }
+  .znf .znv { transform-origin:top; } .znf .znhz { transform-origin:left; }
+  .znf .znfo:nth-of-type(3) { animation-delay:.45s; } .znf .znfo:nth-of-type(4) { animation-delay:.7s; } .znf .znhz { animation-delay:.95s; }
+  .znf .zndd { opacity:0; stroke-width:2; animation:z-dd 12s ease-out calc(.2s + var(--k) * .22s) infinite backwards; }
+  .znf .znci { stroke:var(--ac); stroke-width:3; }
+  .znf .zncut { stroke:var(--ac); stroke-width:5; animation:z-cut 12s cubic-bezier(.5,.1,.3,1) .2s infinite backwards; }
+  .znf .znh { transform-box:view-box; transform-origin:200px 150px; animation:z-hoja 12s ease-in-out .2s infinite backwards; }
+  .znf .znl { opacity:0; animation:z-libro 12s linear .2s infinite backwards; }
+  .znf .znp { transform-box:view-box; transform-origin:200px 235px; animation:z-pg 12s cubic-bezier(.4,0,.2,1) .2s infinite backwards; }
+  .znf .znpr { animation:z-pgr 12s ease-out .2s infinite backwards; }
+  .znf .znci2 { stroke:var(--ac); stroke-width:3; }
+  @keyframes z-dib { 0% { stroke-dashoffset:1; } 10%,100% { stroke-dashoffset:0; } }
+  @keyframes z-fo { 0%,8% { opacity:0; transform:scale(0,0); } 9% { opacity:1; } 20%,100% { opacity:1; transform:none; } }
+  @keyframes z-dd { 0%,16% { opacity:0; } 22%,100% { opacity:1; } }
+  @keyframes z-cut { 0%,32% { stroke-dashoffset:1; } 42%,100% { stroke-dashoffset:0; } }
+  @keyframes z-hoja { 0%,54% { transform:none; opacity:1; } 62%,100% { transform:scale(.45) rotate(-6deg); opacity:0; } }
+  @keyframes z-libro { 0%,56% { opacity:0; } 58%,92% { opacity:1; } 99%,100% { opacity:0; } }
+  @keyframes z-pg { 0%,64% { transform:none; } 78%,100% { transform:rotate(var(--a)); } }
+  @keyframes z-pgr { 0%,57% { stroke-dashoffset:1; } 66%,100% { stroke-dashoffset:0; } }
+  @media (prefers-reduced-motion:reduce) { .intro .gig, .obj-w .obj { animation:none; } .znf .znln, .znf .znfo, .znf .zndd, .znf .znh, .znf .znl, .znf .znp, .znf .znpr { animation:none !important; } .znf .znln { stroke-dashoffset:0; } .znf .znfo, .znf .zndd { opacity:1; } .znf .znl { display:none; } }
 
   /* ---- títulos de sección en el modelo Lobo: BC en mayúsculas + última palabra con pesos mezclados ---- */
   .pal { display:inline-block; white-space:nowrap; margin-right:.28em; } .pal b { font-weight:inherit; display:inline-block; font-variation-settings:"wdth" 68, "wght" var(--w); }
@@ -76,10 +100,10 @@
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pica2"><feTurbulence type="fractalNoise" baseFrequency=".32" numOctaves="2" seed="6" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  22 0 0 0 -15.4" result="h"/><feComposite in="SourceGraphic" in2="h" operator="out" result="p"/><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="p" in2="w" scale="5"/></filter></svg>
-<section class="intro" aria-label="Foco" style="--ac:#83bc24;--ac2:#b9e967;--n:1;--fsd:17.00vw;--fsm:24.00vw;--r:2.5000">
+<section class="intro" aria-label="Foco" style="--ac:#83bc24;--ac2:#b9e967;--n:1;--fsd:17.00vw;--fsm:24.00vw;--r:1.3333">
   <nav class="migas" aria-label="Dónde estás"><a href="trabajos.html#todo">Trabajos</a><i>/</i><a href="trabajos.html#identidad">Identidad</a><i>/</i><span aria-current="page">Foco</span></nav>
   <h2 class="gig" aria-label="Foco">Foco</h2>
-  <div class="obj-w" aria-hidden="true"><img class="obj" src="img/foco/banner.jpg" alt="" width="1800" height="720"></div>
+  <div class="obj-w" aria-hidden="true"><svg class="znf" viewBox="0 0 400 300" role="img" aria-label=""><g class="znh"><path class="znln znsh" pathLength="1" d="M20 60H380V240H20Z"/><path class="znln znfo znv" pathLength="1" d="M110 60V240"/><path class="znln znfo znv" pathLength="1" d="M200 60V240"/><path class="znln znfo znv" pathLength="1" d="M290 60V240"/><path class="znln znfo znhz" pathLength="1" d="M20 150H380"/><g class="zndd" style="--k:0"><path d="M34 122h46M34 132h58M34 142h34"/></g><g class="zndd" style="--k:1"><path d="M124 122h46M124 132h58M124 142h34"/></g><g class="zndd" style="--k:2"><path d="M214 122h46M214 132h58M214 142h34"/></g><g class="zndd" style="--k:3"><path d="M304 122h46M304 132h58M304 142h34"/></g><g class="zndd" style="--k:4"><path d="M34 212h46M34 222h58M34 232h34"/></g><g class="zndd" style="--k:5"><path d="M124 212h46M124 222h58M124 232h34"/></g><g class="zndd" style="--k:6"><path d="M214 212h46M214 222h58M214 232h34"/></g><g class="zndd" style="--k:7"><path d="M304 212h46M304 222h58M304 232h34"/></g><circle class="zndd znci" style="--k:0" cx="65" cy="95" r="17"/><circle class="zndd znci" style="--k:1" cx="65" cy="95" r="8"/><path class="znln zncut" pathLength="1" d="M110 150H290"/></g><g class="znl"><g class="znp" style="--a:-22deg;--k:0"><rect class="znln znpr" pathLength="1" x="150" y="70" width="100" height="150" rx="3"/><path d="M168 110h64M168 122h50M168 134h58"/></g><g class="znp" style="--a:-8deg;--k:1"><rect class="znln znpr" pathLength="1" x="150" y="70" width="100" height="150" rx="3"/><path d="M168 110h64M168 122h50M168 134h58"/></g><g class="znp" style="--a:8deg;--k:2"><rect class="znln znpr" pathLength="1" x="150" y="70" width="100" height="150" rx="3"/><path d="M168 110h64M168 122h50M168 134h58"/></g><g class="znp" style="--a:22deg;--k:3"><rect class="znln znpr" pathLength="1" x="150" y="70" width="100" height="150" rx="3"/><circle class="znci2" cx="200" cy="120" r="20"/><circle class="znci2" cx="200" cy="120" r="9"/><path d="M168 170h64M168 182h48"/></g></g></svg></div>
   <p class="et"><b>Identidad · Photoshop</b>Foco es una agencia de diseño ficticia. Esta es su identidad en cuatro piezas: un fanzine de una hoja A3 que se pliega en librito, la papelería, tres postales y un díptico que se abre.</p>
 </section>
 
