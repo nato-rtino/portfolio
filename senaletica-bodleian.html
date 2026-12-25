@@ -213,6 +213,14 @@
     .proc-i .duo .lam { grid-column:2; grid-row:1 / span 2; align-self:start; }
   }
   /*raiz-ac*/ :root { --ac:#1f3dff; --ac2:#1f3dff; }
+
+  /* ---- pictograma del matafuegos: cae y se divide al scrollear (cuatro formas independientes) ---- */
+  .picto-m { position:absolute; left:64vw; top:52vh; z-index:2; margin:0; color:#1f3dff; }
+  .picto-m-svg { display:block; height:34vh; width:auto; overflow:visible; }
+  .picto-m figcaption { margin-top:1.2vh; font:600 12px/1 "ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; color:#2e2a26; opacity:.75; }
+  .picto-m .pz { transform-box:fill-box; transform-origin:center; transform:translate(calc(var(--dx) * var(--p,0) * 1px), calc(var(--dy) * var(--p,0) * 1px)) rotate(calc(var(--r) * var(--p,0) * 1deg)); }
+  .pz1 { --dx:0; --dy:30; --r:-3; } .pz2 { --dx:30; --dy:70; --r:28; } .pz3 { --dx:-38; --dy:52; --r:-34; } .pz4 { --dx:34; --dy:105; --r:42; }
+  @media (max-width:767px) { .picto-m { left:auto; right:7vw; top:61vh; } .picto-m-svg { height:19vh; } .picto-m figcaption { font-size:11px; } }
 </style>
 </head>
 <body>
@@ -221,6 +229,7 @@
   <nav class="migas" aria-label="Dónde estás"><a href="trabajos.html#todo">Trabajos</a><i>/</i><a href="trabajos.html#identidad">Identidad</a><i>/</i><span aria-current="page">Bodleian × Babel</span></nav>
   <h2 class="gig" aria-label="Bodleian por Babel">Bodleian<br>por Babel</h2>
   <div class="obj-w" aria-hidden="true"><img class="obj" src="img/bab/banner.jpg" alt="" width="2750" height="1100"></div>
+  <figure class="picto-m"><svg class="picto-m-svg" viewBox="146 100 90 148" role="img" aria-label="Pictograma: matafuegos" fill="currentColor"><path d="M195.8,224.91v8.65h34.37v8.64h-60.53v-77.81c0-17.3,17.3-27.89,26-27.91l-.03,10.59,8.59.05.03-10.59c8.64-.03,25.94,10.56,25.94,27.86v60.52h-34.37Z" class="pz pz1"/><polygon points="221.52 112.51 221.52 121.37 204.23 121.37 204.23 129.8 195.58 129.8 195.58 112.51 221.52 112.51" class="pz pz2"/><path d="M158.18,144.28l-6.42-6.42c10.67-10.6,24.47-18.37,43.83-19.94v9.23c-13.82,1.31-26.24,6.21-37.41,17.13Z" class="pz pz3"/><rect x="204.23" y="129.8" width="17.29" height="8.65" class="pz pz4"/></svg><figcaption>Pictograma · Matafuegos</figcaption></figure>
   <p class="et"><b>Identidad</b></p>
 </section>
 <section class="fic-n">
@@ -431,6 +440,11 @@ vis.addEventListener('click', e => { if (e.target === vis) cerrar(); });
       if (luz(h)) h.style.setProperty('--tc', getComputedStyle(h.closest('.intro,body')).getPropertyValue('--ac') || '');
     });
   })();
+</script>
+<script>
+  (() => { const m = document.querySelector('.picto-m'); if (!m || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    const act = () => m.style.setProperty('--p', Math.min(1, Math.max(0, scrollY / (innerHeight * .8))).toFixed(3));
+    addEventListener('scroll', () => requestAnimationFrame(act), { passive:true }); act(); })();
 </script>
 <script src="obra.js?v=14"></script>
 <script defer src="footer.js?v=12"></script>
