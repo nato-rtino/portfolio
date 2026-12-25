@@ -132,6 +132,18 @@
   .obj-w .obj { border-radius:0 !important; box-shadow:none !important; filter:drop-shadow(0 22px 22px rgba(46,42,38,.35)); rotate:0deg; animation:cae 1.5s cubic-bezier(.3,.1,.3,1) .2s both !important; }
   @keyframes cae { 0% { translate:0 -120vh; rotate:-16deg; opacity:1; } 55% { translate:0 0; rotate:5deg; } 70% { translate:0 -7vh; rotate:-2deg; } 85% { translate:0 0; rotate:2deg; } 100% { translate:0 0; rotate:2.5deg; } }
   @media (max-width:767px) { .obj-w { left:auto !important; right:8vw !important; top:auto !important; width:min(70vw, calc(40svh * var(--r))) !important; } }
+
+  /* ---- Peluchicidio: la bolsa de evidencia flota como bajo una luz de escena, con un brillo que recorre el plástico ---- */
+  .obj-w { rotate:2.5deg; animation:flota 7s ease-in-out infinite; }
+  .obj-w .obj { animation:aparece 1.1s cubic-bezier(.2,.8,.2,1) .2s both !important; rotate:0deg !important; }
+  @keyframes aparece { from { opacity:0; scale:.94; } }
+  @keyframes flota { 0%,100% { translate:0 0; rotate:2.5deg; } 25% { translate:.4vw -1.4vh; rotate:1.4deg; } 50% { translate:0 -2.2vh; rotate:3.2deg; } 75% { translate:-.4vw -.9vh; rotate:1.8deg; } }
+  .obj-w::after { content:""; position:absolute; inset:0; pointer-events:none;
+    -webkit-mask:url("img/fotolibro/frag/bolsa.webp") center / 100% 100% no-repeat; mask:url("img/fotolibro/frag/bolsa.webp") center / 100% 100% no-repeat;
+    background:linear-gradient(108deg, transparent 38%, rgba(255,255,255,.85) 50%, transparent 62%) 130% 0 / 260% 100% no-repeat;
+    animation:brillo 6s ease-in-out 1.6s infinite; mix-blend-mode:soft-light; }
+  @keyframes brillo { 0% { background-position:130% 0; } 38%,100% { background-position:-30% 0; } }
+  @media (prefers-reduced-motion:reduce) { .obj-w, .obj-w::after, .obj-w .obj { animation:none !important; } }
 </style>
 </head>
 <body>
@@ -278,16 +290,6 @@ addEventListener('DOMContentLoaded', () => { const it = [{ src:'img/fotolibro/pg
       h.innerHTML = (ps.length ? ps.join(' ') + ' ' : '') + `<span class="gv" aria-hidden="true"><span class="pal">${l.map((c, k) => `<b style="--w:${l.length < 3 ? 500 : peso(k / (l.length - 1))}">${c}</b>`).join('')}</span></span>`;
       if (luz(h)) h.style.setProperty('--tc', getComputedStyle(h.closest('.intro,body')).getPropertyValue('--ac') || '');
     });
-  })();
-</script>
-<script>
-  (() => { // la bolsa sigue cayendo, más rápido que la página, y se desvanece
-    const o = document.querySelector('.obj-w'), mq = matchMedia('(min-width:768px)'), rm = matchMedia('(prefers-reduced-motion:reduce)');
-    if (!o) return;
-    const act = () => { if (!mq.matches || rm.matches) { o.style.transform = ''; o.style.opacity = ''; return; }
-      const s = scrollY, k = Math.min(1, s / (innerHeight * .9));
-      o.style.transform = `translateY(${(s * .55).toFixed(1)}px) rotate(${(k * 9).toFixed(2)}deg)`; o.style.opacity = (1 - k).toFixed(3); };
-    addEventListener('scroll', () => requestAnimationFrame(act), { passive:true }); addEventListener('resize', act); act();
   })();
 </script>
 <script src="obra.js?v=14"></script>
