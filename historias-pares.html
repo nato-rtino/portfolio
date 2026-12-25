@@ -150,7 +150,7 @@
   .intro .gig .l2 { animation-delay:.1s; } .intro .gig .l3 { animation-delay:.2s; }
   @keyframes entra { from { translate:-14vw 0; opacity:0; } }
   .intro .frs { position:absolute; inset:0; z-index:2; pointer-events:none; }
-  .intro .fr { position:absolute; height:auto; rotate:var(--r,0deg); filter:drop-shadow(0 16px 20px rgba(46,42,38,.28)); will-change:transform; animation:armar 1.3s cubic-bezier(.2,.8,.2,1) .3s both; }
+  .intro .fr { position:absolute; width:auto; height:auto; rotate:var(--r,0deg); filter:drop-shadow(0 16px 20px rgba(46,42,38,.28)); will-change:transform; animation:armar 1.3s cubic-bezier(.2,.8,.2,1) .3s both; }
   @keyframes armar { from { translate:var(--dx) var(--dy); opacity:0; rotate:calc(var(--r) + 40deg); scale:1.35; } }
   .intro .et { position:absolute; left:3.7vw; bottom:7vh; z-index:4; max-width:30em; font:400 clamp(16px,1.3vw,19px)/1.45 "Barlow",sans-serif; }
   .intro .et b { display:block; font:600 12px/1 "ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; margin-bottom:.8em; opacity:.75; }
@@ -188,14 +188,25 @@
   .ficha .f-der div:last-child::after { content:""; position:absolute; left:0; right:0; bottom:0; height:10px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 12' preserveAspectRatio='none'%3E%3Cpath d='M2 5 C 90 9, 170 2, 250 6 S 360 4, 398 7' fill='none' stroke='%232e2a26' stroke-width='1.5' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat; }
   @media (max-width:767px) { .ficha { display:block; } .ficha .f-der { margin-top:10vw; } .ficha .f-der div { grid-template-columns:minmax(0,.38fr) minmax(0,1fr); padding:4vw 0; } .ficha dt { font-size:22vw; } }
 
-  /* piezas sueltas */
-  .sueltas { position:relative; background:#f4efe6; color:#2e2a26; padding:0 var(--pad) 14vh; overflow:hidden; }
-  .sueltas .mano2 { display:block; font:400 clamp(20px,1.9vw,28px)/1 "Hypercrack",cursive; text-transform:uppercase; color:var(--rojo); rotate:-2deg; transform-origin:left; margin-bottom:2vw; }
-  .sueltas .tira { display:flex; align-items:center; justify-content:space-between; gap:2vw; flex-wrap:wrap; }
-  .sueltas img { display:block; height:auto; filter:drop-shadow(0 14px 18px rgba(46,42,38,.25)); }
-  .sueltas img:nth-child(1) { width:15%; rotate:-4deg; } .sueltas img:nth-child(2) { width:11%; rotate:3deg; translate:0 -8%; } .sueltas img:nth-child(3) { width:21%; rotate:-2deg; }
-  .sueltas img:nth-child(4) { width:13%; rotate:5deg; translate:0 6%; } .sueltas img:nth-child(5) { width:16%; rotate:-3deg; } .sueltas img:nth-child(6) { width:9%; rotate:2deg; }
-  @media (max-width:767px) { .sueltas .tira { gap:5vw 3vw; } .sueltas img:nth-child(n) { width:30%; } .sueltas img:nth-child(6) { width:22%; } }
+  /* piezas sueltas: cinta que pasa en loop */
+  .sueltas { position:relative; background:#f4efe6; color:#2e2a26; padding:5vh 0 12vh; overflow:hidden; }
+  .sueltas .mano2 { display:block; padding:0 var(--pad); font:400 clamp(20px,1.9vw,28px)/1 "Hypercrack",cursive; text-transform:uppercase; color:var(--rojo); rotate:-2deg; transform-origin:left; margin-bottom:3vw; }
+  .sueltas .carril { display:flex; align-items:center; gap:5vw; width:max-content; padding:3vw 0; animation:pasan 60s linear infinite; }
+  .sueltas .carril:hover { animation-play-state:paused; }
+  .sueltas img { display:block; flex:none; width:auto; height:clamp(170px,23vw,340px); filter:drop-shadow(0 14px 18px rgba(46,42,38,.25)); }
+  .sueltas img:nth-child(4n+1) { rotate:-4deg; } .sueltas img:nth-child(4n+2) { rotate:3deg; translate:0 -5%; } .sueltas img:nth-child(4n+3) { rotate:-2deg; } .sueltas img:nth-child(4n) { rotate:5deg; translate:0 5%; }
+  @keyframes pasan { to { transform:translateX(-50%); } }
+  @media (max-width:767px) { .sueltas img { height:46vw; } }
+  @media (prefers-reduced-motion:reduce) { .sueltas { overflow-x:auto; } .sueltas .carril { animation:none; } }
+
+  /* títulos al estilo del Lobo: BC con la palabra acento en peso variable */
+  :root { --ac:#ec4424; }
+  .impreso { padding:clamp(70px,14vh,150px) 0 clamp(8px,2vmin,24px); }
+  .impreso h2, .plano h2 { padding:0 var(--pad); font:800 clamp(52px,9.4vw,160px)/.86 "BC",sans-serif; text-transform:uppercase; letter-spacing:-.005em; margin-bottom:.35em; opacity:1; }
+  .impreso h2 .gr, .plano h2 .gr { font-size:1.02em; line-height:.86; letter-spacing:0; }
+  .plano { padding:clamp(70px,14vh,150px) 0 8vmin; }
+  .plano > p { padding:0 var(--pad); margin:0 0 3vh; font:400 clamp(16px,1.3vw,19px)/1.45 "Barlow",sans-serif; text-align:left; }
+  @media (max-width:700px) { .plano h2 { padding:0 var(--pad); font:800 clamp(52px,9.4vw,160px)/.86 "BC",sans-serif; text-transform:uppercase; opacity:1; } .plano { padding:12vh 0 8vh; } }
 </style>
 </head>
 <body>
@@ -227,9 +238,7 @@
 
 <section class="sueltas" aria-label="Piezas sueltas">
   <span class="mano2">piezas sueltas de la bioferia</span>
-  <div class="tira" aria-hidden="true">
-    <img src="img/bio/frag/jeans.webp" alt="" loading="lazy" width="917" height="1051"><img src="img/bio/frag/bolsa.webp" alt="" loading="lazy" width="730" height="1047"><img src="img/bio/frag/ala.webp" alt="" loading="lazy" width="1067" height="920"><img src="img/bio/frag/alambre.webp" alt="" loading="lazy" width="707" height="999"><img src="img/bio/frag/sellos.webp" alt="" loading="lazy" width="791" height="749"><img src="img/bio/frag/tablero.webp" alt="" loading="lazy" width="618" height="873">
-  </div>
+  <div class="carril" aria-hidden="true"><img src="img/bio/frag/jeans.webp" alt="" loading="lazy" width="917" height="1051"><img src="img/bio/frag/bolsa.webp" alt="" loading="lazy" width="730" height="1047"><img src="img/bio/frag/ala.webp" alt="" loading="lazy" width="1067" height="920"><img src="img/bio/frag/alambre.webp" alt="" loading="lazy" width="707" height="999"><img src="img/bio/frag/sellos.webp" alt="" loading="lazy" width="791" height="749"><img src="img/bio/frag/tablero.webp" alt="" loading="lazy" width="618" height="873"><img src="img/bio/frag/jeans.webp" alt="" width="917" height="1051"><img src="img/bio/frag/bolsa.webp" alt="" width="730" height="1047"><img src="img/bio/frag/ala.webp" alt="" width="1067" height="920"><img src="img/bio/frag/alambre.webp" alt="" width="707" height="999"><img src="img/bio/frag/sellos.webp" alt="" width="791" height="749"><img src="img/bio/frag/tablero.webp" alt="" width="618" height="873"></div>
 </section>
 
 <div class="barra"><nav class="migas" aria-label="Dónde estás"><a href="trabajos.html#todo">Trabajos</a><i>/</i><a href="trabajos.html#campa%C3%B1a">Campaña</a><i>/</i><span aria-current="page">Historias pares & dispares</span></nav></div>
@@ -279,7 +288,7 @@
 </section>
 
 <section class="impreso" aria-label="El librito impreso de verdad">
-  <h2>Así quedó impreso</h2>
+  <h2>Así quedó <span class="gr" data-grad="impreso">impreso</span></h2>
   <p>Lo imprimí, lo recorté y lo armé a mano: el acordeón, los troqueles, los bolsillos y el pop-up funcionan de verdad. Estas son fotos del librito real.</p>
   <div class="ri-tira" id="riTira"><button type="button" class="ri" data-i="0"><img src="img/bio/real/r01.webp" alt="Librito impreso: La portada, recortada a mano" loading="lazy" width="1086" height="1448"><span>La portada, recortada a mano</span></button><button type="button" class="ri" data-i="1"><img src="img/bio/real/r02.webp" alt="Librito impreso: Coexistencia: las reglas" loading="lazy" width="1086" height="1448"><span>Coexistencia: las reglas</span></button><button type="button" class="ri" data-i="2"><img src="img/bio/real/r03.webp" alt="Librito impreso: Instrucciones extendidas" loading="lazy" width="1086" height="1448"><span>Instrucciones extendidas</span></button><button type="button" class="ri" data-i="3"><img src="img/bio/real/r04.webp" alt="Librito impreso: El acordeón, en detalle" loading="lazy" width="1086" height="1448"><span>El acordeón, en detalle</span></button><button type="button" class="ri" data-i="4"><img src="img/bio/real/r05.webp" alt="Librito impreso: Pop-up de líneas" loading="lazy" width="1086" height="1448"><span>Pop-up de líneas</span></button><button type="button" class="ri" data-i="5"><img src="img/bio/real/r06.webp" alt="Librito impreso: Las solapas" loading="lazy" width="1086" height="1448"><span>Las solapas</span></button><button type="button" class="ri" data-i="6"><img src="img/bio/real/r07.webp" alt="Librito impreso: La bolsa desplegable" loading="lazy" width="1086" height="1448"><span>La bolsa desplegable</span></button><button type="button" class="ri" data-i="7"><img src="img/bio/real/r08.webp" alt="Librito impreso: El bolsillo del osito" loading="lazy" width="1086" height="1448"><span>El bolsillo del osito</span></button><button type="button" class="ri" data-i="8"><img src="img/bio/real/r09.webp" alt="Librito impreso: Troqueles y tickets" loading="lazy" width="1086" height="1448"><span>Troqueles y tickets</span></button><button type="button" class="ri" data-i="9"><img src="img/bio/real/r10.webp" alt="Librito impreso: El mismo camino" loading="lazy" width="1086" height="1448"><span>El mismo camino</span></button></div>
   <div class="ri-guia"><button type="button" id="riA" aria-label="Anterior">←</button><span>Seguí deslizando · da la vuelta sin fin</span><button type="button" id="riS" aria-label="Siguiente">→</button></div>
@@ -351,7 +360,7 @@ function colocar(p) {
 const precargar = i => { if (PLIEGOS[i]) { const im = new Image(); im.src = PLIEGOS[i].src; } };
 
 // pliegos en versión de lectura (celular o movimiento reducido)
-addEventListener('DOMContentLoaded', () => { const pl = document.getElementById('plano'); pl.innerHTML = '<h2>Todos los diseños · tocá uno para verlo grande</h2><div id="mos"></div>'; MovilMosaico(document.getElementById('mos'), PLIEGOS.map(p => ({ src:p.src, cap:p.titulo, v:(p.wl && p.wr) ? 'h' : 'v' }))); });
+addEventListener('DOMContentLoaded', () => { const pl = document.getElementById('plano'); pl.innerHTML = '<h2>Todos los <span class="gr" data-grad="diseños">diseños</span></h2><p>Tocá uno para verlo grande.</p><div id="mos"></div>'; gradear(pl); MovilMosaico(document.getElementById('mos'), PLIEGOS.map(p => ({ src:p.src, cap:p.titulo, v:(p.wl && p.wr) ? 'h' : 'v' }))); });
 // celular: el librito pasa las hojas solo (y también con el dedo)
 { const movil = matchMedia('(max-width:700px)'); let tocado = false, visible = false;
   new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold:.5 }).observe(libro);
@@ -579,7 +588,8 @@ document.getElementById('chDer').addEventListener('click', () => document.getEle
 })();
 </script>
 <script>
-  document.querySelectorAll('[data-grad]').forEach(e => { e.setAttribute('aria-label', e.dataset.grad); e.innerHTML = e.dataset.grad.toUpperCase().split(' ').map(p => { const l = [...p]; return `<span class="pal">${l.map((c, k) => `<b style="--w:${l.length < 3 ? 500 : peso(k / (l.length - 1))}">${c}</b>`).join('')}</span>`; }).join(' '); });
+  window.gradear = (r = document) => r.querySelectorAll('[data-grad]').forEach(e => { e.setAttribute('aria-label', e.dataset.grad); e.innerHTML = e.dataset.grad.toUpperCase().split(' ').map(p => { const l = [...p]; return `<span class="pal">${l.map((c, k) => `<b style="--w:${l.length < 3 ? 500 : peso(k / (l.length - 1))}">${c}</b>`).join('')}</span>`; }).join(' '); });
+  gradear();
   (() => {
     const w = document.querySelector('.fr.gran'), fi = document.querySelector('.ficha');
     const mq = matchMedia('(min-width:768px)'), rm = matchMedia('(prefers-reduced-motion:reduce)');
