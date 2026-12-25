@@ -146,8 +146,12 @@
     .intro .et { position:static; margin:4vh 3.7vw 8vh; max-width:none; }
   }
   /* Armá la escena: mismo criterio que Countdown to Extinction */
-  .dedica { padding:8vmin var(--pad) 10vmin; }
-  .dedica p { max-width:26em; font:italic 400 clamp(20px,2vw,30px)/1.4 "Barlow",sans-serif; text-align:left; color:var(--ac,#2e2a26); }
+  .dedica { background:#f4efe6; color:#2e2a26; padding:clamp(60px,12vh,130px) var(--pad); }
+  .dedica .ded-in { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); column-gap:4vw; align-items:end; }
+  .dedica .ded-et { grid-column:1 / -1; font:600 12px/1 "ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; opacity:.7; margin-bottom:2.2vh; }
+  .dedica .ded-n { font:800 clamp(90px,17vw,300px)/.8 "BC",sans-serif; text-transform:uppercase; color:var(--ac,#3a6fbf); letter-spacing:-.01em; }
+  .dedica .ded-t { font:italic 400 clamp(21px,2.3vw,36px)/1.38 "Barlow",sans-serif; text-wrap:balance; padding-bottom:.4vw; border-left:2px solid rgba(46,42,38,.25); padding-left:2vw; text-align:left; }
+  @media (max-width:760px) { .dedica .ded-in { grid-template-columns:1fr; row-gap:3vh; } .dedica .ded-t { border-left:0; padding-left:0; } }
   .arma-sec { padding:9vmin var(--pad) 2vmin; }
   .arma-sec h2 { font:600 clamp(32px,5vw,68px)/.95 "ArchivoBtn","Helvetica Neue",sans-serif; text-transform:uppercase; text-wrap:balance; }
   .arma-sec > p { max-width:38em; margin-top:2vmin; font:400 clamp(16px,1.3vw,19px)/1.45 "Barlow",sans-serif; text-wrap:pretty; }
@@ -198,7 +202,11 @@
 </section>
 
 <section class="dedica" aria-label="Dedicatoria">
-  <p>Ursi, te voy a amar toda la vida.<br>Vas a estar siempre presente.<br>Fuiste la mejor perrita del mundo.</p>
+  <div class="ded-in">
+    <span class="ded-et">En su honor</span>
+    <p class="ded-n">Ursi</p>
+    <p class="ded-t">Te voy a amar toda la vida.<br>Vas a estar siempre presente.<br>Fuiste la mejor perrita del mundo.</p>
+  </div>
 </section>
 
 <section class="cierre"><a class="bt claro" href="trabajos.html"><span class="fl fl-izq">←</span> Volver a trabajos</a></section>
