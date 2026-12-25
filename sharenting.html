@@ -111,6 +111,32 @@
   .que { padding-top:clamp(70px,14vh,150px); } .piezas { padding-top:clamp(50px,10vh,110px); }
   .piezas > h2 { padding:0 var(--pad); }
   .gv { display:inline-block; font-family:"ArchivoBtn","Helvetica Neue",sans-serif; font-weight:600; color:var(--ac); font-size:1.02em; line-height:.86; letter-spacing:0; }
+
+  /* ---- Qué es el sharenting: composición en tres columnas, el celular pasa por el medio ---- */
+  .que { grid-template-columns:minmax(0,1fr); gap:7vh; padding-bottom:clamp(40px,8vh,90px); }
+  .que .izq h2 { font-size:clamp(46px,13vw,84px); margin-bottom:.35em; }
+  .que .gv { display:inline-block; }
+  .que .ec { font:600 clamp(22px,5.2vw,34px)/1 "ArchivoBtn",sans-serif; text-transform:uppercase; letter-spacing:.02em; margin-bottom:.7em; } .que .ec em { font-style:normal; color:var(--ac); }
+  .que .defi { font:500 clamp(20px,4.8vw,26px)/1.3 "Barlow",sans-serif; max-width:20em; }
+  .que .centro { display:none; }
+  .que .cifras { grid-template-columns:1fr; gap:3.4vh; }
+  .que .cifras div { border:0; padding:0; }
+  .que .cifras b { font:800 clamp(56px,16vw,96px)/.88 "BC",sans-serif; font-variation-settings:normal; text-transform:uppercase; }
+  .que .cifras b i { color:var(--ac); opacity:1; }
+  .que .cifras .vs b { font-size:clamp(40px,11vw,70px); }
+  .que .cifras span { font:400 clamp(16px,1.3vw,19px)/1.35 "Barlow",sans-serif; margin-top:.4em; max-width:19em; opacity:.85; }
+  .que .der blockquote { color:var(--ac); margin-top:5vh; font:600 clamp(24px,6vw,34px)/1.05 "ArchivoBtn",sans-serif; max-width:11em; rotate:-1.5deg; grid-column:auto; }
+  @media (min-width:1000px) {
+    .que { grid-template-columns:minmax(0,35fr) minmax(0,30fr) minmax(0,35fr); gap:0 2vw; min-height:100vh; align-items:start; padding-left:3.7vw; padding-right:3.7vw; }
+    .que .centro { display:block; }
+    .que .izq h2 { font-size:clamp(46px,5.1vw,110px); }
+    .que .ec { font-size:clamp(22px,2.3vw,42px); }
+    .que .defi { font-size:clamp(20px,1.7vw,30px); }
+    .que .cifras b { font-size:clamp(56px,6.2vw,118px); } .que .cifras .vs b { font-size:clamp(34px,3.6vw,66px); }
+    .que .der { padding-top:8vh; }
+    .que .izq { padding-top:2vh; }
+    .que .der blockquote { font-size:clamp(26px,2.4vw,44px); }
+  }
 </style>
 </head>
 <body>
@@ -135,17 +161,20 @@
 </header>
 
 <section class="que">
-  <div class="def">
-    <h2>Qué es el <span class="gv" data-grad="sharenting">sharenting</span></h2>
-    <p class="gran">Share <em>+</em> parenting</p>
-    <p>Publicar fotos de hijos menores en redes, casi siempre sin pedirles permiso.</p>
+  <div class="izq">
+    <h2>Qué es el<br><span class="gv" data-grad="sharenting">sharenting</span></h2>
+    <p class="ec">Share <em>+</em> parenting</p>
+    <p class="defi">Publicar fotos de hijos menores en redes, casi siempre sin pedirles permiso.</p>
   </div>
-  <div class="cifras">
-    <div><b>2012</b><span>nace el término</span></div>
-    <div><b>2022</b><span>entra al Oxford English Dictionary</span></div>
-    <div class="vs"><b>unos pocos <i>→</i> miles</b><span>antes, el álbum lo veía la familia. Hoy cada foto llega a desconocidos y no se controla.</span></div>
+  <div class="centro" aria-hidden="true"></div>
+  <div class="der">
+    <div class="cifras">
+      <div><b>2012</b><span>nace el término</span></div>
+      <div><b>2022</b><span>entra al Oxford English Dictionary</span></div>
+      <div class="vs"><b>unos pocos <i>→</i> miles</b><span>antes, el álbum lo veía la familia. Hoy cada foto llega a desconocidos y no se controla.</span></div>
+    </div>
+    <blockquote>Lo que se sube hoy, queda.</blockquote>
   </div>
-  <blockquote>Lo que se sube hoy, queda.</blockquote>
 </section>
 
 <section class="piezas" aria-label="Los cuatro afiches">
@@ -212,20 +241,23 @@ lb.addEventListener('click', () => lb.classList.remove('on')); addEventListener(
     setTimeout(paso, 900);
   })();
   (() => {
-    const w = document.querySelector('.cel-w'), nx = document.querySelector('.que');
+    const w = document.querySelector('.cel-w'), nx = document.querySelector('.que'), px = document.querySelector('.piezas');
     const mq = matchMedia('(min-width:768px)'), rm = matchMedia('(prefers-reduced-motion:reduce)');
-    if (!w || !nx) return;
+    if (!w || !nx || !px) return;
     const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = t => t * t * (3 - 2 * t);
     let raf = 0;
     const act = () => {
       if (!mq.matches || rm.matches) { w.classList.remove('vuelo'); w.style.transform = ''; w.style.opacity = ''; w.style.visibility = ''; return; }
       w.classList.add('vuelo');
-      const s = scrollY, vw = innerWidth, vh = innerHeight, nT = nx.offsetTop;
-      const t1 = ease(cl(s / Math.max(1, nT - vh * .2)));
-      const sc = 1 - .35 * t1, bw = w.offsetWidth, baseL = vw * .48;
-      const tx = (vw * .74 - bw * sc / 2) - baseL, ty = -vh * .1 * t1;
-      w.style.transform = `translate(${tx * t1}px, ${ty}px) scale(${sc})`;
-      w.style.opacity = cl((nT - vh * .1 - s) / (vh * .3)).toFixed(3);
+      const s = scrollY, vw = innerWidth, vh = innerHeight, nT = nx.offsetTop, pT = px.offsetTop, ancho = vw >= 1000;
+      const bw = w.offsetWidth, bh = w.offsetHeight, baseL = vw * .48, baseT = vh * .24;
+      const t1 = ease(cl(s / Math.max(1, nT - (ancho ? vh * .45 : vh * .2))));
+      const sc = ancho ? 1 - .54 * t1 : 1 - .35 * t1;
+      const cx = ancho ? vw * .5 : vw * .74, cy = ancho ? vh * .5 : baseT + bh * .5 - vh * .1;
+      const tx = (cx - bw * sc / 2) - baseL, ty = (cy - bh * sc / 2) - baseT;
+      w.style.transform = `translate(${tx * t1}px, ${ty * t1}px) scale(${sc})`;
+      const lim = ancho ? pT : nT;
+      w.style.opacity = cl((lim - vh * (ancho ? .8 : .1) - s) / (vh * .3)).toFixed(3);
       w.style.visibility = w.style.opacity === '0.000' ? 'hidden' : 'visible';
     };
     const pedir = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(act); };
