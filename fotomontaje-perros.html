@@ -115,16 +115,14 @@
   }
   .perra-w { position:relative; width:100%; aspect-ratio:1014/1536; perspective:1100px; animation:baja-p 1.4s cubic-bezier(.2,1.2,.3,1) .15s both; }
   .perra-w .inclina { position:absolute; inset:0; transform-style:preserve-3d; transform:rotateY(calc(var(--px,0) * 9deg)) rotateX(calc(var(--py,0) * -7deg)); transition:transform .25s ease-out; }
-  .perra-w .cuerpo-p { position:absolute; inset:0; transform-origin:50% 88%; animation:mira 7s ease-in-out infinite alternate, tira 5.6s linear 1.6s infinite; }
+  .perra-w .cuerpo-p { position:absolute; inset:0; transform-origin:50% 88%; animation:mira 7s ease-in-out infinite alternate, tira 5.6s linear -2.54s infinite; }
   .perra-w .perra { display:block; width:100%; height:auto; filter:drop-shadow(0 22px 22px rgba(46,42,38,.28)); }
-  .perra-w .hu { position:absolute; width:5.5%; aspect-ratio:1; opacity:0; rotate:var(--g); animation:huella 9s ease-in-out var(--d) infinite; }
-  .perra-w .hu svg { display:block; width:100%; height:100%; fill:#2e2a26; }
+  .perra-w .salpica { position:absolute; left:-70%; width:240%; top:10%; height:100%; pointer-events:none; z-index:3; }
   @keyframes baja-p { from { opacity:0; transform:translateY(-12vh) scale(.82); } to { opacity:1; transform:none; } }
   @keyframes mira { from { transform:rotate(-2.2deg) translateY(0); } to { transform:rotate(2.2deg) translateY(-.8%); } }
   @keyframes tira { 0%,72%,100% { translate:0 0; scale:1; rotate:0deg; } 74% { translate:-1.8% .4%; scale:1.03; rotate:-5deg; } 76% { translate:1.8% -.4%; scale:1.04; rotate:5deg; } 78% { translate:-1.6% .3%; scale:1.03; rotate:-4.5deg; } 80% { translate:1.5% -.3%; scale:1.035; rotate:4deg; } 83% { translate:-1% 0; scale:1.02; rotate:-2.5deg; } 86% { translate:.6% 0; scale:1.01; rotate:1.2deg; } 89% { translate:0 0; scale:1; rotate:0deg; } }
-  @keyframes huella { 0% { opacity:0; } 4% { opacity:.5; } 38% { opacity:.5; } 50%,100% { opacity:0; } }
   @media (min-width:768px) { .obj-w { left:60vw !important; top:9vh !important; width:min(30vw, calc(78vh * var(--r))) !important; } }
-  @media (prefers-reduced-motion:reduce) { .perra-w, .perra-w * { animation:none !important; } .perra-w .hu { display:none; } }
+  @media (prefers-reduced-motion:reduce) { .perra-w, .perra-w * { animation:none !important; } }
   @media (prefers-reduced-motion:reduce) { .intro .gig, .obj-w .obj { animation:none; } }
 
   /* ---- títulos de sección en el modelo Lobo: BC en mayúsculas + última palabra con pesos mezclados ---- */
@@ -163,12 +161,11 @@
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="pata" viewBox="0 0 40 40"><ellipse cx="20" cy="27" rx="9" ry="7.5"/><ellipse cx="8" cy="19" rx="3.6" ry="4.8" transform="rotate(-20 8 19)"/><ellipse cx="15" cy="10.5" rx="3.6" ry="5" transform="rotate(-6 15 10.5)"/><ellipse cx="25.5" cy="10.5" rx="3.6" ry="5" transform="rotate(6 25.5 10.5)"/><ellipse cx="32.5" cy="19" rx="3.6" ry="4.8" transform="rotate(20 32.5 19)"/></symbol></svg>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pica2"><feTurbulence type="fractalNoise" baseFrequency=".32" numOctaves="2" seed="6" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  22 0 0 0 -15.4" result="h"/><feComposite in="SourceGraphic" in2="h" operator="out" result="p"/><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="p" in2="w" scale="5"/></filter></svg>
 <section class="intro" aria-label="Gigantes al agua" style="--ac:#9bb4d4;--ac2:#bcd0e8;--n:2;--fsd:13.50vw;--fsm:22.50vw;--r:0.6602">
   <nav class="migas" aria-label="Dónde estás"><a href="trabajos.html#todo">Trabajos</a><i>/</i><a href="trabajos.html#fotomontaje">Fotomontaje</a><i>/</i><span aria-current="page">Gigantes al agua</span></nav>
   <h2 class="gig" aria-label="Gigantes al agua">Gigantes<br>al agua</h2>
-  <div class="obj-w" aria-hidden="true"><div class="perra-w"><div class="inclina"><div class="cuerpo-p"><img class="perra" src="img/fm/frag/perra.webp" alt="" width="1014" height="1536"></div></div><i class="hu" style="left:8.0%;top:91%;--d:0.00s;--g:-8deg"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#pata"/></svg></i><i class="hu" style="left:18.5%;top:96%;--d:0.55s;--g:8deg"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#pata"/></svg></i><i class="hu" style="left:29.0%;top:91%;--d:1.10s;--g:-8deg"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#pata"/></svg></i><i class="hu" style="left:39.5%;top:96%;--d:1.65s;--g:8deg"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#pata"/></svg></i><i class="hu" style="left:50.0%;top:91%;--d:2.20s;--g:-8deg"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#pata"/></svg></i><i class="hu" style="left:60.5%;top:96%;--d:2.75s;--g:8deg"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#pata"/></svg></i><i class="hu" style="left:71.0%;top:91%;--d:3.30s;--g:-8deg"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#pata"/></svg></i><i class="hu" style="left:81.5%;top:96%;--d:3.85s;--g:8deg"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#pata"/></svg></i></div></div>
+  <div class="obj-w" aria-hidden="true"><div class="perra-w"><canvas class="salpica" aria-hidden="true"></canvas><div class="inclina"><div class="cuerpo-p"><img class="perra" src="img/fm/frag/perra.webp" alt="" width="1014" height="1536"></div></div></div></div>
   <p class="et"><b>Fotomontaje · Photoshop</b>Dos perros jugando con una soga en el agua, a una escala imposible, con una ciudad de postal detrás. Las salpicaduras hacen de costura entre las fotos. Pasá el mouse, o el dedo, para mirar los detalles.</p>
 </section>
 
@@ -266,6 +263,27 @@ document.querySelectorAll('.lupa-caja').forEach(box => {
   const w = document.querySelector('.perra-w'); if (!w || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   const intro = w.closest('.intro'), pon = (x, y) => { const r = w.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2; w.style.setProperty('--px', Math.max(-1, Math.min(1, (x - cx) / (innerWidth * .45))).toFixed(2)); w.style.setProperty('--py', Math.max(-1, Math.min(1, (y - cy) / (innerHeight * .45))).toFixed(2)); };
   intro.addEventListener('pointermove', e => pon(e.clientX, e.clientY)); intro.addEventListener('pointerleave', () => { w.style.setProperty('--px', 0); w.style.setProperty('--py', 0); });
+})();
+</script>
+<script>
+(() => { // salpicaduras de agua cuando ella tira de la soga (el primer tirón arranca a 1,6 s de cargar la página)
+  const w = document.querySelector('.perra-w'), cv = w && w.querySelector('.salpica'); if (!cv || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const cx = cv.getContext('2d'); let W, H, d, gotas = [], vivo = true;
+  const medir = () => { d = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); };
+  medir(); addEventListener('resize', medir);
+  const R = (a, b) => a + Math.random() * (b - a);
+  const chorro = n => { const base = W * (.5 + R(-.05, .09)), y0 = H * R(.66, .78), esc = W / 700;
+    for (let i = 0; i < n; i++) { const a = R(-Math.PI * .95, -Math.PI * .05), v = R(.25, .95) * esc * 1.6; gotas.push({ x: base + R(-30, 30) * esc, y: y0, vx: Math.cos(a) * v * 1.4, vy: Math.sin(a) * v * 1.5, r: R(1.6, 6) * Math.max(.7, esc), vida: 1, f: R(.7, 1.4) }); } };
+  let t0 = performance.now(), ult = t0;
+  const paso = n => { const dt = Math.min(40, n - ult); ult = n; cx.clearRect(0, 0, W, H);
+    for (const g of gotas) { g.x += g.vx * dt * .09; g.y += g.vy * dt * .09; g.vy += .0035 * dt * .6; g.vida -= dt / (1500 * g.f);
+      if (g.vida > 0) { cx.globalAlpha = Math.min(1, g.vida * 1.6); cx.fillStyle = 'rgba(150,196,230,.75)'; cx.strokeStyle = 'rgba(70,118,170,.55)'; cx.lineWidth = 1; cx.beginPath(); cx.ellipse(g.x, g.y, g.r, g.r * (1 + Math.min(.8, Math.abs(g.vy) * .35)), 0, 0, 6.3); cx.fill(); cx.stroke(); cx.fillStyle = 'rgba(255,255,255,.9)'; cx.beginPath(); cx.arc(g.x - g.r * .3, g.y - g.r * .35, g.r * .28, 0, 6.3); cx.fill(); } }
+    gotas = gotas.filter(g => g.vida > 0); cx.globalAlpha = 1; requestAnimationFrame(paso); };
+  requestAnimationFrame(paso);
+  new IntersectionObserver(es => { vivo = es[0].isIntersecting; }).observe(w);
+  // el tirón arranca en 1,6 s y se repite cada 5,6 s; la cabeza sacude en cuatro golpes
+  const tiron = () => { if (!vivo) return; [0, 330, 640, 960].forEach((ms, i) => setTimeout(() => chorro(i < 2 ? 34 : 22), ms + 120)); };
+  setTimeout(() => { tiron(); setInterval(tiron, 5600); }, 1600);
 })();
 </script>
 </body>
