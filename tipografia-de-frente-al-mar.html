@@ -88,6 +88,10 @@
     .obj-w { left:6vw; top:calc(96px + var(--n) * .8 * var(--fsm) + 4vh); width:min(88vw, calc(34svh * var(--r))); }
     .intro .et { bottom:13vh; right:4vw; max-width:none; }
   }
+  @font-face { font-family:"ArchivoVar"; src:url("fuentes/archivo.ttf"); font-weight:100 900; font-stretch:62% 125%; }
+  .estalla { position:relative; width:100%; aspect-ratio:1.05; }
+  .estalla span { position:absolute; left:50%; top:50%; white-space:nowrap; line-height:1; font-family:"ArchivoVar","BC","Helvetica Neue",Arial,sans-serif; mix-blend-mode:multiply; will-change:transform; pointer-events:none; user-select:none; }
+  @media (min-width:768px) { .obj-w { left:53vw !important; top:9vh !important; width:min(44vw, calc(80vh * var(--r))) !important; } }
   @media (prefers-reduced-motion:reduce) { .intro .gig, .obj-w .obj { animation:none; } }
 
   /* ---- títulos de sección en el modelo Lobo: BC en mayúsculas + última palabra con pesos mezclados ---- */
@@ -114,10 +118,10 @@
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pica2"><feTurbulence type="fractalNoise" baseFrequency=".32" numOctaves="2" seed="6" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  22 0 0 0 -15.4" result="h"/><feComposite in="SourceGraphic" in2="h" operator="out" result="p"/><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="p" in2="w" scale="5"/></filter></svg>
-<section class="intro" aria-label="De frente al mar" style="--ac:#2437bc;--ac2:#6778e9;--n:2;--fsd:12.00vw;--fsm:20.00vw;--r:2.5000">
+<section class="intro" aria-label="De frente al mar" style="--ac:#2437bc;--ac2:#6778e9;--n:2;--fsd:12.00vw;--fsm:20.00vw;--r:1.0500">
   <nav class="migas" aria-label="Dónde estás"><a href="trabajos.html#todo">Trabajos</a><i>/</i><a href="trabajos.html#tipograf%C3%ADa">Tipografía</a><i>/</i><span aria-current="page">De frente al mar</span></nav>
   <h2 class="gig" aria-label="De frente al mar">De frente<br>al mar</h2>
-  <div class="obj-w" aria-hidden="true"><img class="obj" src="img/tipo/banner.jpg" alt="" width="2750" height="1100"></div>
+  <div class="obj-w" aria-hidden="true"><div class="estalla" id="estalla"></div></div>
   <p class="et"><b>Tipografía · Illustrator · Photoshop</b>Cuatro pósters tipográficos sobre «De frente al mar», una canción de Carajo (disco Atrapasueños, 2004) que habla de mirar de frente los propios miedos y encontrar un momento de paz. Cada póster traduce una frase en un sistema compositivo distinto, siempre con la misma familia: Acumin Variable Concept, jugando con sus anchos y sus pesos.</p>
 </section>
 
@@ -248,5 +252,45 @@ document.querySelectorAll('.proceso').forEach(pr => {
 <script src="obra.js?v=14"></script>
 <script defer src="movil.js?v=8"></script>
 <script defer src="footer.js?v=12"></script>
+<script>
+(() => { // estallido tipográfico: palabras de las frases de los pósters salen disparadas desde un punto, con distintos pesos y anchos
+  const box = document.getElementById('estalla'); if (!box) return;
+  const rm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const PAL = ['salpicando', 'perro', 'corre', 'todos', 'frenar', 'frenar', 'tiempo', 'acá', 'quiero', 'cielo', 'mar', 'mar', 'lejos', 'viento', 'andar', 'funden', 'de frente', 'al mar', 'un', 'y', 'el', 'a lo', 'lleva', 'nuestro', 'se'];
+  const GRANDES = { salpicando: .12, mar: .2, frenar: .13, cielo: .13, lejos: .1, tiempo: .1, viento: .09 };
+  const COL = ['#2e2a26', '#2e2a26', '#2437bc', '#2437bc', '#6778e9', '#2e2a26'];
+  const R = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.random() * a.length | 0];
+  const ws = PAL.map((t, i) => { const el = document.createElement('span'), cyan = t === 'salpicando', up = Math.random() < .5, hueco = !cyan && Math.random() < .2, col = cyan ? '#12b5d6' : pick(COL);
+    el.textContent = up ? t.toUpperCase() : t; el.style.fontVariationSettings = `"wght" ${Math.round(R(150, 900))}, "wdth" ${Math.round(R(62, 125))}`;
+    el.style.color = hueco ? 'transparent' : col; if (hueco) el.style.webkitTextStroke = `1.5px ${col}`;
+    box.appendChild(el); return { el, t, f: GRANDES[t] || R(.04, .075), ph: R(0, 6.3), am: R(.004, .012), c: { x: 0, y: 0, r: 0, s: 0, o: 0 }, v: { x: 0, y: 0, r: 0, s: 0, o: 0 }, g: { x: 0, y: 0, r: 0, s: 0, o: 0 }, ox: 0, oy: 0, vx: 0, vy: 0 }; });
+  let W, H, ms = 0, px = -999, py = -999;
+  const medir = () => { W = box.clientWidth; H = box.clientHeight; ws.forEach(w => { w.el.style.fontSize = (W * w.f).toFixed(1) + 'px'; }); };
+  medir(); addEventListener('resize', () => { medir(); dispara(false); });
+  const dispara = (anim = true) => { // nuevos destinos: se reparten sin pisarse demasiado, las grandes primero
+    const cajas = []; const orden = [...ws].sort((a, b) => b.f - a.f);
+    orden.forEach(w => { const ancho = Math.min(W * .94, w.t.length * W * w.f * .6), alto = W * w.f * 1.05; let mejor = null, peor = 1e9;
+      for (let k = 0; k < 40; k++) { const x = R(-.5, .5) * Math.max(0, W - ancho - 10), y = R(-.5, .5) * Math.max(0, H - alto - 10); let solape = 0; cajas.forEach(c => { const dx = Math.max(0, (ancho + c.a) / 2 - Math.abs(x - c.x)), dy = Math.max(0, (alto + c.h) / 2 - Math.abs(y - c.y)); solape += dx * dy; }); if (solape < peor) { peor = solape; mejor = { x, y }; } }
+      cajas.push({ x: mejor.x, y: mejor.y, a: ancho, h: alto });
+      w.g = { x: mejor.x, y: mejor.y, r: R(-14, 14) + (Math.random() < .15 && w.t.length < 8 ? 90 * (Math.random() < .5 ? 1 : -1) : 0), s: 1, o: 1 };
+      if (anim) { w.c = { x: 0, y: 0, r: R(-200, 200), s: 0, o: 0 }; w.v = { x: R(-30, 30), y: R(-30, 30), r: 0, s: 0, o: 0 }; } else { w.c = { ...w.g }; w.v = { x: 0, y: 0, r: 0, s: 0, o: 0 }; } }); };
+  const implota = () => ws.forEach(w => { w.g = { x: 0, y: 0, r: w.c.r + R(-120, 120), s: 0, o: 0 }; });
+  const pinta = w => { const c = w.c, t = ms / 1000, ix = Math.sin(t * .9 + w.ph) * W * w.am, iy = Math.cos(t * .7 + w.ph) * W * w.am;
+    w.el.style.transform = `translate(-50%,-50%) translate(${(c.x + ix + w.ox).toFixed(1)}px,${(c.y + iy + w.oy).toFixed(1)}px) rotate(${c.r.toFixed(1)}deg) scale(${Math.max(0, c.s).toFixed(3)})`; w.el.style.opacity = Math.max(0, Math.min(1, c.o)).toFixed(2); };
+  if (rm) { dispara(false); ws.forEach(pinta); return; }
+  box.parentElement.addEventListener('pointermove', e => { const r = box.getBoundingClientRect(); px = e.clientX - r.left - W / 2; py = e.clientY - r.top - H / 2; });
+  box.parentElement.addEventListener('pointerleave', () => { px = py = -999; });
+  let ult = performance.now(), vivo = true; new IntersectionObserver(es => { vivo = es[0].isIntersecting; }).observe(box);
+  const K = .055, D = .84;
+  const paso = n => { const dt = Math.min(2.2, (n - ult) / 16.7); ult = n; ms = n;
+    if (vivo) ws.forEach(w => { for (const k of ['x', 'y', 'r', 's', 'o']) { const kk = k === 'o' ? .12 : K; w.v[k] += (w.g[k] - w.c[k]) * kk * dt; w.v[k] *= Math.pow(k === 'o' ? .6 : D, dt); w.c[k] += w.v[k] * dt; }
+      const dx = w.c.x - px, dy = w.c.y - py, d = Math.hypot(dx, dy), rad = W * .17; if (d < rad && d > 1) { const f = (1 - d / rad) * W * .018; w.vx += dx / d * f; w.vy += dy / d * f; }
+      w.vx += -w.ox * .06 * dt; w.vy += -w.oy * .06 * dt; w.vx *= .88; w.vy *= .88; w.ox += w.vx * dt; w.oy += w.vy * dt; pinta(w); });
+    requestAnimationFrame(paso); };
+  const ciclo = () => { dispara(true); setTimeout(() => { implota(); setTimeout(ciclo, 800); }, 9500); };
+  setTimeout(ciclo, 250); requestAnimationFrame(paso);
+  box.parentElement.addEventListener('click', () => { implota(); setTimeout(() => dispara(true), 450); });
+})();
+</script>
 </body>
 </html>
