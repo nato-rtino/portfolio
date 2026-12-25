@@ -252,6 +252,12 @@
   .pz1 { --dl:0s; } .pz2 { --dl:.14s; } .pz3 { --dl:.26s; } .pz4 { --dl:.08s; }
   .picto-m figcaption { opacity:0 !important; transition:opacity .6s .9s; }
   .picto-m.armado figcaption { opacity:.75 !important; }
+
+  /* ---- portada: título + texto como un solo bloque; el matafuego queda centrado respecto del bloque y lo de abajo sube ---- */
+  @media (min-width:768px) {
+    .intro { min-height:0 !important; height:calc(clamp(70px,13vh,140px) + 19.2vw + 4vh + 150px + 9vh); }
+    .picto-m { top:calc(clamp(70px,13vh,140px) + (19.2vw + 4vh + 150px) / 2 - 25vh) !important; }
+  }
 </style>
 </head>
 <body>
@@ -478,16 +484,15 @@ vis.addEventListener('click', e => { if (e.target === vis) cerrar(); });
     if (!m || !ar) return;
     const mq = matchMedia('(min-width:768px)'), rm = matchMedia('(prefers-reduced-motion:reduce)');
     const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = t => t * t * (3 - 2 * t);
-    let raf = 0;
+    let raf = 0; setTimeout(() => m.classList.add('armado'), 700);
     const act = () => {
       const s = scrollY, vw = innerWidth, vh = innerHeight;
-      m.classList.toggle('armado', rm.matches || s > 12);
       const r = m.getBoundingClientRect(); m.classList.toggle('claro', ar.getBoundingClientRect().top < r.top + r.height / 2);
       ar.style.setProperty('--sep', 1);
       if (rm.matches) return;
       if (!mq.matches || vw < 1000) { m.classList.remove('vuelo'); m.style.transform = ''; m.style.opacity = ''; m.style.visibility = ''; return; }
       m.classList.add('vuelo');
-      const bw = m.offsetWidth, bh = m.offsetHeight, baseL = vw * .62, baseT = vh * .26, cr = ce.getBoundingClientRect();
+      const bw = m.offsetWidth, bh = m.offsetHeight, baseL = parseFloat(getComputedStyle(m).left), baseT = parseFloat(getComputedStyle(m).top), cr = ce.getBoundingClientRect();
       const t1 = ease(cl(s / Math.max(1, cr.top + s - vh * .6)));
       ar.style.setProperty('--sep', ease(cl((t1 - .6) / .4)).toFixed(3));
       const sc = 1 - .38 * t1, cx = cr.left + cr.width / 2, cy = Math.max(cr.top + cr.height / 2, vh * .42);
