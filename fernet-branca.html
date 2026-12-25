@@ -70,6 +70,16 @@
   .intro .et b { display:block; font:600 12px/1 "ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; margin-bottom:.8em; opacity:.75; }
   .obj-w { position:absolute; left:58vw; top:14vh; width:min(38vw, calc(68vh * var(--r))); z-index:2; }
   .obj-w .obj { display:block; width:100%; height:auto; border-radius:3px; box-shadow:0 26px 40px rgba(46,42,38,.32); rotate:2.2deg; animation:armaobj 1.1s cubic-bezier(.2,.8,.2,1) .25s both; }
+
+  .obj-w { container-type:inline-size; width:min(30vw, calc(70vh * var(--r))); }
+  .tkt { position:relative; width:100%; aspect-ratio:628/886; filter:drop-shadow(0 22px 22px rgba(46,42,38,.3)); animation:tk-todo 7s cubic-bezier(.5,0,.3,1) .5s infinite backwards; }
+  .tkt .tin { position:absolute; inset:0; clip-path:polygon(0.0% 0.0%,25.0% 0.0%,50.0% 0.0%,75.0% 0.0%,100.0% 0.0%,100.0% 25.0%,100.0% 50.0%,100.0% 75.0%,100.0% 100.0%,75.0% 100.0%,50.0% 100.0%,25.0% 100.0%,0.0% 100.0%,0.0% 75.0%,0.0% 50.0%,0.0% 25.0%); animation:tk-clip 7s cubic-bezier(.5,0,.3,1) .5s infinite backwards; }
+  .tkt img { display:block; width:100%; height:100%; animation:tk-img 7s cubic-bezier(.5,0,.3,1) .5s infinite backwards; }
+  .tkt .cre { position:absolute; inset:0; opacity:0; -webkit-mask:url(img/fernet/frag/ticket.webp) 0 0/100% 100% no-repeat; mask:url(img/fernet/frag/ticket.webp) 0 0/100% 100% no-repeat; mix-blend-mode:multiply; background:repeating-linear-gradient(23deg, transparent 0 9%, rgba(60,50,40,.24) 9.4% 9.8%, rgba(255,255,255,.5) 10% 10.5%, transparent 10.9% 17%), repeating-linear-gradient(-58deg, transparent 0 11%, rgba(60,50,40,.22) 11.3% 11.8%, rgba(255,255,255,.45) 12% 12.4%, transparent 12.8% 19%), repeating-linear-gradient(101deg, transparent 0 14%, rgba(60,50,40,.28) 14.3% 14.8%, transparent 15.2% 23%), radial-gradient(circle at 35% 30%, rgba(255,255,255,.45), transparent 40%), radial-gradient(circle at 68% 74%, rgba(46,42,38,.5), transparent 46%); animation:tk-cre 7s ease-in-out .5s infinite backwards; }
+  @keyframes tk-todo { 0%,30% { transform:rotate(2deg); } 38% { transform:rotate(-9deg) scale(.8); } 46% { transform:rotate(6deg) scale(.58); } 52%,60% { transform:rotate(-4deg) scale(.5); } 68% { transform:rotate(7deg) scale(.82); } 74% { transform:rotate(-1deg) scale(1.05); } 80%,100% { transform:rotate(2deg) scale(1); } }
+  @keyframes tk-clip { 0%,32% { clip-path:polygon(0.0% 0.0%,25.0% 0.0%,50.0% 0.0%,75.0% 0.0%,100.0% 0.0%,100.0% 25.0%,100.0% 50.0%,100.0% 75.0%,100.0% 100.0%,75.0% 100.0%,50.0% 100.0%,25.0% 100.0%,0.0% 100.0%,0.0% 75.0%,0.0% 50.0%,0.0% 25.0%); } 44% { clip-path:polygon(13.7% 9.4%,29.8% -4.7%,50.0% -15.2%,69.7% -3.3%,86.9% 8.7%,99.2% 27.2%,97.4% 50.0%,98.2% 72.4%,88.1% 92.7%,71.5% 108.2%,50.0% 101.6%,31.2% 100.8%,17.4% 86.5%,-2.2% 74.2%,-4.8% 50.0%,8.1% 30.6%); } 52%,60% { clip-path:polygon(20.6% 17.1%,34.2% 7.2%,50.0% 7.7%,64.3% 11.4%,72.7% 24.6%,78.1% 37.0%,86.3% 50.0%,78.6% 63.3%,72.9% 75.7%,62.6% 84.2%,50.0% 84.3%,36.4% 86.8%,25.0% 78.0%,13.1% 67.1%,13.8% 50.0%,15.2% 33.9%); } 68% { clip-path:polygon(14.6% 10.4%,30.1% -3.8%,50.0% -5.4%,68.1% 1.0%,89.6% 5.7%,101.7% 26.0%,104.1% 50.0%,98.5% 72.5%,83.8% 87.8%,67.9% 98.4%,50.0% 103.2%,32.8% 96.4%,12.4% 92.1%,4.9% 70.9%,-4.2% 50.0%,5.1% 29.2%); } 78%,100% { clip-path:polygon(0.0% 0.0%,25.0% 0.0%,50.0% 0.0%,75.0% 0.0%,100.0% 0.0%,100.0% 25.0%,100.0% 50.0%,100.0% 75.0%,100.0% 100.0%,75.0% 100.0%,50.0% 100.0%,25.0% 100.0%,0.0% 100.0%,0.0% 75.0%,0.0% 50.0%,0.0% 25.0%); } }
+  @keyframes tk-img { 0%,32% { transform:none; filter:none; } 46% { transform:scale(.8) skew(-4deg,3deg); filter:brightness(.95) contrast(1.08); } 52%,60% { transform:scale(.62) rotate(-18deg) skew(6deg,-4deg); filter:brightness(.82) contrast(1.25); } 68% { transform:scale(.9) skew(2deg,-1deg); filter:brightness(.92) contrast(1.1); } 78%,100% { transform:none; filter:none; } }
+  @keyframes tk-cre { 0%,34% { opacity:0; } 48%,62% { opacity:1; } 78%,100% { opacity:.1; } }
   @keyframes armaobj { from { translate:0 40vh; opacity:0; rotate:12deg; } }
   .fic-n { padding:clamp(60px,12vh,130px) 3.7vw clamp(40px,8vh,90px); display:grid; grid-template-columns:minmax(0,3fr) minmax(0,6fr) minmax(0,3fr); gap:0 2vw; align-items:start; }
   .fic-n .fl { grid-column:1; font:600 12px/1 "ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; opacity:.7; padding-top:.7em; }
@@ -82,7 +92,7 @@
     .obj-w { left:6vw; top:calc(96px + var(--n) * .8 * var(--fsm) + 4vh); width:min(88vw, calc(34svh * var(--r))); }
     .intro .et { bottom:13vh; right:4vw; max-width:none; }
   }
-  @media (prefers-reduced-motion:reduce) { .intro .gig, .obj-w .obj { animation:none; } }
+  @media (prefers-reduced-motion:reduce) { .intro .gig, .obj-w .obj { animation:none; } .tkt, .tkt .tin, .tkt img, .tkt .cre { animation:none !important; } }
 
   /* ---- títulos de sección en el modelo Lobo: BC en mayúsculas + última palabra con pesos mezclados ---- */
   .pal { display:inline-block; white-space:nowrap; margin-right:.28em; } .pal b { font-weight:inherit; display:inline-block; font-variation-settings:"wdth" 68, "wght" var(--w); }
@@ -108,10 +118,10 @@
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pica2"><feTurbulence type="fractalNoise" baseFrequency=".32" numOctaves="2" seed="6" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  22 0 0 0 -15.4" result="h"/><feComposite in="SourceGraphic" in2="h" operator="out" result="p"/><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="p" in2="w" scale="5"/></filter></svg>
-<section class="intro" aria-label="Fernet Branca" style="--ac:#bc5d24;--ac2:#e99867;--n:2;--fsd:17.00vw;--fsm:24.00vw;--r:2.5000">
+<section class="intro" aria-label="Fernet Branca" style="--ac:#bc5d24;--ac2:#e99867;--n:2;--fsd:17.00vw;--fsm:24.00vw;--r:.7088">
   <nav class="migas" aria-label="Dónde estás"><a href="trabajos.html#todo">Trabajos</a><i>/</i><a href="trabajos.html#campaña">Campaña</a><i>/</i><span aria-current="page">Fernet Branca</span></nav>
   <h2 class="gig" aria-label="Fernet Branca">Fernet<br>Branca</h2>
-  <div class="obj-w" aria-hidden="true"><img class="obj" src="img/fer/banner.webp" alt="" width="1800" height="720"></div>
+  <div class="obj-w" aria-hidden="true"><div class="tkt"><div class="tin"><img src="img/fernet/frag/ticket.webp" alt="" width="628" height="886"><i class="cre"></i></div></div></div>
   <p class="et"><b>Campaña</b>Tres afiches publicitarios para Fernet Branca, después de investigar la marca: de la fórmula milanesa de 1845 al fenómeno argentino. Dos estáticos y uno dinámico, con una sola idea detrás.</p>
 </section>
 

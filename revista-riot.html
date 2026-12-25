@@ -98,7 +98,7 @@
   .papel .tx i { font-style:normal; }
   .papel .pie { position:absolute; left:8cqw; bottom:4.5cqw; font:400 3.2cqw/1 "Times New Roman",Times,serif; color:#1d1a17; }
   .papel .marca { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible; }
-  .marca path { fill:none; stroke:#cf1d23; stroke-linecap:round; stroke-linejoin:round; }
+  .marca { filter:url(#marc); } .marca path { fill:none; stroke:#cf1d23; stroke-linecap:round; stroke-linejoin:round; opacity:.94; }
   @keyframes armaobj { from { translate:0 40vh; opacity:0; rotate:12deg; } }
   .fic-n { padding:clamp(60px,12vh,130px) 3.7vw clamp(40px,8vh,90px); display:grid; grid-template-columns:minmax(0,3fr) minmax(0,6fr) minmax(0,3fr); gap:0 2vw; align-items:start; }
   .fic-n .fl { grid-column:1; font:600 12px/1 "ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; opacity:.7; padding-top:.7em; }
@@ -140,7 +140,7 @@
 <section class="intro" aria-label="Revista Riot" style="--ac:#bc3724;--ac2:#e97867;--n:2;--fsd:15.43vw;--fsm:24.00vw;--r:.68">
   <nav class="migas" aria-label="Dónde estás"><a href="trabajos.html#todo">Trabajos</a><i>/</i><a href="trabajos.html#editorial">Editorial</a><i>/</i><span aria-current="page">Revista Riot</span></nav>
   <h2 class="gig" aria-label="Revista Riot">Revista<br>Riot</h2>
-  <div class="obj-w" aria-hidden="true"><div class="papel" id="papel"><p class="tx">La cultura de la violación es omnipresente. Está grabada en nuestra forma de pensar, de hablar y de movernos por el mundo. Y aunque los contextos pueden diferir, la cultura de la violación siempre está arraigada en un conjunto de creencias, poder y control patriarcales. Cada día tenemos la oportunidad de examinar nuestros comportamientos y creencias en busca de los sesgos que permiten que siga existiendo la cultura de la violación. Desde nuestra actitud acerca de las identidades de género hasta las políticas que apoyamos en nuestras comunidades, todo el mundo puede tomar medidas para luchar contra la cultura de la violación.</p><svg class="marca" id="marca" aria-hidden="true"></svg><span class="pie">4 · NOVIEMBRE 2024 _riot</span></div></div>
+  <div class="obj-w" aria-hidden="true"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="marc" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9 .12" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -14 9.8" result="dry"/><feComposite in="SourceGraphic" in2="dry" operator="in" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="3" seed="2" result="w"/><feDisplacementMap in="d" in2="w" scale="7" xChannelSelector="R" yChannelSelector="G" result="r"/><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="2" seed="9" result="sp"/><feColorMatrix in="sp" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -9 8.0" result="spk"/><feComposite in="r" in2="spk" operator="in"/></filter></svg><div class="papel" id="papel"><p class="tx">La cultura de la violación es omnipresente. Está grabada en nuestra forma de pensar, de hablar y de movernos por el mundo. Y aunque los contextos pueden diferir, la cultura de la violación siempre está arraigada en un conjunto de creencias, poder y control patriarcales. Cada día tenemos la oportunidad de examinar nuestros comportamientos y creencias en busca de los sesgos que permiten que siga existiendo la cultura de la violación. Desde nuestra actitud acerca de las identidades de género hasta las políticas que apoyamos en nuestras comunidades, todo el mundo puede tomar medidas para luchar contra la cultura de la violación.</p><svg class="marca" id="marca" aria-hidden="true"></svg><span class="pie">4 · NOVIEMBRE 2024 _riot</span></div></div>
   <p class="et"><b>Editorial · InDesign · Photoshop</b>Mini revista y flyer. Acá están los diseños crudos, sin mockup: la tapa, tres pliegos y la contratapa. <span class="solo-compu">Seguí scrolleando para darle vuelta a las hojas.</span><span class="solo-cel">Deslizá el dedo para darle vuelta a las hojas.</span></p>
 </section>
 
@@ -320,7 +320,7 @@ addEventListener('DOMContentLoaded', () => { const pl = document.querySelector('
   tx.innerHTML = ORIG.map((w, i) => '<span data-i="' + i + '">' + w + '</span>' + (i < ORIG.length - 1 ? (grp[i] !== undefined && grp[i] === grp[i + 1] ? '&nbsp;' : ' ') : '')).join('');
   let timer, anims = [];
   const NS = 'http://www.w3.org/2000/svg', R = (a, b) => a + Math.random() * (b - a);
-  function pathEl(d, w, dur, delay, len) { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.setAttribute('pathLength', '1'); p.style.strokeWidth = w; p.style.strokeDasharray = '1 1'; p.style.strokeDashoffset = '1'; svg.appendChild(p); anims.push(p.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: dur, delay, fill: 'both', easing: 'cubic-bezier(.45,.1,.4,1)' })); return p; }
+  function pathEl(d, w, dur, delay, len) { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.setAttribute('pathLength', '1'); p.style.strokeWidth = w; p.style.strokeDasharray = '1 1'; p.style.strokeDashoffset = '1'; svg.appendChild(p); anims.push(p.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: dur, delay, fill: 'both', easing: 'cubic-bezier(.3,.1,.5,1)' })); return p; }
   function build() {
     clearTimeout(timer); anims.forEach(a => a.cancel()); anims = []; svg.innerHTML = '';
     const W = papel.clientWidth, H = papel.clientHeight, LH = parseFloat(getComputedStyle(tx).lineHeight) || 24;
@@ -328,17 +328,18 @@ addEventListener('DOMContentLoaded', () => { const pl = document.querySelector('
     const sp = [...tx.children].map(e => ({ i: +e.dataset.i, x0: e.offsetLeft, x1: e.offsetLeft + e.offsetWidth, y: e.offsetTop + e.offsetHeight / 2, h: LH }));
     const lines = []; sp.forEach(s => { let L = lines.find(l => Math.abs(l.y - s.y) < s.h * .4); if (!L) lines.push(L = { y: s.y, h: s.h, w: [] }); L.w.push(s); });
     lines.sort((a, b) => a.y - b.y);
-    let t = 350; const ink = [], rings = [];
+    let t = 200; const ink = [], rings = [];
     lines.forEach(L => {
       const runs = []; let cur = null;
       L.w.forEach(s => { if (keep.has(s.i)) { if (cur) cur.kr = true; cur = null; } else { if (!cur) runs.push(cur = { x0: s.x0, x1: s.x1, kl: L.w.some(q => keep.has(q.i) && q.x1 <= s.x0 + 1) }); cur.x1 = s.x1; } });
       runs.forEach(r => {
-        const h = L.h, sw = h * R(.72, .8), ins = sw / 2 - 3, y = L.y;
-        const x0 = r.kl ? r.x0 + ins : r.x0 - R(2, 7), x1 = r.kr ? r.x1 - ins : r.x1 + R(2, 8);
+        const h = L.h, sw = h * R(.82, 1.0), ins = sw / 2 - 3, y = L.y;
+        const x0 = r.kl ? r.x0 + ins : r.x0 - R(4, 14), x1 = r.kr ? r.x1 - ins : r.x1 + R(4, 16);
         if (x1 - x0 < 6) return;
-        const j = () => R(-.12, .12) * h;
-        const d = 'M' + x0 + ' ' + (y + j()) + ' L' + x1 + ' ' + (y + j()) + ' L' + (x0 + R(0, 10)) + ' ' + (y + j()) + ' L' + (x1 - R(0, 8)) + ' ' + (y + j());
-        const dur = Math.max(260, (x1 - x0) * 2.6); pathEl(d, sw, dur, t, 0); t += dur * .8;
+        const j = () => R(-.3, .3) * h; let d = 'M' + x0 + ' ' + (y + j()), dir = 1;
+        const n = 5 + Math.floor(R(0, 4));
+        for (let q = 0; q < n; q++) { const xx = dir ? x1 - R(0, (x1 - x0) * .18) : x0 + R(0, (x1 - x0) * .22); d += ' L' + xx.toFixed(1) + ' ' + (y + j()).toFixed(1); dir = 1 - dir; }
+        const dur = Math.max(160, (x1 - x0) * 1.3); pathEl(d, sw, dur, t, 0); t += dur * .55;
       });
     });
     // círculos alrededor de lo que queda
@@ -353,9 +354,9 @@ addEventListener('DOMContentLoaded', () => { const pl = document.querySelector('
         rings.push(d);
       });
     });
-    t += 250; rings.forEach(d => { pathEl(d, Math.max(2, W * .006), 520, t, 0); t += 380; });
+    t += 120; rings.forEach(d => { pathEl(d, Math.max(2.4, W * .008), 320, t, 0); t += 220; });
     if (rm.matches) { anims.forEach(a => a.finish()); return; }
-    timer = setTimeout(() => { svg.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 900, delay: 4200, fill: 'forwards' }).onfinish = () => build(); }, t + 600);
+    timer = setTimeout(() => { svg.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 700, delay: 3200, fill: 'forwards' }).onfinish = () => build(); }, t + 600);
   }
   document.fonts.ready.then(() => { build(); let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(build, 250); }); });
 })();
