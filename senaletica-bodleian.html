@@ -201,12 +201,21 @@
   .linea { border-left:0 !important; margin-left:0 !important; }
   .proc-i h3 { display:block !important; }
   .proc-i h3::before { display:block; margin-bottom:.9em; }
-  .proc-i h3 .gv { display:inline-block; font-family:"ArchivoBtn","Helvetica Neue",sans-serif; font-weight:600; color:#8fa9ff; font-size:1.02em; line-height:.86; letter-spacing:0; }
+  .proc-i h3 .gv { display:inline-block; font-family:"ArchivoBtn","Helvetica Neue",sans-serif; font-weight:600; color:#1f3dff; font-size:1.02em; line-height:.86; letter-spacing:0; }
+
+  /* soportes: el título pertenece al conjunto de las dos imágenes */
+  @media (min-width:641px) {
+    .proc-i { grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr) !important; column-gap:clamp(12px,2vw,28px); row-gap:clamp(14px,2.4vh,26px); align-items:start; }
+    .proc-i .duo { display:contents !important; }
+    .proc-i h3 { grid-column:1; grid-row:1; }
+    .proc-i .duo figure { grid-column:1; grid-row:2; align-self:start; }
+    .proc-i .duo .lam { grid-column:2; grid-row:1 / span 2; align-self:start; }
+  }
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pica2"><feTurbulence type="fractalNoise" baseFrequency=".32" numOctaves="2" seed="6" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  22 0 0 0 -15.4" result="h"/><feComposite in="SourceGraphic" in2="h" operator="out" result="p"/><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="p" in2="w" scale="5"/></filter></svg>
-<section class="intro" aria-label="Bodleian por Babel" style="--ac:#2437bc;--ac2:#6778e9;--n:2;--fsd:12.00vw;--fsm:20.00vw;--r:2.5000">
+<section class="intro" aria-label="Bodleian por Babel" style="--ac:#1f3dff;--ac2:#1f3dff;--n:2;--fsd:12.00vw;--fsm:20.00vw;--r:2.5000">
   <nav class="migas" aria-label="Dónde estás"><a href="trabajos.html#todo">Trabajos</a><i>/</i><a href="trabajos.html#identidad">Identidad</a><i>/</i><span aria-current="page">Bodleian × Babel</span></nav>
   <h2 class="gig" aria-label="Bodleian por Babel">Bodleian<br>por Babel</h2>
   <div class="obj-w" aria-hidden="true"><img class="obj" src="img/bab/banner.jpg" alt="" width="2750" height="1100"></div>
