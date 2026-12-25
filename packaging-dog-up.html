@@ -124,10 +124,23 @@
     .intro .et { bottom:13vh; right:4vw; max-width:none; }
   }
   @media (prefers-reduced-motion:reduce) { .intro .gig, .obj-w .obj { animation:none; } }
-  .obj-w .obj { box-shadow:none; border-radius:0; rotate:0deg; filter:drop-shadow(0 22px 26px rgba(46,42,38,.28)); animation:galle 1s cubic-bezier(.2,.8,.2,1) .2s both, flota 6s ease-in-out 1.2s infinite; }
-  @keyframes galle { from { opacity:0; transform:translateY(-8vh) rotate(-8deg) scale(.9); } to { opacity:1; transform:none; } }
-  @keyframes flota { 0%,100% { transform:translateY(0) rotate(0deg); } 50% { transform:translateY(-2.2vh) rotate(1.6deg); } }
-  @media (prefers-reduced-motion:reduce) { .obj-w .obj { animation:none; } }
+  .gal { position:relative; width:100%; aspect-ratio:778/748; cursor:pointer; filter:drop-shadow(0 22px 26px rgba(46,42,38,.28)); }
+  .gal img { position:absolute; display:block; height:auto; transform-origin:50% 50%; }
+  .gal .top { --jx:14.1%; --jy:12.0%; --jr:-4deg; }
+  .gal .c1 { --jx:-443.2%; --jy:-154.6%; --jr:160deg; }
+  .gal .c2 { --jx:-494.8%; --jy:-43.5%; --jr:-200deg; }
+  .gal .bot { --jx:-3.9%; --jy:-15.5%; --jr:5deg; }
+  .gal .c3 { --jx:-674.4%; --jy:24.4%; --jr:240deg; }
+  .gal .c4 { --jx:-383.8%; --jy:-87.5%; --jr:-120deg; }
+  .gal img { animation:rompe 1.5s cubic-bezier(.2,.9,.25,1.15) .5s both, flota 6s ease-in-out 2.4s infinite; }
+  .gal .top,.gal .bot { animation-name:parte,flota; animation-duration:1.1s,6s; }
+  .gal .c1,.gal .c2,.gal .c3,.gal .c4 { animation-name:salta; animation-duration:1.3s; }
+  .gal .c1 { animation-delay:.62s } .gal .c2 { animation-delay:.7s } .gal .c3 { animation-delay:.66s } .gal .c4 { animation-delay:.74s }
+  @keyframes parte { 0% { transform:translate(var(--jx),var(--jy)) rotate(0); } 18% { transform:translate(var(--jx),var(--jy)) rotate(0); } 45% { transform:translate(calc(var(--jx) * -.18),calc(var(--jy) * -.18)) rotate(var(--jr)); } 100% { transform:none; } }
+  @keyframes salta { 0% { opacity:0; transform:translate(var(--jx),var(--jy)) scale(.4) rotate(0); } 12% { opacity:1; } 55% { transform:translate(calc(var(--jx) * -.1),calc(var(--jy) * -.35 - 8%)) scale(1.1) rotate(var(--jr)); } 100% { opacity:1; transform:none; } }
+  .gal.otra img { animation:none; } 
+  @keyframes flota { 0%,100% { transform:none; } 50% { transform:translateY(-1.6%) rotate(1deg); } }
+  @media (prefers-reduced-motion:reduce) { .gal img { animation:none !important; } }
 
   /* ---- títulos de sección en el modelo Lobo: BC en mayúsculas + última palabra con pesos mezclados ---- */
   .pal { display:inline-block; white-space:nowrap; margin-right:.28em; } .pal b { font-weight:inherit; display:inline-block; font-variation-settings:"wdth" 68, "wght" var(--w); }
@@ -156,7 +169,7 @@
 <section class="intro" aria-label="Dog Up!" style="--ac:#e8742a;--ac2:#f4a26b;--n:1;--fsd:15.43vw;--fsm:24.00vw;--r:1.0401">
   <nav class="migas" aria-label="Dónde estás"><a href="trabajos.html#todo">Trabajos</a><i>/</i><a href="trabajos.html#packaging">Packaging</a><i>/</i><span aria-current="page">Dog Up!</span></nav>
   <h2 class="gig" aria-label="Dog Up!">Dog Up!</h2>
-  <div class="obj-w" aria-hidden="true"><img class="obj" src="img/pack/frag/galleta.webp" alt="" width="778" height="748"></div>
+  <div class="obj-w" aria-hidden="true"><div class="gal"><img class="top" src="img/pack/frag/g1.webp" alt="" style="left:6.04%;top:0.00%;width:54.88%"><img class="c1" src="img/pack/frag/g2.webp" alt="" style="left:73.91%;top:15.78%;width:11.31%"><img class="c2" src="img/pack/frag/g3.webp" alt="" style="left:87.53%;top:39.71%;width:12.47%"><img class="bot" src="img/pack/frag/g4.webp" alt="" style="left:42.80%;top:47.33%;width:33.29%"><img class="c3" src="img/pack/frag/g5.webp" alt="" style="left:19.79%;top:49.06%;width:5.53%"><img class="c4" src="img/pack/frag/g6.webp" alt="" style="left:0.13%;top:55.35%;width:12.72%"></div></div>
   <p class="et"><b>Packaging · Illustrator · Photoshop</b>Rediseño del packaging de unas galletitas «humanas» para que sean para perros. Una sola pieza de cartón troquelada: mirá cómo se corta, se da vuelta y se arma la caja. Después podés girarla con el dedo o el mouse.</p>
 </section>
 
@@ -493,5 +506,6 @@ window.__dog = { pintar, get T() { return T_; }, ang: (x, y) => { ox = x; oy = y
 <script src="obra.js?v=14"></script>
 <script defer src="movil.js?v=8"></script>
 <script defer src="footer.js?v=12"></script>
+<script>document.querySelector(".gal").addEventListener("click",e=>{const g=e.currentTarget;g.querySelectorAll("img").forEach(i=>{i.style.animation="none";});void g.offsetWidth;g.querySelectorAll("img").forEach(i=>{i.style.animation="";});});</script>
 </body>
 </html>
