@@ -124,6 +124,33 @@
     .ficha dt { font-size:22vw; } .stage .gigw { font-size:34vw; }
     .regla { display:none; }
   }
+
+  /* ---- fragmentos del PSD (recortes sueltos) ---- */
+  .intro .obj { display:none; }
+  .intro .frs { position:absolute; inset:0; z-index:2; pointer-events:none; }
+  .intro .fr { position:absolute; height:auto; rotate:var(--r,0deg); filter:drop-shadow(0 16px 20px rgba(46,42,38,.28)); will-change:transform; animation:vuela 1.1s cubic-bezier(.2,.8,.2,1) var(--d,0s) both; }
+  .intro .fr.lobo { width:auto; z-index:3; } .intro .fr.lobito { z-index:4; filter:drop-shadow(0 8px 10px rgba(46,42,38,.25)); }
+  .intro .fr.esc { filter:none; }
+  @keyframes vuela { from { translate:var(--dx,0) var(--dy,0); opacity:0; rotate:calc(var(--r,0deg) + 28deg); } }
+  /* filetes que salen de las palabras (referencia: Family) */
+  .intro .fil { position:absolute; z-index:1; height:3px; background:#2e2a26; right:3vw; transform-origin:left; animation:crece 1s cubic-bezier(.2,.8,.2,1) .5s both; }
+  .intro .fl1 { left:73vw; top:calc(clamp(70px,14vh,150px) + 9.6vw); }
+  .intro .fl2 { left:76vw; top:calc(clamp(70px,14vh,150px) + 27.6vw); }
+  @keyframes crece { from { scale:0 1; } }
+  .intro .tag { position:absolute; z-index:4; right:3vw; top:calc(clamp(70px,14vh,150px) + 9.6vw - 28px); font:600 11px/1 "ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; opacity:.8; }
+  /* número gigante de fondo (referencia: Guinness): los 5 paneles */
+  .ficha { position:relative; overflow:hidden; }
+  .ficha .nro { position:absolute; right:-2vw; bottom:-.2em; font:800 46vw/.74 "BC","Barlow Condensed",sans-serif; color:#2e2a26; opacity:.06; pointer-events:none; user-select:none; }
+  .ficha .f-izq, .ficha .f-der { position:relative; z-index:1; }
+  @media (max-width:767px) {
+    .intro .fil, .intro .tag { display:none; }
+    .intro .fr { display:none; }
+    .intro .fr.lobo, .intro .fr.lobito, .intro .fr.esc { display:block; }
+    .intro .fr.lobo { left:22vw !important; top:30vh !important; height:auto !important; width:80vw !important; }
+    .intro .fr.lobito { left:4vw !important; top:58vh !important; width:36vw !important; }
+    .intro .fr.esc { right:-6vw !important; bottom:2vh !important; width:50vw !important; opacity:.0; }
+  }
+  @media (prefers-reduced-motion:reduce) { .intro .fr, .intro .fil { animation:none; } }
 </style>
 </head>
 <body>
@@ -131,14 +158,25 @@
 <section class="intro" aria-label="El lobo estepario">
   <nav class="migas" aria-label="Dónde estás"><a href="trabajos.html#todo">Trabajos</a><i>/</i><a href="trabajos.html#editorial">Editorial</a><i>/</i><span aria-current="page">El lobo estepario</span></nav>
   <h2 class="gig" aria-label="El lobo estepario"><span class="l1">El lobo</span><span class="l2">estepario</span></h2>
-  <div class="obj" id="obj"><img src="img/lobo/tapa-frente.jpg" alt="Tapa del libro El lobo estepario"></div>
-  <p class="et"><b>Editorial · Rediseño de cubierta</b>Una sola hoja con solapas que se pliega en el lomo y se vuelve libro. Más abajo, plegala vos.</p>
-  <span class="mano">Hermann Hesse</span>
+  <i class="fil fl1" aria-hidden="true"></i><i class="fil fl2" aria-hidden="true"></i>
+  <div class="frs" aria-hidden="true">
+    <img class="fr" data-v=".12" style="left:71vw;top:2vh;width:11vw;--r:-14deg;--dx:-10vw;--dy:-30vh;--d:.35s" src="img/lobo/frag/ladrillo.webp" alt="">
+    <img class="fr" data-v=".08" style="left:66vw;top:20vh;width:22vw;--r:14deg;--dx:14vw;--dy:-10vh;--d:.45s" src="img/lobo/frag/punta.webp" alt="">
+    <img class="fr" data-v=".06" style="left:86vw;top:5vh;width:12vw;--r:12deg;--dx:10vw;--dy:-20vh;--d:.55s" src="img/lobo/frag/cartel-s.webp" alt="">
+    <img class="fr" data-v=".15" style="left:34vw;top:62vh;width:14vw;--r:12deg;--dx:-8vw;--dy:20vh;--d:.6s" src="img/lobo/frag/negro-m.webp" alt="">
+    <img class="fr" data-v=".10" style="left:52vw;top:66vh;width:15vw;--r:-9deg;--dx:8vw;--dy:20vh;--d:.7s" src="img/lobo/frag/cartel-door.webp" alt="">
+    <img class="fr" data-v=".05" style="left:90vw;top:40vh;width:6vw;--r:6deg;--dx:10vw;--dy:10vh;--d:.65s" src="img/lobo/frag/bloque-rojo.webp" alt="">
+    <img class="fr" data-v=".10" style="left:78vw;top:54vh;width:11vw;--r:3deg;--dx:12vw;--dy:20vh;--d:.8s" src="img/lobo/frag/grupo.webp" alt="">
+    <img class="fr esc" data-v=".04" style="right:2vw;bottom:3vh;width:26vw;--r:0deg;--dx:10vw;--dy:20vh;--d:.9s" src="img/lobo/frag/escalera.webp" alt="">
+    <img class="fr lobo" data-v=".18" style="left:47vw;top:3vh;height:86vh;--r:5deg;--dx:6vw;--dy:-40vh;--d:.15s" src="img/lobo/frag/lobo-negro.webp" alt="">
+    <img class="fr lobito" data-v=".12" style="left:16vw;top:44vh;width:17vw;--r:-4deg;--dx:-14vw;--dy:6vh;--d:1s" src="img/lobo/frag/lobito.webp" alt="">
+  </div>
+  <p class="et"><b>Editorial · Rediseño de cubierta</b>Novela de Hermann Hesse. Una sola hoja con solapas que se pliega en el lomo y se vuelve libro. Más abajo, plegala vos.</p>
 </section>
 <script>
-  // el objeto se desliza un poco distinto del titular al hacer scroll (profundidad)
-  (() => { const o = document.getElementById('obj'); let raf = 0;
-    addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { const y = Math.min(scrollY, innerHeight); o.style.transform = `translateY(${(y * .22).toFixed(1)}px)`; }); }, { passive:true }); })();
+  // cada fragmento se desliza distinto al hacer scroll (profundidad)
+  (() => { const fr = [...document.querySelectorAll('.fr')]; let raf = 0;
+    addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { const y = Math.min(scrollY, innerHeight * 1.2); fr.forEach(f => f.style.transform = `translateY(${(y * f.dataset.v).toFixed(1)}px)`); }); }, { passive:true }); })();
 </script>
 <div class="barra"><nav class="migas" aria-label="Dónde estás"><a href="trabajos.html#todo">Trabajos</a><i>/</i><a href="trabajos.html#editorial">Editorial</a><i>/</i><span aria-current="page">El lobo estepario</span></nav></div>
 
@@ -156,6 +194,7 @@
     <p>Rediseño de la cubierta de la novela de Hermann Hesse. Una sola hoja con solapas que se pliega en el lomo. Más abajo, dale al botón para verla plegarse y después girala con el dedo o el mouse.</p>
     <div class="cat">Programas <b>Photoshop</b></div>
   </div>
+  <span class="nro" aria-hidden="true">5</span>
   <dl class="f-der">
     <div><dt>1</dt><dd><b>Hoja plana</b>Toda la cubierta se resuelve en una sola pieza.</dd></div>
     <div><dt>5</dt><dd><b>Paneles</b>Solapa, contratapa, lomo, portada y solapa.</dd></div>
