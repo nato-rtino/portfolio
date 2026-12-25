@@ -124,6 +124,10 @@
     .intro .et { bottom:13vh; right:4vw; max-width:none; }
   }
   @media (prefers-reduced-motion:reduce) { .intro .gig, .obj-w .obj { animation:none; } }
+  .obj-w .obj { box-shadow:none; border-radius:0; rotate:0deg; filter:drop-shadow(0 22px 26px rgba(46,42,38,.28)); animation:galle 1s cubic-bezier(.2,.8,.2,1) .2s both, flota 6s ease-in-out 1.2s infinite; }
+  @keyframes galle { from { opacity:0; transform:translateY(-8vh) rotate(-8deg) scale(.9); } to { opacity:1; transform:none; } }
+  @keyframes flota { 0%,100% { transform:translateY(0) rotate(0deg); } 50% { transform:translateY(-2.2vh) rotate(1.6deg); } }
+  @media (prefers-reduced-motion:reduce) { .obj-w .obj { animation:none; } }
 
   /* ---- títulos de sección en el modelo Lobo: BC en mayúsculas + última palabra con pesos mezclados ---- */
   .pal { display:inline-block; white-space:nowrap; margin-right:.28em; } .pal b { font-weight:inherit; display:inline-block; font-variation-settings:"wdth" 68, "wght" var(--w); }
@@ -149,10 +153,10 @@
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pica2"><feTurbulence type="fractalNoise" baseFrequency=".32" numOctaves="2" seed="6" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  22 0 0 0 -15.4" result="h"/><feComposite in="SourceGraphic" in2="h" operator="out" result="p"/><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="p" in2="w" scale="5"/></filter></svg>
-<section class="intro" aria-label="Dog Up!" style="--ac:#e8742a;--ac2:#f4a26b;--n:1;--fsd:15.43vw;--fsm:24.00vw;--r:1.7053">
+<section class="intro" aria-label="Dog Up!" style="--ac:#e8742a;--ac2:#f4a26b;--n:1;--fsd:15.43vw;--fsm:24.00vw;--r:1.0401">
   <nav class="migas" aria-label="Dónde estás"><a href="trabajos.html#todo">Trabajos</a><i>/</i><a href="trabajos.html#packaging">Packaging</a><i>/</i><span aria-current="page">Dog Up!</span></nav>
   <h2 class="gig" aria-label="Dog Up!">Dog Up!</h2>
-  <div class="obj-w" aria-hidden="true"><img class="obj" src="img/pack/tapa.jpg" alt="" width="1412" height="828"></div>
+  <div class="obj-w" aria-hidden="true"><img class="obj" src="img/pack/frag/galleta.webp" alt="" width="778" height="748"></div>
   <p class="et"><b>Packaging · Illustrator · Photoshop</b>Rediseño del packaging de unas galletitas «humanas» para que sean para perros. Una sola pieza de cartón troquelada: mirá cómo se corta, se da vuelta y se arma la caja. Después podés girarla con el dedo o el mouse.</p>
 </section>
 
