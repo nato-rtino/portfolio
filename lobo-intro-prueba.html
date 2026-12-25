@@ -201,7 +201,7 @@
   <h2 class="gig" aria-label="El lobo estepario"><span class="l1">El lobo</span><span class="l2">estepario</span></h2>
   <svg class="fil fl1" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 50 3, 100 14, 160 7 S 260 11, 297 6"/></svg><svg class="fil fl2" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 6 C 70 13, 120 2, 190 8 S 270 5, 297 10"/></svg>
   <div class="frs" aria-hidden="true">
-    <img class="fr lobo" style="left:53vw;top:5vh;height:74vh;--r:5deg;--dx:10vw;--dy:-70vh;--d:.3s" src="img/lobo/frag/lobo-negro.webp" alt="">
+    <img class="fr lobo" style="left:60vw;top:5vh;height:74vh;--r:5deg;--dx:10vw;--dy:-70vh;--d:.3s" src="img/lobo/frag/lobo-negro.webp" alt="">
   </div>
   <p class="et"><b>Editorial · Rediseño de cubierta</b>Novela de Hermann Hesse. Una sola hoja con solapas que se pliega en el lomo y se vuelve libro. Más abajo, plegala vos.</p>
 </section>
@@ -411,7 +411,7 @@ document.getElementById('cielo').addEventListener('click', e => { const b = e.cu
       w.classList.add('vuelo');
       const s = scrollY, vw = innerWidth, vh = innerHeight, fT = fi.offsetTop, fH = fi.offsetHeight;
       const t1 = ease(cl(s / Math.max(1, fT - vh * .35)));           // del hero a la ficha
-      const sc = 1 - .5 * t1, bw = w.offsetWidth, baseL = vw * .53, baseT = vh * .05;
+      const sc = 1 - .5 * t1, bw = w.offsetWidth, baseL = vw * .60, baseT = vh * .05;
       const tx = (vw * .5 - bw * sc / 2) - baseL, ty = vh * .12 * t1;
       w.style.transform = `translate(${tx * t1}px, ${ty}px) scale(${sc})`;
       const r = (s + vh / 2 - (fT + fH / 2)) / (vh / 2 + fH / 2);   // 0 = ficha centrada en pantalla
