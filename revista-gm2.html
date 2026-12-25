@@ -146,6 +146,16 @@
     .obj-w { position:relative !important; left:auto !important; top:auto !important; margin:4vh 0 0 6vw; width:min(88vw, calc(34svh * var(--r))) !important; }
     .intro .et { position:static; margin:4vh 3.7vw 8vh; max-width:none; }
   }
+
+  /* ---- Revista GM II: la tira fotográfica pasa sin fin, como película en un proyector ---- */
+  .obj-w { left:64vw !important; top:-3vh !important; width:clamp(200px,21vw,380px) !important; height:calc(100% + 6vh); overflow:hidden; }
+  .film { display:block; animation:pasa 22s linear infinite, tiembla .42s steps(1) infinite; filter:drop-shadow(0 18px 22px rgba(46,42,38,.35)); will-change:transform; }
+  .film img { display:block; width:100%; height:auto; }
+  @keyframes pasa { to { transform:translateY(-50%); } }
+  @keyframes tiembla { 0% { translate:0 0; } 25% { translate:1.5px 0; } 50% { translate:-1px 0; } 75% { translate:.5px 0; } }
+  .intro { min-height:88vh !important; }
+  @media (max-width:767px) { .obj-w { left:auto !important; right:auto !important; top:auto !important; width:44vw !important; height:46svh; margin:4vh 8vw 0 auto !important; } }
+  @media (prefers-reduced-motion:reduce) { .film { animation:none; } }
 </style>
 </head>
 <body>
@@ -153,7 +163,7 @@
 <section class="intro" aria-label="Revista GM II" style="--ac:#2e2a26;--ac2:#f4efe6;--n:2;--fsd:15.43vw;--fsm:24.00vw;--r:2.5000">
   <nav class="migas" aria-label="Dónde estás"><a href="trabajos.html#todo">Trabajos</a><i>/</i><a href="trabajos.html#editorial">Editorial</a><i>/</i><span aria-current="page">Revista GM II</span></nav>
   <h2 class="gig" aria-label="Revista GM II">Revista<br>GM II</h2>
-  <div class="obj-w" aria-hidden="true"><img class="obj" src="img/gm2/banner.jpg" alt="" width="2750" height="1100"></div>
+  <div class="obj-w" aria-hidden="true"><div class="film"><img src="img/gm2/frag/tira.webp" alt="" width="670" height="1500"><img src="img/gm2/frag/tira.webp" alt="" width="670" height="1500"></div></div>
   <p class="et"><b>Editorial · InDesign · Photoshop</b>Una revista de 30 páginas sobre la Segunda Guerra Mundial, armada como un dossier desclasificado: papeles rotos, cintas, sellos y recortes. Se hojea como una revista de verdad, pliego por pliego.</p>
 </section>
 
@@ -258,14 +268,6 @@ addEventListener('DOMContentLoaded', () => MovilMosaico(document.getElementById(
   setInterval(() => { if (!movil.matches || tocado || !visible || vuelo) return; if (s >= SP.length - 1) ir(0); else pasar(1); }, 3200); }
 estado();
 window.__gm = { pasar, ir, get s() { return s; } };
-</script>
-<script>
-  (() => { // el objeto sube suavemente al scrollear (solo escritorio)
-    const o = document.querySelector('.obj-w'), mq = matchMedia('(min-width:768px)'), rm = matchMedia('(prefers-reduced-motion:reduce)');
-    if (!o) return;
-    const act = () => { o.style.transform = (mq.matches && !rm.matches) ? `translateY(${(-scrollY * .18).toFixed(1)}px)` : ''; };
-    addEventListener('scroll', () => requestAnimationFrame(act), { passive:true }); addEventListener('resize', act); act();
-  })();
 </script>
 <script>
   (() => { // títulos de sección: modelo Lobo
