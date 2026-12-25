@@ -128,11 +128,10 @@
   }
   .fideos-w { position:relative; width:100%; aspect-ratio:729/1047; filter:drop-shadow(0 22px 24px rgba(46,42,38,.22)); animation:cae-f 1.4s cubic-bezier(.2,.8,.2,1) .2s both; }
   .fideos-w .fid0 { width:100%; height:auto; display:block; }
-  .fideos-w .tira { position:absolute; left:0; width:100%; background-repeat:no-repeat; background-size:100% auto; will-change:transform; animation:ondea var(--du) ease-in-out var(--de) infinite alternate; }
+  .fideos-w .fid-cv { position:absolute; top:0; left:-8%; width:116%; height:100%; display:block; }
   @keyframes cae-f { from { opacity:0; transform:translateY(-8vh); } to { opacity:1; transform:none; } }
-  @keyframes ondea { from { transform:translateX(calc(var(--a) * -1)); } to { transform:translateX(var(--a)); } }
-  @media (min-width:768px) { .obj-w { left:63vw !important; width:min(30vw, calc(70vh * var(--r))) !important; } }
-  @media (prefers-reduced-motion:reduce) { .fideos-w, .fideos-w .tira { animation:none !important; } }
+  @media (min-width:768px) { .obj-w { left:63vw !important; width:min(30vw, 540px, calc(70vh * var(--r))) !important; } }
+  @media (prefers-reduced-motion:reduce) { .fideos-w { animation:none !important; } }
   @media (prefers-reduced-motion:reduce) { .intro .gig, .obj-w .obj { animation:none; } }
 
   /* ---- títulos de sección en el modelo Lobo: BC en mayúsculas + última palabra con pesos mezclados ---- */
@@ -247,15 +246,22 @@ document.querySelectorAll('.lupa-caja').forEach(box => {
 <script defer src="movil.js?v=8"></script>
 <script defer src="footer.js?v=12"></script>
 <script>
-(() => { // los fideos se mecen como pelo al viento: la imagen se corta en tiras que ondulan con fase distinta
+(() => { // los fideos se mecen como pelo al viento: se dibujan en un canvas, fila por fila, a la resolución de la pantalla (sin cortes ni pixelado)
   const w = document.querySelector('.fideos-w'); if (!w || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-  const N = 44, img = w.querySelector('.fid0'); const arma = () => {
-    w.querySelectorAll('.tira').forEach(t => t.remove());
-    for (let i = 0; i < N; i++) { const t = document.createElement('div'); t.className = 'tira'; const y = i / N, k = Math.pow(y, 1.25);
-      t.style.cssText = `top:${(y * 100).toFixed(3)}%;height:${(100 / N + .35).toFixed(3)}%;background-image:url(${w.dataset.src});background-position:0 ${(y * 100 / (1 - 1 / N)).toFixed(3)}%;--a:${(.2 + k * 2.3).toFixed(2)}%;--du:${(2.6 + y * .4).toFixed(2)}s;--de:${(-y * 2.1).toFixed(2)}s`;
-      w.appendChild(t); }
-    img.style.visibility = 'hidden'; };
-  const prueba = new Image(); prueba.onload = arma; prueba.src = w.dataset.src;
+  const img0 = w.querySelector('.fid0'), cv = document.createElement('canvas'), cx = cv.getContext('2d'); cv.className = 'fid-cv';
+  const im = new Image(); let Wd = 0, Hd = 0, vivo = true;
+  const medir = () => { const d = Math.min(2.5, devicePixelRatio || 1), r = w.getBoundingClientRect(); Wd = Math.round(r.width * 1.16 * d); Hd = Math.round(r.height * d); cv.width = Wd; cv.height = Hd; };
+  const dibuja = ms => {
+    if (vivo && Wd) {
+      cx.clearRect(0, 0, Wd, Hd); cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = 'high';
+      const sh = 2, t = ms / 1000, pad = Wd * .08 / 1.16, ww = Wd / 1.16;
+      for (let y = 0; y < Hd; y += sh) { const f = y / Hd, k = Math.pow(f, 1.25), a = (.002 + k * .023) * ww, du = 2.6 + f * .4, ph = (t - f * 2.1) / du * Math.PI * 2;
+        const dx = Math.sin(ph) * a; cx.drawImage(im, 0, f * im.naturalHeight, im.naturalWidth, sh * im.naturalHeight / Hd + .6, pad + dx, y, ww, sh + 1); }
+    }
+    requestAnimationFrame(dibuja); };
+  im.onload = () => { medir(); w.appendChild(cv); img0.style.visibility = 'hidden'; requestAnimationFrame(dibuja); };
+  im.src = w.dataset.src; addEventListener('resize', medir);
+  new IntersectionObserver(es => { vivo = es[0].isIntersecting; }).observe(w);
 })();
 </script>
 </body>
