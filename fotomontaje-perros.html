@@ -113,6 +113,18 @@
     .obj-w { left:6vw; top:calc(96px + var(--n) * .8 * var(--fsm) + 4vh); width:min(88vw, calc(34svh * var(--r))); }
     .intro .et { bottom:13vh; right:4vw; max-width:none; }
   }
+  .perra-w { position:relative; width:100%; aspect-ratio:1014/1536; perspective:1100px; animation:baja-p 1.4s cubic-bezier(.2,1.2,.3,1) .15s both; }
+  .perra-w .inclina { position:absolute; inset:0; transform-style:preserve-3d; transform:rotateY(calc(var(--px,0) * 9deg)) rotateX(calc(var(--py,0) * -7deg)); transition:transform .25s ease-out; }
+  .perra-w .cuerpo-p { position:absolute; inset:0; transform-origin:50% 88%; animation:mira 7s ease-in-out infinite alternate, tira 5.6s linear 1.6s infinite; }
+  .perra-w .perra { display:block; width:100%; height:auto; filter:drop-shadow(0 22px 22px rgba(46,42,38,.28)); }
+  .perra-w .hu { position:absolute; width:5.5%; aspect-ratio:1; opacity:0; rotate:var(--g); animation:huella 9s ease-in-out var(--d) infinite; }
+  .perra-w .hu svg { display:block; width:100%; height:100%; fill:#2e2a26; }
+  @keyframes baja-p { from { opacity:0; transform:translateY(-12vh) scale(.82); } to { opacity:1; transform:none; } }
+  @keyframes mira { from { transform:rotate(-2.2deg) translateY(0); } to { transform:rotate(2.2deg) translateY(-.8%); } }
+  @keyframes tira { 0%,72%,100% { translate:0 0; scale:1; rotate:0deg; } 74% { translate:-1.8% .4%; scale:1.03; rotate:-5deg; } 76% { translate:1.8% -.4%; scale:1.04; rotate:5deg; } 78% { translate:-1.6% .3%; scale:1.03; rotate:-4.5deg; } 80% { translate:1.5% -.3%; scale:1.035; rotate:4deg; } 83% { translate:-1% 0; scale:1.02; rotate:-2.5deg; } 86% { translate:.6% 0; scale:1.01; rotate:1.2deg; } 89% { translate:0 0; scale:1; rotate:0deg; } }
+  @keyframes huella { 0% { opacity:0; } 4% { opacity:.5; } 38% { opacity:.5; } 50%,100% { opacity:0; } }
+  @media (min-width:768px) { .obj-w { left:60vw !important; top:9vh !important; width:min(30vw, calc(78vh * var(--r))) !important; } }
+  @media (prefers-reduced-motion:reduce) { .perra-w, .perra-w * { animation:none !important; } .perra-w .hu { display:none; } }
   @media (prefers-reduced-motion:reduce) { .intro .gig, .obj-w .obj { animation:none; } }
 
   /* ---- títulos de sección en el modelo Lobo: BC en mayúsculas + última palabra con pesos mezclados ---- */
@@ -151,11 +163,12 @@
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="pata" viewBox="0 0 40 40"><ellipse cx="20" cy="27" rx="9" ry="7.5"/><ellipse cx="8" cy="19" rx="3.6" ry="4.8" transform="rotate(-20 8 19)"/><ellipse cx="15" cy="10.5" rx="3.6" ry="5" transform="rotate(-6 15 10.5)"/><ellipse cx="25.5" cy="10.5" rx="3.6" ry="5" transform="rotate(6 25.5 10.5)"/><ellipse cx="32.5" cy="19" rx="3.6" ry="4.8" transform="rotate(20 32.5 19)"/></symbol></svg>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pica2"><feTurbulence type="fractalNoise" baseFrequency=".32" numOctaves="2" seed="6" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  22 0 0 0 -15.4" result="h"/><feComposite in="SourceGraphic" in2="h" operator="out" result="p"/><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="p" in2="w" scale="5"/></filter></svg>
-<section class="intro" aria-label="Gigantes al agua" style="--ac:#9bb4d4;--ac2:#bcd0e8;--n:2;--fsd:13.50vw;--fsm:22.50vw;--r:1.9081">
+<section class="intro" aria-label="Gigantes al agua" style="--ac:#9bb4d4;--ac2:#bcd0e8;--n:2;--fsd:13.50vw;--fsm:22.50vw;--r:0.6602">
   <nav class="migas" aria-label="Dónde estás"><a href="trabajos.html#todo">Trabajos</a><i>/</i><a href="trabajos.html#fotomontaje">Fotomontaje</a><i>/</i><span aria-current="page">Gigantes al agua</span></nav>
   <h2 class="gig" aria-label="Gigantes al agua">Gigantes<br>al agua</h2>
-  <div class="obj-w" aria-hidden="true"><img class="obj" src="img/fm/perros-gigantes.jpg" alt="" width="1080" height="566"></div>
+  <div class="obj-w" aria-hidden="true"><div class="perra-w"><div class="inclina"><div class="cuerpo-p"><img class="perra" src="img/fm/frag/perra.webp" alt="" width="1014" height="1536"></div></div><i class="hu" style="left:8.0%;top:91%;--d:0.00s;--g:-8deg"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#pata"/></svg></i><i class="hu" style="left:18.5%;top:96%;--d:0.55s;--g:8deg"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#pata"/></svg></i><i class="hu" style="left:29.0%;top:91%;--d:1.10s;--g:-8deg"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#pata"/></svg></i><i class="hu" style="left:39.5%;top:96%;--d:1.65s;--g:8deg"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#pata"/></svg></i><i class="hu" style="left:50.0%;top:91%;--d:2.20s;--g:-8deg"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#pata"/></svg></i><i class="hu" style="left:60.5%;top:96%;--d:2.75s;--g:8deg"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#pata"/></svg></i><i class="hu" style="left:71.0%;top:91%;--d:3.30s;--g:-8deg"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#pata"/></svg></i><i class="hu" style="left:81.5%;top:96%;--d:3.85s;--g:8deg"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#pata"/></svg></i></div></div>
   <p class="et"><b>Fotomontaje · Photoshop</b>Dos perros jugando con una soga en el agua, a una escala imposible, con una ciudad de postal detrás. Las salpicaduras hacen de costura entre las fotos. Pasá el mouse, o el dedo, para mirar los detalles.</p>
 </section>
 
@@ -248,5 +261,12 @@ document.querySelectorAll('.lupa-caja').forEach(box => {
 </script>
 <script src="obra.js?v=14"></script>
 <script defer src="footer.js?v=12"></script>
+<script>
+(() => { // la perra te mira: se inclina un poco hacia donde mueves el mouse o el dedo
+  const w = document.querySelector('.perra-w'); if (!w || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const intro = w.closest('.intro'), pon = (x, y) => { const r = w.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2; w.style.setProperty('--px', Math.max(-1, Math.min(1, (x - cx) / (innerWidth * .45))).toFixed(2)); w.style.setProperty('--py', Math.max(-1, Math.min(1, (y - cy) / (innerHeight * .45))).toFixed(2)); };
+  intro.addEventListener('pointermove', e => pon(e.clientX, e.clientY)); intro.addEventListener('pointerleave', () => { w.style.setProperty('--px', 0); w.style.setProperty('--py', 0); });
+})();
+</script>
 </body>
 </html>
