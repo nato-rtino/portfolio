@@ -217,25 +217,41 @@
   /* ---- pictograma del matafuegos: cae y se divide al scrollear (cuatro formas independientes) ---- */
   .picto-m { position:absolute; left:64vw; top:52vh; z-index:2; margin:0; color:#1f3dff; }
   .picto-m-svg { display:block; height:34vh; width:auto; overflow:visible; }
-  .picto-m figcaption { margin-top:1.2vh; font:600 12px/1 "ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; color:#2e2a26; opacity:.75; }
+  .picto-m figcaption { opacity:calc(.75 * (1 - var(--p,0))); margin-top:1.2vh; font:600 12px/1 "ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; color:#2e2a26; opacity:.75; }
   .picto-m .pz { transform-box:fill-box; transform-origin:center; transform:translate(calc(var(--dx) * var(--p,0) * 1px), calc(var(--dy) * var(--p,0) * 1px)) rotate(calc(var(--r) * var(--p,0) * 1deg)); }
   .pz1 { --dx:0; --dy:30; --r:-3; } .pz2 { --dx:30; --dy:70; --r:28; } .pz3 { --dx:-38; --dy:52; --r:-34; } .pz4 { --dx:34; --dy:105; --r:42; }
   @media (max-width:767px) { .picto-m { left:auto; right:7vw; top:61vh; } .picto-m-svg { height:19vh; } .picto-m figcaption { font-size:11px; } }
+
+  /* ---- portada: título con ×, matafuego desarmado que se reúne al scrollear y viaja hasta el pictograma ---- */
+  .intro { --fsd:12vw; }
+  .picto-m { left:62vw !important; top:14vh !important; }
+  .picto-m-svg { height:48vh !important; }
+  @media (min-width:768px) {
+    .intro .et { bottom:auto; top:calc(clamp(70px,13vh,140px) + 19.2vw + 4vh); max-width:27em; }
+    .picto-m.vuelo { position:fixed; transform-origin:0 0; z-index:20; }
+  }
+  @media (max-width:767px) { .picto-m { left:auto !important; right:10vw !important; top:calc(96px + 2 * .8 * var(--fsm) + 5vh) !important; } .picto-m-svg { height:26svh !important; } .intro .et { font-size:15px; } }
+  /* pictograma primero: texto y lienzo del mismo tamaño, con el hueco para el matafuego */
+  .arma-grid { grid-template-columns:minmax(0,1fr) !important; align-items:start !important; gap:clamp(24px,4vh,48px) !important; }
+  .arma-grid .izq { display:contents; } .arma-grid .izq > .lead { order:1; } .arma-grid .der { order:2; } .arma-grid .izq > div { order:3; } .arma-grid .centro { display:none; }
+  .arma .tt { margin-bottom:.6em; }
+  @media (min-width:1000px) {
+    .arma { min-height:100vh; padding-left:3.7vw; padding-right:3.7vw; }
+    .arma-grid { grid-template-columns:minmax(0,35fr) minmax(0,30fr) minmax(0,35fr) !important; gap:0 2vw !important; }
+    .arma-grid .izq { display:block; } .arma-grid .izq > .lead, .arma-grid .izq > div { order:0; }
+    .arma-grid .centro { display:block; min-height:clamp(260px,26vw,440px); }
+    .arma-grid .lead { max-width:none; font-size:clamp(19px,1.7vw,30px); line-height:1.3; margin-bottom:3vh; }
+    .arma-grid .izq { transform:translateX(calc((1 - var(--sep,1)) * 14vw)); } .arma-grid .der { transform:translateX(calc((1 - var(--sep,1)) * -14vw)); }
+  }
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pica2"><feTurbulence type="fractalNoise" baseFrequency=".32" numOctaves="2" seed="6" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  22 0 0 0 -15.4" result="h"/><feComposite in="SourceGraphic" in2="h" operator="out" result="p"/><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="p" in2="w" scale="5"/></filter></svg>
 <section class="intro" aria-label="Bodleian por Babel" style="--ac:#1f3dff;--ac2:#1f3dff;--n:2;--fsd:12.00vw;--fsm:20.00vw;--r:2.5000">
   <nav class="migas" aria-label="Dónde estás"><a href="trabajos.html#todo">Trabajos</a><i>/</i><a href="trabajos.html#identidad">Identidad</a><i>/</i><span aria-current="page">Bodleian × Babel</span></nav>
-  <h2 class="gig" aria-label="Bodleian por Babel">Bodleian<br>por Babel</h2>
-  <div class="obj-w" aria-hidden="true"><img class="obj" src="img/bab/banner.jpg" alt="" width="2750" height="1100"></div>
-  <figure class="picto-m"><svg class="picto-m-svg" viewBox="146 100 90 148" role="img" aria-label="Pictograma: matafuegos" fill="currentColor"><path d="M195.8,224.91v8.65h34.37v8.64h-60.53v-77.81c0-17.3,17.3-27.89,26-27.91l-.03,10.59,8.59.05.03-10.59c8.64-.03,25.94,10.56,25.94,27.86v60.52h-34.37Z" class="pz pz1"/><polygon points="221.52 112.51 221.52 121.37 204.23 121.37 204.23 129.8 195.58 129.8 195.58 112.51 221.52 112.51" class="pz pz2"/><path d="M158.18,144.28l-6.42-6.42c10.67-10.6,24.47-18.37,43.83-19.94v9.23c-13.82,1.31-26.24,6.21-37.41,17.13Z" class="pz pz3"/><rect x="204.23" y="129.8" width="17.29" height="8.65" class="pz pz4"/></svg><figcaption>Pictograma · Matafuegos</figcaption></figure>
-  <p class="et"><b>Identidad</b></p>
-</section>
-<section class="fic-n">
-  <p class="fl">De qué va</p>
-  <p class="decl">Sistema de señalética para la Bodleian Library, la biblioteca de Oxford, pensado desde «La Biblioteca de Babel» de Borges: dos bibliotecas que acumulan todo el conocimiento sin jerarquía y que nadie logra recorrer entera.</p>
-  <p class="pg"><span>Programas</span>Illustrator<br>Figma<br>Photoshop</p>
+  <h2 class="gig" aria-label="Bodleian × Babel">Bodleian<br>× Babel</h2>
+  <figure class="picto-m" style="--p:1"><svg class="picto-m-svg" viewBox="146 100 90 148" role="img" aria-label="Pictograma: matafuegos" fill="currentColor"><path d="M195.8,224.91v8.65h34.37v8.64h-60.53v-77.81c0-17.3,17.3-27.89,26-27.91l-.03,10.59,8.59.05.03-10.59c8.64-.03,25.94,10.56,25.94,27.86v60.52h-34.37Z" class="pz pz1"/><polygon points="221.52 112.51 221.52 121.37 204.23 121.37 204.23 129.8 195.58 129.8 195.58 112.51 221.52 112.51" class="pz pz2"/><path d="M158.18,144.28l-6.42-6.42c10.67-10.6,24.47-18.37,43.83-19.94v9.23c-13.82,1.31-26.24,6.21-37.41,17.13Z" class="pz pz3"/><rect x="204.23" y="129.8" width="17.29" height="8.65" class="pz pz4"/></svg><figcaption>Pictograma · Matafuegos</figcaption></figure>
+  <p class="et"><b>Identidad · Illustrator · Figma · Photoshop</b>Sistema de señalética para la Bodleian Library, la biblioteca de Oxford, pensado desde «La Biblioteca de Babel» de Borges: dos bibliotecas que acumulan todo el conocimiento sin jerarquía y que nadie logra recorrer entera.</p>
 </section>
 
 <div class="barra"><nav class="migas" aria-label="Dónde estás"><a href="trabajos.html#todo">Trabajos</a><i>/</i><a href="trabajos.html#identidad">Identidad</a><i>/</i><span aria-current="page">Bodleian × Babel</span></nav></div>
@@ -248,16 +264,21 @@
 
 
 
-<section class="sec proc">
-  <div class="num">Los soportes · de la idea al edificio</div>
-  <h2>Del boceto al lugar</h2>
-  <div class="mocks" id="mocks"></div>
-</section>
 <section class="arma" id="arma">
   <div class="num">Lo central · El pictograma</div>
-  <h2>Cómo se arma un pictograma</h2>
-  <p class="lead">Es el mayor desafío del sistema. Cada pictograma nace de la misma grilla de 21 × 21 módulos, se dibuja primero como contorno, se llena en positivo y se invierte en negativo. Tocá los pasos, o elegí otro pictograma.</p>
+  <h2 class="tt" data-tt="1" aria-label="Cómo se arma un pictograma">Cómo se arma<br>un <span class="gv" aria-hidden="true">PICTOGRAMA</span></h2>
   <div class="arma-grid">
+    <div class="izq">
+  <p class="lead">Es el mayor desafío del sistema. Cada pictograma nace de la misma grilla de 21 × 21 módulos, se dibuja primero como contorno, se llena en positivo y se invierte en negativo. Tocá los pasos, o elegí otro pictograma.</p>
+    <div>
+      <ol class="pasos-p" id="pasos-p"></ol>
+      <div class="elige" id="elige"><span>Pictograma</span></div>
+      <p class="dato">Módulo 0,305 cm · grilla de 21 × 21 · diseñados en Illustrator</p>
+    </div>
+    </div>
+    <div class="centro" aria-hidden="true"></div>
+    <div class="der">
+
     <div class="lienzo" id="lienzo" data-p="0"><svg viewBox="-12 -12 205.57 205.57" role="img" aria-label="Pictograma sobre su grilla"><g id="grid"><path class="g-m" d="M0 0H181.57V181.57H0V0Z M0 172.93H181.57 M0 164.279H181.57 M0 155.631H181.57 M0 146.99H181.57 M0 138.34H181.57 M0 129.689H181.57 M0 121.051H181.57 M0 112.4H181.57 M0 103.76H181.57 M0 95.1094H181.57 M0 86.4609H181.57 M0 77.8203H181.57 M0 69.1699H181.57 M0 60.5293H181.57 M0 51.8809H181.57 M0 43.2305H181.57 M0 34.5898H181.57 M0 25.9395H181.57 M0 17.2891H181.57 M0 8.65039H181.57 M172.92 0V181.57 M164.28 0V181.57 M155.63 0V181.57 M146.98 0V181.57 M138.34 0V181.57 M129.69 0V181.57 M121.05 0V181.57 M112.4 0V181.57 M103.75 0V181.57 M95.11 0V181.57 M86.46 0V181.57 M77.8101 0V181.57 M69.17 0V181.57 M60.52 0V181.57 M51.88 0V181.57 M43.23 0V181.57 M34.58 0V181.57 M25.9399 0V181.57 M17.29 0V181.57 M8.64001 0V181.57"/>
 <path class="g-x" d="M90.79 0V181.57 M0 90.7891H181.57"/>
 <path class="g-d" d="M0 0L181.57 181.57 M181.57 0L0 181.57 M-33.23 57.5586L214.8 124.019 M124.02 -33.2305L57.5601 214.8 M-33.23 124.019L214.8 57.5586 M57.5601 -33.2305L124.02 214.8 M-33.23 124.019L214.8 57.5586 M57.5601 -33.2305L124.02 214.8 M-20.4 154.98L201.98 26.5898 M0 181.57L181.57 0 M26.59 201.98L154.98 -20.4004 M57.5601 214.8L124.02 -33.2305 M154.98 201.98L26.59 -20.4004 M201.97 154.98L-20.4 26.5898 M219.18 90.7891H-37.6"/>
@@ -265,12 +286,13 @@
 <path class="g-b" d="M43.23 0H138.34V181.57H43.23V0Z M0 155.629L0 25.9389H181.57V155.629H0Z"/>
 <path class="g-t" d="M181.57 179.07V181.57H179.07 M168.98 181.57H166.536M7.55005 181.57H9.99434M19.7812 181.57H24.6698M34.4567 181.57H39.3452M49.1321 181.57H54.0207M63.8076 181.57H68.6962M78.483 181.57H83.3716M93.1585 181.57H98.0471M107.834 181.57H112.723M122.509 181.57H127.398M137.185 181.57H142.073M151.86 181.57H156.749 M2.5 181.57H0V179.07 M0 168.981V166.536M0 7.55078V9.99507M0 19.7819V24.6705M0 34.4574V39.346M0 49.1328V54.0214M0 63.8083V68.6969M0 78.4838V83.3723M0 93.1592V98.0478M0 107.835V112.723M0 122.51V127.399M0 137.186V142.074M0 151.861V156.75 M0 2.5V0H2.5 M12.59 0H15.0344M174.03 0H171.586M24.8219 0H29.7108M39.4982 0H44.3871M54.1746 0H59.0635M68.851 0H73.7399M83.5273 0H88.4162M98.2037 0H103.093M112.88 0H117.769M127.556 0H132.445M142.233 0H147.122M156.909 0H161.798 M179.07 0H181.57V2.5 M181.57 12.5898V15.0343M181.57 174.03V171.585M181.57 24.8218V29.7107M181.57 39.4981V44.387M181.57 54.1745V59.0634M181.57 68.8509V73.7397M181.57 83.5272V88.4161M181.57 98.2036V103.092M181.57 112.88V117.769M181.57 127.556V132.445M181.57 142.233V147.122M181.57 156.909V161.798"/>
 </g><g class="pp" data-i="0" transform="translate(0,0)" style="display:none"><path class="pic" d="M138.34 69.1905V43.2305H43.2305V146.9H138.34V77.7905H112.4V95.1105H69.1705V77.7905L51.9105 77.6205V69.0005L69.1705 69.1705V60.5105H112.4V69.1905H138.34ZM77.8105 112.4H103.75V121.05H77.8105V112.4Z M103.75 68.9609H77.8104V86.4709H103.75V68.9609Z"/></g><g class="pp" data-i="1" transform="translate(41.78,24.78)" style="display:none"><path class="pic" d="M60.94 104.16V112.9H35V104.16H60.94ZM60.94 104.16V65.35C60.94 61.76 59.49 58.52 57.14 56.18C55.78 54.82 54.13 53.77 52.29 53.12V44.16C56.52 45.02 60.31 47.12 63.25 50.06C67.16 53.98 69.58 59.38 69.58 65.35V104.16M60.94 104.16H69.58M69.58 104.16H95.52V48.01C95.52 34.89 90.2 23.01 81.6 14.42C73.01 5.82 61.13 0.5 48.01 0.5C21.77 0.5 0.5 21.77 0.5 48.01V121.55H26.35V130.19H69.58V121.55H95.52V112.9H69.58V104.16ZM26.35 65.35C26.35 54.89 33.78 46.16 43.65 44.16V53.12C38.61 54.89 35 59.7 35 65.35V78.32H26.35V65.35Z"/></g><g class="pp" data-i="2" transform="translate(43.28,43.31) scale(1.8473)" style="display:none"><path class="pic" d="M51.4275 25.7991C51.4275 33.7659 45.9924 40.4594 38.6251 42.3768V37.8979C43.5301 36.1391 47.0626 31.4819 47.1419 25.9923C47.1121 23.5943 46.4829 21.3252 45.3682 19.279C43.8571 16.7076 41.4739 14.711 38.6251 13.6953V9.21644C42.9058 10.3312 46.5325 13.0562 48.8165 16.7076C50.4713 19.3434 51.4275 22.4598 51.4275 25.7991Z M34.2949 8.66541C35.7812 8.66541 37.228 8.85863 38.6003 9.21535V2.13941e-05H7.67944C3.43841 -0.00988756 0 3.42357 0 7.6646V8.55641H21.438V12.842H0V47.4441H8.59107V51.3978H29.9845V47.4441H38.6003V42.3856C37.228 42.7423 35.7812 42.9355 34.2949 42.9355C24.8318 42.9355 17.1574 35.266 17.1574 25.8029C17.1574 16.3399 24.8318 8.66541 34.2949 8.66541Z M21.443 25.8002C21.443 32.895 27.1951 38.6472 34.2949 38.6472C35.5979 38.6472 36.8564 38.4539 38.0405 38.0923C38.2287 38.0675 38.4121 38.0427 38.5954 38.013V42.3828C37.223 42.7396 35.7763 42.9328 34.2899 42.9328C24.8269 42.9328 17.1524 35.2633 17.1524 25.8002C17.1524 16.3371 24.8269 8.66266 34.2899 8.66266C35.7763 8.66266 37.223 8.85588 38.5954 9.21261V13.6865C37.2478 13.2059 35.801 12.9483 34.2899 12.9483C27.1902 12.9483 21.438 18.7004 21.438 25.8002H21.443Z M38.6251 9.22139V13.7002C38.6251 13.7002 38.6103 13.6953 38.6004 13.6903V9.21644C38.6004 9.21644 38.6152 9.22139 38.6251 9.22139Z M38.6251 38.0072V42.3771C38.6251 42.3771 38.6103 42.382 38.6004 42.382V38.0122C38.6004 38.0122 38.6152 38.0122 38.6251 38.0122V38.0072Z M47.1419 25.9967C47.0626 31.4863 43.5301 36.1435 38.6251 37.9024C38.6152 37.9073 38.6103 37.9073 38.6003 37.9123C38.417 37.9767 38.2288 38.0411 38.0454 38.0956H38.0405C36.8564 38.4573 35.5979 38.6505 34.2949 38.6505V12.9516C35.806 12.9516 37.2527 13.2092 38.6003 13.6898C38.6103 13.6948 38.6152 13.6948 38.6251 13.6997C41.4739 14.7154 43.857 16.7121 45.3682 19.2834C46.4829 21.3296 47.1121 23.5988 47.1419 25.9967Z"/></g><g class="pp" data-i="3" transform="translate(43.28,44.36) scale(1.8636)" style="display:none"><path class="pic" d="M9.98328 35.9287H3.03664e-06V14.5056H9.87923C8.3483 17.7161 7.49613 21.313 7.49613 25.1082C7.49613 28.9033 8.38794 32.6637 9.98328 35.9287Z M15.2202 35.9287H9.98328C8.38794 32.6637 7.49613 28.9875 7.49613 25.1082C7.49613 21.2288 8.3483 17.7161 9.87923 14.5056H15.0814C13.169 17.5823 12.0691 21.2189 12.0691 25.1082C12.0691 28.9974 13.2235 32.8025 15.2202 35.9287Z M34.2701 14.0695V24.6275L25.5948 15.9571C27.4329 14.6392 29.6922 13.8614 32.1298 13.8614C32.863 13.8614 33.5765 13.9307 34.2701 14.0695Z M34.2701 14.0695V24.6275L25.5948 15.9571C27.4329 14.6392 29.6922 13.8614 32.1298 13.8614C32.863 13.8614 33.5765 13.9307 34.2701 14.0695Z M50.9766 41.3303L47.9444 44.3624L47.8453 44.2633L44.5902 41.0082L38.5507 34.9687L38.1643 34.5823L34.2701 30.688L22.6469 19.0648C21.5271 20.8088 20.8831 22.8798 20.8831 25.1043C20.8831 31.3123 25.9168 36.3461 32.1297 36.3461C32.863 36.3461 33.5764 36.2767 34.2701 36.138V49.738C33.5962 49.7975 32.9076 49.8272 32.2189 49.8272C22.4437 49.8272 13.9963 44.1593 9.98321 35.9249H19.1688V15.5818L18.0887 14.5018H9.87916C10.7363 12.6934 11.8114 11.0089 13.0649 9.47792L6.61416 3.02719L9.64135 0L16.0475 6.40614C20.3777 2.6556 26.0357 0.381497 32.2189 0.381497C32.9076 0.381497 33.5962 0.411224 34.2701 0.470678V14.0658C33.5764 13.927 32.863 13.8577 32.1297 13.8577C29.6921 13.8577 27.4329 14.6355 25.5948 15.9534L34.2701 24.6238L38.5507 28.9044L41.2757 31.6343L47.6769 38.0306L50.9766 41.3303Z M43.3715 25.104C43.3715 27.5416 42.5986 29.7958 41.2757 31.634L38.5507 28.904V15.8787C41.464 17.9051 43.3715 21.2791 43.3715 25.104Z M38.5508 15.8838V28.9091L34.2701 24.6285V14.0705C35.8357 14.3677 37.2874 14.9969 38.5508 15.8838Z"/></g></svg></div>
-    <div>
-      <ol class="pasos-p" id="pasos-p"></ol>
-      <div class="elige" id="elige"><span>Pictograma</span></div>
-      <p class="dato">Módulo 0,305 cm · grilla de 21 × 21 · diseñados en Illustrator</p>
     </div>
   </div>
+</section>
+<section class="sec proc">
+  <div class="num">Los soportes · de la idea al edificio</div>
+  <h2>Del boceto al lugar</h2>
+  <div class="mocks" id="mocks"></div>
 </section>
 <section class="sec luz">
   <div class="num">01 · La investigación</div>
@@ -442,9 +464,30 @@ vis.addEventListener('click', e => { if (e.target === vis) cerrar(); });
   })();
 </script>
 <script>
-  (() => { const m = document.querySelector('.picto-m'); if (!m || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-    const act = () => m.style.setProperty('--p', Math.min(1, Math.max(0, scrollY / (innerHeight * .8))).toFixed(3));
-    addEventListener('scroll', () => requestAnimationFrame(act), { passive:true }); act(); })();
+  (() => { // el matafuego arranca desarmado, se reúne al scrollear, baja hasta el pictograma y abre el espacio entre texto y lienzo
+    const m = document.querySelector('.picto-m'), ar = document.getElementById('arma'), ce = ar && ar.querySelector('.centro'), nx = ar && ar.nextElementSibling;
+    if (!m || !ar) return;
+    const mq = matchMedia('(min-width:768px)'), rm = matchMedia('(prefers-reduced-motion:reduce)');
+    const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = t => t * t * (3 - 2 * t);
+    const cap = m.querySelector('figcaption'); let raf = 0;
+    const act = () => {
+      const s = scrollY, vw = innerWidth, vh = innerHeight;
+      if (rm.matches) { m.style.setProperty('--p', 0); ar.style.setProperty('--sep', 1); return; }
+      m.style.setProperty('--p', (1 - ease(cl(s / (vh * .3)))).toFixed(3));
+      if (!mq.matches || vw < 1000) { m.classList.remove('vuelo'); if (cap) cap.style.opacity = ''; m.style.transform = ''; m.style.opacity = ''; m.style.visibility = ''; ar.style.setProperty('--sep', 1); return; }
+      m.classList.add('vuelo');
+      const bw = m.offsetWidth, bh = m.offsetHeight, baseL = vw * .62, baseT = vh * .14, cr = ce.getBoundingClientRect();
+      const t1 = ease(cl(s / Math.max(1, cr.top + s - vh * .6)));
+      ar.style.setProperty('--sep', ease(cl((t1 - .6) / .4)).toFixed(3));
+      const sc = 1 - .38 * t1, cx = cr.left + cr.width / 2, cy = Math.max(cr.top + cr.height / 2, vh * .42);
+      m.style.transform = `translate(${((cx - bw * sc / 2) - baseL) * t1}px, ${((cy - bh * sc / 2) - baseT) * t1}px) scale(${sc})`;
+      if (cap) cap.style.opacity = (.75 * (1 - cl(t1 * 4)) * (1 - ease(cl(1 - s / (vh * .3))) * 0 ) * (1 - (1 - ease(cl(s / (vh * .3))))) ).toFixed(2);
+      m.style.opacity = (nx ? cl((nx.offsetTop - s - vh * .44) / (vh * .2)) : 1).toFixed(3);
+      m.style.visibility = m.style.opacity === '0.000' ? 'hidden' : 'visible';
+    };
+    const pedir = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(act); };
+    addEventListener('scroll', pedir, { passive:true }); addEventListener('resize', pedir); setTimeout(act, 100); act();
+  })();
 </script>
 <script src="obra.js?v=14"></script>
 <script defer src="footer.js?v=12"></script>
