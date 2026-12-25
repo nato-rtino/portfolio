@@ -93,6 +93,19 @@
   h2.tt .gv { display:inline-block; font-family:"ArchivoBtn","Helvetica Neue",sans-serif; font-weight:600; color:var(--tc,var(--ac2)); font-size:1.02em; line-height:.86; letter-spacing:0; }
   .fic-n .decl { font-size:clamp(18px,1.55vw,25px) !important; line-height:1.4 !important; max-width:34em; }
   /*raiz-ac*/ :root { --ac:#3724bc; --ac2:#7867e9; }
+
+  /* ---- portada como bloque: título, categoría · programas y "de qué va" juntos; lo de abajo sube ---- */
+  @media (min-width:768px) {
+    .intro { min-height:calc(14vh + min(38vw / var(--r), 68vh) + 8vh) !important; }
+    .intro .gig { position:relative; left:auto; top:auto; margin:clamp(70px,13vh,140px) 0 0 3vw; width:max-content; max-width:58vw; }
+    .intro .et { position:static; margin:4vh 0 9vh 3.7vw; max-width:27em; }
+  }
+  @media (max-width:767px) {
+    .intro { min-height:0 !important; }
+    .intro .gig { position:relative; top:auto; margin:96px 0 0 3vw; }
+    .obj-w { position:relative !important; left:auto !important; top:auto !important; margin:4vh 0 0 6vw; width:min(88vw, calc(34svh * var(--r))) !important; }
+    .intro .et { position:static; margin:4vh 3.7vw 8vh; max-width:none; }
+  }
 </style>
 </head>
 <body>
@@ -101,12 +114,7 @@
   <nav class="migas" aria-label="Dónde estás"><a href="trabajos.html#todo">Trabajos</a><i>/</i><a href="trabajos.html#tipograf%C3%ADa">Tipografía</a><i>/</i><span aria-current="page">Serie tipo gráfica</span></nav>
   <h2 class="gig" aria-label="Serie tipo gráfica">Serie tipo<br>gráfica</h2>
   <div class="obj-w" aria-hidden="true"><img class="obj" src="img/sumner/banner.jpg" alt="" width="2750" height="1100"></div>
-  <p class="et"><b>Tipografía</b></p>
-</section>
-<section class="fic-n">
-  <p class="fl">De qué va</p>
-  <p class="decl">Una baraja de naipes tipográficos que homenajea a Sumner Stone, el maestro tipógrafo detrás de la familia ITC Stone. Doce naipes en tres palos: jerarquía y morfología, imagen, y libre y cifras. Es la síntesis de todo lo que se aprendió en el cuatrimestre.</p>
-  <p class="pg"><span>Programas</span>Illustrator</p>
+  <p class="et"><b>Tipografía · Illustrator</b>Una baraja de naipes tipográficos que homenajea a Sumner Stone, el maestro tipógrafo detrás de la familia ITC Stone. Doce naipes en tres palos: jerarquía y morfología, imagen, y libre y cifras. Es la síntesis de todo lo que se aprendió en el cuatrimestre.</p>
 </section>
 
 <div class="barra"><nav class="migas" aria-label="Dónde estás"><a href="trabajos.html#todo">Trabajos</a><i>/</i><a href="trabajos.html#tipograf%C3%ADa">Tipografía</a><i>/</i><span aria-current="page">Serie tipo gráfica</span></nav></div>

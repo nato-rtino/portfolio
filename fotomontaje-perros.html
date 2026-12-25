@@ -122,6 +122,19 @@
   h2.tt .gv { display:inline-block; font-family:"ArchivoBtn","Helvetica Neue",sans-serif; font-weight:600; color:var(--tc,var(--ac2)); font-size:1.02em; line-height:.86; letter-spacing:0; }
   .fic-n .decl { font-size:clamp(18px,1.55vw,25px) !important; line-height:1.4 !important; max-width:34em; }
   /*raiz-ac*/ :root { --ac:#9bb4d4; --ac2:#bcd0e8; }
+
+  /* ---- portada como bloque: título, categoría · programas y "de qué va" juntos; lo de abajo sube ---- */
+  @media (min-width:768px) {
+    .intro { min-height:calc(14vh + min(38vw / var(--r), 68vh) + 8vh) !important; }
+    .intro .gig { position:relative; left:auto; top:auto; margin:clamp(70px,13vh,140px) 0 0 3vw; width:max-content; max-width:58vw; }
+    .intro .et { position:static; margin:4vh 0 9vh 3.7vw; max-width:27em; }
+  }
+  @media (max-width:767px) {
+    .intro { min-height:0 !important; }
+    .intro .gig { position:relative; top:auto; margin:96px 0 0 3vw; }
+    .obj-w { position:relative !important; left:auto !important; top:auto !important; margin:4vh 0 0 6vw; width:min(88vw, calc(34svh * var(--r))) !important; }
+    .intro .et { position:static; margin:4vh 3.7vw 8vh; max-width:none; }
+  }
 </style>
 </head>
 <body>
@@ -130,12 +143,7 @@
   <nav class="migas" aria-label="Dónde estás"><a href="trabajos.html#todo">Trabajos</a><i>/</i><a href="trabajos.html#fotomontaje">Fotomontaje</a><i>/</i><span aria-current="page">Gigantes al agua</span></nav>
   <h2 class="gig" aria-label="Gigantes al agua">Gigantes<br>al agua</h2>
   <div class="obj-w" aria-hidden="true"><img class="obj" src="img/fm/perros-gigantes.jpg" alt="" width="1080" height="566"></div>
-  <p class="et"><b>Fotomontaje</b></p>
-</section>
-<section class="fic-n">
-  <p class="fl">De qué va</p>
-  <p class="decl">Dos perros jugando con una soga en el agua, a una escala imposible, con una ciudad de postal detrás. Las salpicaduras hacen de costura entre las fotos. Pasá el mouse, o el dedo, para mirar los detalles.</p>
-  <p class="pg"><span>Programas</span>Photoshop</p>
+  <p class="et"><b>Fotomontaje · Photoshop</b>Dos perros jugando con una soga en el agua, a una escala imposible, con una ciudad de postal detrás. Las salpicaduras hacen de costura entre las fotos. Pasá el mouse, o el dedo, para mirar los detalles.</p>
 </section>
 
 <div class="barra"><nav class="migas" aria-label="Dónde estás"><a href="trabajos.html#todo">Trabajos</a><i>/</i><a href="trabajos.html#fotomontaje">Fotomontaje</a><i>/</i><span aria-current="page">Gigantes al agua</span></nav></div>
