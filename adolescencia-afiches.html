@@ -118,14 +118,19 @@
   .idas ol { gap:5vmin 3.4vmin !important; }
   .concepto .cols p { font-size:clamp(17px,1.45vw,21px); line-height:1.45; }
   /*raiz-ac*/ :root { --ac:#2e2a26; --ac2:#cf3a43; }
+
+  /* ---- Adolescencia: elemento figurativo recortado (saco + remera) ---- */
+  .obj-w { width:min(32vw, calc(82vh * var(--r))) !important; left:57vw !important; top:9vh !important; }
+  .obj-w .obj { border-radius:0 !important; box-shadow:none !important; filter:drop-shadow(0 24px 26px rgba(46,42,38,.35)); rotate:3deg; }
+  @media (max-width:767px) { .obj-w { left:auto !important; right:6vw; width:min(60vw, calc(40svh * var(--r))) !important; top:calc(96px + var(--n) * .8 * var(--fsm) + 3vh) !important; } }
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pica2"><feTurbulence type="fractalNoise" baseFrequency=".32" numOctaves="2" seed="6" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  22 0 0 0 -15.4" result="h"/><feComposite in="SourceGraphic" in2="h" operator="out" result="p"/><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="p" in2="w" scale="5"/></filter></svg>
-<section class="intro" aria-label="Adolescencia" style="--ac:#2e2a26;--ac2:#cf3a43;--n:1;--fsd:9.00vw;--fsm:15.00vw;--r:2.5000">
+<section class="intro" aria-label="Adolescencia" style="--ac:#2e2a26;--ac2:#cf3a43;--n:2;--fsd:14vw;--fsm:24vw;--r:0.6372">
   <nav class="migas" aria-label="Dónde estás"><a href="trabajos.html#todo">Trabajos</a><i>/</i><a href="trabajos.html#campa%C3%B1a">Campaña</a><i>/</i><span aria-current="page">Adolescencia</span></nav>
-  <h2 class="gig" aria-label="Adolescencia">Adolescencia</h2>
-  <div class="obj-w" aria-hidden="true"><img class="obj" src="img/adol/banner.jpg" alt="" width="2750" height="1100"></div>
+  <h2 class="gig" aria-label="Adolescencia">Adoles-<br>cencia</h2>
+  <div class="obj-w" aria-hidden="true"><img class="obj" src="img/adol/frag/saco.webp" alt="" width="655" height="1028"></div>
   <p class="et"><b>Campaña</b></p>
 </section>
 <section class="fic-n">
