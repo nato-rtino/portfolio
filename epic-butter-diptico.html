@@ -91,22 +91,24 @@
   .intro .frs { position:absolute; inset:0; z-index:2; pointer-events:none; }
   .intro .canasta { position:absolute; left:56vw; top:6vh; height:84vh; width:auto; opacity:.95; animation:aparece 1s ease-out .15s both; }
   @keyframes aparece { from { opacity:0; translate:5vw 0; } }
-  .intro .tubo { position:absolute; left:56vw; top:34vh; height:54vh; width:auto; --r:-10deg; --dx:calc(0vw + 19.2vh); --dy:-4.6vh; --s0:.67; rotate:var(--r); filter:drop-shadow(0 18px 22px rgba(46,42,38,.32)); will-change:transform; animation:cae 3.4s linear .3s both, apT .4s ease-out .3s both; }
+  .intro .tubo-w { position:absolute; left:calc(56vw + 20.2vh); top:17vh; height:62vh; aspect-ratio:359/985; z-index:2; }
+  .intro .tubo { display:block; width:100%; height:100%; filter:drop-shadow(0 22px 26px rgba(46,42,38,.34)); transform-origin:50% 55%; animation:late 2.6s linear .3s both, apT .4s ease-out .3s both; }
   @keyframes apT { from { opacity:0; } }
-  @keyframes cae {
-    0% { translate:var(--dx) var(--dy); rotate:0deg; scale:var(--s0); animation-timing-function:ease-out; }
-    42% { translate:var(--dx) var(--dy); rotate:0deg; scale:var(--s0); animation-timing-function:cubic-bezier(.5,0,.9,.55); }
-    72% { translate:0 5vh; rotate:calc(var(--r) - 7deg); scale:1; animation-timing-function:ease-out; }
-    86% { translate:0 -1.6vh; rotate:calc(var(--r) + 2deg); scale:1; animation-timing-function:ease-in-out; }
-    100% { translate:0 0; rotate:var(--r); scale:1; }
+  /* entra chiquito, se agranda de golpe, rebota un poco y se queda grande en el centro de la canasta */
+  @keyframes late {
+    0% { scale:.3; rotate:-8deg; animation-timing-function:cubic-bezier(.2,.8,.3,1); }
+    38% { scale:1.14; rotate:2deg; animation-timing-function:ease-in-out; }
+    58% { scale:.96; rotate:-1deg; animation-timing-function:ease-in-out; }
+    76% { scale:1.03; rotate:0deg; animation-timing-function:ease-in-out; }
+    100% { scale:1; rotate:0deg; }
   }
   .intro .et { position:absolute; left:3.7vw; bottom:7vh; z-index:4; max-width:30em; font:400 clamp(16px,1.3vw,19px)/1.45 "Barlow",sans-serif; }
   .intro .et b { display:block; font:600 12px/1 "ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; margin-bottom:.8em; opacity:.75; }
-  @media (min-width:768px) { .intro .tubo.vuelo { position:fixed; transform-origin:0 0; z-index:20; } }
+  @media (min-width:768px) { .intro .tubo-w.vuelo { position:fixed; transform-origin:0 0; z-index:20; } }
   @media (max-width:767px) {
     .intro .gig { top:96px; font-size:30vw; }
     .intro .canasta { left:38vw; top:34vh; height:auto; width:58vw; }
-    .intro .tubo { left:8vw; top:40vh; height:28vh; --dx:45.7vw; --dy:calc(46.2vw - 20vh); --s0:.53; }
+    .intro .tubo-w { left:54.3vw; top:calc(34vh + 3.5vw); height:70vw; }
     .intro .et { bottom:13vh; right:4vw; max-width:none; }
   }
   @media (prefers-reduced-motion:reduce) { .intro .gig span, .intro .canasta, .intro .tubo { animation:none; } }
@@ -133,6 +135,16 @@
 
   .esc h2 { font:800 clamp(52px,9.4vw,160px)/.86 "BC",sans-serif; text-transform:uppercase; letter-spacing:-.005em; margin:.15em 0 .3em; text-wrap:balance; }
   .esc { padding-top:clamp(70px,14vh,150px); }
+
+  /* datos técnicos: otro formato que los controles del díptico (2x2, numerales y trazo a mano) */
+  .esc .tira { display:grid; grid-template-columns:1fr 1fr; gap:0 6vw; margin-top:clamp(70px,14vh,150px); counter-reset:dato; }
+  .esc .tira > div { counter-increment:dato; position:relative; padding:2.4vw 0 2.6vw; display:grid; grid-template-columns:5.2em 1fr; column-gap:1.4vw; align-items:start; }
+  .esc .tira > div::before { content:"0" counter(dato); grid-row:1 / span 2; font:800 clamp(60px,7vw,110px)/.8 "BC",sans-serif; color:var(--ac); }
+  .esc .tira > div::after { content:""; position:absolute; left:0; right:0; top:0; height:10px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 12' preserveAspectRatio='none'%3E%3Cpath d='M2 6 C 90 2, 170 9, 250 5 S 360 7, 398 4' fill='none' stroke='%23fbe6d4' stroke-opacity='.6' stroke-width='1.5' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat; }
+  .esc .tira b { font:800 clamp(20px,1.8vw,28px)/1 "BC",sans-serif; letter-spacing:.02em; color:var(--claro); margin:0 0 .4em; }
+  .esc .tira p { font-size:clamp(15px,1.15vw,17px); opacity:.9; max-width:30em; }
+  .esc .ctl { padding-top:0; margin-top:-7vh; } .esc .pista { padding-top:1vmin; }
+  @media (max-width:820px) { .esc .tira { grid-template-columns:1fr; } .esc .tira > div { grid-template-columns:3.4em 1fr; padding:6vw 0; } .esc .ctl { margin-top:-3vh; } }
 </style>
 </head>
 <body>
@@ -142,7 +154,7 @@
   <h2 class="gig" aria-label="Epic Butter"><span class="l1">Epic</span><span class="l2">Butter</span></h2>
   <div class="frs" aria-hidden="true">
     <img class="canasta" src="img/eb/frag/canasta.webp" alt="" width="1200" height="1600">
-    <img class="tubo" src="img/eb/frag/tubo.webp" alt="" width="359" height="985">
+    <div class="tubo-w"><img class="tubo" src="img/eb/frag/tubo.webp" alt="" width="359" height="985"></div>
   </div>
   <p class="et"><b>Editorial · Díptico pop-up</b>Parte de un proyecto para Violife. Un díptico A4 que, al abrirse, despliega el producto en tres dimensiones. Más abajo, abrilo vos.</p>
 </section>
@@ -244,7 +256,7 @@ document.getElementById('titulo').innerHTML = 'Epic Butter'.split(' ').map(p => 
 <script>
   document.querySelectorAll('[data-grad]').forEach(e => { e.setAttribute('aria-label', e.dataset.grad); e.innerHTML = e.dataset.grad.toUpperCase().split(' ').map(p => { const l = [...p]; return `<span class="pal">${l.map((c, k) => `<b style="--w:${l.length < 3 ? 500 : peso(k / (l.length - 1))}">${c}</b>`).join('')}</span>`; }).join(' '); });
   (() => {
-    const w = document.querySelector('.tubo'), fi = document.querySelector('.ficha');
+    const w = document.querySelector('.tubo-w'), fi = document.querySelector('.ficha');
     const mq = matchMedia('(min-width:768px)'), rm = matchMedia('(prefers-reduced-motion:reduce)');
     if (!w || !fi) return;
     const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = t => t * t * (3 - 2 * t);
@@ -254,7 +266,7 @@ document.getElementById('titulo').innerHTML = 'Epic Butter'.split(' ').map(p => 
       w.classList.add('vuelo');
       const s = scrollY, vw = innerWidth, vh = innerHeight, fT = fi.offsetTop, fH = fi.offsetHeight;
       const t1 = ease(cl(s / Math.max(1, fT - vh * .35)));
-      const sc = 1 - .45 * t1, bw = w.offsetWidth, baseL = vw * .56;
+      const sc = 1 - .45 * t1, bw = w.offsetWidth, baseL = vw * .56 + vh * .202;
       const tx = (vw * .5 - bw * sc / 2) - baseL, ty = vh * .06 * t1;
       w.style.transform = `translate(${tx * t1}px, ${ty}px) scale(${sc})`;
       const r = (s + vh / 2 - (fT + fH / 2)) / (vh / 2 + fH / 2);
