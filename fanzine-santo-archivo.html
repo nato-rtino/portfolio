@@ -84,29 +84,37 @@
   }
 
   .obj-w .znf { display:block; width:100%; height:auto; overflow:visible; }
-  .znf * { fill:none; stroke:#2e2a26; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; }
-  .znf .znln { stroke-dasharray:1 1; stroke-dashoffset:1; }
-  .znf .znsh { animation:z-dib 12s cubic-bezier(.5,.1,.3,1) .2s infinite backwards; }
-  .znf .znfo { stroke-width:1.6; stroke-dasharray:5 5; stroke-dashoffset:0; opacity:0; transform-box:fill-box; animation:z-fo 12s ease-out .2s infinite backwards; }
-  .znf .znv { transform-origin:top; } .znf .znhz { transform-origin:left; }
-  .znf .znfo:nth-of-type(3) { animation-delay:.45s; } .znf .znfo:nth-of-type(4) { animation-delay:.7s; } .znf .znhz { animation-delay:.95s; }
-  .znf .zndd { opacity:0; stroke-width:2; animation:z-dd 12s ease-out calc(.2s + var(--k) * .22s) infinite backwards; }
-  .znf .znci { stroke:var(--ac); stroke-width:3; }
-  .znf .zncut { stroke:var(--ac); stroke-width:5; animation:z-cut 12s cubic-bezier(.5,.1,.3,1) .2s infinite backwards; }
-  .znf .znh { transform-box:view-box; transform-origin:200px 150px; animation:z-hoja 12s ease-in-out .2s infinite backwards; }
-  .znf .znl { opacity:0; animation:z-libro 12s linear .2s infinite backwards; }
-  .znf .znp { transform-box:view-box; transform-origin:200px 235px; animation:z-pg 12s cubic-bezier(.4,0,.2,1) .2s infinite backwards; }
-  .znf .znpr { animation:z-pgr 12s ease-out .2s infinite backwards; }
-  .znf .znci2 { stroke:var(--ac); stroke-width:3; }
-  @keyframes z-dib { 0% { stroke-dashoffset:1; } 10%,100% { stroke-dashoffset:0; } }
-  @keyframes z-fo { 0%,8% { opacity:0; transform:scale(0,0); } 9% { opacity:1; } 20%,100% { opacity:1; transform:none; } }
-  @keyframes z-dd { 0%,16% { opacity:0; } 22%,100% { opacity:1; } }
-  @keyframes z-cut { 0%,32% { stroke-dashoffset:1; } 42%,100% { stroke-dashoffset:0; } }
-  @keyframes z-hoja { 0%,54% { transform:none; opacity:1; } 62%,100% { transform:scale(.45) rotate(-6deg); opacity:0; } }
-  @keyframes z-libro { 0%,56% { opacity:0; } 58%,92% { opacity:1; } 99%,100% { opacity:0; } }
-  @keyframes z-pg { 0%,64% { transform:none; } 78%,100% { transform:rotate(var(--a)); } }
-  @keyframes z-pgr { 0%,57% { stroke-dashoffset:1; } 66%,100% { stroke-dashoffset:0; } }
-  @media (prefers-reduced-motion:reduce) { .intro .gig, .obj-w .obj { animation:none; } .znf .znln, .znf .znfo, .znf .zndd, .znf .znh, .znf .znl, .znf .znp, .znf .znpr { animation:none !important; } .znf .znln { stroke-dashoffset:0; } .znf .znfo, .znf .zndd { opacity:1; } .znf .znl { display:none; } }
+  .znf * { fill:none; stroke:#2e2a26; stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round; }
+  .znf .znsh { stroke-width:1.6; animation:z-dib 14s cubic-bezier(.5,.1,.3,1) .2s infinite backwards; }
+  .znf .znsh { stroke-dasharray:none; }
+  .znf .znmg { stroke:var(--ac); stroke-width:1.5; stroke-dasharray:9 3 2 3; opacity:.75; animation:z-mg 14s ease-out .2s infinite backwards; }
+  .znf .znfo { stroke:#8a857c; stroke-width:1.3; stroke-dasharray:1.5 3.5; opacity:0; animation:z-fo 14s ease-out calc(.2s + var(--k) * .12s) infinite backwards; }
+  .znf .znlb { fill:#2e2a26; stroke:none; font:600 9px "ArchivoBtn",sans-serif; letter-spacing:.06em; opacity:0; animation:z-lb 14s ease-out calc(.2s + var(--k) * .06s) infinite backwards; }
+  .znf .znci { stroke:var(--ac); stroke-width:1.8; opacity:0; animation:z-lb 14s ease-out 1.6s infinite backwards; }
+  .znf .zmk { stroke:#fff; stroke-width:6; stroke-dasharray:1 1; stroke-dashoffset:1; }
+  .znf .zmk0 { animation:z-c0 14s linear .2s infinite backwards; } .znf .zmk1 { animation:z-c1 14s linear .2s infinite backwards; } .znf .zmk2 { animation:z-c2 14s linear .2s infinite backwards; }
+  .znf .zncut { stroke:#2e2a26; stroke-width:1.9; stroke-dasharray:6 3.5; }
+  .znf .zntj { scale:1.7; stroke-width:1.2; opacity:0; offset-rotate:auto; offset-distance:0%; }
+  .znf .zntj0 { offset-path:path('M110 140H200V380H110'); animation:z-t0 14s linear .2s infinite backwards; }
+  .znf .zntj1 { offset-path:path('M20 260H110'); animation:z-t1 14s linear .2s infinite backwards; }
+  .znf .zntj2 { offset-path:path('M290 260H380'); animation:z-t2 14s linear .2s infinite backwards; }
+  .znf .zntj .zntk { transform-box:fill-box; transform-origin:0 50%; }
+  .znf .zntj .zntk:first-of-type { animation:z-sa .38s ease-in-out infinite alternate; } .znf .zntj .zntk:nth-of-type(2) { animation:z-sb .38s ease-in-out infinite alternate; }
+  .znf .znh { animation:z-hoja 14s ease-in-out .2s infinite backwards; }
+  @keyframes z-dib { 0% { stroke-dashoffset:0; opacity:0; } 3% { opacity:1; } 100% { opacity:1; } }
+  @keyframes z-mg { 0%,4% { opacity:0; } 12%,100% { opacity:.75; } }
+  @keyframes z-fo { 0%,6% { opacity:0; } 16%,100% { opacity:1; } }
+  @keyframes z-lb { 0%,14% { opacity:0; } 22%,100% { opacity:.75; } }
+  @keyframes z-c0 { 0%,24% { stroke-dashoffset:1; } 46%,100% { stroke-dashoffset:0; } }
+  @keyframes z-c1 { 0%,48% { stroke-dashoffset:1; } 56%,100% { stroke-dashoffset:0; } }
+  @keyframes z-c2 { 0%,58% { stroke-dashoffset:1; } 66%,100% { stroke-dashoffset:0; } }
+  @keyframes z-t0 { 0%,23% { opacity:0; offset-distance:0%; } 24% { opacity:1; offset-distance:0%; } 46% { opacity:1; offset-distance:100%; } 48%,100% { opacity:0; offset-distance:100%; } }
+  @keyframes z-t1 { 0%,47% { opacity:0; offset-distance:0%; } 48% { opacity:1; offset-distance:0%; } 56% { opacity:1; offset-distance:100%; } 58%,100% { opacity:0; offset-distance:100%; } }
+  @keyframes z-t2 { 0%,57% { opacity:0; offset-distance:0%; } 58% { opacity:1; offset-distance:0%; } 66% { opacity:1; offset-distance:100%; } 68%,100% { opacity:0; offset-distance:100%; } }
+  @keyframes z-sa { from { transform:rotate(-2deg); } to { transform:rotate(14deg); } }
+  @keyframes z-sb { from { transform:rotate(2deg); } to { transform:rotate(-14deg); } }
+  @keyframes z-hoja { 0%,90% { opacity:1; } 98%,100% { opacity:0; } }
+  @media (prefers-reduced-motion:reduce) { .intro .gig, .obj-w .obj { animation:none; } .znf .znsh, .znf .znmg, .znf .znfo, .znf .znlb, .znf .znci, .znf .zmk, .znf .znh { animation:none !important; } .znf .zmk { stroke-dashoffset:0; } .znf .znfo, .znf .znci { opacity:1; } .znf .znlb { opacity:.75; } .znf .zntj { display:none; } }
 
   /* ---- títulos de sección en el modelo Lobo: BC en mayúsculas + última palabra con pesos mezclados ---- */
   .pal { display:inline-block; white-space:nowrap; margin-right:.28em; } .pal b { font-weight:inherit; display:inline-block; font-variation-settings:"wdth" 68, "wght" var(--w); }
@@ -132,10 +140,10 @@
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pica2"><feTurbulence type="fractalNoise" baseFrequency=".32" numOctaves="2" seed="6" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  22 0 0 0 -15.4" result="h"/><feComposite in="SourceGraphic" in2="h" operator="out" result="p"/><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="p" in2="w" scale="5"/></filter></svg>
-<section class="intro" aria-label="El santo archivo" style="--ac:#c9798a;--ac2:#eab0bb;--n:2;--fsd:13.50vw;--fsm:22.50vw;--r:1.3333">
+<section class="intro" aria-label="El santo archivo" style="--ac:#c9798a;--ac2:#eab0bb;--n:2;--fsd:13.50vw;--fsm:22.50vw;--r:.7692">
   <nav class="migas" aria-label="Dónde estás"><a href="trabajos.html#todo">Trabajos</a><i>/</i><a href="trabajos.html#editorial">Editorial</a><i>/</i><span aria-current="page">El santo archivo</span></nav>
   <h2 class="gig" aria-label="El santo archivo">El santo<br>archivo</h2>
-  <div class="obj-w" aria-hidden="true"><svg class="znf" viewBox="0 0 400 300" role="img" aria-label=""><g class="znh"><path class="znln znsh" pathLength="1" d="M20 60H380V240H20Z"/><path class="znln znfo znv" pathLength="1" d="M110 60V240"/><path class="znln znfo znv" pathLength="1" d="M200 60V240"/><path class="znln znfo znv" pathLength="1" d="M290 60V240"/><path class="znln znfo znhz" pathLength="1" d="M20 150H380"/><g class="zndd" style="--k:0"><path d="M34 122h46M34 132h58M34 142h34"/></g><g class="zndd" style="--k:1"><path d="M124 122h46M124 132h58M124 142h34"/></g><g class="zndd" style="--k:2"><path d="M214 122h46M214 132h58M214 142h34"/></g><g class="zndd" style="--k:3"><path d="M304 122h46M304 132h58M304 142h34"/></g><g class="zndd" style="--k:4"><path d="M34 212h46M34 222h58M34 232h34"/></g><g class="zndd" style="--k:5"><path d="M124 212h46M124 222h58M124 232h34"/></g><g class="zndd" style="--k:6"><path d="M214 212h46M214 222h58M214 232h34"/></g><g class="zndd" style="--k:7"><path d="M304 212h46M304 222h58M304 232h34"/></g><circle class="zndd znci" style="--k:0" cx="65" cy="95" r="17"/><circle class="zndd znci" style="--k:1" cx="65" cy="95" r="8"/><path class="znln zncut" pathLength="1" d="M110 150H290"/></g><g class="znl"><g class="znp" style="--a:-22deg;--k:0"><rect class="znln znpr" pathLength="1" x="150" y="70" width="100" height="150" rx="3"/><path d="M168 110h64M168 122h50M168 134h58"/></g><g class="znp" style="--a:-8deg;--k:1"><rect class="znln znpr" pathLength="1" x="150" y="70" width="100" height="150" rx="3"/><path d="M168 110h64M168 122h50M168 134h58"/></g><g class="znp" style="--a:8deg;--k:2"><rect class="znln znpr" pathLength="1" x="150" y="70" width="100" height="150" rx="3"/><path d="M168 110h64M168 122h50M168 134h58"/></g><g class="znp" style="--a:22deg;--k:3"><rect class="znln znpr" pathLength="1" x="150" y="70" width="100" height="150" rx="3"/><circle class="znci2" cx="200" cy="120" r="20"/><circle class="znci2" cx="200" cy="120" r="9"/><path d="M168 170h64M168 182h48"/></g></g></svg></div>
+  <div class="obj-w" aria-hidden="true"><svg class="znf" viewBox="0 0 400 520" role="img" aria-label=""><defs><mask id="zm0" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="520"><path class="zmk zmk0" pathLength="1" d="M110 140H200V380H110"/></mask><mask id="zm1" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="520"><path class="zmk zmk1" pathLength="1" d="M20 260H110"/></mask><mask id="zm2" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="520"><path class="zmk zmk2" pathLength="1" d="M290 260H380"/></mask></defs><g class="znh"><path class="znsh" d="M20 20H380V500H20Z"/><rect class="znmg" x="29" y="29" width="342" height="462" rx="2"/><path class="znfo" style="--k:1" d="M110 20V500"/><path class="znfo" style="--k:2" d="M200 20V500"/><path class="znfo" style="--k:3" d="M290 20V500"/><path class="znfo" style="--k:1" d="M20 140H380"/><path class="znfo" style="--k:2" d="M20 260H380"/><path class="znfo" style="--k:2" d="M20 380H380"/><text class="znlb" x="65" y="36" text-anchor="middle" transform="rotate(180 65 33)" style="--k:0">8</text><text class="znlb" x="155" y="36" text-anchor="middle" transform="rotate(180 155 33)" style="--k:1">7</text><text class="znlb" x="245" y="36" text-anchor="middle" transform="rotate(180 245 33)" style="--k:2">6</text><text class="znlb" x="335" y="36" text-anchor="middle" transform="rotate(180 335 33)" style="--k:3">5</text><text class="znlb" x="65" y="250" text-anchor="middle" style="--k:4">9</text><text class="znlb" x="155" y="250" text-anchor="middle" style="--k:5">10</text><text class="znlb" x="245" y="250" text-anchor="middle" style="--k:6">3</text><text class="znlb" x="335" y="250" text-anchor="middle" style="--k:7">4</text><text class="znlb" x="65" y="282" text-anchor="middle" transform="rotate(180 65 279)" style="--k:8">12</text><text class="znlb" x="155" y="282" text-anchor="middle" transform="rotate(180 155 279)" style="--k:9">11</text><text class="znlb" x="245" y="282" text-anchor="middle" transform="rotate(180 245 279)" style="--k:10">2</text><text class="znlb" x="335" y="282" text-anchor="middle" transform="rotate(180 335 279)" style="--k:11">1</text><text class="znlb" x="65" y="484" text-anchor="middle" style="--k:12">13</text><text class="znlb" x="155" y="484" text-anchor="middle" style="--k:13">14</text><text class="znlb" x="245" y="484" text-anchor="middle" style="--k:14">Contra</text><text class="znlb" x="335" y="484" text-anchor="middle" style="--k:15">Tapa</text><circle class="znci" cx="335" cy="440" r="14"/><circle class="znci" cx="335" cy="440" r="6"/><path class="zncut" d="M110 140H200V380H110" mask="url(#zm0)"/><path class="zncut" d="M20 260H110" mask="url(#zm1)"/><path class="zncut" d="M290 260H380" mask="url(#zm2)"/></g><g class="zntj zntj0"><g class="zntk"><path class="zna" d="M0 0L-16 -6"/><circle cx="-21" cy="-9" r="4.2"/></g><g class="zntk"><path class="znb" d="M0 0L-16 6"/><circle cx="-21" cy="9" r="4.2"/></g><circle class="zntp" cx="0" cy="0" r="1.2"/></g><g class="zntj zntj1"><g class="zntk"><path class="zna" d="M0 0L-16 -6"/><circle cx="-21" cy="-9" r="4.2"/></g><g class="zntk"><path class="znb" d="M0 0L-16 6"/><circle cx="-21" cy="9" r="4.2"/></g><circle class="zntp" cx="0" cy="0" r="1.2"/></g><g class="zntj zntj2"><g class="zntk"><path class="zna" d="M0 0L-16 -6"/><circle cx="-21" cy="-9" r="4.2"/></g><g class="zntk"><path class="znb" d="M0 0L-16 6"/><circle cx="-21" cy="9" r="4.2"/></g><circle class="zntp" cx="0" cy="0" r="1.2"/></g></svg></div>
   <p class="et"><b>Editorial · Illustrator · Photoshop</b>Fanzine manifiesto de impresión: una sola hoja, ocho paneles, un corte en el medio. Cerrada es un librito para hojear; abierta del todo es un póster. Probalo: hojealo, desplegalo y dalo vuelta.</p>
 </section>
 
