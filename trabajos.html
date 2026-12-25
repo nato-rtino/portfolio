@@ -14,7 +14,8 @@
   body { color:var(--claro); font:16px/1.4 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; min-height:100vh; overflow-x:hidden; }
   a { color:inherit; }
   .barra { --pad:max(4vw, calc((100vw - 1280px) / 2)); }
-  .barra { display:flex; justify-content:space-between; align-items:baseline; padding:3vmin var(--pad) 0; font-weight:700; font-size:13px; letter-spacing:.02em; }
+  .barra { display:flex; justify-content:space-between; align-items:baseline; padding:3vmin var(--pad) 0; font:400 12px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; }
+  .barra .vuelve { color:inherit; text-decoration:none; opacity:.65; } .barra .vuelve:hover, .barra .vuelve:focus-visible { text-decoration:underline; outline:none; opacity:1; } .barra > span { opacity:.65; }
   
 
   /* el volante con tiras para arrancar: papel con grano, pliegues, borde roto con fibra y sombra de objeto */
@@ -236,7 +237,7 @@
 </style>
 </head>
 <body>
-<div class="barra"><a class="bt claro chico" href="inicio-4.html"><span class="fl fl-izq">←</span> Presentación</a><span>Natalia Ortino</span></div>
+<div class="barra"><a class="vuelve" href="inicio-4.html">← Presentación</a><span>Natalia Ortino</span></div>
 
 <section class="escena">
   <div class="volante">
