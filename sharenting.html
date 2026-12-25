@@ -139,6 +139,15 @@
     .que .izq { transform:translateX(calc((1 - var(--sep,1)) * 14vw)); will-change:transform; }
     .que .der blockquote { font-size:clamp(26px,2.4vw,44px); }
   }
+
+  /* ---- ajustes: bloque de texto bajo el titular, filas 2012/2022 con línea dibujada ---- */
+  .que .cifras .fila { display:grid; grid-template-columns:auto 10px minmax(0,1fr); gap:0 clamp(12px,1.4vw,24px); align-items:center; }
+  .que .cifras .fila b { white-space:nowrap; }
+  .que .cifras .fila .vl { width:10px; height:clamp(56px,5.6vw,100px); color:var(--ac); opacity:.85; }
+  .que .cifras .fila span { margin:0; font-size:clamp(18px,1.6vw,28px); line-height:1.2; max-width:11em; opacity:.95; }
+  .que .cifras .vs b { font-size:clamp(30px,3vw,56px) !important; }
+  @media (min-width:768px) { .intro .et { bottom:auto; top:calc(clamp(70px,13vh,140px) + 22.4vw + 4vh); max-width:26em; } }
+  @media (max-width:767px) { .que .cifras .fila b { font-size:clamp(48px,14vw,80px); } }
 </style>
 </head>
 <body>
@@ -151,7 +160,7 @@
     <div class="hz" id="hz"></div>
     <div class="pill"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.7 7.9 3 4 6.6 4c2 0 3.6 1 5.4 3 1.8-2 3.4-3 5.4-3 3.6 0 5.9 3.900 4.200 7.800C19.500 16.400 12 21 12 21z"/></svg><b id="likes">128</b></div>
   </div>
-  <p class="et"><b>Campaña · Vía pública</b>Campaña en vía pública sobre chicos y chicas en redes. Cuatro afiches, cada uno con un dato real como golpe.</p>
+  <p class="et"><b>Campaña · Vía pública</b>Campaña en vía pública sobre infancias en redes. Cuatro afiches, cada uno con un dato real como golpe.</p>
 </section>
 
 <div class="barra"><nav class="migas" aria-label="Dónde estás"><a href="trabajos.html#todo">Trabajos</a><i>/</i><a href="trabajos.html#campa%C3%B1a">Campaña</a><i>/</i><span aria-current="page">Sharenting</span></nav></div>
@@ -171,8 +180,8 @@
   <div class="centro" aria-hidden="true"></div>
   <div class="der">
     <div class="cifras">
-      <div><b>2012</b><span>nace el término</span></div>
-      <div><b>2022</b><span>entra al Oxford English Dictionary</span></div>
+      <div class="fila"><b>2012</b><svg class="vl" viewBox="0 0 8 100" preserveAspectRatio="none" aria-hidden="true"><path d="M4 0C1 18 7 32 4 50S1 82 4 100" fill="none" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg><span>nace el término</span></div>
+      <div class="fila"><b>2022</b><svg class="vl" viewBox="0 0 8 100" preserveAspectRatio="none" aria-hidden="true"><path d="M4 0C6 20 1 34 4 52S7 84 4 100" fill="none" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg><span>entra al Oxford English Dictionary</span></div>
       <div class="vs"><b>unos pocos <i>→</i> miles</b><span>antes, el álbum lo veía la familia. Hoy cada foto llega a desconocidos y no se controla.</span></div>
     </div>
     <blockquote>Lo que se sube hoy, queda.</blockquote>
@@ -258,11 +267,10 @@ lb.addEventListener('click', () => lb.classList.remove('on')); addEventListener(
       // las columnas se abren recién cuando el celular llega a su fila
       nx.style.setProperty('--sep', ancho ? ease(cl((t1 - .6) / .4)).toFixed(3) : 1);
       const sc = ancho ? 1 - .54 * t1 : 1 - .35 * t1;
-      const cx = ancho ? cr.left + cr.width / 2 : vw * .74, cy = ancho ? cr.top + cr.height / 2 : baseT + bh * .5 - vh * .1;
+      const cx = ancho ? cr.left + cr.width / 2 : vw * .74, cy = ancho ? Math.max(cr.top + cr.height / 2, vh * .4) : baseT + bh * .5 - vh * .1;
       const tx = (cx - bw * sc / 2) - baseL, ty = (cy - bh * sc / 2) - baseT;
       w.style.transform = `translate(${tx * t1}px, ${ty * t1}px) scale(${sc})`;
-      const lim = ancho ? pT : nT;
-      w.style.opacity = cl((lim - vh * (ancho ? .8 : .1) - s) / (vh * .3)).toFixed(3);
+      w.style.opacity = (ancho ? cl((pT - s - vh * .44) / (vh * .2)) : cl((nT - vh * .1 - s) / (vh * .3))).toFixed(3);
       w.style.visibility = w.style.opacity === '0.000' ? 'hidden' : 'visible';
     };
     const pedir = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(act); };
