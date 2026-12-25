@@ -74,13 +74,18 @@
   .obj-w .obj { display:block; width:100%; height:auto; border-radius:3px; box-shadow:0 26px 40px rgba(46,42,38,.32); rotate:2.2deg; animation:armaobj 1.1s cubic-bezier(.2,.8,.2,1) .25s both; }
   @keyframes armaobj { from { translate:0 40vh; opacity:0; rotate:12deg; } }
 
+  @font-face { font-family:"ArchivoVar"; src:url("fuentes/archivo.ttf"); font-weight:100 900; font-stretch:62% 125%; }
   .obj-w .esse { display:block; width:100%; height:auto; overflow:visible; }
-  .esse .tr { stroke:#2e2a26; stroke-width:62; stroke-linecap:butt; stroke-linejoin:round; stroke-dasharray:1 1; stroke-dashoffset:1; animation:dibuja 2.4s cubic-bezier(.55,.1,.25,1) .3s forwards, peso 5.2s ease-in-out 2.9s infinite; }
-  .esse .gui { stroke:#7867e9; stroke-width:2; stroke-dasharray:3 5; opacity:.7; animation:guia 1.2s ease .1s both; }
-  .esse .bola { fill:#7867e9; transform-box:fill-box; transform-origin:center; transform:scale(0); animation:bola .7s cubic-bezier(.3,1.6,.5,1) 2.6s forwards, late 5.2s ease-in-out 3.4s infinite; }
-  @keyframes dibuja { to { stroke-dashoffset:0; } }
-  @keyframes guia { from { opacity:0; } }
-  @keyframes peso { 0%,100% { stroke-width:62; } 50% { stroke-width:104; } }
+  .esse text { font-family:"ArchivoVar",sans-serif; font-size:600px; font-weight:900; font-stretch:100%; animation:peso 5.6s ease-in-out 4.2s infinite; }
+  .esse .st { fill:#2e2a26; }
+  .esse .sb { fill:none; stroke:#7867e9; stroke-width:3.2; stroke-dasharray:11 9; animation:peso 5.6s ease-in-out 4.2s infinite, fluye 1.6s linear infinite; }
+  .esse .wT, .esse .wB { transform-box:fill-box; transform-origin:top; }
+  .esse .wT { animation:baja 1.8s cubic-bezier(.55,.1,.25,1) .3s both; }
+  .esse .wB { animation:baja 2.2s linear 2.1s both; }
+  .esse .bola { fill:#7867e9; transform-box:fill-box; transform-origin:center; transform:scale(0); animation:bola .7s cubic-bezier(.3,1.6,.5,1) 4.1s forwards, late 5.6s ease-in-out 4.8s infinite; }
+  @keyframes baja { from { transform:scaleY(0); } }
+  @keyframes fluye { to { stroke-dashoffset:-20; } }
+  @keyframes peso { 0%,100% { font-weight:900; } 50% { font-weight:640; } }
   @keyframes bola { to { transform:scale(1); } }
   @keyframes late { 0%,100% { transform:scale(1); } 50% { transform:scale(.8); } }
   .fic-n { padding:clamp(60px,12vh,130px) 3.7vw clamp(40px,8vh,90px); display:grid; grid-template-columns:minmax(0,3fr) minmax(0,6fr) minmax(0,3fr); gap:0 2vw; align-items:start; }
@@ -94,7 +99,7 @@
     .obj-w { left:6vw; top:calc(96px + var(--n) * .8 * var(--fsm) + 4vh); width:min(88vw, calc(34svh * var(--r))); }
     .intro .et { bottom:13vh; right:4vw; max-width:none; }
   }
-  @media (prefers-reduced-motion:reduce) { .intro .gig, .obj-w .obj { animation:none; } .esse .tr, .esse .gui, .esse .bola { animation:none; stroke-dashoffset:0; transform:none; } }
+  @media (prefers-reduced-motion:reduce) { .intro .gig, .obj-w .obj { animation:none; } .esse text, .esse .wT, .esse .wB, .esse .bola { animation:none; transform:none; } }
 
   /* ---- títulos de sección en el modelo Lobo: BC en mayúsculas + última palabra con pesos mezclados ---- */
   .pal { display:inline-block; white-space:nowrap; margin-right:.28em; } .pal b { font-weight:inherit; display:inline-block; font-variation-settings:"wdth" 68, "wght" var(--w); }
@@ -123,10 +128,14 @@
 <section class="intro" aria-label="Serie tipo gráfica" style="--ac:#3724bc;--ac2:#7867e9;--n:2;--fsd:10.80vw;--fsm:18.00vw;--r:.8000">
   <nav class="migas" aria-label="Dónde estás"><a href="trabajos.html#todo">Trabajos</a><i>/</i><a href="trabajos.html#tipograf%C3%ADa">Tipografía</a><i>/</i><span aria-current="page">Serie tipo gráfica</span></nav>
   <h2 class="gig" aria-label="Serie tipo gráfica">Serie tipo<br>gráfica</h2>
-  <div class="obj-w" aria-hidden="true"><svg class="esse" viewBox="0 0 400 500" role="img" aria-label="">
-      <path class="gui" d="M330 92C300 40 215 28 166 62C108 102 122 176 202 218C282 262 322 304 284 380C246 448 140 454 96 404" pathLength="1" fill="none"/>
-      <path class="tr" d="M330 92C300 40 215 28 166 62C108 102 122 176 202 218C282 262 322 304 284 380C246 448 140 454 96 404" pathLength="1" fill="none"/>
-      <circle class="bola" cx="96" cy="404" r="46"/>
+  <div class="obj-w" aria-hidden="true"><svg class="esse" viewBox="0 0 400 520" role="img" aria-label="">
+      <defs>
+        <clipPath id="cT"><rect class="wT" x="-40" y="-40" width="480" height="318"/></clipPath>
+        <clipPath id="cB"><rect class="wB" x="-40" y="278" width="480" height="300"/></clipPath>
+      </defs>
+      <g clip-path="url(#cB)"><text class="sb" x="200" y="470" text-anchor="middle">S</text></g>
+      <g clip-path="url(#cT)"><text class="st" x="200" y="470" text-anchor="middle">S</text></g>
+      <circle class="bola" cx="92" cy="404" r="40"/>
     </svg></div>
   <p class="et"><b>Tipografía · Illustrator</b>Una baraja de naipes tipográficos que homenajea a Sumner Stone, el maestro tipógrafo detrás de la familia ITC Stone. Doce naipes en tres palos: jerarquía y morfología, imagen, y libre y cifras. Es la síntesis de todo lo que se aprendió en el cuatrimestre.</p>
 </section>
