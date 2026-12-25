@@ -96,6 +96,34 @@
     .intro .obj { right:4vw; top:27vh; width:48vw; } .intro .et { bottom:11vh; max-width:none; right:var(--pad); } .intro .mano { bottom:4vh; }
   }
   @media (prefers-reduced-motion:reduce) { .intro .gig span, .intro .obj { animation:none; } }
+
+  /* ---- composición tipográfica (referencia Lagunitas): 3 niveles, grilla de 12 columnas, datos grandes con filetes ---- */
+  .cabeza { display:none; }
+  .regla { position:fixed; left:2.2vw; top:0; bottom:0; width:1px; background:#fff; mix-blend-mode:difference; opacity:.7; z-index:30; pointer-events:none; }
+  .ficha { background:#f4efe6; color:#2e2a26; padding:12vh var(--pad) 14vh; display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); column-gap:2vw; align-items:start; }
+  .ficha .f-izq { grid-column:1 / 7; }
+  .ficha .mano2 { display:block; font:400 clamp(20px,1.9vw,28px)/1 "Hypercrack",cursive; text-transform:uppercase; color:var(--rojo); rotate:-3deg; transform-origin:left; margin-bottom:1.1em; }
+  .ficha .f-t { font:800 clamp(52px,7.4vw,126px)/.86 "BC","Barlow Condensed",sans-serif; text-transform:uppercase; letter-spacing:-.005em; margin-bottom:.45em; }
+  .ficha .f-t em { font-style:normal; color:var(--naranja); }
+  .ficha p { max-width:27em; font:400 clamp(16px,1.25vw,19px)/1.5 "Barlow",sans-serif; text-wrap:pretty; }
+  .ficha .cat { margin-top:2.4em; font:600 12px/1 "ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; opacity:.8; }
+  .ficha .cat b { font:400 15px/1 "ArchivoBtn",sans-serif; text-transform:none; letter-spacing:.01em; margin-left:.8em; }
+  .ficha .f-der { grid-column:8 / 13; margin-top:3.4vw; }
+  .ficha .f-der div { display:grid; grid-template-columns:minmax(0,.42fr) minmax(0,1fr); align-items:end; column-gap:1.6vw; padding:1.4vw 0 1.6vw; border-top:1px solid #2e2a26; }
+  .ficha .f-der div:last-child { border-bottom:1px solid #2e2a26; }
+  .ficha dt { font:800 clamp(70px,9.4vw,160px)/.78 "BC","Barlow Condensed",sans-serif; }
+  .ficha dd { font:400 clamp(14px,1.1vw,17px)/1.35 "Barlow",sans-serif; padding-bottom:.5em; max-width:15em; }
+  .ficha dd b { display:block; font:800 clamp(18px,1.6vw,26px)/1 "BC",sans-serif; text-transform:uppercase; letter-spacing:.02em; margin-bottom:.35em; }
+  .stage { background:#2e2a26; overflow:hidden; }
+  .stage .gigw { display:block; font:800 25vw/.78 "BC","Barlow Condensed",sans-serif; text-transform:uppercase; color:var(--naranja); filter:url(#pica2); white-space:nowrap; padding:9vh 0 0 3vw; margin-bottom:.02em; position:relative; z-index:0; }
+  .stage .mesa { position:relative; z-index:2; }
+  .stage .cielo h2 { font:800 clamp(60px,9.4vw,160px)/.84 "BC","Barlow Condensed",sans-serif; text-transform:uppercase; letter-spacing:-.005em; }
+  @media (max-width:767px) {
+    .ficha { display:block; } .ficha .f-der { margin-top:10vw; }
+    .ficha .f-der div { grid-template-columns:minmax(0,.38fr) minmax(0,1fr); padding:4vw 0; }
+    .ficha dt { font-size:22vw; } .stage .gigw { font-size:34vw; }
+    .regla { display:none; }
+  }
 </style>
 </head>
 <body>
@@ -120,6 +148,22 @@
   <div class="cat">Programas <b>Photoshop</b></div>
 </header>
 
+<div class="regla" aria-hidden="true"></div>
+<section class="ficha" aria-label="Sobre el proyecto">
+  <div class="f-izq">
+    <span class="mano2">cinco paneles, una sola hoja</span>
+    <h2 class="f-t">Una hoja<br>que se vuelve <em>libro</em></h2>
+    <p>Rediseño de la cubierta de la novela de Hermann Hesse. Una sola hoja con solapas que se pliega en el lomo. Más abajo, dale al botón para verla plegarse y después girala con el dedo o el mouse.</p>
+    <div class="cat">Programas <b>Photoshop</b></div>
+  </div>
+  <dl class="f-der">
+    <div><dt>1</dt><dd><b>Hoja plana</b>Toda la cubierta se resuelve en una sola pieza.</dd></div>
+    <div><dt>5</dt><dd><b>Paneles</b>Solapa, contratapa, lomo, portada y solapa.</dd></div>
+    <div><dt>2</dt><dd><b>Solapas</b>Las pestañas de los extremos de la cubierta.</dd></div>
+  </dl>
+</section>
+<div class="stage">
+<span class="gigw" aria-hidden="true">Se pliega</span>
 <section class="mesa" aria-label="La cubierta se pliega y se convierte en libro">
   <div class="escena" id="escena">
     <div class="suelo" id="suelo"></div>
@@ -145,6 +189,7 @@
   </button>
 </section>
 
+</div>
 <section class="cierre"><a class="bt claro" href="trabajos.html"><span class="fl fl-izq">←</span> Volver a trabajos</a></section>
 
 <script>
