@@ -145,6 +145,11 @@
     .intro .obj-w { position:relative !important; left:auto !important; right:auto !important; top:auto !important; width:min(60vw, calc(40svh * var(--r))) !important; margin:3vh auto 0 !important; }
     .intro .et { margin-top:2vh !important; }
   }
+  @media (max-width:767px) {
+    .intro .obj-w { position:absolute !important; margin:0 !important; left:auto !important; right:5vw !important; top:calc(96px + 33vw) !important; width:min(46vw, calc(34svh * var(--r))) !important; }
+    .intro .et { margin:3vh 3.7vw 3vh !important; width:44vw !important; }
+    .intro { min-height:calc(96px + 33vw + 74vw + 4vh) !important; }
+  }
 </style>
 </head>
 <body>
