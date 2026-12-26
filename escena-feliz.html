@@ -202,6 +202,7 @@
   .titulo .gig span { display:block; line-height:.9; }
   .titulo .pica-ado { position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:0; }
   .pica-ado i { position:absolute; display:block; animation:pica-ado var(--d,9s) ease-in-out var(--l,0s) infinite alternate; }
+  @media (max-width:767px) { .titulo .pica-ado { display:none; } }   /* en el celular el papel picado resta lecturabilidad */
   @keyframes pica-ado { from { transform:translate(0,0) rotate(var(--r0)); } to { transform:translate(var(--dx),var(--dy)) rotate(var(--r1)); } }
   .titulo .globo-f { --bajo:14vh; position:absolute; right:14vw; top:0; width:min(21vw,34vh); z-index:2; translate:0 -100%; will-change:translate; }
   .titulo .globo-f img { display:block; width:100%; height:auto; transform-origin:50% 0; animation:flota-globo 5s ease-in-out infinite; }
