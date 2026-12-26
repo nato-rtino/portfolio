@@ -35,7 +35,7 @@
   .afi { padding:clamp(36px,8vmin,90px) var(--pad) 0; display:grid; gap:clamp(18px,3vmin,40px); grid-template-columns:minmax(0,1fr); align-items:start; }
   .afi-t, .afi-p { min-width:0; }
   @media (min-width:900px) { .afi { grid-template-columns:minmax(0,.8fr) minmax(0,1fr); } .afi:nth-of-type(even) { grid-template-columns:minmax(0,1fr) minmax(0,.8fr); } .afi:nth-of-type(even) .afi-p { order:2; } }
-  .afi-p { max-width:520px; } .zb { display:block; width:100%; padding:0; border:0; background:none; cursor:zoom-in; color:inherit; }
+  .afi-p { max-width:520px; margin-inline:auto; } .zb { display:block; width:100%; padding:0; border:0; background:none; cursor:zoom-in; color:inherit; }
   .afi-p img, .refs img { display:block; width:100%; height:auto; border-radius:4px; box-shadow:0 14px 30px rgba(0,0,0,.45); }
   .eje { display:block; font:600 12px/1 "ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; opacity:.85; } .eje.ref { margin:3vmin 0 1.2vmin; } .tipo { display:block; margin:-.1em 0 1.6vmin; font:400 15px/1.3 "Barlow",sans-serif; opacity:.8; }
   .refs { display:flex; gap:10px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; padding-bottom:6px; } .refs::-webkit-scrollbar { display:none; }
@@ -223,7 +223,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-l]')
     });
   })();
 </script>
-<script src="obra.js?v=15"></script>
+<script src="obra.js?v=17"></script>
 <script defer src="footer.js?v=21"></script>
 
 <script>
