@@ -270,7 +270,7 @@
   .pmas h3 { font:800 clamp(34px,4.6vw,72px)/.9 "BC",sans-serif; text-transform:uppercase; margin-bottom:4vh; }
   .prej { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0; list-style:none; }
   .prej a { position:relative; display:block; aspect-ratio:1; color:#fff; perspective:900px; }
-  .prej .cara { position:absolute; inset:0; overflow:hidden; backface-visibility:hidden; transition:transform .7s cubic-bezier(.3,.7,.2,1); }
+  .prej .cf { position:absolute; inset:0; overflow:hidden; backface-visibility:hidden; transition:transform .7s cubic-bezier(.3,.7,.2,1); }
   .prej .dr { transform:rotateY(180deg); background:#f4efe6; }
   .prej .dr img { object-fit:contain; padding:9%; background:none; }
   .prej a.vuelta .fr { transform:rotateY(-180deg); } .prej a.vuelta .dr { transform:rotateY(0); }
@@ -420,7 +420,7 @@ function figura(o, k) {
 
 const LINEAS = { 'fotolibro-peluchicidio.html':['Peluchi-','cidio'], 'revista-gm2.html':['Revista','GM II'], 'infografia-minamata.html':['Infografía de','Minamata'], 'tapa-cd-megadeth.html':['Countdown to','Extinction'], 'adolescencia-afiches.html':['Adoles-','cencia'] };
 const TITULO = { 'tapa-cd-megadeth.html':'Countdown to Extinction' };
-const ELEM = { 'epic-butter-diptico.html':'img/eb/frag/canasta.webp', 'fanzine-santo-archivo.html':'img/elementos/fanzine.webp', 'foco.html':'img/elementos/foco.webp', 'senaletica-bodleian.html':'img/bab/matafuegos.svg', 'lobo-estepario.html':'img/lobo/frag/lobo-negro.webp', 'egg-lab.html':'img/egg/baguette.webp', 'packaging-dog-up.html':'img/pack/frag/galleta.webp', 'fotomontaje-pekin.html':'img/pekin/frag/panda.webp', 'fotomontaje-pastas.html':'img/pasta/frag/fideos.webp', 'fotomontaje-perros.html':'img/fm/frag/perra.webp', 'fernet-branca.html':'img/fernet/frag/ticket.webp', 'cartas-sumner-stone.html':'img/elementos/sumner.webp', 'triptico-grafik-co.html':'img/elementos/triptico.webp' };
+const ELEM = { 'epic-butter-diptico.html':'img/elementos/epic-butter.webp', 'fanzine-santo-archivo.html':'img/elementos/fanzine.webp', 'foco.html':'img/elementos/foco.webp', 'senaletica-bodleian.html':'img/bab/matafuegos.svg', 'lobo-estepario.html':'img/lobo/frag/lobo-negro.webp', 'egg-lab.html':'img/egg/baguette.webp', 'packaging-dog-up.html':'img/pack/frag/galleta.webp', 'fotomontaje-pekin.html':'img/pekin/frag/panda.webp', 'fotomontaje-pastas.html':'img/pasta/frag/fideos.webp', 'fotomontaje-perros.html':'img/fm/frag/perra.webp', 'fernet-branca.html':'img/fernet/frag/ticket.webp', 'cartas-sumner-stone.html':'img/elementos/sumner.webp', 'triptico-grafik-co.html':'img/elementos/triptico.webp', 'tipografia-de-frente-al-mar.html':'img/elementos/frente-al-mar.webp' };
 function lineasDe(txt, href) {
   if (LINEAS[href]) return LINEAS[href];
   const ps = txt.split(' '); if (ps.length < 2) return [txt];
@@ -435,7 +435,7 @@ function pantallas(listas, CN) {
   const gr = listas.filter(o => GRANDES.includes(o[4])), re = listas.filter(o => !GRANDES.includes(o[4]));
   const cn = o => CN(o).join(' · ');
   let h = '<div class="pants">' + gr.map((o, i) => `<section class="pant${i % 2 ? ' crema' : ''}${lineasDe(TITULO[o[4]] || o[1], o[4]).some(l => l.length > 11) ? ' lg' : ''}"><span class="gnum" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><div class="ptx"><div class="pn">${String(i + 1).padStart(2, '0')} / ${String(gr.length).padStart(2, '0')}</div><h3 aria-label="${TITULO[o[4]] || o[1]}">${mezcla(lineasDe(TITULO[o[4]] || o[1], o[4]))}</h3><div class="pc">${cn(o)}</div><p class="pd">${o[2]}</p><a class="pver" href="${o[4]}">Ver proyecto</a></div><a class="pim" href="${o[4]}" aria-label="${o[1]}"><img src="${o[5]}" alt="" loading="lazy"></a></section>`).join('') + '</div>';
-  if (re.length) h += '<div class="pmas"><h3 aria-label="Más trabajos">' + mezcla(['Más','trabajos']) + '</h3><ul class="prej">' + re.map(o => `<li><a class="vl" href="${o[4]}"><span class="cara fr"><img src="${o[5]}" alt="" loading="lazy"><span class="cp"><b>${o[1]}</b><span>${cn(o)}</span></span></span><span class="cara dr" aria-hidden="true"><img src="${ELEM[o[4]] || (FORMATO[o[4]] && (FORMATO[o[4]].imgs ? FORMATO[o[4]].imgs[0] : FORMATO[o[4]].img)) || o[5]}" alt="" loading="lazy"></span></a></li>`).join('') + '</ul></div>';
+  if (re.length) h += '<div class="pmas"><h3 aria-label="Más trabajos">' + mezcla(['Más','trabajos']) + '</h3><ul class="prej">' + re.map(o => `<li><a class="vl" href="${o[4]}"><span class="cf fr"><img src="${o[5]}" alt="" loading="lazy"><span class="cp"><b>${o[1]}</b><span>${cn(o)}</span></span></span><span class="cf dr" aria-hidden="true"><img src="${ELEM[o[4]] || (FORMATO[o[4]] && (FORMATO[o[4]].imgs ? FORMATO[o[4]].imgs[0] : FORMATO[o[4]].img)) || o[5]}" alt="" loading="lazy"></span></a></li>`).join('') + '</ul></div>';
   return h;
 }
 function vueltas(cont) {
