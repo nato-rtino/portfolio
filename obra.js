@@ -40,6 +40,7 @@
   .dock .mid em::after { display:none !important; }
   .dock .mid em i { flex:1; height:3px; background:rgba(244,239,230,.25); transition:flex-grow .35s, background .3s; } .dock .mid em i.on { background:#f4efe6; } .dock .mid em i.ahora { flex-grow:2.6; }
   /* hoja que se pliega al entrar */
+  @media (min-width:768px) and (max-width:1100px) and (orientation:portrait) { .intro { min-height:62svh !important; } }
   .hoja-ent { position:fixed; inset:0; z-index:9999; pointer-events:none; perspective:1800px; overflow:hidden; }
   .hoja-ent .h { position:absolute; inset:0; background:#f4efe6; color:#2e2a26; transform-origin:0 50%; display:flex; flex-direction:column; justify-content:flex-end; padding:9vh 6vw; animation:hojaAbre 1.05s cubic-bezier(.65,0,.25,1) .2s both; box-shadow:12px 0 40px rgba(0,0,0,.35); }
   .hoja-ent .h small { font:600 12px/1 "ArchivoBtn","Helvetica Neue",sans-serif; letter-spacing:.16em; text-transform:uppercase; opacity:.7; }

@@ -200,6 +200,10 @@
     .intro .et { position:static !important; margin:2.5vh 3.7vw 2.5vh !important; max-width:none; width:auto; }
     .intro .et { width:50vw !important; }
   }
+  /* tablet vertical */
+  @media (min-width:768px) and (max-width:1100px) and (orientation:portrait) {
+    .intro .fr.lobo { height:52vw !important; top:5vw !important; left:58vw !important; width:auto !important; }
+  }
 </style>
 </head>
 <body>
@@ -402,7 +406,7 @@ new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { ob.disconnect
 document.getElementById('cielo').addEventListener('click', e => { const b = e.currentTarget, im = [...b.querySelectorAll('img')], k = im[0].classList.contains('on') ? 1 : 0; im.forEach((m, j) => m.classList.toggle('on', j === k)); document.getElementById('cieloP').textContent = k ? '↻  Ver tapa' : '↻  Ver contratapa'; });
 </script>
 
-<script src="obra.js?v=14"></script>
+<script src="obra.js?v=15"></script>
 <script defer src="footer.js?v=21"></script>
 <script>
   document.querySelectorAll('[data-grad]').forEach(e => { e.setAttribute('aria-label', e.dataset.grad); e.innerHTML = e.dataset.grad.toUpperCase().split(' ').map(p => { const l = [...p]; return `<span class="pal">${l.map((c, k) => `<b style="--w:${l.length < 3 ? 500 : peso(k / (l.length - 1))}">${c}</b>`).join('')}</span>`; }).join(' '); });

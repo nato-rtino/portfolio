@@ -266,6 +266,11 @@
     .intro .picto-m { left:65vw !important; top:calc(96px + 13vw) !important; rotate:12deg; }
     .intro .picto-m-svg { height:22vw !important; }
   }
+  /* tablet vertical */
+  @media (min-width:768px) and (max-width:1100px) and (orientation:portrait) {
+    .picto-m { left:62vw !important; top:5vw !important; }
+    .picto-m-svg { height:46vw !important; }
+  }
 </style>
 </head>
 <body>
@@ -512,7 +517,7 @@ vis.addEventListener('click', e => { if (e.target === vis) cerrar(); });
     addEventListener('scroll', pedir, { passive:true }); addEventListener('resize', pedir); setTimeout(act, 100); act();
   })();
 </script>
-<script src="obra.js?v=14"></script>
+<script src="obra.js?v=15"></script>
 <script defer src="footer.js?v=21"></script>
 </body>
 </html>
