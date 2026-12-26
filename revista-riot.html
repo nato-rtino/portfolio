@@ -56,6 +56,18 @@
   .segs button:focus-visible { outline:2px solid currentColor; }
   .sigue { position:absolute; bottom:3vh; font:400 18px/1 "Hypercrack",cursive; text-transform:uppercase; color:var(--rojo); opacity:.9; transition:opacity .4s; }
 
+  /* el díptico: una hoja plegada que se abre, se cierra y se da vuelta. Es A5 (la revista es A4): un 70 % de la escala */
+  .dip { padding:7vh 0 4vh; display:flex; flex-direction:column; align-items:center; gap:3.2vh; overflow:hidden; }
+  .dip h2 { font:600 15px/1 "ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; opacity:.85; }
+  .dlibro { --H:calc(min(76vh, 46vw) * .705); position:relative; height:var(--H); width:calc(var(--H) * 1.4004); perspective:2200px; }
+  .dwrap, .dflip { position:absolute; inset:0; transform-style:preserve-3d; } .dflip { transform-origin:75% 50%; }
+  .dpag { position:absolute; left:50%; top:0; width:50%; height:100%; transform-style:preserve-3d; } .dhoja { transform-origin:left center; transform:translateZ(1px); will-change:transform; }
+  .dcara { position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; background-repeat:no-repeat; background-color:#e9e6dc; box-shadow:0 0 0 1px rgba(0,0,0,.25); }
+  .dcara.dorso { transform:rotateY(180deg); }
+  .dcara::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(90deg, rgba(0,0,0,calc(var(--sh,0) * .5)), rgba(0,0,0,0) 60%); } .dcara.dorso::after { background:linear-gradient(270deg, rgba(0,0,0,calc(var(--sh,0) * .5)), rgba(0,0,0,0) 60%); }
+  .dlibro::after { content:""; position:absolute; left:50%; top:0; bottom:0; width:6%; translate:-50% 0; pointer-events:none; background:linear-gradient(90deg, transparent, rgba(0,0,0,.28) 50%, transparent); opacity:var(--lomo,0); z-index:30; }
+  .dsombra { position:absolute; left:50%; bottom:-4%; width:60%; height:6%; translate:-50% 0; background:radial-gradient(ellipse at center, rgba(0,0,0,.55), transparent 70%); filter:blur(8px); }
+  @media (max-width:700px) { .dlibro { --H:56vw; } }
   /* versión de lectura: pliegos uno debajo del otro (celular o movimiento reducido) */
   .plano { display:block; padding:2vmin 0 8vmin; } .plano h2 { font:600 15px/1 "ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; padding:0 var(--pad,4vw) 2vh; opacity:.85; }
   .plano figure { margin:0 auto 5vmin; max-width:1100px; } .plano img { display:block; width:100%; height:auto; } .plano figcaption { margin-top:1.2vmin; font:600 13px/1.2 "ArchivoBtn",sans-serif; text-transform:uppercase; letter-spacing:.14em; opacity:.8; }
@@ -169,6 +181,16 @@
     <div class="segs" id="segs" role="group" aria-label="Ir a"></div>
     <p class="pista-movil">Deslizá hacia la izquierda<br>para pasar de página</p>
   </div>
+</section>
+
+<section class="dip" id="dip" aria-label="Díptico de Riot: se abre, se cierra y se da vuelta">
+  <h2>Díptico</h2>
+  <div class="dlibro" id="dlibro" aria-hidden="true"><div class="dsombra"></div><div class="dwrap" id="dwrap"><div class="dflip" id="dflip">
+    <div class="dpag"><div class="dcara" style="background-image:url(img/riot/dip-interior.jpg);background-size:200% 100%;background-position:100% 0"></div><div class="dcara dorso" style="background-image:url(img/riot/dip-contra.jpg);background-size:100% 100%"></div></div>
+    <div class="dpag dhoja" id="dhoja"><div class="dcara" style="background-image:url(img/riot/dip-tapa.jpg);background-size:100% 100%"></div><div class="dcara dorso" style="background-image:url(img/riot/dip-interior.jpg);background-size:200% 100%;background-position:0 0"></div></div>
+  </div></div></div>
+  <div class="leyenda" id="dley" aria-live="off"></div>
+  <div class="segs" id="dsegs" role="group" aria-label="Díptico: ir a"></div>
 </section>
 
 <section class="plano" aria-label="Revista Riot en pliegos">
@@ -376,6 +398,35 @@ addEventListener('DOMContentLoaded', () => { const pl = document.querySelector('
     timer = setTimeout(() => { svg.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 700, delay: 3200, fill: 'forwards' }).onfinish = () => build(); }, t + 600);
   }
   document.fonts.ready.then(() => { build(); let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(build, 250); }); });
+})();
+</script>
+<script>
+(() => { // díptico: ciclo de unos 12 s (tapa · se abre · interior · se cierra · se da vuelta · contratapa), en bucle
+  const wrap = document.getElementById('dwrap'), flip = document.getElementById('dflip'), hoja = document.getElementById('dhoja'), lib = document.getElementById('dlibro'), ley = document.getElementById('dley'), segsEl = document.getElementById('dsegs'), sec = document.getElementById('dip');
+  if (!wrap) return;
+  const rm = matchMedia('(prefers-reduced-motion:reduce)'), suave = t => t * t * (3 - 2 * t), lim = v => Math.min(1, Math.max(0, v));
+  const EST = [['Tapa', 'Si tocan a una, nos tocan a todas.'], ['Interior', 'Entrevista a Maitena Monroy'], ['Contratapa', 'La violencia no busca compasión sino justicia.']];
+  const KF = [[0, 0], [1.4, 0], [3.2, 1], [5.4, 1], [6.8, 2], [7.4, 2], [9.2, 3], [11.2, 3], [12.2, 2]];   // [segundo, u]
+  const CICLO = 12.2 + 1.0;
+  const uDe = s => { s = s % CICLO; if (s > 12.2) return 2; for (let i = 1; i < KF.length; i++) if (s <= KF[i][0]) { const [t0, u0] = KF[i - 1], [t1, u1] = KF[i]; return u0 + (u1 - u0) * suave((s - t0) / (t1 - t0)); } return 2; };
+  const segs = EST.map((e, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', e[0]); b.addEventListener('click', () => { t0 = performance.now() - [0, 3.4, 9.4][i] * 1000; }); segsEl.appendChild(b); return b; });
+  let ult = -1;
+  function pintar(u) {
+    const t1 = suave(lim(u)), t2 = suave(lim(u - 1)), t3 = suave(lim(u - 2)), ab = t1 - t2;
+    hoja.style.transform = `translateZ(1px) rotateY(${(-180 * ab).toFixed(2)}deg)`;
+    wrap.style.transform = `translateX(${(-25 * (1 - ab)).toFixed(2)}%)`;
+    flip.style.transform = `rotateY(${(180 * t3).toFixed(2)}deg)`;
+    const sh = Math.sin(Math.PI * ab); hoja.querySelectorAll('.dcara').forEach(c => c.style.setProperty('--sh', sh.toFixed(3)));
+    lib.style.setProperty('--lomo', Math.min(1, ab * 1.4).toFixed(2));
+    const k = u < .5 ? 0 : u < 1.5 ? 1 : u < 2.5 ? 0 : 2;
+    if (k !== ult) { ult = k; ley.innerHTML = `${EST[k][0]}<small>${EST[k][1]}</small>`; segs.forEach((s, i) => s.classList.toggle('on', i === k)); }
+  }
+  let t0 = performance.now(), vis = false, raf = 0;
+  const paso = n => { raf = 0; if (!vis || window.__dipHold) return; pintar(uDe((n - t0) / 1000)); raf = requestAnimationFrame(paso); };
+  if (rm.matches) { pintar(1); return; }
+  pintar(0);
+  new IntersectionObserver(e => { vis = e[0].isIntersecting; if (vis && !raf) raf = requestAnimationFrame(paso); }, { threshold:.15 }).observe(sec);
+  window.__dip = pintar;
 })();
 </script>
 </body>
