@@ -206,6 +206,12 @@
   .pag { position:relative; container-type:inline-size; background:#fbe6d4; color:#2e2a26; font:400 16px/1.3 "Helvetica Neue",Arial,sans-serif; }
   .pag::after { content:""; position:absolute; inset:0; pointer-events:none; z-index:6; }
   .der { background:#141414 url(img/portada/disenadora.png) center/cover no-repeat; }   /* su PNG, tal cual, de fondo */
+  /* la revista se abre: la hoja izquierda empieza doblada sobre la derecha (tapa) y gira alrededor del lomo */
+  .pag.izq, .rv-dorso { transform-origin:100% 50%; will-change:transform; }
+  .rv-dorso { position:absolute; left:0; top:0; width:50%; height:100%; z-index:7; display:none; overflow:hidden; }
+  .rv-dorso > div { position:absolute; inset:0; transform:scaleX(-1); }
+  .rv-dorso .rv-afiche { position:absolute; inset:0; }
+  .rv-dorso::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(90deg, rgba(0,0,0,.30), transparent 40%, rgba(255,255,255,.12)); }
   .izq::after { background:linear-gradient(270deg, rgba(0,0,0,.28), rgba(0,0,0,.06) 4%, transparent 11%); }
   .der::after { background:linear-gradient(90deg, rgba(0,0,0,.24), rgba(255,255,255,.16) 2.5%, transparent 9%); }
   /* titular: el nombre manda; abajo su PNG partido en dos, una mitad al lado de la otra */
@@ -611,6 +617,24 @@ function pintar({ img }, dx = 0) {
   lienzo.drawImage(img, dx || 0, img.tagName === 'CANVAS' ? 0 : -ARRIBA, L, img.height * L / img.width);   // el lienzo ya viene recortado
   lienzo.restore();
 }
+// la revista se abre con un giro curvo y fluido: la hoja izquierda gira alrededor del lomo (la tapa es el dorso de esa hoja)
+const rvEl = document.querySelector('.revista'), rvIzq = rvEl.querySelector('.pag.izq'), rvDor = document.createElement('div');
+rvDor.className = 'rv-dorso pag'; rvDor.setAttribute('aria-hidden', 'true');
+rvDor.innerHTML = '<div></div>'; rvDor.firstChild.appendChild(rvIzq.querySelector('.rv-afiche').cloneNode(true)); rvEl.appendChild(rvDor);
+const rvUna = matchMedia('(max-aspect-ratio: 4/5)'), rvQuieto = matchMedia('(prefers-reduced-motion: reduce)');
+let rvPrev = -1;
+function abrirRevista(f) {
+  if (rvUna.matches || rvQuieto.matches) f = 1;
+  if (f === rvPrev) return; rvPrev = f;
+  if (f >= 1) { rvEl.style.transform = ''; rvIzq.style.transform = rvIzq.style.visibility = rvIzq.style.filter = ''; rvDor.style.display = 'none'; rompeSobre.style.opacity = cintaEl.style.opacity = ''; return; }
+  const th = 180 * (1 - f), r = th * Math.PI / 180, s = Math.sin(r);
+  const tf = `perspective(2400px) rotateY(${th.toFixed(2)}deg) skewY(${(-4 * s).toFixed(2)}deg) scaleY(${(1 + .03 * s).toFixed(3)})`;
+  rvEl.style.transform = `translateX(${(-25 * (1 - f)).toFixed(2)}%)`;   // cerrada, se ve solo la tapa, centrada; al abrirse el pliego se reparte
+  const atras = th > 90;
+  rvIzq.style.transform = tf; rvIzq.style.visibility = atras ? 'hidden' : ''; rvIzq.style.filter = atras ? '' : `brightness(${(1 - .4 * s * s).toFixed(3)})`;
+  rvDor.style.display = atras ? 'block' : 'none'; rvDor.style.transform = tf; rvDor.style.filter = `brightness(${(1 - .4 * s * s).toFixed(3)})`;
+  rompeSobre.style.opacity = cintaEl.style.opacity = f > .985 ? '' : 0;
+}
 function moverPortada() {
   if (!versiones.length || versiones[0].orden !== 0) return;
   const ESPERA = 1100, CAMBIO = 420, ciclo = ESPERA + CAMBIO, ahora = performance.now();
@@ -942,6 +966,7 @@ function cuadro() {
   guia.style.rotate = `${caja[1]}deg`;
   folio.textContent = `natalia ortino — pág. 0${pos + 1}`;
 
+  abrirRevista(n === 0 ? (e => e * e * (3 - 2 * e))(tramo(t, .1, .62)) : 1);
   if (n === 0) moverPortada();
   if (n === 0 || nv === 0) ubicarRompe();
 
