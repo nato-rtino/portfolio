@@ -197,9 +197,12 @@
 </style>
 <style>
   /* modelo de títulos (el mismo de las demás páginas) */
-  .titulo { background:#f4efe6 !important; color:#2e2a26; min-height:max(94svh, calc(clamp(60px,12vh,130px) + 23.8vw + 300px)) !important; display:block !important; padding:0 !important; overflow:hidden; --ac:#24357f; --ac2:#5a6cc4; }
+  .titulo { background:#f4efe6 !important; color:#2e2a26; min-height:max(94svh, calc(clamp(60px,12vh,130px) + 23.8vw + 300px)) !important; display:block !important; padding:0 !important; overflow:visible; z-index:3; --ac:#24357f; --ac2:#5a6cc4; }
   .titulo > * { opacity:1 !important; transform:none !important; transition:none !important; }
   .titulo .gig span { display:block; line-height:.9; }
+  .titulo .pica-ado { position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:0; }
+  .pica-ado i { position:absolute; display:block; animation:pica-ado var(--d,9s) ease-in-out var(--l,0s) infinite alternate; }
+  @keyframes pica-ado { from { transform:translate(0,0) rotate(var(--r0)); } to { transform:translate(var(--dx),var(--dy)) rotate(var(--r1)); } }
   .titulo .globo-f { --bajo:14vh; position:absolute; right:14vw; top:0; width:min(21vw,34vh); z-index:2; translate:0 -100%; will-change:translate; }
   .titulo .globo-f img { display:block; width:100%; height:auto; transform-origin:50% 0; animation:flota-globo 5s ease-in-out infinite; }
   .titulo .globo-f svg { display:block; width:9%; margin:-1% 0 0 46%; height:30vh; fill:none; stroke:#24357f; stroke-width:1.4; vector-effect:non-scaling-stroke; opacity:.7; }
@@ -255,6 +258,7 @@
 <section class="titulo" id="titulo" aria-label="Adopción y otros puntos de vista">
   <h1 class="gig"><span>Adop</span><span>ción</span></h1>
   <p class="et"><b>Editorial · Illustrator · Photoshop<br>Un relato visual desde la mirada del adoptado.</b>Aborda la adopción desde la perspectiva del adoptado, especialmente en relación al cumpleaños: un día que para muchas personas es alegría y para quienes fuimos separados de nuestra madre biológica al nacer también puede significar pérdida, ruptura y duelo.</p>
+  <div class="pica-ado" id="picaAdo" aria-hidden="true"></div>
   <div class="globo-f" aria-hidden="true"><img src="img/globo-feto.webp?v=1" alt="" width="488" height="488"><svg viewBox="0 0 40 400" preserveAspectRatio="none"><path d="M20 0C8 60 32 120 18 200S26 330 20 400"/></svg></div>
 </section>
 <section class="carrusel" id="carrusel"><canvas class="fondo-confeti" id="fondoConfeti" aria-hidden="true"></canvas><div class="cadena" id="cadena" role="list"></div><div class="progreso" id="progreso" role="group" aria-label="Piezas"></div></section>
@@ -699,7 +703,8 @@ const lbm = document.createElement('div'); lbm.className = 'lbm'; lbm.setAttribu
 lbm.addEventListener('click', () => lbm.classList.remove('on')); addEventListener('keydown', e => { if (e.key === 'Escape') lbm.classList.remove('on'); });
 </script>
 <script src="obra.js?v=14"></script>
-<script>const _t=document.getElementById("titulo"),_g=_t&&_t.querySelector(".globo-f");if(_g){let q=0;const mv=()=>{q=0;const r=_t.getBoundingClientRect(),v=innerHeight;let p=Math.max(0,Math.min(1,(v-r.top)/(v*.85)));p=p*p*(3-2*p);const h=_g.offsetHeight,b=parseFloat(getComputedStyle(_g).getPropertyValue("--bajo"))||0,bp=b*(/vh/.test(getComputedStyle(_g).getPropertyValue("--bajo"))?v/100:1),y0=-(h+20);_g.style.translate="0 "+(y0+(bp-y0)*p).toFixed(1)+"px";};addEventListener("scroll",()=>{if(!q)q=requestAnimationFrame(mv);},{passive:true});addEventListener("resize",mv);mv();}
+<script>(()=>{const c=document.getElementById("picaAdo");if(!c)return;const col=["#f6d98c","#f2b3ba","#a8d3e2","#b7bad0","#f7b9c4","#c9b8ee"];let x=7;const R=()=>(x=(x*16807)%2147483647)/2147483647;for(let i=0;i<70;i++){const e=document.createElement("i"),w=8+R()*16,h=5+R()*10;e.style.cssText="left:"+(R()*100).toFixed(1)+"%;top:"+(R()*100).toFixed(1)+"%;width:"+w.toFixed(0)+"px;height:"+h.toFixed(0)+"px;background:"+col[i%col.length]+";opacity:"+(.55+R()*.4).toFixed(2)+";--r0:"+(R()*360).toFixed(0)+"deg;--r1:"+(R()*360).toFixed(0)+"deg;--dx:"+((R()-.5)*40).toFixed(0)+"px;--dy:"+((R()-.3)*50).toFixed(0)+"px;--d:"+(7+R()*8).toFixed(1)+"s;--l:-"+(R()*10).toFixed(1)+"s";c.appendChild(e);}})();
+const _t=document.getElementById("titulo"),_g=_t&&_t.querySelector(".globo-f");if(_g){let q=0;const mv=()=>{q=0;const r=_t.getBoundingClientRect(),v=innerHeight;let p=Math.max(0,Math.min(1,(v-r.top)/(v*.85)));p=p*p*(3-2*p);const h=_g.offsetHeight,b=parseFloat(getComputedStyle(_g).getPropertyValue("--bajo"))||0,bp=b*(/vh/.test(getComputedStyle(_g).getPropertyValue("--bajo"))?v/100:1),y0=-(h+_t.offsetHeight*.06);_g.style.translate="0 "+(y0+(bp-y0)*p).toFixed(1)+"px";};addEventListener("scroll",()=>{if(!q)q=requestAnimationFrame(mv);},{passive:true});addEventListener("resize",mv);mv();}
 </script>
 <script defer src="footer.js?v=12"></script>
 <script>
