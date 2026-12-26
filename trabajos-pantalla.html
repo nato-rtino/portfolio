@@ -269,10 +269,16 @@
   .pmas { width:min(100%,1240px); margin:0 auto; padding:12vh 0 10vh; }
   .pmas h3 { font:800 clamp(34px,4.6vw,72px)/.9 "BC",sans-serif; text-transform:uppercase; margin-bottom:4vh; }
   .prej { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0; list-style:none; }
-  .prej a { position:relative; display:block; aspect-ratio:1; overflow:hidden; color:#fff; }
+  .prej a { position:relative; display:block; aspect-ratio:1; color:#fff; perspective:900px; }
+  .prej .cara { position:absolute; inset:0; overflow:hidden; backface-visibility:hidden; transition:transform .7s cubic-bezier(.3,.7,.2,1); }
+  .prej .dr { transform:rotateY(180deg); background:#f4efe6; }
+  .prej .dr img { object-fit:contain; padding:9%; background:none; }
+  .prej a.vuelta .fr { transform:rotateY(-180deg); } .prej a.vuelta .dr { transform:rotateY(0); }
+  .mx { white-space:nowrap; } .mx b { font-family:"ArchivoV",sans-serif; font-weight:inherit; display:inline-block; font-variation-settings:"wdth" 68, "wght" var(--w); }
+  .ptx h3 .mx, .pmas h3 .mx { display:block; }
   .prej img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; background:#1f1c19; transition:transform .8s cubic-bezier(.2,.8,.2,1); }
-  .prej a:hover img, .prej a:focus-visible img { transform:scale(1.06); }
-  .prej a::after { content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,.62), rgba(0,0,0,0) 52%); }
+  
+  .prej .fr::after { content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,.62), rgba(0,0,0,0) 52%); }
   .prej .cp { position:absolute; z-index:1; left:12px; right:12px; bottom:11px; }
   .prej b { display:block; font:400 clamp(20px,1.9vw,28px)/1 "BCR",sans-serif; letter-spacing:.03em; text-transform:uppercase; }
   .prej span { display:block; margin-top:.35em; font:600 10px/1.3 "ArchivoBtn",sans-serif; letter-spacing:.12em; text-transform:uppercase; opacity:.75; }
@@ -355,6 +361,7 @@ function mostrar(id, inicial) {
   lista.innerHTML = html;
   estante(lista, estantes);
   revelar(lista);
+  vueltas(lista);
   lista.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); mostrar(a.dataset.go); }));
   history.replaceState(null, '', id === 'todo' ? location.pathname : '#' + encodeURIComponent(id));
   if (!inicial && lista.getBoundingClientRect().top > innerHeight * .55) lista.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -410,12 +417,23 @@ function figura(o, k) {
 }
 
 
+function mezcla(txt) {
+  const ps = txt.split(' '), ult = ps.pop(), l = [...ult];
+  const mix = l.map((c, k) => `<b style="--w:${l.length < 3 ? 500 : peso(k / (l.length - 1))}">${c}</b>`).join('');
+  return (ps.length ? ps.join(' ') + ' ' : '') + `<span class="mx">${mix}</span>`;
+}
 function pantallas(listas, CN) {
   const gr = listas.filter(o => GRANDES.includes(o[4])), re = listas.filter(o => !GRANDES.includes(o[4]));
   const cn = o => CN(o).join(' · ');
-  let h = '<div class="pants">' + gr.map((o, i) => `<section class="pant${i % 2 ? ' crema' : ''}"><span class="gnum" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><div class="ptx"><div class="pn">${String(i + 1).padStart(2, '0')} / ${String(gr.length).padStart(2, '0')}</div><h3>${o[1]}</h3><div class="pc">${cn(o)}</div><p class="pd">${o[2]}</p><a class="pver" href="${o[4]}">Ver proyecto</a></div><a class="pim" href="${o[4]}" aria-label="${o[1]}"><img src="${o[5]}" alt="" loading="lazy"></a></section>`).join('') + '</div>';
-  if (re.length) h += '<div class="pmas"><h3>Más trabajos</h3><ul class="prej">' + re.map(o => `<li><a href="${o[4]}"><img src="${o[5]}" alt="" loading="lazy"><span class="cp"><b>${o[1]}</b><span>${cn(o)}</span></span></a></li>`).join('') + '</ul></div>';
+  let h = '<div class="pants">' + gr.map((o, i) => `<section class="pant${i % 2 ? ' crema' : ''}"><span class="gnum" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><div class="ptx"><div class="pn">${String(i + 1).padStart(2, '0')} / ${String(gr.length).padStart(2, '0')}</div><h3 aria-label="${o[1]}">${mezcla(o[1])}</h3><div class="pc">${cn(o)}</div><p class="pd">${o[2]}</p><a class="pver" href="${o[4]}">Ver proyecto</a></div><a class="pim" href="${o[4]}" aria-label="${o[1]}"><img src="${o[5]}" alt="" loading="lazy"></a></section>`).join('') + '</div>';
+  if (re.length) h += '<div class="pmas"><h3 aria-label="Más trabajos">' + mezcla('Más trabajos') + '</h3><ul class="prej">' + re.map(o => `<li><a class="vl" href="${o[4]}"><span class="cara fr"><img src="${o[5]}" alt="" loading="lazy"><span class="cp"><b>${o[1]}</b><span>${cn(o)}</span></span></span><span class="cara dr" aria-hidden="true"><img src="${(FORMATO[o[4]] && (FORMATO[o[4]].imgs ? FORMATO[o[4]].imgs[0] : FORMATO[o[4]].img)) || o[5]}" alt="" loading="lazy"></span></a></li>`).join('') + '</ul></div>';
   return h;
+}
+function vueltas(cont) {
+  if (!matchMedia('(hover:hover)').matches) return;
+  cont.querySelectorAll('.vl').forEach(a => { let t = 0;
+    a.addEventListener('mouseenter', () => { a.classList.add('vuelta'); clearTimeout(t); t = setTimeout(() => a.classList.remove('vuelta'), 2200); });
+    a.addEventListener('mouseleave', () => { clearTimeout(t); a.classList.remove('vuelta'); }); });
 }
 function revelar(cont) {
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .3 });
