@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trabajos (un proyecto por pantalla) · Natalia Ortino</title>
+<link rel="stylesheet" href="botones.css?v=5"><script defer src="botones.js?v=6"></script>
+<style>
+  @font-face { font-family:"Barlow"; src:url("fuentes/barlow/Barlow-Regular.ttf"); font-weight:400; }
+  @font-face { font-family:"BC"; src:url("fuentes/barlow/BarlowCondensed-ExtraBold.ttf"); font-weight:800; }
+  @font-face { font-family:"ArchivoV"; src:url("fuentes/archivo.ttf"); font-weight:100 900; font-stretch:62% 125%; }
+  :root { --negro:#2e2a26; --claro:#f4efe6; --pad:max(5vw, calc((100vw - 1320px) / 2)); }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { background:var(--negro); }
+  body { color:var(--claro); font:17px/1.45 "Barlow","Helvetica Neue",Arial,sans-serif; overflow-x:hidden; }
+  a { color:inherit; text-decoration:none; }
+  .barra { position:fixed; left:0; right:0; top:0; z-index:30; display:flex; justify-content:space-between; padding:2.6vmin var(--pad); font:600 12px/1 "ArchivoBtn",sans-serif; text-transform:uppercase; letter-spacing:.12em; mix-blend-mode:difference; color:#fff; pointer-events:none; }
+  .barra a { pointer-events:auto; } .barra a:hover { text-decoration:underline; }
+  .portada { min-height:100svh; display:flex; flex-direction:column; justify-content:flex-end; padding:0 var(--pad) 9vh; }
+  h1 { font:800 clamp(72px,17vw,270px)/.82 "BC",sans-serif; text-transform:uppercase; letter-spacing:-.005em; }
+  h1 em { font-style:normal; display:block; font-family:"ArchivoV",sans-serif; font-variation-settings:"wdth" 68,"wght" 300; }
+  .portada p { margin-top:4vh; font:600 12px/1.6 "ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; opacity:.65; }
+  .pant { position:relative; min-height:100svh; display:grid; grid-template-columns:minmax(0,5fr) minmax(0,8fr); align-items:center; gap:4vw; padding:9vh var(--pad); }
+  .pant:nth-of-type(even) { grid-template-columns:minmax(0,8fr) minmax(0,5fr); } .pant:nth-of-type(even) .tx { order:2; }
+  .tx .n { font:600 12px/1 "ArchivoBtn",sans-serif; letter-spacing:.14em; opacity:.55; }
+  .tx h2 { margin:2vh 0 1.6vh; font:800 clamp(44px,5.4vw,96px)/.9 "BC",sans-serif; text-transform:uppercase; }
+  .tx .c { font:600 12px/1.5 "ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; opacity:.65; }
+  .tx .d { margin-top:2.4vh; max-width:30em; text-align:left; opacity:.85; text-wrap:pretty; }
+  .tx .ver { display:inline-block; margin-top:3.4vh; padding:.85em 1.6em; border-radius:999px; background:var(--claro); color:var(--negro); font:600 13px/1 "ArchivoBtn",sans-serif; letter-spacing:.1em; text-transform:uppercase; transition:transform .2s; }
+  .tx .ver:hover, .tx .ver:focus-visible { transform:translateX(6px); outline:none; }
+  .im { display:block; aspect-ratio:16/11; overflow:hidden; background:#1f1c19; clip-path:inset(0 0 100% 0); transition:clip-path 1s cubic-bezier(.2,.8,.2,1); }
+  .im img { width:100%; height:100%; object-fit:cover; display:block; transform:scale(1.15); transition:transform 1.4s cubic-bezier(.2,.8,.2,1); }
+  .pant.on .im { clip-path:inset(0); } .pant.on .im img { transform:scale(1); }
+  .im:hover img { transform:scale(1.04); }
+  .mas { padding:12vh var(--pad) 14vh; }
+  .mas h2 { font:800 clamp(48px,8vw,130px)/.88 "BC",sans-serif; text-transform:uppercase; margin-bottom:6vh; }
+  .rej { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4vh 2vw; list-style:none; }
+  .rej a { display:block; } .rej img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:#1f1c19; transition:opacity .2s; }
+  .rej a:hover img { opacity:.8; }
+  .rej b { display:block; margin-top:1.2vh; font:800 clamp(22px,2vw,30px)/1 "BC",sans-serif; text-transform:uppercase; }
+  .rej span { font:600 11px/1.4 "ArchivoBtn",sans-serif; letter-spacing:.12em; text-transform:uppercase; opacity:.6; }
+  .cuenta { position:fixed; right:var(--pad); bottom:3vh; z-index:30; font:600 12px/1 "ArchivoBtn",sans-serif; letter-spacing:.12em; mix-blend-mode:difference; color:#fff; pointer-events:none; }
+  @media (max-width:900px) {
+    .pant, .pant:nth-of-type(even) { grid-template-columns:1fr; gap:3vh; padding:11vh var(--pad) 7vh; align-content:center; }
+    .pant:nth-of-type(even) .tx { order:0; } .im { order:-1; }
+    .tx h2 { font-size:clamp(46px,14vw,80px); }
+    .rej { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  }
+  @media (max-width:560px) { .rej { grid-template-columns:1fr; } }
+  @media (prefers-reduced-motion:reduce) { .im, .im img { transition:none !important; clip-path:none !important; transform:none !important; } }
+</style>
+</head>
+<body>
+<div class="barra"><a href="trabajos.html">← Vista en tarjetas</a><span>Natalia Ortino</span></div>
+<div class="cuenta" id="cuenta" aria-hidden="true"></div>
+<main>
+<section class="portada"><h1>Todos los<em>trabajos</em></h1><p>Scrolleá: un proyecto por pantalla</p></section>
+<div id="pants"></div>
+<section class="mas"><h2>Más trabajos</h2><ul class="rej" id="rej"></ul></section>
+</main>
+<script>
+const CATEGORIAS = [['editorial','Editorial'],['packaging','Packaging'],['identidad','Identidad'],['campaña','Campaña'],['tipografía','Tipografía'],['fotomontaje','Fotomontaje']];
+// las categorías chicas se suman a otra: 3D va con Packaging, Audiovisual con Editorial
+const MAPA = { '3d':'packaging', 'audiovisual':'editorial' };
+const catsDe = o => [...new Set(o[3].map(c => MAPA[c] || c))];
+const NIVELES = { p:'Protagonistas', s:'Segunda línea', a:'Archivo' };
+const GRANDES = ['escena-feliz.html','historias-pares.html','sharenting.html','revista-riot.html','fotolibro-peluchicidio.html','revista-gm2.html','infografia-minamata.html','tapa-cd-megadeth.html','fotomontaje-bosque.html','adolescencia-afiches.html'];
+const APAGADAS = ['roof-n-co.html','epic-butter.html'];   // proyectos apagados (no se borran): para prenderlos, sacar el nombre de esta lista
+const TODAS = [
+  ['p','Adopción y otros puntos de vista','Sistema de piezas sobre la mirada de la persona adoptada. Illustrator y Photoshop.',['editorial','fotomontaje'],'escena-feliz.html','img/banner-adopcion.jpg'],
+  ['p','Tesis: Bioferia','Librito interactivo «Historias pares & dispares»: se hojea y se anota. InDesign y Photoshop.',['campaña','editorial'],'historias-pares.html','img/bio/p-01.jpg'],
+  ['p','Epic Butter · Díptico','Díptico A4 de una mantequilla vegetal que sube al girar la base: al abrirse, el producto sale del papel en tres dimensiones. InDesign y Photoshop.',['editorial'],'epic-butter-diptico.html','img/eb/dip-tapa.jpg'],
+  ['p','Sharenting','Cuatro afiches de concientización sobre la exposición de chicos en redes. Photoshop.',['campaña'],'sharenting.html','img/sh/banner.jpg'],
+  ['p','El santo archivo','Fanzine manifiesto de impresión: una sola hoja que se pliega, se hojea y se abre en póster. Illustrator y Photoshop.',['editorial'],'fanzine-santo-archivo.html','img/fanzine/p1.jpg'],
+  ['p','Foco','Identidad de una agencia de diseño ficticia: un fanzine que se pliega, papelería, postales y un díptico que se abre.',['editorial','identidad'],'foco.html','img/foco/banner.jpg'],
+  ['p','Revista Riot','Mini revista y flyer. InDesign y Photoshop.',['editorial'],'revista-riot.html','img/riot/p3-p4.jpg'],
+  ['p','Señalética: Bodleian × Babel','Sistema de señalética para la Bodleian Library, pensado desde La Biblioteca de Babel: investigación, pictogramas y soportes. Illustrator, Figma y Photoshop.',['identidad'],'senaletica-bodleian.html','img/bab/banner.jpg?v=2'],
+  ['p','El lobo estepario','Cubierta con solapas para la novela de Hermann Hesse: una sola hoja que se pliega en el lomo y se vuelve libro.',['editorial','packaging'],'lobo-estepario.html','img/lobo-cubierta.jpg'],
+  ['p','Roof n\' Co.','Marca de adopción responsable de perros rescatados: logo, dos submarcas y la caja navideña del kit, que se da vuelta en 3D.',['identidad','packaging'],'roof-n-co.html','img/roof/banner.webp'],
+  ['p','Peluchicidio','Fotolibro de investigación policial sobre los cadáveres de los peluches, con un video que lo cuenta. InDesign, Photoshop y CapCut.',['editorial','audiovisual'],'fotolibro-peluchicidio.html','img/fotolibro/banner.jpg'],
+  ['p','Revista GM II','Revista de 30 páginas sobre la Segunda Guerra Mundial, armada como un dossier desclasificado. Se hojea pliego por pliego.',['editorial'],'revista-gm2.html','img/gm2/banner.jpg'],
+  ['p','The Egg Lab','Menú de brunch con espíritu CrossFit: folleto plegable, insert y más piezas editoriales en camino.',['editorial'],'egg-lab.html','img/egg/banner.jpg'],
+  ['p','Infografía de Minamata','Infografía A2 sobre el Tratado de Minamata, para recorrer parte por parte. InDesign y Photoshop.',['editorial'],'infografia-minamata.html','img/mina/banner.jpg'],
+  ['p','Dog Up!','Rediseño de packaging de galletitas para perros: un troquel que se corta, se da vuelta y se arma en 3D.',['packaging'],'packaging-dog-up.html','img/pack/tapa.jpg'],
+  ['p','Arde el bosque','Doble exposición: una chica se funde con un bosque en llamas. Photoshop.',['fotomontaje'],'fotomontaje-bosque.html','img/fm/chica-llamas.jpg'],
+  ['p','Pekín','Fotomontaje de Año Nuevo chino: una canasta de vapor que se abre como paisaje, con un dragón rojo, fuegos artificiales y un Pekín de oro. Photoshop.',['fotomontaje'],'fotomontaje-pekin.html','img/fm/banner-pekin.webp'],
+  ['p','Good Hair Day Pasta','Afiche publicitario A3 para unos fettuccine al vino: la caja en el centro y la pasta que se desborda como cabello, entre uvas, parmesano y albahaca. Photoshop.',['fotomontaje'],'fotomontaje-pastas.html','img/fm/banner-pastas.webp'],
+  ['p','Gigantes al agua','Tres perros gigantes jugando en el agua frente a la ciudad. Photoshop.',['fotomontaje'],'fotomontaje-perros.html','img/fm/perros-gigantes.jpg'],
+  ['p','Tapa de CD: Countdown to Extinction','Rediseño conceptual de una canción de Megadeth sobre la caza y la extinción: una tapa de CD que se abre y cuatro variantes. Photoshop.',['fotomontaje','packaging'],'tapa-cd-megadeth.html','img/cd/banner.jpg'],
+  ['a','Retrato propio en vanguardias','Serie.',['fotomontaje']],
+  ['a','Pósters riqueza y pobreza','Conceptuales.',['tipografía']],
+  ['p','Pósters: De frente al mar','Cuatro pósters tipográficos sobre una canción de Carajo: cada frase, un sistema compositivo distinto.',['tipografía'],'tipografia-de-frente-al-mar.html','img/tipo/banner.jpg'],
+  ['p','Serie tipo gráfica: Sumner Stone','Doce naipes tipográficos en tres palos, un homenaje al maestro tipógrafo detrás de ITC Stone.',['tipografía'],'cartas-sumner-stone.html','img/sumner/banner.jpg'],
+  ['p','Adolescencia','Serie de tres afiches para la miniserie de Netflix: «Heredar es transferir». Se dan vuelta para ver con qué están hechos.',['campaña'],'adolescencia-afiches.html','img/adol/banner.jpg'],
+  ['p','Fernet Branca','Tres afiches publicitarios a partir de una investigación de marca: dos estáticos y uno dinámico, con una sola idea: todo gusto se adquiere.',['campaña'],'fernet-branca.html','img/fer/banner.webp'],
+  ['p','Tríptico de sistema de impresión','Un tríptico para una imprenta ficticia que explica la impresión tipográfica, pensado para dos tintas: azul y menta.',['editorial'],'triptico-grafik-co.html','img/triptico/banner.jpg'],
+  ['a','Otras piezas editoriales','A rescatar.',['editorial']],
+];
+const OBRAS = TODAS.filter(o => !APAGADAS.includes(o[4]));
+const cn = o => catsDe(o).map(c => (CATEGORIAS.find(x => x[0] === c) || [0, c])[1]).join(' · ');
+const con = OBRAS.filter(o => o[4] && o[5]);
+const gr = con.filter(o => GRANDES.includes(o[4])), re = con.filter(o => !GRANDES.includes(o[4]));
+const pants = document.getElementById('pants');
+gr.forEach((o, i) => {
+  const s = document.createElement('section'); s.className = 'pant';
+  s.innerHTML = `<div class="tx"><div class="n">${String(i + 1).padStart(2, '0')} / ${String(gr.length).padStart(2, '0')}</div><h2>${o[1]}</h2><div class="c">${cn(o)}</div><p class="d">${o[2]}</p><a class="ver" href="${o[4]}">Ver proyecto</a></div><a class="im" href="${o[4]}" aria-label="${o[1]}"><img src="${o[5]}" alt="" loading="lazy"></a>`;
+  pants.appendChild(s);
+});
+document.getElementById('rej').innerHTML = re.map(o => `<li><a href="${o[4]}"><img src="${o[5]}" alt="" loading="lazy"><b>${o[1]}</b><span>${cn(o)}</span></a></li>`).join('');
+const cu = document.getElementById('cuenta');
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); cu.textContent = String([...pants.children].indexOf(e.target) + 1).padStart(2, '0') + ' / ' + String(gr.length).padStart(2, '0'); } }), { threshold: .35 });
+[...pants.children].forEach(x => io.observe(x));
+</script>
+<script defer src="footer.js?v=12"></script>
+</body>
+</html>
