@@ -155,13 +155,21 @@
   @keyframes flashcam { 0% { opacity:0; } 1.2% { opacity:.95; } 3.5% { opacity:0; } 5.5% { opacity:.65; } 12% { opacity:0; } 100% { opacity:0; } }
   @media (prefers-reduced-motion:reduce) { .intro::before, .obj-w::before { animation:none !important; opacity:0; } .obj-w::before { opacity:1; } }
   @media (max-width:767px) { .obj-w::before { height:9vh; } .obj-w { transform-origin:50% -9vh !important; } }
+  /* celular: la bolsa cuelga de un hilito que sale del guión de "Peluchi-" */
+  @media (max-width:767px) {
+    .intro .obj-w { position:absolute !important; margin:0 !important; left:calc(var(--hx, 66vw) - 11vw) !important; right:auto !important; top:calc(var(--hy, 30vw) + 8vw) !important; width:30vw !important; rotate:0deg; animation:cuelga 5s ease-in-out infinite !important; transform-origin:11vw -8vw; z-index:4; }
+    .intro .obj-w::before { left:calc(11vw - 5px); margin-left:0; top:-8vw; bottom:auto; width:10px; height:13.5vw; }
+    .intro .obj-w .obj { filter:drop-shadow(0 10px 12px rgba(46,42,38,.3)); animation:none !important; }
+    .intro .et { margin:13vw 3.7vw 8vh !important; }
+  }
+  @keyframes cuelga { 0%,100% { rotate:-3deg; } 50% { rotate:3deg; } }
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pica2"><feTurbulence type="fractalNoise" baseFrequency=".32" numOctaves="2" seed="6" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  22 0 0 0 -15.4" result="h"/><feComposite in="SourceGraphic" in2="h" operator="out" result="p"/><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="p" in2="w" scale="5"/></filter></svg>
 <section class="intro" aria-label="Peluchicidio" style="--ac:#2e2a26;--ac2:#f4efe6;--n:2;--fsd:14vw;--fsm:24vw;--r:0.9918">
   <nav class="migas" aria-label="Dónde estás"><a href="trabajos.html#todo">Trabajos</a><i>/</i><a href="trabajos.html#editorial">Editorial</a><i>/</i><span aria-current="page">Peluchicidio</span></nav>
-  <h2 class="gig" aria-label="Peluchicidio">Peluchi-<br>cidio</h2>
+  <h2 class="gig" aria-label="Peluchicidio">Peluchi<span id="gui">-</span><br>cidio</h2>
   <div class="obj-w" aria-hidden="true"><img class="obj" src="img/fotolibro/frag/bolsa.webp" alt="" width="1091" height="1100"></div>
   <p class="et"><b>Editorial · InDesign · Photoshop</b>Un fotolibro de investigación policial: los cadáveres de los peluches de la casa y una sospechosa, Ámbar. Entre las fotos de la escena y los expedientes, hay que descubrir qué pasó. Primero el video; después, el fotolibro para hojear.</p>
 </section>
@@ -305,5 +313,12 @@ addEventListener('DOMContentLoaded', () => { const it = [{ src:'img/fotolibro/pg
 </script>
 <script src="obra.js?v=14"></script>
 <script defer src="footer.js?v=21"></script>
+<script>
+(() => {
+  const g = document.getElementById('gui'), sec = document.querySelector('.intro');
+  const poner = () => { const a = g.getBoundingClientRect(), b = sec.getBoundingClientRect(); sec.style.setProperty('--hx', (a.left - b.left + a.width / 2) + 'px'); sec.style.setProperty('--hy', (a.top - b.top + a.height * .55) + 'px'); };
+  poner(); addEventListener('resize', poner); if (document.fonts) document.fonts.ready.then(poner); addEventListener('load', poner);
+})();
+</script>
 </body>
 </html>

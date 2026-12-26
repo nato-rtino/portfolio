@@ -79,7 +79,9 @@
   @media (max-width:900px) { .fic-n { grid-template-columns:1fr; gap:3vh; } .fic-n .fl, .fic-n .decl, .fic-n .pg { grid-column:1; } }
   @media (max-width:767px) {
     .intro .gig { top:96px; font-size:var(--fsm); }
-    .obj-w { left:6vw; top:calc(96px + var(--n) * .8 * var(--fsm) + 4vh); width:min(88vw, calc(34svh * var(--r))); }
+        .obj-w { left:6vw; top:calc(96px + var(--n) * .8 * var(--fsm) + 4vh); width:88vw; height:calc(88vw * var(--r)); }   /* el dibujo, acostado y centrado */
+    .intro .obj-w { width:88vw !important; height:calc(88vw * var(--r)) !important; }
+    .obj-w .znf { position:absolute; left:50%; top:50%; width:calc(88vw * var(--r)) !important; height:auto !important; translate:-50% -50%; rotate:90deg; }
     .intro .et { bottom:13vh; right:4vw; max-width:none; }
   }
 
