@@ -307,7 +307,7 @@ function mostrar(id, inicial) {
   const nombre = id === 'todo' ? 'Todo' : CATEGORIAS.find(c => c[0] === id)[1];
   const ORDEN = { p:0, s:1, a:2 };
   const todas = OBRAS.filter(o => id === 'todo' || catsDe(o).includes(id));
-  const listas = todas.filter(o => o[4]).sort((x, y) => ORDEN[x[0]] - ORDEN[y[0]]), pronto = todas.filter(o => !o[4]);
+  const listas = todas.filter(o => o[4]).sort((x, y) => ORDEN[x[0]] - ORDEN[y[0]]), pronto = [];   // lo que está "próximamente" no se muestra al público: queda en la lista de pendientes
   const cuenta = c => OBRAS.filter(o => o[4] && catsDe(o).includes(c)).length;
   const filtros = '<nav class="filtros" aria-label="Filtrar por tipo de trabajo">' + [['todo','Todo']].concat(CATEGORIAS).map(([k, n]) => `<a href="#${encodeURIComponent(k)}" data-go="${k}"${k === id ? ' class="on" aria-current="true"' : ''}>${n}${k === 'todo' ? '' : ` <small>${cuenta(k)}</small>`}</a>`).join('') + '</nav>';
   let i = 0, est = '', html = `${id === 'todo' ? '' : `<nav class="migas" aria-label="Dónde estás"><a href="#" data-go="todo">Trabajos</a><i>/</i><span aria-current="page">${nombre}</span></nav>`}<h2 class="cat${id === 'todo' ? ' cinta' : ''}" aria-label="${id === 'todo' ? 'Trabajos' : nombre}">${id === 'todo' ? '<img src="img/trabajos/trabajos-cinta.webp" alt="" width="1000" height="336">' : gradiente(nombre)}</h2>${filtros}`;
@@ -415,6 +415,6 @@ function pegar() {
 const h = decodeURIComponent(location.hash.slice(1));
 mostrar(IDS.includes(h) ? h : 'todo', true);
 </script>
-<script defer src="footer.js?v=13"></script>
+<script defer src="footer.js?v=16"></script>
 </body>
 </html>
