@@ -32,8 +32,8 @@
   .pn li { display:grid; grid-template-columns:6.5em 1fr auto; align-items:center; gap:6px 14px; padding:clamp(10px,1.1vw,15px) 0; position:relative; }
   .pn li::before { content:""; position:absolute; left:0; right:0; top:0; height:6px; background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 6' preserveAspectRatio='none'><path d='M2 3 C 50 1, 100 5, 160 3 S 260 4, 298 2' fill='none' stroke='%23f4efe6' stroke-opacity='.45' stroke-width='1.4' stroke-linecap='round'/></svg>") center/100% 100% no-repeat; }
   .pn .q { font:600 12px/1 "PnArch","ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; opacity:.6; }
-  .pn li a.v { justify-self:start; font:400 clamp(17px,1.75vw,25px)/1.2 "PnBarlow","Barlow",sans-serif; color:var(--claro); text-decoration:underline; text-decoration-thickness:1.5px; text-underline-offset:.2em; overflow-wrap:anywhere; }
-  .pn li a.v:hover { text-decoration-color:var(--rojo); }
+  .pn li a.v { justify-self:start; font:400 clamp(17px,1.75vw,25px)/1.2 "PnBarlow","Barlow",sans-serif; color:var(--claro); text-decoration:none; overflow-wrap:anywhere; }
+  .pn li a.v:hover, .pn li a.v:focus-visible { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.2em; outline:none; }
   .pn .cp { position:relative; appearance:none; border:0; cursor:pointer; width:38px; height:38px; border-radius:999px; background:transparent; color:var(--claro); box-shadow:inset 0 0 0 1.5px rgba(244,239,230,.55); display:grid; place-items:center; -webkit-tap-highlight-color:transparent; transition:background .2s, color .2s, box-shadow .2s; }
   .pn .cp svg { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
   .pn .cp:hover, .pn .cp:focus-visible { background:var(--claro); color:var(--negro); outline:none; box-shadow:none; }
