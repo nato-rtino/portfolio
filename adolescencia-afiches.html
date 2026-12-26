@@ -150,6 +150,12 @@
     .intro .et { margin:3vh 3.7vw 3vh !important; width:44vw !important; }
     .intro { min-height:calc(96px + 33vw + 74vw + 4vh) !important; }
   }
+  @media (max-width:767px) {
+    .intro { min-height:0 !important; }
+    .intro .obj-w { right:9vw !important; top:calc(96px + 5vw) !important; width:min(36vw, calc(34svh * var(--r))) !important; z-index:2 !important; }
+    .intro .gig { z-index:5 !important; }
+    .intro .et { width:auto !important; margin:24vw 3.7vw 3vh !important; }
+  }
 </style>
 </head>
 <body>
