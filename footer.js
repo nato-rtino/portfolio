@@ -16,7 +16,7 @@
   .pn .cab { position:relative; z-index:5; height:0; padding:0 var(--pad); font:600 12px/1 "PnArch","ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; color:var(--rojo); }
   .pn .c26 { position:absolute; right:-2vw; bottom:4vw; font:800 clamp(220px,46vw,760px)/.75 "PnBC",sans-serif; color:var(--claro); opacity:.1; filter:blur(7px); pointer-events:none; user-select:none; }
   .pn .banda { position:relative; margin:clamp(24px,4vw,56px) -6vw 0; height:clamp(190px,32vw,470px); }
-  .pn .cab img { position:absolute; left:calc(var(--pad) - 1vw); top:2.6vw; width:clamp(150px,19vw,290px); height:auto; rotate:5deg; filter:drop-shadow(0 6px 8px rgba(0,0,0,.35)); pointer-events:none; }
+  .pn .cab img { position:absolute; left:calc(var(--pad) - 1vw); top:1.2vw; width:clamp(250px,30vw,460px); height:auto; rotate:5deg; filter:drop-shadow(0 6px 8px rgba(0,0,0,.35)); pointer-events:none; }
   .pn .rojo { position:absolute; inset:0; background:var(--rojo); rotate:-3.5deg; }
   .pn .hab { position:absolute; left:calc(6vw + var(--pad)); right:0; top:50%; translate:0 -50%; rotate:-3.5deg; font:800 clamp(88px,17.6vw,300px)/.82 "PnBC",sans-serif; text-transform:uppercase; color:var(--negro); white-space:nowrap; filter:url(#pnpica); letter-spacing:-.01em; }
   .pn .flecha { position:absolute; right:calc(6vw + var(--pad)); bottom:12%; width:clamp(48px,7vw,110px); rotate:-3.5deg; }
@@ -46,7 +46,7 @@
   .pn .arriba { appearance:none; border:0; cursor:pointer; padding:.9em 1.4em; border-radius:999px; background:var(--claro); color:var(--negro); font:600 11px/1 "PnArch","ArchivoBtn",sans-serif; letter-spacing:.1em; text-transform:uppercase; }
   @media (max-width:560px) {
     .pn .banda { height:92vw; }
-    .pn .cab img { top:1vw; width:38vw; }
+    .pn .cab img { top:-1vw; width:64vw; }
     .pn .hab { font-size:30vw; line-height:.98; left:calc(6vw + 4vw); } .pn .hab span { display:block; }
     .pn li { grid-template-columns:1fr auto; } .pn li .q { grid-column:1/-1; }
     .pn li a.v { font-size:clamp(19px,5.4vw,24px); }
