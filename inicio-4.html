@@ -208,10 +208,12 @@
   .der { background:#141414 url(img/portada/disenadora.png) center/cover no-repeat; }   /* su PNG, tal cual, de fondo */
   /* la revista se abre: la hoja izquierda empieza doblada sobre la derecha (tapa) y gira alrededor del lomo */
   .pag.izq, .rv-dorso { transform-origin:100% 50%; will-change:transform; }
-  .rv-dorso { position:absolute; left:0; top:0; width:50%; height:100%; z-index:7; display:none; overflow:hidden; }
-  .rv-dorso > div { position:absolute; inset:0; transform:scaleX(-1); }
-  .rv-dorso .rv-afiche { position:absolute; inset:0; }
-  .rv-dorso::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(90deg, rgba(0,0,0,.30), transparent 40%, rgba(255,255,255,.12)); }
+  .rv-dorso { position:absolute; left:0; top:0; width:50%; height:100%; z-index:7; display:none; transform-style:preserve-3d; }
+  .rv-tira { position:absolute; top:0; height:100%; transform-style:preserve-3d; transform-origin:100% 50%; }
+  .rv-cara { position:absolute; top:0; bottom:0; right:0; left:-1.5px; overflow:hidden; background:#fbe6d4; }
+  .rv-cara > .pag { position:absolute; top:0; height:100%; transform:scaleX(-1); transform-origin:50% 50%; }
+  .rv-cara > .pag .rv-afiche { position:absolute; inset:0; }
+  .rv-cara::after { content:""; position:absolute; inset:0; pointer-events:none; background:rgba(0,0,0,var(--sombra,0)); }
   .izq::after { background:linear-gradient(270deg, rgba(0,0,0,.28), rgba(0,0,0,.06) 4%, transparent 11%); }
   .der::after { background:linear-gradient(90deg, rgba(0,0,0,.24), rgba(255,255,255,.16) 2.5%, transparent 9%); }
   /* titular: el nombre manda; abajo su PNG partido en dos, una mitad al lado de la otra */
@@ -619,8 +621,29 @@ function pintar({ img }, dx = 0) {
 }
 // la revista se abre con un giro curvo y fluido: la hoja izquierda gira alrededor del lomo (la tapa es el dorso de esa hoja)
 const rvEl = document.querySelector('.revista'), rvIzq = rvEl.querySelector('.pag.izq'), rvDor = document.createElement('div');
-rvDor.className = 'rv-dorso pag'; rvDor.setAttribute('aria-hidden', 'true');
-rvDor.innerHTML = '<div></div>'; rvDor.firstChild.appendChild(rvIzq.querySelector('.rv-afiche').cloneNode(true)); rvEl.appendChild(rvDor);
+rvDor.className = 'rv-dorso'; rvDor.setAttribute('aria-hidden', 'true'); rvEl.appendChild(rvDor);
+// el dorso (la tapa) son tiras articuladas: cada una gira un poco más que la anterior y la hoja se curva en vez de ser un cartón
+const RV_N = 14, rvTiras = [];
+(() => {
+  const afiche = rvIzq.querySelector('.rv-afiche');
+  let padre = rvDor;
+  for (let k = 0; k < RV_N; k++) {
+    const t = document.createElement('div'); t.className = 'rv-tira';
+    const c = document.createElement('div'); c.className = 'rv-cara';
+    const p = document.createElement('div'); p.className = 'pag'; p.appendChild(afiche.cloneNode(true));
+    c.appendChild(p); t.appendChild(c); padre.appendChild(t); rvTiras.push({ t, c, p }); padre = t;
+  }
+  const medir = () => {
+    const W = rvIzq.offsetWidth || 1, w = W / RV_N;
+    rvTiras.forEach(({ t, p }, k) => {
+      t.style.width = w + 'px';
+      if (k) t.style.right = w + 'px'; else t.style.right = '0';
+      if (k) { t.style.left = 'auto'; t.style.right = '100%'; }
+      p.style.width = W + 'px'; p.style.left = (-(W - (k + 1) * w) + 1.5) + 'px';
+    });
+  };
+  medir(); new ResizeObserver(medir).observe(rvIzq);
+})();
 const rvUna = matchMedia('(max-aspect-ratio: 4/5)'), rvQuieto = matchMedia('(prefers-reduced-motion: reduce)');
 let rvPrev = -1;
 function abrirRevista(f) {
@@ -628,11 +651,16 @@ function abrirRevista(f) {
   if (f === rvPrev) return; rvPrev = f;
   if (f >= 1) { rvEl.style.transform = ''; rvIzq.style.transform = rvIzq.style.visibility = rvIzq.style.filter = ''; rvDor.style.display = 'none'; rompeSobre.style.opacity = cintaEl.style.opacity = ''; return; }
   const th = 180 * (1 - f), r = th * Math.PI / 180, s = Math.sin(r);
-  const tf = `perspective(2400px) rotateY(${th.toFixed(2)}deg) skewY(${(-4 * s).toFixed(2)}deg) scaleY(${(1 + .03 * s).toFixed(3)})`;
-  rvEl.style.transform = `translateX(${(-25 * (1 - f)).toFixed(2)}%)`;   // cerrada, se ve solo la tapa, centrada; al abrirse el pliego se reparte
   const atras = th > 90;
-  rvIzq.style.transform = tf; rvIzq.style.visibility = atras ? 'hidden' : ''; rvIzq.style.filter = atras ? '' : `brightness(${(1 - .4 * s * s).toFixed(3)})`;
-  rvDor.style.display = atras ? 'block' : 'none'; rvDor.style.transform = tf; rvDor.style.filter = `brightness(${(1 - .4 * s * s).toFixed(3)})`;
+  const bol = atras ? Math.sin((th - 90) / 90 * Math.PI) : 0;           // la curva: máxima cuando la tapa va en el aire
+  const tf = `perspective(1500px) rotateY(${th.toFixed(2)}deg) rotateX(${(2.4 * s).toFixed(2)}deg) rotateZ(${(-1.2 * s).toFixed(2)}deg) translateZ(${(40 * s).toFixed(1)}px)`;
+  rvEl.style.transform = `translateX(${(-25 * (1 - f)).toFixed(2)}%)`;   // cerrada, se ve solo la tapa, centrada; al abrirse el pliego se reparte
+  rvIzq.style.transform = tf; rvIzq.style.visibility = atras ? 'hidden' : ''; rvIzq.style.filter = atras ? '' : `brightness(${(1 - .35 * s * s).toFixed(3)})`;
+  rvDor.style.display = atras ? 'block' : 'none'; rvDor.style.transform = tf;
+  if (atras) rvTiras.forEach(({ t, c }, k) => {
+    t.style.transform = k ? `rotateY(${(bol * 3.4 * (1 + k / RV_N)).toFixed(2)}deg)` : '';
+    c.style.setProperty('--sombra', (.34 * bol * (.35 + .65 * k / RV_N) + .0 ).toFixed(3));
+  });
   rompeSobre.style.opacity = cintaEl.style.opacity = f > .985 ? '' : 0;
 }
 function moverPortada() {
@@ -966,7 +994,7 @@ function cuadro() {
   guia.style.rotate = `${caja[1]}deg`;
   folio.textContent = `natalia ortino — pág. 0${pos + 1}`;
 
-  abrirRevista(n === 0 ? (e => e * e * (3 - 2 * e))(tramo(t, .1, .62)) : 1);
+  abrirRevista(n === 0 ? (e => e * e * e * (e * (6 * e - 15) + 10))(tramo(t, .08, .7)) : 1);
   if (n === 0) moverPortada();
   if (n === 0 || nv === 0) ubicarRompe();
 
