@@ -60,7 +60,7 @@
   @media (max-width:700px) { .cap { padding-bottom:3vh; } .cap p { font-size:14px; } .mando button { width:42px; height:42px; } }
   @media (prefers-reduced-motion:reduce) { .mundo, .mini i { transition:none; } }
   /* el visor ya tiene sus propias flechas de parte: la barra de obras sobraría */
-  .dock { display:none !important; } body { padding-bottom:0 !important; }
+  body.en-visor .dock { display:none !important; } body { padding-bottom:0 !important; }
 
   /* ---- portada nueva (mismo modelo que Lobo / Historias / Epic Butter / Sharenting) ---- */
   @font-face { font-family:"BC"; src:url("fuentes/barlow/BarlowCondensed-ExtraBold.ttf"); font-weight:800; }
@@ -245,5 +245,10 @@ medir(); cam = camDe(0); aplicar(); ir(0); porScroll();
 </script>
 <script src="obra.js?v=14"></script>
 <script defer src="footer.js?v=21"></script>
+<script>
+// la barra de obras se ve en la portada y en el resto; se oculta solo mientras está el visor con sus propias flechas
+(() => { const rec = document.getElementById('rec'); if (!rec || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(e => document.body.classList.toggle('en-visor', e[0].isIntersecting), { threshold:.05 }).observe(rec); })();
+</script>
 </body>
 </html>
