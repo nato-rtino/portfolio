@@ -6,6 +6,8 @@
 <title>Trabajos · Natalia Ortino</title>
 <link rel="stylesheet" href="botones.css?v=5"><script defer src="botones.js?v=6"></script>
 <style>
+  @font-face { font-family:"BC"; src:url("fuentes/barlow/BarlowCondensed-ExtraBold.ttf"); font-weight:800; }
+  @font-face { font-family:"Barlow"; src:url("fuentes/barlow/Barlow-Regular.ttf"); font-weight:400; }
   @font-face { font-family:"Blockpaper"; src:url("fuentes/blockpaper-photocopy-street-display-font-01-2026-11-04-04-30-51-utc/OpenType-PS/Blockpaper Regular.otf"); }
   @font-face { font-family:"Hypercrack"; src:url("fuentes/Punksandskins/OTF/punksandskins.otf"); }
   :root { --negro:#2e2a26; --claro:#f4efe6; --rojo:#ff2a3d; }
@@ -250,6 +252,46 @@
   @media (max-width:820px) { .bloque .filtros { padding:0 4vw; margin:0 0 1.8vmin; } }
   .lista .cat.cinta { margin-bottom:2.4vmin; } .lista .cat.cinta img { display:block; width:clamp(250px,30vw,460px); height:auto; rotate:-1.5deg; transform-origin:left center; filter:drop-shadow(0 14px 18px rgba(0,0,0,.4)); }
   @media (max-width:820px) { .bloque .cat.cinta img { width:64vw; } }
+
+  /* un proyecto por pantalla (propuesta alternativa) */
+  .pants { margin-top:4vh; }
+  .pant { position:relative; margin-inline:calc(50% - 50vw); min-height:92svh; display:grid; grid-template-columns:minmax(0,5fr) minmax(0,8fr); align-items:center; gap:4vw; padding:9vh max(5vw, calc((100vw - 1280px) / 2)); background:#2e2a26; color:#f4efe6; overflow:hidden; }
+  .pant.crema { background:#f4efe6; color:#2e2a26; }
+  .pant.crema .ptx { order:2; } .pant.crema { grid-template-columns:minmax(0,8fr) minmax(0,5fr); }
+  .gnum { position:absolute; left:2vw; bottom:-.12em; font:800 min(46vw,640px)/.8 "BC",sans-serif; color:currentColor; opacity:.06; pointer-events:none; user-select:none; }
+  .pant.crema .gnum { left:auto; right:2vw; }
+  .ptx { position:relative; z-index:1; }
+  .pn, .pc { font:600 12px/1.5 "ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; opacity:.6; }
+  .ptx h3 { margin:2vh 0 1.6vh; font:800 clamp(44px,5.4vw,96px)/.9 "BC",sans-serif; text-transform:uppercase; }
+  .pd { margin-top:2.4vh; max-width:30em; text-align:left; opacity:.85; text-wrap:pretty; font:400 17px/1.5 "Barlow",sans-serif; }
+  .pver { display:inline-block; margin-top:3.4vh; padding:.85em 1.6em; border-radius:999px; background:#f4efe6; color:#2e2a26; font:600 13px/1 "ArchivoBtn",sans-serif; letter-spacing:.1em; text-transform:uppercase; transition:transform .2s; }
+  .pant.crema .pver { background:#2e2a26; color:#f4efe6; }
+  .pver:hover, .pver:focus-visible { transform:translateX(6px); outline:none; }
+  .pim { position:relative; z-index:1; display:block; aspect-ratio:16/11; overflow:hidden; background:#1f1c19; clip-path:inset(0 0 100% 0); transition:clip-path 1s cubic-bezier(.2,.8,.2,1); }
+  .pim img { width:100%; height:100%; object-fit:cover; display:block; transform:scale(1.15); transition:transform 1.4s cubic-bezier(.2,.8,.2,1); }
+  .pant.on .pim { clip-path:inset(0); } .pant.on .pim img { transform:scale(1); } .pim:hover img { transform:scale(1.04); }
+  @font-face { font-family:"BCR"; src:url("fuentes/barlow/BarlowCondensed-Regular.ttf"); font-weight:400; }
+  .pant a, .pmas a, .pver { text-decoration:none; }
+  .pmas { width:min(100%,1240px); margin:0 auto; padding:12vh 0 10vh; }
+  .pmas h3 { font:800 clamp(34px,4.6vw,72px)/.9 "BC",sans-serif; text-transform:uppercase; margin-bottom:4vh; }
+  .prej { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0; list-style:none; }
+  .prej a { position:relative; display:block; aspect-ratio:1; color:#fff; perspective:900px; }
+  .prej .cf { position:absolute; inset:0; overflow:hidden; backface-visibility:hidden; transition:transform .7s cubic-bezier(.3,.7,.2,1); }
+  .prej .dr { transform:rotateY(180deg); background:#f4efe6; }
+  .prej .dr img { object-fit:contain; padding:9%; background:none; }
+  .prej a.vuelta .fr { transform:rotateY(-180deg); } .prej a.vuelta .dr { transform:rotateY(0); }
+  .mx { white-space:nowrap; } .mx b { font-family:"ArchivoBtn",sans-serif; font-weight:inherit; display:inline-block; font-variation-settings:"wdth" 68, "wght" var(--w); }
+  .ptx h3 .mx, .pmas h3 .mx, .ln { display:block; }
+  .pant.lg { grid-template-columns:minmax(0,6.4fr) minmax(0,6.6fr); } .pant.lg.crema { grid-template-columns:minmax(0,6.6fr) minmax(0,6.4fr); } .pant.lg .ptx h3 { font-size:clamp(40px,4.4vw,80px); }
+  .prej img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; background:#1f1c19; transition:transform .8s cubic-bezier(.2,.8,.2,1); }
+  
+  .prej .fr::after { content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,.62), rgba(0,0,0,0) 52%); }
+  .prej .cp { position:absolute; z-index:1; left:12px; right:12px; bottom:11px; }
+  .prej b { display:block; font:400 clamp(20px,1.9vw,28px)/1 "BCR",sans-serif; letter-spacing:.03em; text-transform:uppercase; }
+  .prej span { display:block; margin-top:.35em; font:600 10px/1.3 "ArchivoBtn",sans-serif; letter-spacing:.12em; text-transform:uppercase; }
+  @media (max-width:900px) { .pant, .pant.crema { grid-template-columns:1fr; gap:3vh; padding:8vh 5vw; min-height:auto; } .pant.crema .ptx { order:0; } .pim { order:-1; } .ptx h3 { font-size:clamp(44px,13vw,76px); } .prej { grid-template-columns:repeat(3,minmax(0,1fr)); } .pmas { width:100%; } }
+  @media (max-width:560px) { .prej { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (prefers-reduced-motion:reduce) { .pim, .pim img { transition:none !important; clip-path:none !important; transform:none !important; } }
 </style>
 </head>
 <body>
@@ -322,10 +364,11 @@ function mostrar(id, inicial) {
   if (estantes.length > 1 || (!listas.length && estantes.length)) est = '<section class="estante" aria-label="Estantería de trabajos"><div class="lbl">Deslizá la estantería · tocá una tapa</div><div class="pila">' + estantes.map((o, k) => figura(o, k)).join('') + `</div><div class="info"><button type="button" class="ea" aria-label="Trabajo anterior">←</button><a class="ei" href="#"><small></small><strong></strong></a><button type="button" class="es" aria-label="Trabajo siguiente">→</button></div></section>`;
   if (est) html = `<div class="bloque">${html}${est}</div>`;
   if (est) html += `<h3 class="sub-r">${id === 'todo' ? 'Todos los trabajos' : 'Trabajos de ' + nombre.toLowerCase()}</h3>`;
-  html += '<div class="rejilla">' + listas.map(o => { const k = i++, cn = CATEGORIAS.find(c => c[0] === catsDe(o)[0]); return `<a class="card${GRANDES.includes(o[4]) ? ' grande' : ''}${k % 3 === 1 ? ' crema' : ''}" href="${o[4]}" style="--i:${k}"><span class="im"><img src="${o[5]}" alt="" loading="lazy"><span class="idx">${String(k + 1).padStart(2, '0')}</span></span><span class="tx"><span class="chips">${CN(o).map(c => `<span class="chip">${c}</span>`).join('')}</span><span class="t" aria-label="${o[1]}">${gradiente(o[1])}</span><span class="ds">${o[2]}</span><span class="ver">Ver obra →</span></span></a>`; }).join('') + '</div>';
-  if (pronto.length) html += `<p class="pronto">Próximamente: ${pronto.map(o => o[1]).join(' · ')}</p>`;
+  html += pantallas(listas, CN);  if (pronto.length) html += `<p class="pronto">Próximamente: ${pronto.map(o => o[1]).join(' · ')}</p>`;
   lista.innerHTML = html;
   estante(lista, estantes);
+  revelar(lista);
+  vueltas(lista);
   lista.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); mostrar(a.dataset.go); }));
   history.replaceState(null, '', id === 'todo' ? location.pathname : '#' + encodeURIComponent(id));
   if (!inicial && lista.getBoundingClientRect().top > innerHeight * .55) lista.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -380,6 +423,37 @@ function figura(o, k) {
   return `<a class="tapa t-${F.t}" href="${o[4]}" data-n="${F.n}" aria-label="${o[1]} (${F.n})" style="${st}"><span class="f">${f}</span></a>`;
 }
 
+
+const LINEAS = { 'fotolibro-peluchicidio.html':['Peluchi-','cidio'], 'revista-gm2.html':['Revista','GM II'], 'infografia-minamata.html':['Infografía de','Minamata'], 'tapa-cd-megadeth.html':['Countdown to','Extinction'], 'adolescencia-afiches.html':['Adoles-','cencia'] };
+const TITULO = { 'tapa-cd-megadeth.html':'Countdown to Extinction' };
+const ELEM = { 'epic-butter-diptico.html':'img/elementos/epic-butter.webp', 'fanzine-santo-archivo.html':'img/elementos/fanzine.webp', 'foco.html':'img/elementos/foco.webp', 'senaletica-bodleian.html':'img/bab/matafuegos.svg', 'lobo-estepario.html':'img/lobo/frag/lobo-negro.webp', 'egg-lab.html':'img/egg/baguette.webp', 'packaging-dog-up.html':'img/pack/frag/galleta.webp', 'fotomontaje-pekin.html':'img/pekin/frag/panda.webp', 'fotomontaje-pastas.html':'img/pasta/frag/fideos.webp', 'fotomontaje-perros.html':'img/fm/frag/perra.webp', 'fernet-branca.html':'img/fernet/frag/ticket.webp', 'cartas-sumner-stone.html':'img/elementos/sumner.webp', 'triptico-grafik-co.html':'img/elementos/triptico.webp', 'tipografia-de-frente-al-mar.html':'img/elementos/frente-al-mar.webp' };
+function lineasDe(txt, href) {
+  if (LINEAS[href]) return LINEAS[href];
+  const ps = txt.split(' '); if (ps.length < 2) return [txt];
+  const ult = ps.pop(); return [ps.join(' '), ult];
+}
+function mezcla(lines) {
+  const ult = lines[lines.length - 1], ch = [...ult].filter(c => c !== ' '), n = ch.length; let k = 0;
+  const mix = [...ult].map(c => c === ' ' ? ' ' : `<b style="--w:${n < 3 ? 500 : peso(k++ / (n - 1))}">${c}</b>`).join('');
+  return lines.slice(0, -1).map(l => `<span class="ln">${l}</span>`).join('') + `<span class="mx">${mix}</span>`;
+}
+function pantallas(listas, CN) {
+  const gr = listas.filter(o => GRANDES.includes(o[4])), re = listas.filter(o => !GRANDES.includes(o[4]));
+  const cn = o => CN(o).join(' · ');
+  let h = '<div class="pants">' + gr.map((o, i) => `<section class="pant${i % 2 ? ' crema' : ''}${lineasDe(TITULO[o[4]] || o[1], o[4]).some(l => l.length > 11) ? ' lg' : ''}"><span class="gnum" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><div class="ptx"><div class="pn">${String(i + 1).padStart(2, '0')} / ${String(gr.length).padStart(2, '0')}</div><h3 aria-label="${TITULO[o[4]] || o[1]}">${mezcla(lineasDe(TITULO[o[4]] || o[1], o[4]))}</h3><div class="pc">${cn(o)}</div><p class="pd">${o[2]}</p><a class="pver" href="${o[4]}">Ver proyecto</a></div><a class="pim" href="${o[4]}" aria-label="${o[1]}"><img src="${o[5]}" alt="" loading="lazy"></a></section>`).join('') + '</div>';
+  if (re.length) h += '<div class="pmas"><h3 aria-label="Más trabajos">' + mezcla(['Más','trabajos']) + '</h3><ul class="prej">' + re.map(o => `<li><a class="vl" href="${o[4]}"><span class="cf fr"><img src="${o[5]}" alt="" loading="lazy"><span class="cp"><b>${o[1]}</b><span>${cn(o)}</span></span></span><span class="cf dr" aria-hidden="true"><img src="${ELEM[o[4]] || (FORMATO[o[4]] && (FORMATO[o[4]].imgs ? FORMATO[o[4]].imgs[0] : FORMATO[o[4]].img)) || o[5]}" alt="" loading="lazy"></span></a></li>`).join('') + '</ul></div>';
+  return h;
+}
+function vueltas(cont) {
+  if (!matchMedia('(hover:hover)').matches) return;
+  cont.querySelectorAll('.vl').forEach(a => { let t = 0;
+    a.addEventListener('mouseenter', () => { a.classList.add('vuelta'); clearTimeout(t); t = setTimeout(() => a.classList.remove('vuelta'), 2200); });
+    a.addEventListener('mouseleave', () => { clearTimeout(t); a.classList.remove('vuelta'); }); });
+}
+function revelar(cont) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .3 });
+  cont.querySelectorAll('.pant').forEach(x => io.observe(x));
+}
 // estantería: las tapas giran según su distancia al centro
 function estante(cont, listas) {
   const e = cont.querySelector('.estante'); if (!e) return;
