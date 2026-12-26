@@ -109,6 +109,11 @@
     .obj-w { position:relative !important; left:auto !important; top:auto !important; margin:4vh 0 0 6vw; width:min(88vw, calc(34svh * var(--r))) !important; }
     .intro .et { position:static; margin:4vh 3.7vw 8vh; max-width:none; }
   }
+  /* celular: portada de esta pieza */
+  @media (max-width:767px) {
+    .intro .obj-w { margin-top:3vh !important; width:88vw !important; }
+    .intro .caja { grid-template-columns:repeat(6,1fr) !important; gap:2.2cqw !important; }
+  }
 </style>
 </head>
 <body>

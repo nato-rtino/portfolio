@@ -121,6 +121,14 @@
     .obj-w { position:relative !important; left:auto !important; top:auto !important; margin:4vh 0 0 6vw; width:min(88vw, calc(34svh * var(--r))) !important; }
     .intro .et { position:static; margin:4vh 3.7vw 8vh; max-width:none; }
   }
+  /* celular: portada de esta pieza */
+  @media (max-width:767px) {
+    .intro .obj-w { position:absolute !important; margin:0 !important; left:auto !important; right:7vw !important; top:calc(96px + 15vw) !important; width:30vw !important; height:auto !important; rotate:-9deg; z-index:4; }
+    .intro { min-height:0 !important; }
+    .intro .gig { position:relative !important; top:auto !important; margin:96px 0 0 3vw !important; }
+    .intro .et { position:static !important; margin:2vh 3.7vw 3vh !important; max-width:none; }
+    .intro .et { margin-top:20vw !important; }
+  }
 </style>
 </head>
 <body>

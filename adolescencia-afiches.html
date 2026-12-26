@@ -137,6 +137,14 @@
     .concepto .centro { display:block; min-height:64vh; }
     .concepto .c1 { transform:translateX(calc((1 - var(--sep,1)) * 14vw)); } .concepto .c2 { transform:translateX(calc((1 - var(--sep,1)) * -14vw)); }
   }
+  /* celular: portada de esta pieza */
+  @media (max-width:767px) {
+    .intro { min-height:0 !important; }
+    .intro .gig { position:relative !important; top:auto !important; margin:96px 0 0 3vw !important; }
+    .intro .et { position:static !important; margin:1vh 3.7vw 3vh !important; max-width:none; }
+    .intro .obj-w { position:relative !important; left:auto !important; right:auto !important; top:auto !important; width:min(60vw, calc(40svh * var(--r))) !important; margin:3vh auto 0 !important; }
+    .intro .et { margin-top:2vh !important; }
+  }
 </style>
 </head>
 <body>

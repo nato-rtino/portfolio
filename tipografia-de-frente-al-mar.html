@@ -113,6 +113,24 @@
     .obj-w { position:relative !important; left:auto !important; top:auto !important; margin:4vh 0 0 6vw; width:min(88vw, calc(34svh * var(--r))) !important; }
     .intro .et { position:static; margin:4vh 3.7vw 8vh; max-width:none; }
   }
+  /* celular: portada de esta pieza */
+  .tipo-mar { display:none; }
+  @media (max-width:767px) {
+    .obj-w .deforma { display:none; }
+    .intro .gig { position:absolute !important; width:1px !important; height:1px !important; overflow:hidden; clip-path:inset(50%); margin:0 !important; }   /* el título es la tipografía animada */
+    .intro .obj-w { width:92vw !important; height:auto !important; margin:96px 0 0 3vw !important; }
+    .tipo-mar { display:block; position:relative; color:var(--ac); font-family:"ArchivoVar","Helvetica Neue",sans-serif; text-transform:uppercase; line-height:.9; }
+    .tipo-mar .tm1 { font-size:20vw; white-space:nowrap; } .tipo-mar .tm2 { font-size:13vw; margin:.2em 0 0 .1em; color:#6778e9; white-space:nowrap; }
+    .tipo-mar .l { display:inline-block; font-stretch:62%; font-weight:900; animation:tm 9s ease-in-out var(--dl) infinite; }
+    .tipo-mar .sp { display:inline-block; width:.22em; }
+    @keyframes tm {
+      0%,14% { translate:0 0; rotate:0deg; scale:1; font-stretch:62%; font-weight:900; }
+      34% { translate:calc(var(--dx) * 1vw) calc(var(--dy) * 1vw); rotate:calc(var(--r) * 1deg); scale:var(--s); font-stretch:125%; font-weight:160; }
+      52% { translate:calc(var(--dx) * -.6vw) calc(var(--dy) * .7vw); rotate:calc(var(--r) * -.7deg); scale:calc(var(--s) * .55); font-stretch:80%; font-weight:500; }
+      76%,100% { translate:0 0; rotate:0deg; scale:1; font-stretch:62%; font-weight:900; }
+    }
+    @media (prefers-reduced-motion:reduce) { .tipo-mar .l { animation:none; } }
+  }
 </style>
 </head>
 <body>
@@ -120,7 +138,7 @@
 <section class="intro" aria-label="De frente al mar" style="--ac:#2437bc;--ac2:#6778e9;--n:2;--fsd:12.00vw;--fsm:20.00vw;--r:1">
   <nav class="migas" aria-label="Dónde estás"><a href="trabajos.html#todo">Trabajos</a><i>/</i><a href="trabajos.html#tipograf%C3%ADa">Tipografía</a><i>/</i><span aria-current="page">De frente al mar</span></nav>
   <h2 class="gig" aria-label="De frente al mar">De frente<br>al mar</h2>
-  <div class="obj-w" aria-hidden="true"><canvas class="deforma" id="deforma" width="900" height="900"></canvas></div>
+  <div class="obj-w" aria-hidden="true"><canvas class="deforma" id="deforma" width="900" height="900"></canvas><div class="tipo-mar" id="tipoMar"><div class="tm1">De frente</div><div class="tm2">al mar</div></div></div>
   <p class="et"><b>Tipografía · Illustrator · Photoshop</b>Cuatro pósters tipográficos sobre «De frente al mar», una canción de Carajo (disco Atrapasueños, 2004) que habla de mirar de frente los propios miedos y encontrar un momento de paz. Cada póster traduce una frase en un sistema compositivo distinto, siempre con la misma familia: Acumin Variable Concept, jugando con sus anchos y sus pesos.</p>
 </section>
 
@@ -301,6 +319,23 @@ document.querySelectorAll('.proceso').forEach(pr => {
   cv.addEventListener('pointermove', mover); cv.addEventListener('pointerdown', e => { mover(e); Kg = 14; setTimeout(sig, 350); setTimeout(() => { Kg = 3; }, 700); });
   cv.addEventListener('pointerleave', () => { px = null; });
   new IntersectionObserver(es => { vivo = es[0].isIntersecting; }).observe(cv);
+})();
+</script>
+<script>
+(() => {   // celular: el título se rompe y se vuelve a componer con la tipografía variable (pesos y anchos), en lugar de la imagen
+  const c = document.getElementById('tipoMar'); if (!c) return;
+  let n = 11; const azar = () => (n = (n * 16807) % 2147483647) / 2147483647;
+  let k = 0;
+  c.querySelectorAll('.tm1, .tm2').forEach(l => {
+    const t = l.textContent; l.textContent = '';
+    for (const ch of t) {
+      if (ch === ' ') { const s = document.createElement('span'); s.className = 'sp'; l.appendChild(s); continue; }
+      const s = document.createElement('span'); s.className = 'l'; s.textContent = ch;
+      s.style.setProperty('--dx', ((azar() - .5) * 9).toFixed(1)); s.style.setProperty('--dy', ((azar() - .3) * 8).toFixed(1));
+      s.style.setProperty('--r', ((azar() - .5) * 90).toFixed(0)); s.style.setProperty('--s', (.5 + azar() * .9).toFixed(2));
+      s.style.setProperty('--dl', (k++ * .07).toFixed(2) + 's'); l.appendChild(s);
+    }
+  });
 })();
 </script>
 </body>
