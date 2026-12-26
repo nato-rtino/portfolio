@@ -184,29 +184,35 @@
   .arma-ado { background:#2e2a26; color:#f4efe6; padding:9vmin var(--pad,6vw) 10vmin; }
   .arma-ado h2 { font:800 clamp(40px,6vw,92px)/.9 "BC","Barlow Condensed",sans-serif; text-transform:uppercase; color:#f4efe6; }
   .arma-ado > p { max-width:38em; margin-top:2vmin; font:400 clamp(16px,1.3vw,19px)/1.45 "Barlow",sans-serif; text-wrap:pretty; text-align:left; }
-  .arma-ado .arma { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:5vmin; align-items:center; margin-top:5vmin; }
-  .alienzo { position:relative; width:min(100%, calc(80vh * var(--arn))); aspect-ratio:760/1075; box-shadow:0 22px 40px rgba(0,0,0,.4); overflow:hidden; }
+  .arma-ado .arma { display:grid; grid-template-columns:auto minmax(0,34em); gap:4vmin; justify-content:start; align-items:center; margin-top:5vmin; }
+  .alienzo { position:relative; width:min(100%, 46vw, calc(94vh * var(--arn))); aspect-ratio:760/1075; box-shadow:0 22px 40px rgba(0,0,0,.4); overflow:hidden; }
   .alienzo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
   .actl input[type=range] { width:100%; accent-color:#f4efe6; height:28px; cursor:pointer; }
   .apasos { display:flex; flex-wrap:wrap; gap:8px; margin-top:2vmin; }
   .apasos button { border:1px solid rgba(244,239,230,.35); background:none; color:#f4efe6; border-radius:999px; padding:.5em 1em; font:600 12px/1 "ArchivoBtn",sans-serif; letter-spacing:.06em; cursor:pointer; }
   .apasos button[aria-current="true"] { background:#f4efe6; border-color:#f4efe6; color:#2e2a26; }
   .actl .apaso { margin-top:3vmin; min-height:4.4em; font:400 clamp(16px,1.3vw,19px)/1.45 "Barlow",sans-serif; text-align:left; }
-  @media (max-width:820px) { .arma-ado .arma { grid-template-columns:1fr; } }
+  @media (max-width:820px) { .arma-ado .arma { grid-template-columns:1fr; } .alienzo { width:100%; } }
+  .arma-ado > p + p { margin-top:.7em; }
 </style>
 <style>
   /* modelo de títulos (el mismo de las demás páginas) */
-  .titulo { background:#f4efe6 !important; color:#2e2a26; min-height:94svh !important; display:block !important; padding:0 !important; overflow:hidden; --ac:#24357f; --ac2:#5a6cc4; }
+  .titulo { background:#f4efe6 !important; color:#2e2a26; min-height:max(94svh, calc(clamp(60px,12vh,130px) + 32.4vw + 280px)) !important; display:block !important; padding:0 !important; overflow:hidden; --ac:#24357f; --ac2:#5a6cc4; }
   .titulo > * { opacity:1 !important; transform:none !important; transition:none !important; }
-  .titulo .gig { position:absolute; left:3vw; top:clamp(60px,12vh,130px); z-index:3; font:800 15.6vw/.8 "BC",sans-serif; text-transform:uppercase; color:var(--ac); filter:url(#pica2); letter-spacing:-.005em; white-space:nowrap; margin:0; padding:0; animation:ent-ado .9s cubic-bezier(.2,.8,.2,1) both; }
+  .titulo .gig span { display:block; line-height:.9; }
+  .titulo .globo-f { --bajo:12vh; position:absolute; right:9vw; top:0; width:min(34vw,52vh); z-index:2; animation:baja-globo 2.6s cubic-bezier(.22,.9,.3,1) both, flota-globo 5s ease-in-out 2.6s infinite; }
+  .titulo .globo-f img { display:block; width:100%; height:auto; }
+  .titulo .globo-f svg { display:block; width:9%; margin:-1% 0 0 46%; height:38vh; fill:none; stroke:#24357f; stroke-width:1.4; vector-effect:non-scaling-stroke; opacity:.7; }
+  .titulo .globo-f svg path { vector-effect:non-scaling-stroke; }
+  @keyframes baja-globo { from { transform:translateY(-70vh); } to { transform:translateY(calc(var(--bajo,26vh))); } }
+  @keyframes flota-globo { 0%,100% { transform:translateY(var(--bajo,26vh)) rotate(-1.5deg); } 50% { transform:translateY(calc(var(--bajo,26vh) - 1.6vh)) rotate(1.5deg); } }
+  .titulo .gig { position:absolute; left:3vw; top:clamp(60px,12vh,130px); z-index:3; font:800 18vw/.8 "BC",sans-serif; text-transform:uppercase; color:var(--ac); filter:url(#pica2); letter-spacing:-.005em; white-space:nowrap; margin:0; padding:0; animation:ent-ado .9s cubic-bezier(.2,.8,.2,1) both; }
   @keyframes ent-ado { from { translate:-14vw 0; opacity:0; } }
   .titulo .sub { position:absolute; left:3.4vw; top:calc(clamp(60px,12vh,130px) + 12.8vw); z-index:3; font:800 clamp(28px,5vw,80px)/.9 "BC",sans-serif !important; text-transform:uppercase; color:#2e2a26 !important; letter-spacing:-.005em; margin:0 !important; rotate:0deg !important; white-space:nowrap; padding:0; text-align:left; }
-  .titulo .et { position:absolute; left:3.7vw; bottom:7vh; z-index:4; max-width:30em; margin:0 !important; padding:0 !important; border:0 !important; font:400 clamp(16px,1.3vw,19px)/1.45 "Barlow",sans-serif !important; text-transform:none !important; color:#2e2a26; }
-  .titulo .et b { display:block; font:600 12px/1 "ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; margin-bottom:.8em; opacity:.75; }
-  .titulo .nena { position:absolute; right:12vw; bottom:0; height:min(60vh,54vw); aspect-ratio:1055/1491; z-index:2; transform-origin:50% 100%; animation:resp-ado 4.6s ease-in-out infinite; }
-  .titulo .nena img { display:block; width:100%; height:100%; object-fit:contain; filter:drop-shadow(0 18px 18px rgba(46,42,38,.22)); }
+  .titulo .et { position:absolute; left:3.7vw; top:calc(clamp(60px,12vh,130px) + 32.4vw + 3.2vh); z-index:4; max-width:30em; margin:0 !important; padding:0 !important; border:0 !important; font:400 clamp(16px,1.3vw,19px)/1.45 "Barlow",sans-serif !important; text-transform:none !important; color:#2e2a26; }
+  .titulo .et b { display:block; font:600 12px/1.7 "ArchivoBtn",sans-serif; letter-spacing:.14em; text-transform:uppercase; margin-bottom:1em; opacity:.8; }
   @keyframes resp-ado { 0%,100% { transform:scale(1,1) rotate(-.6deg); } 50% { transform:scale(1.012,1.022) rotate(.8deg); } }
-  @media (max-width:700px) { .titulo { min-height:100svh !important; } .titulo .gig { font-size:16vw; top:96px; }  .titulo .sub { top:calc(96px + 13.4vw); font-size:8vw; left:4vw; white-space:normal; max-width:9em; } .titulo .nena { right:4vw; height:min(46svh,70vw); } .titulo .et { bottom:5vh; right:38vw; left:5vw; } }
+  @media (max-width:700px) { .titulo { min-height:100svh !important; } .titulo { min-height:calc(96px + 33vw + 270px) !important; } .titulo .gig { font-size:19vw; top:96px; }  .titulo .sub { top:calc(96px + 13.4vw); font-size:8vw; left:4vw; white-space:normal; max-width:9em; } .titulo .globo-f { right:3vw; width:38vw; --bajo:8vh; } .titulo .globo-f svg { height:11vh; } .titulo .et { top:calc(96px + 33.4vw + 2vh); right:5vw; left:5vw; max-width:none; font-size:15px !important; } }
   .gv { display:inline-block; font-family:"ArchivoV","Helvetica Neue",sans-serif; font-weight:600; font-size:1.02em; line-height:.86; letter-spacing:0; color:var(--tc,#24357f); }
   .gv .pal { display:inline-block; white-space:nowrap; } .gv .pal b { font-weight:inherit; display:inline-block; font-variation-settings:"wdth" 68, "wght" var(--w); }
   .titulo .sub .gv { color:#24357f; }
@@ -248,10 +254,9 @@
 <div class="recorrido" id="recorrido">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pica2"><feTurbulence type="fractalNoise" baseFrequency=".32" numOctaves="2" seed="6" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  22 0 0 0 -15.4" result="h"/><feComposite in="SourceGraphic" in2="h" operator="out" result="p"/><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="p" in2="w" scale="5"/></filter></svg>
 <section class="titulo" id="titulo" aria-label="Adopción y otros puntos de vista">
-  <h1 class="gig">Adopción</h1>
-  <h2 class="sub" data-gv="1">y otros puntos de vista</h2>
-  <p class="et"><b>Editorial · Illustrator · Photoshop</b>Un relato visual desde la mirada del adoptado.</p>
-  <div class="nena" aria-hidden="true"><img src="img/nena.png" alt="" width="1055" height="1491"></div>
+  <h1 class="gig"><span>Adop</span><span>ción</span></h1>
+  <p class="et"><b>Editorial · Illustrator · Photoshop<br>Un relato visual desde la mirada del adoptado.</b>Aborda la adopción desde la perspectiva del adoptado, especialmente en relación al cumpleaños: un día que para muchas personas es alegría y para quienes fuimos separados de nuestra madre biológica al nacer también puede significar pérdida, ruptura y duelo.</p>
+  <div class="globo-f" aria-hidden="true"><img src="img/globo-feto.webp?v=1" alt="" width="488" height="488"><svg viewBox="0 0 40 400" preserveAspectRatio="none"><path d="M20 0C8 60 32 120 18 200S26 330 20 400"/></svg></div>
 </section>
 <section class="carrusel" id="carrusel"><canvas class="fondo-confeti" id="fondoConfeti" aria-hidden="true"></canvas><div class="cadena" id="cadena" role="list"></div><div class="progreso" id="progreso" role="group" aria-label="Piezas"></div></section>
 <section class="tira-ado" aria-label="Las cinco piezas">
@@ -316,7 +321,8 @@
 </section>
 <section class="arma-ado" aria-label="Armá la escena">
   <h2 data-gv="1">Armá la escena</h2>
-  <p>Una de las cinco piezas, la de la niña con los globos, se arma con muchas capas. Deslizá para ir sumándolas, desde el fondo hasta la pieza terminada.</p>
+  <p>Una de las cinco piezas, la de la niña con los globos, se arma con muchas capas.</p>
+  <p>Deslizá para ir sumándolas, desde el fondo hasta la pieza terminada.</p>
   <div class="arma" style="--arn:.7070">
     <div class="alienzo" id="alienzo"></div>
     <div class="actl">
