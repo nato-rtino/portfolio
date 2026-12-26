@@ -207,6 +207,13 @@
   .plano { padding:clamp(70px,14vh,150px) 0 8vmin; }
   .plano > p { padding:0 var(--pad); margin:0 0 3vh; font:400 clamp(16px,1.3vw,19px)/1.45 "Barlow",sans-serif; text-align:left; }
   @media (max-width:700px) { .plano h2 { padding:0 var(--pad); font:800 clamp(52px,9.4vw,160px)/.86 "BC",sans-serif; text-transform:uppercase; opacity:1; } .plano { padding:12vh 0 8vh; } }
+  /* celular: texto pegado al título, sin hueco hasta la sección siguiente */
+  @media (max-width:767px) {
+    .intro { min-height:0 !important; }
+    .ficha { padding-top:4vh !important; }
+    .intro .gig { position:relative !important; top:auto !important; margin:96px 0 0 3vw !important; }
+    .intro .et { position:static !important; margin:3vh 3.7vw 2.5vh !important; max-width:none; width:auto; }
+  }
 </style>
 </head>
 <body>

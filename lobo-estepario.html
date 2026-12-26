@@ -193,6 +193,13 @@
   .intro .fil { height:14px; width:15vw; background:none; right:auto; overflow:visible; transform-origin:left; }
   .intro .fil path { fill:none; stroke:#2e2a26; stroke-width:2.2; stroke-linecap:round; vector-effect:non-scaling-stroke; }
   .intro .fl1 { left:78vw; } .intro .fl2 { left:80vw; }
+  /* celular: texto pegado al título, sin hueco hasta la sección siguiente */
+  @media (max-width:767px) {
+    .intro { min-height:0 !important; }
+    .intro .gig { position:relative !important; top:auto !important; margin:96px 0 0 3vw !important; }
+    .intro .et { position:static !important; margin:2.5vh 3.7vw 2.5vh !important; max-width:none; width:auto; }
+    .intro .et { width:50vw !important; }
+  }
 </style>
 </head>
 <body>

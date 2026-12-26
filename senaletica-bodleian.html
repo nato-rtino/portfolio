@@ -258,6 +258,14 @@
     .intro { min-height:0 !important; height:calc(clamp(70px,13vh,140px) + 19.2vw + 4vh + 150px + 9vh); }
     .picto-m { top:calc(clamp(70px,13vh,140px) + (19.2vw + 4vh + 150px) / 2 - 25vh) !important; }
   }
+  /* celular: texto pegado al título, sin hueco hasta la sección siguiente */
+  @media (max-width:767px) {
+    .intro { min-height:0 !important; }
+    .intro .gig { position:relative !important; top:auto !important; margin:96px 0 0 3vw !important; }
+    .intro .et { position:static !important; margin:3.5vh 3.7vw 2.5vh !important; max-width:none; width:auto; }
+    .intro .picto-m { left:65vw !important; top:calc(96px + 13vw) !important; rotate:12deg; }
+    .intro .picto-m-svg { height:22vw !important; }
+  }
 </style>
 </head>
 <body>

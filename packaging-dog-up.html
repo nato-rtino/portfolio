@@ -162,13 +162,18 @@
     .obj-w { position:relative !important; left:auto !important; top:auto !important; margin:4vh 0 0 6vw; width:min(88vw, calc(34svh * var(--r))) !important; }
     .intro .et { position:static; margin:4vh 3.7vw 8vh; max-width:none; }
   }
+  /* celular: portada de esta pieza */
+  @media (max-width:767px) {
+    .intro { --n:2; }
+    .intro .obj-w { position:absolute !important; margin:0 !important; left:auto !important; right:4vw !important; top:calc(96px + 1vw) !important; width:37vw !important; z-index:4; }
+  }
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pica2"><feTurbulence type="fractalNoise" baseFrequency=".32" numOctaves="2" seed="6" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  22 0 0 0 -15.4" result="h"/><feComposite in="SourceGraphic" in2="h" operator="out" result="p"/><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="p" in2="w" scale="5"/></filter></svg>
 <section class="intro" aria-label="Dog Up!" style="--ac:#e85438;--ac2:#f08a6c;--n:1;--fsd:15.43vw;--fsm:24.00vw;--r:1.0401">
   <nav class="migas" aria-label="Dónde estás"><a href="trabajos.html#todo">Trabajos</a><i>/</i><a href="trabajos.html#packaging">Packaging</a><i>/</i><span aria-current="page">Dog Up!</span></nav>
-  <h2 class="gig" aria-label="Dog Up!">Dog Up!</h2>
+  <h2 class="gig" aria-label="Dog Up!">Dog<br>Up!</h2>
   <div class="obj-w" aria-hidden="true"><div class="gal"><img class="top" src="img/pack/frag/g1.webp" alt="" style="left:6.04%;top:0.00%;width:54.88%"><img class="c1" src="img/pack/frag/g2.webp" alt="" style="left:73.91%;top:15.78%;width:11.31%"><img class="c2" src="img/pack/frag/g3.webp" alt="" style="left:87.53%;top:39.71%;width:12.47%"><img class="bot" src="img/pack/frag/g4.webp" alt="" style="left:42.80%;top:47.33%;width:33.29%"><img class="c3" src="img/pack/frag/g5.webp" alt="" style="left:19.79%;top:49.06%;width:5.53%"><img class="c4" src="img/pack/frag/g6.webp" alt="" style="left:0.13%;top:55.35%;width:12.72%"></div></div>
   <p class="et"><b>Packaging · Illustrator · Photoshop</b>Rediseño del packaging de unas galletitas «humanas» para que sean para perros. Una sola pieza de cartón troquelada: mirá cómo se corta, se da vuelta y se arma la caja. Después podés girarla con el dedo o el mouse.</p>
 </section>

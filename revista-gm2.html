@@ -161,6 +161,11 @@
   @keyframes sacude { 0%,61.8% { transform:none; } 62.6% { transform:translate(-5px,3px); } 63.4% { transform:translate(5px,-4px); } 64.2% { transform:translate(-4px,-3px); } 65% { transform:translate(3px,4px); } 66% { transform:translate(-2px,1px); } 67%,100% { transform:none; } }
   @media (prefers-reduced-motion:reduce) { .obj-w, .obj-w::after { animation:none; } }
   @media (prefers-reduced-motion:reduce) { .film { animation:none; } }
+  /* celular: portada de esta pieza */
+  @media (max-width:767px) {
+    .intro .obj-w { position:absolute !important; margin:0 !important; left:auto !important; right:5vw !important; top:calc(96px + 19vw) !important; width:30vw !important; height:41vw !important; }
+    .intro .et { margin:25vw 3.7vw 8vh !important; }
+  }
 </style>
 </head>
 <body>

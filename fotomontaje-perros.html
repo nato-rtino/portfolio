@@ -164,6 +164,11 @@
   .arma .pasos button[aria-current="true"] { background:#f4efe6; border-color:#f4efe6; color:#2e2a26; }
   .arma .ctl .paso { margin-top:3vmin; min-height:4.4em; font:400 clamp(16px,1.3vw,19px)/1.45 "Barlow",sans-serif; max-width:26em; text-wrap:pretty; }
   @media (max-width:820px) { .arma { grid-template-columns:1fr; } }
+  /* celular: portada de esta pieza */
+  @media (max-width:767px) {
+    .intro .obj-w { position:absolute !important; margin:0 !important; width:64vw !important; left:calc(57.7vw - .8 * 64vw) !important; top:calc(96px + 17vw) !important; z-index:4; }
+    .intro .et { margin:96vw 3.7vw 8vh !important; }
+  }
 </style>
 </head>
 <body>

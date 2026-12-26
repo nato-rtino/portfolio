@@ -146,6 +146,13 @@
   .esc .tira p { font-size:clamp(15px,1.15vw,17px); opacity:.9; max-width:30em; }
   .esc .ctl { padding-top:0; margin-top:-7vh; } .esc .pista { padding-top:1vmin; }
   @media (max-width:820px) { .esc .tira { grid-template-columns:1fr; } .esc .tira > div { grid-template-columns:3.4em 1fr; padding:6vw 0; } .esc .ctl { margin-top:-3vh; } }
+  /* celular: texto pegado al título, sin hueco hasta la sección siguiente */
+  @media (max-width:767px) {
+    .intro { min-height:0 !important; }
+    .ficha { padding-top:4vh !important; }
+    .intro .gig { position:relative !important; top:auto !important; margin:96px 0 0 3vw !important; }
+    .intro .et { position:static !important; margin:3vh 3.7vw 2.5vh !important; max-width:none; width:auto; }
+  }
 </style>
 </head>
 <body>
