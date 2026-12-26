@@ -107,8 +107,9 @@
   @media (min-width:768px) { .intro .tubo-w.vuelo { position:fixed; transform-origin:0 0; z-index:20; } }
   @media (max-width:767px) {
     .intro .gig { top:96px; font-size:30vw; }
-    .intro .canasta { left:38vw; top:34vh; height:auto; width:58vw; }
-    .intro .tubo-w { left:54.3vw; top:calc(34vh + 3.5vw); height:70vw; }
+    .intro .frs { rotate:8deg; transform-origin:80vw calc(84px + 16vw); }   /* canasta y tubo chiquitos, al costado de EPIC, inclinados: no tapan el texto */
+    .intro .canasta { left:68vw; top:84px; height:auto; width:24vw; }
+    .intro .tubo-w { left:calc(68vw + 24vw * .281); top:calc(84px + 2vw); height:29.2vw; }
     .intro .et { bottom:13vh; right:4vw; max-width:none; }
   }
   @media (prefers-reduced-motion:reduce) { .intro .gig span, .intro .canasta, .intro .tubo { animation:none; } }
