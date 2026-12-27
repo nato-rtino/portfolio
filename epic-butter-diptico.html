@@ -158,6 +158,29 @@
     .intro .canasta { left:56vw; top:4vw; height:56vw; }
     .intro .tubo-w { left:calc(56vw + 13.5vw); top:11.3vw; height:41.3vw; }
   }
+
+  /* ---- fotos del díptico armado: mosaico ---- */
+  .ctx { padding:clamp(50px,10vh,110px) var(--pad2,4vw) clamp(40px,8vh,90px); }
+  .ctx > h2 { margin-bottom:.45em; }
+  .ctx .mks { display:grid; grid-template-columns:repeat(2,1fr); gap:clamp(8px,1.2vw,16px); }
+  .ctx figure { margin:0; position:relative; overflow:hidden; border-radius:3px; aspect-ratio:3/4; background:#bfe6e3; }
+  .ctx figure:nth-child(1) { grid-column:span 2; aspect-ratio:3/2; }
+  .ctx .mk { display:block; width:100%; height:100%; padding:0; border:0; background:none; cursor:zoom-in; }
+  .ctx .mk img { display:block; width:100%; height:100%; object-fit:contain; box-sizing:border-box; padding:5%; transition:scale .6s cubic-bezier(.3,.7,.2,1); }
+  .ctx figure.ft { background:none; } .ctx figure.ft .mk img { object-fit:cover; padding:0; }
+  .ctx .mk:hover img { scale:1.04; }
+  .ctx figcaption { position:absolute; left:0; bottom:0; padding:.8em .9em; pointer-events:none; color:#2e2a26; font:400 11px/1.2 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.12em; }
+  .ctx figure.ft figcaption { right:0; top:0; bottom:auto; color:#fff; padding-bottom:2.4em; background:linear-gradient(rgba(0,0,0,.6),transparent); }
+  @media (min-width:768px) {
+    .ctx { padding-left:3.7vw; padding-right:3.7vw; }
+    .ctx .mks { grid-template-columns:repeat(12,1fr); grid-auto-rows:calc((100vw - 7.4vw) * .115); }
+    .ctx figure, .ctx figure:nth-child(1) { aspect-ratio:auto; grid-column:auto; grid-row:1 / span 4; }
+    .ctx figure:nth-child(1) { grid-column:1 / span 5; }
+    .ctx figure:nth-child(2) { grid-column:6 / span 3; }
+    .ctx figure:nth-child(3) { grid-column:9 / span 4; }
+  }
+  .lb { position:fixed; inset:0; z-index:50; background:rgba(20,18,16,.95); display:none; align-items:center; justify-content:center; cursor:zoom-out; }
+  .lb.on { display:flex; } .lb img { max-width:94vw; max-height:94vh; border-radius:4px; }
 </style>
 </head>
 <body>
@@ -216,6 +239,15 @@
 </section>
 
 
+<section class="ctx" aria-label="El díptico impreso y armado">
+  <h2>Impreso y armado</h2>
+  <div class="mks">
+    <figure><button type="button" class="mk"><img src="img/eb/x1.webp" alt="Foto del díptico impreso y armado, abierto en perspectiva: de un lado los textos, del otro el envase de mantequilla que sale del papel." loading="lazy"></button><figcaption>Abierto</figcaption></figure>
+    <figure><button type="button" class="mk"><img src="img/eb/x2.webp" alt="Foto de detalle del envase de Epic Butter saliendo del díptico abierto." loading="lazy"></button><figcaption>Detalle del pop-up</figcaption></figure>
+    <figure class="ft"><button type="button" class="mk"><img src="img/eb/x3.jpg" alt="Foto del envase de Epic Butter levantado sobre la ilustración de la canasta, con el hashtag SpreadTheChange." loading="lazy"></button><figcaption>El envase levantado</figcaption></figure>
+  </div>
+</section>
+<div class="lb" id="lb" role="dialog" aria-label="Imagen ampliada"><img alt=""></div>
 <section class="cierre"><a class="bt claro" href="trabajos.html"><span class="fl fl-izq">←</span> Volver a trabajos</a></section>
 
 <script>
@@ -292,6 +324,9 @@ document.getElementById('titulo').innerHTML = 'Epic Butter'.split(' ').map(p => 
     addEventListener('scroll', pedir, { passive:true }); addEventListener('resize', pedir); mq.addEventListener('change', pedir);
     setTimeout(act, 100); act();
   })();
+</script>
+<script>
+  (() => { const lb = document.getElementById('lb'); document.querySelectorAll('.mk').forEach(b => b.addEventListener('click', () => { const i = b.querySelector('img'); lb.querySelector('img').src = i.src; lb.querySelector('img').alt = i.alt; lb.classList.add('on'); })); lb.addEventListener('click', () => lb.classList.remove('on')); addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('on'); }); })();
 </script>
 <script src="obra.js?v=20"></script>
 <script defer src="movil.js?v=8"></script>
