@@ -387,7 +387,7 @@ window.__roof = { pintar, get T() { return T_; }, ang: (x, y) => { ox = x; oy = 
   const h = document.getElementById('mos'); h.innerHTML = M.map(([src, w, hh, t, c], i) => `<button type="button" class="${c}" data-i="${i}"><img src="${src}" alt="${t}" width="${w}" height="${hh}" loading="lazy"></button>`).join('');
   h.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) Z(L, +b.dataset.i); }); }
 </script>
-<script src="obra.js?v=19"></script>
+<script src="obra.js?v=20"></script>
 <script defer src="movil.js?v=8"></script>
 <script defer src="footer.js?v=24"></script>
 </body>
