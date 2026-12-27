@@ -123,26 +123,24 @@
   @media (max-width:900px) { .fic-n { grid-template-columns:1fr; gap:3vh; } .fic-n .fl, .fic-n .decl, .fic-n .pg { grid-column:1; } }
   @media (max-width:767px) {
     .intro .gig { top:96px; font-size:var(--fsm); }
-    .obj-w { left:6vw; top:calc(96px + var(--n) * .8 * var(--fsm) + 4vh); width:min(88vw, calc(34svh * var(--r))); }
+    .obj-w { left:18vw; top:calc(96px + var(--n) * .8 * var(--fsm) + 4vh); width:min(74vw, 40svh); }
     .intro .et { bottom:13vh; right:4vw; max-width:none; }
   }
-  /* uvas y hoja que se combinan con el titular */
-  .intro .tdec { position:absolute; z-index:4; pointer-events:none; height:auto; transform-origin:50% 0; }
-  .intro .uvas { left:42.5vw; top:calc(clamp(70px,13vh,140px) - 3.6vw); width:10.5vw; rotate:8deg; filter:drop-shadow(0 .8vw 1vw rgba(46,42,38,.3)); animation:cuelga 1.2s cubic-bezier(.2,.8,.2,1) .5s both, mece 5s ease-in-out 1.7s infinite; }
-  .intro .hoja { left:44.5vw; top:calc(clamp(70px,13vh,140px) + 11.2vw); width:12vw; z-index:2; rotate:-18deg; filter:drop-shadow(0 .6vw .8vw rgba(46,42,38,.25)); animation:brota 1.1s cubic-bezier(.2,.8,.2,1) .7s both; }
-  @keyframes cuelga { from { translate:0 -14vh; opacity:0; } }
+  /* las uvas y la hoja, juntitas, en lugar del pelo */
+  .obj-w .par { position:relative; width:100%; aspect-ratio:1/1; }
+  .obj-w .par img { position:absolute; height:auto; display:block; }
+  .obj-w .par .hoja { right:0; top:6%; width:84%; transform-origin:8% 62%; filter:drop-shadow(0 2vw 2vw rgba(46,42,38,.25)); animation:brota 1.1s cubic-bezier(.2,.8,.2,1) .3s both, vuela 6s ease-in-out 1.4s infinite; }
+  .obj-w .par .uvas { left:0; bottom:2%; width:66%; transform-origin:50% 8%; filter:drop-shadow(0 2vw 2vw rgba(46,42,38,.3)); animation:cuelga 1.2s cubic-bezier(.2,.8,.2,1) .6s both, mece 4.5s ease-in-out 1.8s infinite; }
+  @keyframes cuelga { from { translate:0 -40vh; opacity:0; } }
   @keyframes brota { from { scale:.2; opacity:0; } }
-  @keyframes mece { 50% { rotate:3deg; } }
-  @media (max-width:767px) {
-    .intro .uvas { left:60vw; top:calc(96px - 8vw); width:22vw; }
-    .intro .hoja { left:66vw; top:calc(96px + 24vw); width:26vw; }
-  }
-  @media (prefers-reduced-motion:reduce) { .intro .tdec { animation:none !important; } }
+  @keyframes mece { 0%,100% { rotate:-5deg; } 50% { rotate:6deg; } }
+  @keyframes vuela { 0%,100% { rotate:-2.5deg; } 50% { rotate:3deg; } }
+  @media (prefers-reduced-motion:reduce) { .obj-w .par img { animation:none !important; } }
   .fideos-w { position:relative; width:100%; aspect-ratio:729/1047; filter:drop-shadow(0 22px 24px rgba(46,42,38,.22)); animation:cae-f 1.4s cubic-bezier(.2,.8,.2,1) .2s both; }
   .fideos-w .fid0 { width:100%; height:auto; display:block; }
   .fideos-w .fid-cv { position:absolute; top:0; left:-8%; width:116%; height:100%; display:block; }
   @keyframes cae-f { from { opacity:0; transform:translateY(-8vh); } to { opacity:1; transform:none; } }
-  @media (min-width:768px) { .obj-w { left:63vw !important; width:min(30vw, 540px, calc(70vh * var(--r))) !important; } }
+  @media (min-width:768px) { .obj-w { left:56vw !important; top:12vh !important; width:min(38vw, 640px, 72vh) !important; } }
   @media (prefers-reduced-motion:reduce) { .fideos-w { animation:none !important; } }
   @media (prefers-reduced-motion:reduce) { .intro .gig, .obj-w .obj { animation:none; } }
 
@@ -195,8 +193,7 @@
 <section class="intro" aria-label="Good Hair Day Pasta" style="--ac:#bc245d;--ac2:#e96798;--n:2;--fsd:12.00vw;--fsm:20.00vw;--r:0.6963">
   <nav class="migas" aria-label="Dónde estás"><a href="trabajos.html#todo">Trabajos</a><i>/</i><a href="trabajos.html#fotomontaje">Fotomontaje</a><i>/</i><span aria-current="page">Good Hair Day Pasta</span></nav>
   <h2 class="gig" aria-label="Good Hair Day Pasta">Good Hair<br>Day Pasta</h2>
-  <img class="tdec hoja" src="img/pasta/frag/hoja.webp" alt="" width="640" height="459"><img class="tdec uvas" src="img/pasta/frag/uvas.webp" alt="" width="640" height="511">
-  <div class="obj-w" aria-hidden="true"><div class="fideos-w" data-src="img/pasta/frag/fideos.webp"><img class="fid0" src="img/pasta/frag/fideos.webp" alt="" width="729" height="1047"></div></div>
+  <div class="obj-w" aria-hidden="true"><div class="par"><img class="hoja" src="img/pasta/frag/hoja.webp" alt="" width="640" height="459"><img class="uvas" src="img/pasta/frag/uvas.webp" alt="" width="640" height="511"></div></div>
   <p class="et"><b>Fotomontaje · Photoshop</b>Afiche publicitario A3 para los fettuccine al vino de Greenomic Delikatessen: la caja en el centro y los fideos que se desbordan como mechones de pelo, rodeados de uvas, parmesano y albahaca, todo en borgoña. Pasá el mouse, o el dedo, para mirar los detalles de cerca.</p>
 </section>
 
