@@ -182,10 +182,13 @@
     .intro { min-height:clamp(560px, 46vw, 100svh) !important; }
     .intro .et { bottom:40px !important; }
   }
-  /* celular: portada de esta pieza — uvas y hoja se pisan con el final del titular, el texto va de lado a lado */
+  /* celular: las uvas y la hoja van al lado del texto; el resto del texto sigue de lado a lado */
   @media (max-width:767px) {
-    .intro .obj-w { position:absolute !important; margin:0 !important; left:auto !important; right:-1vw !important; top:calc(96px - 10vw) !important; width:35vw !important; z-index:4 !important; }
-    .intro .et { margin:4vh 3.7vw 5vh !important; width:auto !important; max-width:none !important; font-size:14.5px !important; line-height:1.4 !important; }
+    .intro .obj-w { position:relative !important; float:right; left:auto !important; right:auto !important; top:auto !important; width:40vw !important; margin:4.5vh 2vw 0 2vw !important; z-index:2 !important; }
+    .intro .gig { font-size:17vw !important; }
+    .intro .et { position:static !important; margin:3vh 3.7vw 4vh !important; width:auto !important; max-width:none !important; font-size:13px !important; line-height:1.4 !important; }
+    .intro .et b { margin-bottom:.6em; }
+    .intro .et::after { content:""; display:block; clear:both; }
     .intro { min-height:0 !important; }
   }
 </style>
