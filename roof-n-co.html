@@ -195,6 +195,19 @@
   @keyframes nieva { 0% { opacity:0; transform:translate(0,0); } 10% { opacity:.95; } 90% { opacity:.9; } 100% { opacity:0; transform:translate(var(--dx),108vh); } }
   @media (prefers-reduced-motion:reduce) { .perro-w, .perro-w img, .nv { animation:none !important; } .nv { display:none; } }
   .ctl .bt.bt + .bt.bt { margin-left:0; }
+  .kit-t { font-size:clamp(24px,2.3vw,32px) !important; } .kit-f { width:clamp(40px,3.8vw,56px) !important; }
+  .kit-l { font-size:clamp(15px,1.2vw,18px) !important; gap:.8em !important; }
+  .hexa { padding:8vmin var(--pad) 0; }
+  .hexa h2 { font:600 clamp(28px,4.4vw,56px)/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; margin-bottom:.4em; text-wrap:balance; }
+  .hexa > p { max-width:36em; font:400 clamp(16px,1.25vw,18px)/1.45 "Barlow",sans-serif; text-wrap:pretty; }
+  .hexa .mk { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:2.4vmin; margin-top:4vmin; align-items:center; }
+  .hexa .mk button { display:block; width:100%; padding:0; border:0; background:none; cursor:zoom-in; } .hexa .mk img { display:block; width:100%; height:auto; border-radius:6px; }
+  .hexa figcaption, .tira .cap { margin-top:.8em; font:400 12px/1 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; opacity:.75; }
+  .tira { display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; padding:clamp(14px,3vmin,24px) var(--pad) 4px; scrollbar-width:none; }
+  .tira::-webkit-scrollbar { display:none; }
+  .tira button { flex:0 0 min(46vw,300px); scroll-snap-align:start; padding:0; border:0; background:none; cursor:zoom-in; color:inherit; text-align:left; }
+  .tira img { display:block; width:100%; height:auto; border-radius:6px; }
+  @media (max-width:760px) { .hexa .mk { grid-template-columns:1fr; } .tira button { flex-basis:62vw; } }
   @media (max-width:767px) { .intro .obj-w { position:relative !important; left:auto !important; right:auto !important; top:auto !important; margin:3vh 0 0 6vw !important; width:min(62vw, calc(38svh * var(--r))) !important; } .intro { --n:2; } }
 </style>
 </head>
@@ -222,14 +235,26 @@
   <div class="pista" id="pista"></div>
 </section>
 
+<section class="hexa" aria-label="El mini desplegable de tips">
+  <h2>Mini desplegable de tips</h2>
+  <p>Dentro del kit viaja un mini desplegable hexagonal con ocho consejos ilustrados para quienes adoptan: «¿Adoptaste un roofie? Aquí van algunos tips».</p>
+  <div class="mk" id="mk"></div>
+</section>
+<div class="tira" id="tira"></div>
+
 <section class="datos">
   <div>
     <h2>De dónde viene</h2>
-    <div class="orig"><img src="img/roof/kit.webp" alt="Logo de Roof n' Kit: un perro sentado junto a una valija" loading="lazy" style="background:#fff"><p>Roof n' Co. es un servicio de adopciones responsables de perros rescatados. No se queda en encontrarle un hogar a cada perro: también educa y acompaña a quien adopta, con un kit completo que viaja con el perro. Roof n' Kit es ese kit, en naranja, azul y bordó. Acá, su caja en edición navideña: en el frente, la casa donde viven los perros; en el dorso, lo que trae el kit.</p></div>
+    <div class="orig"><img src="img/roof/kit.webp" alt="Logo de Roof n' Kit: un perro sentado junto a una valija" loading="lazy" style="background:#fff"><p>Roof n' Co. es un servicio de adopciones responsables de perros rescatados. No se queda en encontrarle un hogar a cada perro: también educa y acompaña a quien adopta, con un kit completo que viaja con el perro. Roof n' Kit es ese kit; acá, su caja en edición navideña.</p></div>
   </div>
   <div>
-    <h2>Programas</h2>
-    <p style="font:400 18px/1.4 'Barlow',sans-serif">Illustrator. Todo en vector.</p>
+    <h2>Paleta</h2>
+    <div class="chips">
+      <div class="chip"><i style="background:#4a4aff"></i><span><b>Azul</b>RGB 74 · 74 · 255</span></div>
+      <div class="chip"><i style="background:#ff994d"></i><span><b>Naranja</b>RGB 255 · 153 · 77</span></div>
+      <div class="chip"><i style="background:#e7e7e7"></i><span><b>Gris</b>RGB 231 · 231 · 231</span></div>
+      <div class="chip"><i style="background:#d4f83d"></i><span><b>Lima</b>RGB 212 · 248 · 61</span></div>
+    </div>
   </div>
 </section>
 
@@ -350,6 +375,13 @@ addEventListener('resize', () => { escala(); pintar(T_); });
 escala(); pintar(0); parar();
 window.__roof = { pintar, get T() { return T_; }, ang: (x, y) => { ox = x; oy = y; pintar(T_); } };
 
+// mini desplegable de tips
+{ const MK = [['img/roof/hex/ext.jpg', 1800, 1390, 'Afuera: logo y tapa'], ['img/roof/hex/int.jpg', 1440, 560, 'Adentro: los ocho consejos']];
+  const P = [['p8', 'Tapa'], ['p7', 'Logo'], ['p3', 'Consejos 1 y 2'], ['p4', 'Consejos 3 y 4'], ['p5', 'Consejos 5 y 6'], ['p6', 'Consejos 7 y 8']].map(([f, t]) => ['img/roof/hex/' + f + '.jpg', 1000, 1156, t]);
+  const L = [...MK, ...P].map(([src, w, h]) => ({ src, width:w, height:h }));
+  $('mk').innerHTML = MK.map(([src, w, h, t], i) => `<figure><button type="button" data-i="${i}"><img src="${src}" alt="${t}" width="${w}" height="${h}" loading="lazy"></button><figcaption>${t}</figcaption></figure>`).join('');
+  $('tira').innerHTML = P.map(([src, w, h, t], i) => `<button type="button" data-i="${i + 2}"><img src="${src}" alt="${t}" width="${w}" height="${h}" loading="lazy"><span class="cap">${t}</span></button>`).join('');
+  document.addEventListener('click', e => { const b = e.target.closest('#mk button[data-i], #tira button[data-i]'); if (b) Z(L, +b.dataset.i); }); }
 // mosaico
 { const M = [['img/roof/cajas.webp', 1800, 1350, 'Las cajas del kit', 'ancho']], L = M.map(([src, w, h]) => ({ src, width:w, height:h }));
   const h = document.getElementById('mos'); h.innerHTML = M.map(([src, w, hh, t, c], i) => `<button type="button" class="${c}" data-i="${i}"><img src="${src}" alt="${t}" width="${w}" height="${hh}" loading="lazy"></button>`).join('');
