@@ -103,6 +103,29 @@
     .a1, .a2, .a3 { right:6vw; bottom:3vw; }
     .banda { width:96vw; }
   }
+
+  /* ---- en contexto: mosaico de mockups ---- */
+  .ctx-ado { grid-template-columns:minmax(0,1fr) !important; padding:9vmin 4vw 10vmin; }
+  .ctx-ado .mks { display:grid; grid-template-columns:repeat(2,1fr); gap:clamp(8px,1.2vw,16px); margin-top:4vmin; }
+  .ctx-ado figure { margin:0; position:relative; overflow:hidden; border-radius:3px; aspect-ratio:1/1; }
+  .ctx-ado figure:nth-child(1), .ctx-ado figure:nth-child(6) { grid-column:span 2; aspect-ratio:3/2; }
+  .ctx-ado .mk { display:block; width:100%; height:100%; padding:0; border:0; background:none; cursor:zoom-in; }
+  .ctx-ado .mk img { display:block; width:100%; height:100%; object-fit:cover; transition:scale .6s cubic-bezier(.3,.7,.2,1); }
+  .ctx-ado .mk:hover img { scale:1.04; }
+  .ctx-ado figcaption { position:absolute; left:0; right:0; bottom:0; padding:2.4em .9em .8em; pointer-events:none; color:#fff; background:linear-gradient(transparent,rgba(0,0,0,.6)); font:400 11px/1.2 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.12em; }
+  .ctx-ado .aviso { font:400 13px/1.4 "Barlow",sans-serif; opacity:.75; margin-top:2.2em; max-width:40em; }
+  @media (min-width:768px) {
+    .ctx-ado .mks { grid-template-columns:repeat(12,1fr); grid-auto-rows:calc((100vw - 8vw) * .115); }
+    .ctx-ado figure, .ctx-ado figure:nth-child(1), .ctx-ado figure:nth-child(6) { aspect-ratio:auto; grid-column:auto; }
+    .ctx-ado figure:nth-child(1) { grid-column:1 / span 7; grid-row:1 / span 4; }
+    .ctx-ado figure:nth-child(2) { grid-column:8 / span 5; grid-row:1 / span 2; }
+    .ctx-ado figure:nth-child(3) { grid-column:8 / span 5; grid-row:3 / span 2; }
+    .ctx-ado figure:nth-child(4) { grid-column:1 / span 5; grid-row:5 / span 2; }
+    .ctx-ado figure:nth-child(5) { grid-column:1 / span 5; grid-row:7 / span 2; }
+    .ctx-ado figure:nth-child(6) { grid-column:6 / span 7; grid-row:5 / span 4; }
+  }
+  .lb { position:fixed; inset:0; z-index:50; background:rgba(20,18,16,.95); display:none; align-items:center; justify-content:center; cursor:zoom-out; }
+  .lb.on { display:flex; } .lb img { max-width:94vw; max-height:94vh; border-radius:4px; }
 </style>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
@@ -336,6 +359,19 @@
     </div>
   </div>
 </section>
+<section class="arma-ado ctx-ado" aria-label="Las piezas en contexto">
+  <h2 data-gv="1">En contexto</h2>
+  <div class="mks">
+    <figure><button type="button" class="mk"><img src="img/adopcion-mock/a1.jpg" alt="Mockup: las cinco piezas de Adopción juntas, como un políptico sobre la pared de una galería." loading="lazy"></button><figcaption>En una galería</figcaption></figure>
+    <figure><button type="button" class="mk"><img src="img/adopcion-mock/a2.jpg" alt="Mockup: el políptico visto de costado sobre una pared de galería." loading="lazy"></button><figcaption>En la pared</figcaption></figure>
+    <figure><button type="button" class="mk"><img src="img/adopcion-mock/a4.jpg" alt="Mockup: el políptico colgado de cables en una galería moderna." loading="lazy"></button><figcaption>Colgado</figcaption></figure>
+    <figure><button type="button" class="mk"><img src="img/adopcion-mock/a3.jpg" alt="Mockup: detalle de la niña con los globos celestes, en primer plano." loading="lazy"></button><figcaption>Detalle</figcaption></figure>
+    <figure><button type="button" class="mk"><img src="img/adopcion-mock/a6.jpg" alt="Mockup: el políptico desplegado como un objeto plegable abierto." loading="lazy"></button><figcaption>Desplegado</figcaption></figure>
+    <figure><button type="button" class="mk"><img src="img/adopcion-mock/a5.jpg" alt="Mockup: el políptico plegado sobre una mesa, con una esquina levantada." loading="lazy"></button><figcaption>Sobre una mesa</figcaption></figure>
+  </div>
+  <p class="aviso">Los mockups están hechos con IA.</p>
+</section>
+<div class="lb" id="lb" role="dialog" aria-label="Imagen ampliada"><img alt=""></div>
 <section class="cierre"><a class="bt claro" href="trabajos.html"><span class="fl fl-izq">←</span> Volver a trabajos</a></section>
 <script>
 const escena = document.getElementById('escena');
@@ -702,6 +738,9 @@ pager(hojas, document.getElementById('pgc'), [hojas.querySelector('.datos'), ...
 document.fonts.ready.then(() => dispatchEvent(new Event('resize')));
 const lbm = document.createElement('div'); lbm.className = 'lbm'; lbm.setAttribute('role', 'dialog'); lbm.innerHTML = '<img alt="">'; document.body.appendChild(lbm);
 lbm.addEventListener('click', () => lbm.classList.remove('on')); addEventListener('keydown', e => { if (e.key === 'Escape') lbm.classList.remove('on'); });
+</script>
+<script>
+  (() => { const lb = document.getElementById('lb'); document.querySelectorAll('.ctx-ado .mk').forEach(b => b.addEventListener('click', () => { const i = b.querySelector('img'); lb.querySelector('img').src = i.src; lb.querySelector('img').alt = i.alt; lb.classList.add('on'); })); lb.addEventListener('click', () => lb.classList.remove('on')); addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('on'); }); })();
 </script>
 <script src="obra.js?v=20"></script>
 <script>(()=>{const c=document.getElementById("picaAdo");if(!c)return;const col=["#f6d98c","#f2b3ba","#a8d3e2","#b7bad0","#f7b9c4","#c9b8ee"];let x=7;const R=()=>(x=(x*16807)%2147483647)/2147483647;for(let i=0;i<70;i++){const e=document.createElement("i"),w=8+R()*16,h=5+R()*10;e.style.cssText="left:"+(R()*100).toFixed(1)+"%;top:"+(R()*100).toFixed(1)+"%;width:"+w.toFixed(0)+"px;height:"+h.toFixed(0)+"px;background:"+col[i%col.length]+";opacity:"+(.55+R()*.4).toFixed(2)+";--r0:"+(R()*360).toFixed(0)+"deg;--r1:"+(R()*360).toFixed(0)+"deg;--dx:"+((R()-.5)*40).toFixed(0)+"px;--dy:"+((R()-.3)*50).toFixed(0)+"px;--d:"+(7+R()*8).toFixed(1)+"s;--l:-"+(R()*10).toFixed(1)+"s";c.appendChild(e);}})();
