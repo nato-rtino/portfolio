@@ -6,7 +6,8 @@
     { q:'Mail',      v:'nmortino@gmail.com',    h:'mailto:nmortino@gmail.com', c:'nmortino@gmail.com' },
     { q:'WhatsApp',  v:'+34 665 575134',        h:'https://wa.me/34665575134', c:'+34 665 575134' },
     { q:'Instagram', v:'@nato.ortino',          h:'https://www.instagram.com/nato.ortino/', c:'@nato.ortino' },
-    { q:'LinkedIn',  v:'Natalia Ortino',        h:'https://www.linkedin.com/in/natalia-maria-ortino-biscione-0a6221170', c:'https://www.linkedin.com/in/natalia-maria-ortino-biscione-0a6221170' }
+    { q:'LinkedIn',  v:'Natalia Ortino',        h:'https://www.linkedin.com/in/natalia-maria-ortino-biscione-0a6221170', c:'https://www.linkedin.com/in/natalia-maria-ortino-biscione-0a6221170' },
+    { q:'Behance',   v:'Natalia Ortino',        h:'https://www.behance.net/nataliaortino', c:'https://www.behance.net/nataliaortino' }
   ];
   const base = (document.currentScript && document.currentScript.src) ? new URL('.', document.currentScript.src).href : '';
   const css = `
