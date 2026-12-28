@@ -125,6 +125,37 @@
   @media (max-width:767px) {
     .intro .obj-w { right:11vw !important; }
   }
+  .lb { position:fixed; inset:0; z-index:50; background:rgba(20,18,16,.94); display:none; align-items:center; justify-content:center; cursor:zoom-out; }
+  .lb.on { display:flex; } .lb img { max-width:94vw; max-height:92vh; border-radius:4px; }
+  .ctx { padding:clamp(50px,10vh,110px) 4vw clamp(40px,8vh,90px); }
+  .ctx > h2 { margin-bottom:.45em; }
+  .ctx .mks { display:grid; grid-template-columns:repeat(2,1fr); gap:clamp(8px,1.2vw,16px); }
+  .ctx figure { margin:0; position:relative; overflow:hidden; border-radius:3px; aspect-ratio:1/1; background:#2e2a26; }
+  .ctx figure:nth-child(1) { grid-column:span 2; aspect-ratio:3/2; }
+  .ctx figure:nth-child(4) { grid-column:span 2; aspect-ratio:3/1; }
+  .ctx .mk { display:block; width:100%; height:100%; padding:0; border:0; background:none; cursor:zoom-in; }
+  .ctx .mk img { display:block; width:100%; height:100%; object-fit:cover; transition:scale .6s cubic-bezier(.3,.7,.2,1); }
+  .ctx .mk:hover img { scale:1.04; }
+  .ctx figcaption { position:absolute; left:0; right:0; bottom:0; padding:2.4em .9em .8em; pointer-events:none; color:#fff; background:linear-gradient(transparent,rgba(0,0,0,.6)); font:400 11px/1.2 "ArchivoBtn","Helvetica Neue",Arial,sans-serif; text-transform:uppercase; letter-spacing:.12em; }
+  @media (min-width:900px) {
+    .ctx { padding-left:3.7vw; padding-right:3.7vw; }
+    .ctx .mks { grid-template-columns:repeat(12,1fr); grid-auto-rows:calc((100vw - 7.4vw) * .115); }
+    .ctx figure, .ctx figure:nth-child(1), .ctx figure:nth-child(4) { aspect-ratio:auto; grid-column:auto; }
+    .ctx figure:nth-child(1) { grid-column:1 / span 8; grid-row:1 / span 4; }
+    .ctx figure:nth-child(2) { grid-column:9 / span 4; grid-row:1 / span 2; }
+    .ctx figure:nth-child(3) { grid-column:9 / span 4; grid-row:3 / span 2; }
+    .ctx figure:nth-child(4) { grid-column:1 / span 12; grid-row:5 / span 3; }
+    .ctx figure:nth-child(5) { grid-column:1 / span 6; grid-row:8 / span 3; }
+    .ctx figure:nth-child(6) { grid-column:7 / span 6; grid-row:8 / span 3; }
+    .ctx figure:nth-child(7) { grid-column:1 / span 6; grid-row:11 / span 3; }
+    .ctx figure:nth-child(8) { grid-column:7 / span 6; grid-row:11 / span 3; }
+    .ctx figure:nth-child(2) img { object-position:75% 50%; }
+    .ctx figure:nth-child(3) img { object-position:70% 50%; }
+    .ctx figure:nth-child(5) img { object-position:80% 50%; }
+    .ctx figure:nth-child(7) img { object-position:100% 50%; }
+    .ctx figure:nth-child(8) img { object-position:78% 50%; }
+          }
+  .ctx .aviso { font:400 13px/1.4 "Barlow",sans-serif; opacity:.75; margin-top:2.2em; max-width:40em; }
 </style>
 </head>
 <body>
@@ -166,6 +197,22 @@
 </section>
 
 <p class="nota">Algunos recursos de los afiches (texturas, objetos sueltos y partes del mapa) fueron generados con IA y después compuestos en el diseño.</p>
+
+<div class="lb" id="lb" role="dialog" aria-label="Foto ampliada"><img alt=""></div>
+
+<section class="ctx" aria-label="Fernet Branca en contexto">
+  <h2>En contexto</h2>
+  <div class="mks">
+    <figure><button type="button" class="mk"><img src="img/fernet-mk/f1.jpg" alt="Mockup: los tres afiches de Fernet Branca en carteleras enmarcadas sobre una pared de calle." loading="lazy"></button><figcaption>Los tres afiches en la calle</figcaption></figure>
+    <figure><button type="button" class="mk"><img src="img/fernet-mk/f2.jpg" alt="Mockup: el afiche «Tendencias van, Fernet queda» a la entrada de un local, con gente entrando." loading="lazy"></button><figcaption>A la entrada de un recital</figcaption></figure>
+    <figure><button type="button" class="mk"><img src="img/fernet-mk/f3.jpg" alt="Mockup: el afiche «Tendencias van, Fernet queda» enmarcado en la pared de un bodegón." loading="lazy"></button><figcaption>En un bodegón</figcaption></figure>
+    <figure><button type="button" class="mk"><img src="img/fernet-mk/f4.jpg" alt="Mockup: cuatro afiches «Tendencias van, Fernet queda» pegados en una pared de calle." loading="lazy"></button><figcaption>Pegados en la calle</figcaption></figure>
+    <figure><button type="button" class="mk"><img src="img/fernet-mk/f5.jpg" alt="Mockup: el afiche «Él no lo sabe» en la vidriera de un almacén." loading="lazy"></button><figcaption>En un almacén</figcaption></figure>
+    <figure><button type="button" class="mk"><img src="img/fernet-mk/f6.jpg" alt="Mockup: el afiche «Él no lo sabe» enmarcado en la pared de un restaurante con bandera argentina." loading="lazy"></button><figcaption>Enmarcado en un restaurante</figcaption></figure>
+    <figure><button type="button" class="mk"><img src="img/fernet-mk/f7.jpg" alt="Mockup: el afiche de la botella-mapa de la Patagonia como página de una revista de viajes, junto a una foto de lago." loading="lazy"></button><figcaption>En una revista de viajes</figcaption></figure>
+    <figure><button type="button" class="mk"><img src="img/fernet-mk/f8.jpg" alt="Mockup: el afiche de la botella-mapa de la Patagonia enmarcado en la pared de un refugio de madera con vista al lago." loading="lazy"></button><figcaption>En un refugio patagónico</figcaption></figure>
+  </div>
+</section>
 
 <section class="cierre"><a class="bt claro" href="trabajos.html"><span class="fl fl-izq">←</span> Volver a trabajos</a></section>
 
@@ -222,6 +269,9 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-l]')
       if (luz(h)) h.style.setProperty('--tc', getComputedStyle(h.closest('.intro,body')).getPropertyValue('--ac') || '');
     });
   })();
+</script>
+<script>
+  (() => { const lb = document.getElementById('lb'); document.querySelectorAll('.ctx .mk').forEach(b => b.addEventListener('click', () => { const i = b.querySelector('img'); lb.querySelector('img').src = i.src; lb.querySelector('img').alt = i.alt; lb.classList.add('on'); })); lb.addEventListener('click', () => lb.classList.remove('on')); addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('on'); }); })();
 </script>
 <script src="obra.js?v=20"></script>
 <script defer src="footer.js?v=24"></script>
